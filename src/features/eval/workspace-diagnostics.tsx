@@ -1,0 +1,210 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { useMemo, useState, type RefObject } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { DataTable, useDataTable } from "@/components/ui/data-table";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { MobileDrawer } from "@/components/ui/mobile-drawer";
+import { PageDescription } from "@/components/ui/page-layout";
+import { useIcons } from "@/lib/icon-context";
+import type { ColumnDef } from "@tanstack/react-table";
+import { traceForRequest, type GatewayRequest, type WorkspaceTrace } from "./workspace-trace-data";
+import { WorkspaceSurface } from "../workspace/zentrix-workspace-views";
+import { useMockCollection, useMockScope } from "@/lib/api/hooks";
+import { mockRequest } from "@/lib/api/client";
+import { toast } from "@/components/ui/toast";
+
+export type OpenTrace = (trace: WorkspaceTrace, trigger: HTMLButtonElement) => void;
+
+const AgentMessageTrace = dynamic(
+  () => import("@/components/blocks/agent-message-trace-01").then(({ AgentMessageTrace }) => AgentMessageTrace),
+  { loading: () => <p className="p-4 text-body text-fg-muted" role="status">正在加载链路…</p> },
+);
+const requestTime = new Intl.DateTimeFormat("zh-CN", { dateStyle: "short", timeStyle: "medium", timeZone: "Asia/Shanghai" });
+const traceLabels = { ariaLabel: "调用链时间线", spanColumn: "Span", operationColumn: "操作", expandAll: "展开全部", collapseAll: "收起全部", chat: "模型", agent: "调用", tool: "工具", running: "运行中", success: "成功", error: "失败", cancelled: "已取消" };
+
+export function GatewayRequestLog({ title, onTraceOpen, endpoint = "connect/requests" }: { title: string; onTraceOpen?: OpenTrace; endpoint?: "connect/requests" | "eval/requests" }) {
+  const icons = useIcons();
+  const requests = useMockCollection<GatewayRequest>(endpoint);
+  const scope = useMockScope();
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState<"all" | "failed">("all");
+  const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 25 });
+  const records = useMemo(() => {
+    const term = query.trim().toLowerCase();
+    return (requests.data ?? []).filter((record) =>
+      (status === "all" || record.status >= 400) &&
+      (!term || `${record.id} ${record.path} ${record.model} ${record.status}`.toLowerCase().includes(term)),
+    );
+  }, [query, status, requests.data]);
+  const columns = useMemo(() => {
+    const definitions: ColumnDef<GatewayRequest>[] = [
+      { accessorKey: "timestamp", header: "时间", cell: ({ row }) => requestTime.format(new Date(row.original.timestamp)) },
+      { accessorKey: "path", header: "请求", cell: ({ row }) => <span className="font-mono">{row.original.method} {row.original.path}</span> },
+      { accessorKey: "id", header: "Request ID", cell: ({ row }) => <span className="font-mono">{row.original.id}</span> },
+      { accessorKey: "model", header: "模型" },
+      { accessorKey: "status", header: "状态", cell: ({ row }) => <Badge status={row.original.status >= 400 ? "danger" : "success"} size="sm" variant="dot">{row.original.status}</Badge> },
+      { accessorKey: "durationMs", header: "耗时", cell: ({ row }) => `${row.original.durationMs.toLocaleString("zh-CN")} ms` },
+    ];
+    if (onTraceOpen) definitions.push({
+      id: "trace",
+      header: "链路",
+      cell: ({ row }) => (
+        <Button
+          aria-label={`查看 Trace ${row.original.id}`}
+          onClick={async (event) => {
+            const trigger = event.currentTarget;
+            const traceId = traceForRequest(row.original).data.id;
+            try {
+              const trace = await mockRequest<WorkspaceTrace>(`${endpoint.startsWith("eval") ? "eval" : "connect"}/traces/${encodeURIComponent(traceId)}`, { scope });
+              onTraceOpen(trace, trigger);
+            } catch (error) { toast.error(error instanceof Error ? error.message : "无法加载链路。"); }
+          }}
+          size="sm"
+          type="button"
+          variant="ghost"
+        >
+          查看 Trace
+        </Button>
+      ),
+    });
+    return definitions;
+  }, [onTraceOpen, endpoint, scope]);
+  const { table } = useDataTable({
+    columns,
+    data: records,
+    getRowId: (record) => record.id,
+    state: { pagination },
+    onPaginationChange: setPagination,
+  });
+
+  return (
+    <WorkspaceSurface title={title}>
+      <PageDescription className="mt-0">{onTraceOpen ? "查看示例网关的单次请求及其执行链路。" : "查看示例网关的单次请求。"}</PageDescription>
+      <DataTable
+        aria-label="网关请求"
+        className="mt-4"
+        emptyMessage="没有匹配的请求。"
+        paginationProps={{ pageSizeOptions: [10, 25, 50], labels: { rowsPerPage: "每页行数", firstPage: "第一页", previousPage: "上一页", nextPage: "下一页", lastPage: "最后一页", pageSummary: (page, total) => `第 ${page} / ${total} 页` } }}
+        table={table}
+      >
+        <div aria-label="请求筛选" className="flex flex-wrap items-center gap-2" role="toolbar">
+          <InputGroup className="w-full sm:max-w-sm" size="md">
+            <InputGroupAddon><icons.search aria-hidden size={16} /></InputGroupAddon>
+            <InputGroupInput
+              aria-label="搜索请求"
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setPagination((current) => ({ ...current, pageIndex: 0 }));
+              }}
+              placeholder="搜索 Request ID、路径、模型或状态…"
+              value={query}
+            />
+          </InputGroup>
+          <Button
+            active={status === "failed"}
+            aria-pressed={status === "failed"}
+            onClick={() => {
+              setStatus((current) => current === "all" ? "failed" : "all");
+              setPagination((current) => ({ ...current, pageIndex: 0 }));
+            }}
+            size="md"
+            type="button"
+            variant="tertiary"
+          >
+            仅失败
+          </Button>
+        </div>
+      </DataTable>
+    </WorkspaceSurface>
+  );
+}
+
+function TraceIdentity({ trace }: { trace: WorkspaceTrace }) {
+  return (
+    <dl className="grid min-w-0 gap-2 text-label text-fg-muted sm:grid-cols-2">
+      <div className="min-w-0"><dt>Trace ID</dt><dd className="break-all font-mono text-fg-default">{trace.data.id}</dd></div>
+      <div className="min-w-0"><dt>Request ID</dt><dd className="break-all font-mono text-fg-default">{trace.requestId}</dd></div>
+    </dl>
+  );
+}
+
+export function TraceDrawer({ open, trace, onClose, onOpenInEval, showShieldScore, triggerRef }: {
+  open: boolean;
+  trace: WorkspaceTrace | null;
+  onClose: () => void;
+  onOpenInEval?: () => void;
+  showShieldScore: boolean;
+  triggerRef: RefObject<HTMLElement | null>;
+}) {
+  const { x: CloseIcon, "arrow-right": ArrowIcon } = useIcons();
+  return (
+    <MobileDrawer
+      ariaLabel="Trace 诊断"
+      onClose={onClose}
+      open={open}
+      panelClassName="flex w-full max-w-xl flex-col overflow-hidden p-0"
+      side="end"
+      triggerRef={triggerRef}
+    >
+      {trace && <>
+        <header className="shrink-0 space-y-3 border-b-hairline border-border p-4">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <h2 className="text-heading font-semibold text-fg-default">Trace 诊断</h2>
+              <p className="mt-1 text-body text-fg-muted">{trace.title}</p>
+            </div>
+            <Button aria-label="关闭 Trace" iconOnly leadingIcon={CloseIcon} onClick={onClose} size="sm" variant="ghost" />
+          </div>
+          <TraceIdentity trace={trace} />
+          {showShieldScore && trace.shieldScore !== undefined && (
+            <p className="text-label text-fg-muted">Shield 安全评分（示例） <span className="font-medium text-fg-default">{trace.shieldScore} / 100</span></p>
+          )}
+        </header>
+        <div className="min-h-0 flex-1 overflow-y-auto p-4">
+          <h3 className="mb-2 text-title font-semibold">Span 概览</h3>
+          <ol className="divide-y divide-border-subtle">
+            {trace.data.spans.map((span) => (
+              <li key={span.id} className="flex min-w-0 items-center gap-3 py-3">
+                <div className="min-w-0 flex-1">
+                  <div className="text-body font-medium text-fg-default">{span.name}</div>
+                  <div className="break-words font-mono text-label text-fg-muted">{span.operation}</div>
+                </div>
+                {span.durationMs !== undefined && <span className="shrink-0 text-label tabular-nums text-fg-muted">{span.durationMs} ms</span>}
+                <Badge size="sm" status={span.status === "error" ? "danger" : span.status === "cancelled" ? "neutral" : span.status === "running" ? "info" : "success"} variant="dot">
+                  {traceLabels[span.status]}
+                </Badge>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <footer className="flex shrink-0 justify-end border-t-hairline border-border p-4">
+          {onOpenInEval
+            ? <Button trailingIcon={ArrowIcon} onClick={onOpenInEval} type="button">在 Eval 中查看完整链路</Button>
+            : <p className="text-body text-fg-muted">当前部署未开通 Zentrix Eval。</p>}
+        </footer>
+      </>}
+    </MobileDrawer>
+  );
+}
+
+export function TraceDetail({ trace, sourceLabel, onReturn }: { trace: WorkspaceTrace; sourceLabel?: string; onReturn?: () => void }) {
+  const { "arrow-left": BackIcon } = useIcons();
+  return (
+    <WorkspaceSurface title="完整链路" actions={onReturn && sourceLabel && (
+      <Button leadingIcon={BackIcon} onClick={onReturn} size="sm" variant="tertiary">返回{sourceLabel}</Button>
+    )}>
+      <div className="flex h-full min-h-0 flex-col gap-4">
+        <header className="shrink-0 space-y-3">
+          <PageDescription className="mt-0">{trace.title}</PageDescription>
+          <TraceIdentity trace={trace} />
+        </header>
+        <div className="min-h-0 flex-1">
+          <AgentMessageTrace data={trace.data} defaultExpandedDepth={3} labels={traceLabels} locale="zh-CN" />
+        </div>
+      </div>
+    </WorkspaceSurface>
+  );
+}

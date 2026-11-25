@@ -1,0 +1,187 @@
+{
+  "sourceRepository": "zeron-ui",
+  "sourceCommit": "50845895a7a73a04f68fb048243833fe197ba818",
+  "sourceWorkingTree": "Includes current uncommitted product and design-system changes; hashes identify the source snapshot, not a published release.",
+  "files": [
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/zentrix-workspace.module.css",
+      "target": "src/features/workspace/zentrix-workspace.module.css",
+      "sourceSha256": "c8aa4699c9339eecc0bfda4c51330818e59961db695d46ff7d03faf0f040ce6a"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/connect-model-icons.ts",
+      "target": "src/features/connect/connect-model-icons.ts",
+      "sourceSha256": "71f9b672a89fb5b8f96b87ba77833ac3db2914409b5586e539d73cc82a028751"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/works-sessions.ts",
+      "target": "src/features/works/works-sessions.ts",
+      "sourceSha256": "fb8ccf016a38aadee046471651cc5172fcdc11fe6254935e6ca489829a8544d2"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/workspace-feature-pages.tsx",
+      "target": "src/features/workspace/workspace-feature-pages.tsx",
+      "sourceSha256": "4f08ceba4203667f8b528516f5c5623ce713fa309b2eeb64e3a680118c105139"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/connect-routing.tsx",
+      "target": "src/features/connect/connect-routing.tsx",
+      "sourceSha256": "30214c97b92045723bf6fc6762e832673aa8eed2eaaaa0a4161844421e386815"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/workspace-diagnostics.tsx",
+      "target": "src/features/eval/workspace-diagnostics.tsx",
+      "sourceSha256": "24963f25109a156c49785113dd00b395eef63928e6f50bc4e4f6037c7640b3e1"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/workspace-tab-search.tsx",
+      "target": "src/features/workspace/workspace-tab-search.tsx",
+      "sourceSha256": "bde1811eda5baf3be35b16476737d0a92bda606d2f9e1b4d52233fb7edbb7437"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/zentrix-logo.tsx",
+      "target": "src/features/workspace/zentrix-logo.tsx",
+      "sourceSha256": "a54af4297c69ad518151468b82ca503e26a8f982a794c560c61557da3ec7095b"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/connect-mcp-detail.tsx",
+      "target": "src/features/connect/connect-mcp-detail.tsx",
+      "sourceSha256": "64d39c6bce7ffeb830a68b6ba6197ef23e673c1e326d1d376f95c5b7d7d61afc"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/workspace-scope.ts",
+      "target": "src/features/workspace/workspace-scope.ts",
+      "sourceSha256": "ff038105d23eec00bb84b638d5b1d31eb6a7a74202d9ed58f868d344ef7f412c"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/workspace-tab-icons.ts",
+      "target": "src/features/workspace/workspace-tab-icons.ts",
+      "sourceSha256": "d170abf7f7b8d437ad42db23c598382196d2290691bf277a772beb319ced8f5f"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/workspace-record-header.tsx",
+      "target": "src/features/workspace/workspace-record-header.tsx",
+      "sourceSha256": "6bd76969dda8c11f7ed390c0c4316145cd3d34bf955727db43c8d6971169341f"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/workspace-products.ts",
+      "target": "src/features/workspace/workspace-products.ts",
+      "sourceSha256": "7758630d6ed90b0b3a2d4b8d795576b7d0815362992c5364160bf29edf29a52c"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/workspace-personal-settings.tsx",
+      "target": "src/features/workspace/workspace-personal-settings.tsx",
+      "sourceSha256": "5ca1121f3f8279c5dd70b48503f2e3dfe7ca41acbfa4a4ce4266462f6ae7d958"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/workspace-trace-data.ts",
+      "target": "src/features/eval/workspace-trace-data.ts",
+      "sourceSha256": "11d3891a3145550ac417f912bc722397e0838c234fd375d106a3f6b2fe24946c"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/shield-workspace.tsx",
+      "target": "src/features/shield/shield-workspace.tsx",
+      "sourceSha256": "7971e7e394fd61a6320db54affa5a0e44ea19303dfaf26bccb86d3db784f0e47"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/zentrix-workspace-views.tsx",
+      "target": "src/features/workspace/zentrix-workspace-views.tsx",
+      "sourceSha256": "13633bafd92b6968b856e9429e7496d1cad47a1cf7f0d9e56a479b92ae2ed86e"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/product-scope-switcher.tsx",
+      "target": "src/features/workspace/product-scope-switcher.tsx",
+      "sourceSha256": "e9039da767b1c2e08c7aa160fa033e2bca98bf98543eb488fb3ba91d25913fed"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/workspace-slots.ts",
+      "target": "src/features/workspace/workspace-slots.ts",
+      "sourceSha256": "ea490cd4ed4ef62725f5bdb8eb598c132faf4aa27b7b88b923a5183abd7def40"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/workspace-tab-layout.ts",
+      "target": "src/features/workspace/workspace-tab-layout.ts",
+      "sourceSha256": "137d7d904737305b60f58910fb9048500d86ac807880560d6bce6d31087d8bbc"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/connect-model-labels.ts",
+      "target": "src/features/connect/connect-model-labels.ts",
+      "sourceSha256": "423f3126d8d2fe7a3fcfabda4d0de581f5ef53f7fead8d8c5cac357d285a3461"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/shield-data.ts",
+      "target": "src/features/shield/shield-data.ts",
+      "sourceSha256": "fa343f2496075b1249a786b51d54a3268d66fd392ce351df7a541b3a704c8b43"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/works-agent-detail.tsx",
+      "target": "src/features/works/works-agent-detail.tsx",
+      "sourceSha256": "40ddcc79c3020dd72eda9c9d6c11077ad27804c45dfef9165504c5c8afa89a38"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/workspace-title-bar.tsx",
+      "target": "src/features/workspace/workspace-title-bar.tsx",
+      "sourceSha256": "460f76fd5d7e3d44365a0003633ef54c1643a458bc1cb003dae22f6e0ce5a602"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/product-navigation.tsx",
+      "target": "src/features/workspace/product-navigation.tsx",
+      "sourceSha256": "3916d857f8d8f2c335d89b5d80a07e7ecb2527c19f5c1e9bf57843fa2b77ac1d"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/connect-model-detail.tsx",
+      "target": "src/features/connect/connect-model-detail.tsx",
+      "sourceSha256": "00c252d1cd4cccb3d71344772a3ab944fbbbfe593f913329cc2154ba37b9d27f"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/zentrix-workspace.tsx",
+      "target": "src/features/workspace/zentrix-workspace.tsx",
+      "sourceSha256": "6f2777afd23120d9bb97f363e5796728cc5eb28ac45997e15dab3ca921e6cc3f"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/use-workspace-tab-drag.ts",
+      "target": "src/features/workspace/use-workspace-tab-drag.ts",
+      "sourceSha256": "ba94dffff6c847f930ae17f689f42aaca1d4047f1b719e44e65e26dc51b234b0"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/workspace-tab-actions.tsx",
+      "target": "src/features/workspace/workspace-tab-actions.tsx",
+      "sourceSha256": "520b28dd5f668f38ed05c453bdf8eb202fc06dc4680a605b6f231ee89cb900d7"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/workspace-extension-settings.tsx",
+      "target": "src/features/workspace/workspace-extension-settings.tsx",
+      "sourceSha256": "c9a2e3cc54f950ed8cb527cabfb15d5836bb8e651872b1ba1889773c51ca6f0f"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/workspace-icons.tsx",
+      "target": "src/features/workspace/workspace-icons.tsx",
+      "sourceSha256": "66d8b568fb031b4501d297e9a916f45a9d2345060f09eec4544ad8ba09759be6"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/directory-workspace.tsx",
+      "target": "src/features/directory/directory-workspace.tsx",
+      "sourceSha256": "d1cb3ff46ca54e87b6cc1ec3e07190dc3a754a8f85017f33fa4988586162afac"
+    },
+    {
+      "source": "app/(internal)/zentrix-workspace/_components/connect-model-catalog.tsx",
+      "target": "src/features/connect/connect-model-catalog.tsx",
+      "sourceSha256": "f2ab5b62c189425ef4c95fb4572e9b5a6e6ff961362810a2674048e361888292"
+    },
+    {
+      "source": "docs/components/blocks/ChatWorkspaceDemo.tsx",
+      "target": "src/features/works/components/conversation.tsx",
+      "sourceSha256": "f760bfec1488bccd042d780cb75ada8ca9ffaff0528a3585755cfcf3d020c976"
+    },
+    {
+      "source": "docs/components/blocks/ChatDemoParts.tsx",
+      "target": "src/features/works/components/conversation-parts.tsx",
+      "sourceSha256": "77ffc31b01a4a9260ad2109391fa02b45f1a08608c8b7245e8a58c2c1cf49bc2"
+    },
+    {
+      "source": "docs/components/blocks/ChatWorkspaceSessionMenu.tsx",
+      "target": "src/features/works/components/session-actions.tsx",
+      "sourceSha256": "69325d0dd065d655974aff07eb81e77fd4b9808ce027e3c3ae2271dd623966f1"
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-labelledby="graphite-zentrix-connect-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="graphite-zentrix-connect-title">Zentrix Connect™</title>
+  <defs>
+    <linearGradient id="graphite-zentrix-connect-Finish-Body" gradientUnits="userSpaceOnUse" x1="78" y1="28" x2="438" y2="490">
+      <stop offset="0" stop-color="#535866" />
+      <stop offset="0.35" stop-color="#292c36" />
+      <stop offset="0.74" stop-color="#171921" />
+      <stop offset="1" stop-color="#242733" />
+    </linearGradient>
+    <radialGradient id="graphite-zentrix-connect-Finish-Window-reflection" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(66 62) scale(205 165)">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.23" />
+      <stop offset="0.42" stop-color="#ffffff" stop-opacity="0.065" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="graphite-zentrix-connect-Finish-Lower-reflection" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(395 489) scale(170 89)">
+      <stop offset="0" stop-color="#70788f" stop-opacity="0.3" />
+      <stop offset="0.68" stop-color="#70788f" stop-opacity="0.06" />
+      <stop offset="1" stop-color="#70788f" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="graphite-zentrix-connect-Finish-Rim-shadow" gradientUnits="userSpaceOnUse" x1="82" y1="35" x2="388" y2="453">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.78" />
+      <stop offset="0.36" stop-color="#e7eaf9" stop-opacity="0.1" />
+      <stop offset="0.65" stop-color="#34354a" stop-opacity="0.035" />
+      <stop offset="1" stop-color="#242335" stop-opacity="0.21" />
+    </linearGradient>
+    <linearGradient id="graphite-zentrix-connect-Finish-Top-fillet" gradientUnits="userSpaceOnUse" x1="54" y1="35" x2="315" y2="109">
+      <stop offset="0" stop-color="#fafaff" stop-opacity="0.94" />
+      <stop offset="0.35" stop-color="#fafaff" stop-opacity="0.48" />
+      <stop offset="1" stop-color="#fafaff" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="graphite-zentrix-connect-Finish-Lower-reflection-light-1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(33.60 43.20) scale(142.34 139.26)">
+      <stop offset="0" stop-color="#b5b7ba" stop-opacity="0.6300" />
+      <stop offset="0.2" stop-color="#b5b7ba" stop-opacity="0.5806" />
+      <stop offset="0.4" stop-color="#b5b7ba" stop-opacity="0.4445" />
+      <stop offset="0.6" stop-color="#b5b7ba" stop-opacity="0.2580" />
+      <stop offset="0.8" stop-color="#b5b7ba" stop-opacity="0.0816" />
+      <stop offset="0.93" stop-color="#b5b7ba" stop-opacity="0.0115" />
+      <stop offset="1" stop-color="#b5b7ba" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="graphite-zentrix-connect-Finish-Lower-reflection-light-2" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(330.13 478.40) scale(427.01 382.98)">
+      <stop offset="0" stop-color="#13151c" stop-opacity="0.6300" />
+      <stop offset="0.2" stop-color="#13151c" stop-opacity="0.5806" />
+      <stop offset="0.4" stop-color="#13151c" stop-opacity="0.4445" />
+      <stop offset="0.6" stop-color="#13151c" stop-opacity="0.2580" />
+      <stop offset="0.8" stop-color="#13151c" stop-opacity="0.0816" />
+      <stop offset="0.93" stop-color="#13151c" stop-opacity="0.0115" />
+      <stop offset="1" stop-color="#13151c" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="graphite-zentrix-connect-Finish-Lower-reflection-light-3" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(404.27 43.20) scale(266.88 182.78)">
+      <stop offset="0" stop-color="#1e2227" stop-opacity="0.6300" />
+      <stop offset="0.2" stop-color="#1e2227" stop-opacity="0.5806" />
+      <stop offset="0.4" stop-color="#1e2227" stop-opacity="0.4445" />
+      <stop offset="0.6" stop-color="#1e2227" stop-opacity="0.2580" />
+      <stop offset="0.8" stop-color="#1e2227" stop-opacity="0.0816" />
+      <stop offset="0.93" stop-color="#1e2227" stop-opacity="0.0115" />
+      <stop offset="1" stop-color="#1e2227" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="graphite-zentrix-connect-Finish-Lower-reflection-light-4" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(181.87 188.27) scale(280.22 100.10)">
+      <stop offset="0" stop-color="#393d4b" stop-opacity="0.6300" />
+      <stop offset="0.2" stop-color="#393d4b" stop-opacity="0.5806" />
+      <stop offset="0.4" stop-color="#393d4b" stop-opacity="0.4445" />
+      <stop offset="0.6" stop-color="#393d4b" stop-opacity="0.2580" />
+      <stop offset="0.8" stop-color="#393d4b" stop-opacity="0.0816" />
+      <stop offset="0.93" stop-color="#393d4b" stop-opacity="0.0115" />
+      <stop offset="1" stop-color="#393d4b" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="graphite-zentrix-connect-Finish-Lower-reflection-light-5" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(181.87 405.87) scale(213.50 152.32)">
+      <stop offset="0" stop-color="#171922" stop-opacity="0.6300" />
+      <stop offset="0.2" stop-color="#171922" stop-opacity="0.5806" />
+      <stop offset="0.4" stop-color="#171922" stop-opacity="0.4445" />
+      <stop offset="0.6" stop-color="#171922" stop-opacity="0.2580" />
+      <stop offset="0.8" stop-color="#171922" stop-opacity="0.0816" />
+      <stop offset="0.93" stop-color="#171922" stop-opacity="0.0115" />
+      <stop offset="1" stop-color="#171922" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="graphite-zentrix-connect-Finish-Lower-reflection-light-6" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(107.73 260.80) scale(84.51 121.86)">
+      <stop offset="0" stop-color="#171a25" stop-opacity="0.6300" />
+      <stop offset="0.2" stop-color="#171a25" stop-opacity="0.5806" />
+      <stop offset="0.4" stop-color="#171a25" stop-opacity="0.4445" />
+      <stop offset="0.6" stop-color="#171a25" stop-opacity="0.2580" />
+      <stop offset="0.8" stop-color="#171a25" stop-opacity="0.0816" />
+      <stop offset="0.93" stop-color="#171a25" stop-opacity="0.0115" />
+      <stop offset="1" stop-color="#171a25" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="graphite-zentrix-connect-Finish-Lower-reflection-light-7" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(33.60 188.27) scale(84.51 121.86)">
+      <stop offset="0" stop-color="#3b3e44" stop-opacity="0.6300" />
+      <stop offset="0.2" stop-color="#3b3e44" stop-opacity="0.5806" />
+      <stop offset="0.4" stop-color="#3b3e44" stop-opacity="0.4445" />
+      <stop offset="0.6" stop-color="#3b3e44" stop-opacity="0.2580" />
+      <stop offset="0.8" stop-color="#3b3e44" stop-opacity="0.0816" />
+      <stop offset="0.93" stop-color="#3b3e44" stop-opacity="0.0115" />
+      <stop offset="1" stop-color="#3b3e44" stop-opacity="0.0000" />
+    </radialGradient>
+    <linearGradient id="graphite-zentrix-connect-Finish-Soft-perimeter" gradientUnits="userSpaceOnUse" x1="55" y1="38" x2="387" y2="420">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.88" />
+      <stop offset="0.19" stop-color="#f3f3fb" stop-opacity="0.53" />
+      <stop offset="0.43" stop-color="#bfc1d7" stop-opacity="0.05" />
+      <stop offset="0.68" stop-color="#343343" stop-opacity="0.025" />
+      <stop offset="1" stop-color="#908fa7" stop-opacity="0.23" />
+    </linearGradient>
+    <linearGradient id="graphite-zentrix-connect-Enamel-casting" gradientUnits="userSpaceOnUse" x1="128" y1="91" x2="368" y2="420">
+      <stop offset="0.0" stop-color="#adb6d4" />
+      <stop offset="0.3333" stop-color="#6c7b9e" />
+      <stop offset="0.6667" stop-color="#485778" />
+      <stop offset="1.0" stop-color="#35405b" />
+    </linearGradient>
+    <radialGradient id="graphite-zentrix-connect-Manifold-bevel" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(138 100) scale(165 93)">
+      <stop offset="0.0" stop-color="#ffffff" stop-opacity="0.42" />
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.10" />
+      <stop offset="1.0" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="graphite-zentrix-connect-Woven-jacket" patternUnits="userSpaceOnUse" width="10" height="10">
+      <path d="M-2 4 L3 8 M3 -1 L9 4 M8 8 L13 12" fill="none" stroke="#d7ddf1" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" opacity=".22" />
+      <path d="M-1 1 L3 4 M4 5 L8 8 M8 0 L12 3" fill="none" stroke="#242c47" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" opacity=".22" />
+    </pattern>
+    <linearGradient id="graphite-zentrix-connect-Cable-0" gradientUnits="userSpaceOnUse" x1="117" y1="145" x2="126" y2="180">
+      <stop offset="0" stop-color="#aecfff" />
+      <stop offset="0.33" stop-color="#80acf2" />
+      <stop offset="0.72" stop-color="#638cdb" />
+      <stop offset="1" stop-color="#4267ad" />
+    </linearGradient>
+    <linearGradient id="graphite-zentrix-connect-Cable-1" gradientUnits="userSpaceOnUse" x1="117" y1="241" x2="126" y2="276">
+      <stop offset="0" stop-color="#d0e3f6" />
+      <stop offset="0.33" stop-color="#95afcf" />
+      <stop offset="0.72" stop-color="#7999c2" />
+      <stop offset="1" stop-color="#637ba6" />
+    </linearGradient>
+    <linearGradient id="graphite-zentrix-connect-Cable-2" gradientUnits="userSpaceOnUse" x1="117" y1="336" x2="126" y2="371">
+      <stop offset="0" stop-color="#abb7ed" />
+      <stop offset="0.33" stop-color="#7982bd" />
+      <stop offset="0.72" stop-color="#494a83" />
+      <stop offset="1" stop-color="#363465" />
+    </linearGradient>
+    <linearGradient id="graphite-zentrix-connect-Trunk-jacket" gradientUnits="userSpaceOnUse" x1="400" y1="225" x2="401" y2="283">
+      <stop offset="0.0" stop-color="#aecfff" />
+      <stop offset="0.5" stop-color="#638cdb" />
+      <stop offset="1.0" stop-color="#2e4b8a" />
+    </linearGradient>
+    <filter id="graphite-zentrix-connect-Panel-shadow" filterUnits="userSpaceOnUse" x="-48" y="-48" width="608" height="608" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
+    <linearGradient id="graphite-zentrix-connect-Panel-metal" gradientUnits="userSpaceOnUse" x1="147" y1="89" x2="226" y2="401">
+      <stop offset="0" stop-color="#fffdf9" />
+      <stop offset="0.21" stop-color="#c6c7d0" />
+      <stop offset="0.39" stop-color="#f1f1f5" />
+      <stop offset="0.7" stop-color="#9699a9" />
+      <stop offset="0.86" stop-color="#d7dbe7" />
+      <stop offset="1" stop-color="#777b8d" />
+    </linearGradient>
+    <linearGradient id="graphite-zentrix-connect-Brushed-panel" gradientUnits="userSpaceOnUse" x1="152" y1="157" x2="219" y2="161">
+      <stop offset="0.0" stop-color="#edeef4" />
+      <stop offset="0.3333" stop-color="#bec3d1" />
+      <stop offset="0.6667" stop-color="#d6dbea" />
+      <stop offset="1.0" stop-color="#9da5b9" />
+    </linearGradient>
+    <linearGradient id="graphite-zentrix-connect-Socket-0" gradientUnits="userSpaceOnUse" x1="126" y1="134" x2="127" y2="186">
+      <stop offset="0" stop-color="#fffdf9" />
+      <stop offset="0.21" stop-color="#c6c7d0" />
+      <stop offset="0.39" stop-color="#f1f1f5" />
+      <stop offset="0.7" stop-color="#9699a9" />
+      <stop offset="0.86" stop-color="#d7dbe7" />
+      <stop offset="1" stop-color="#777b8d" />
+    </linearGradient>
+    <linearGradient id="graphite-zentrix-connect-Socket-1" gradientUnits="userSpaceOnUse" x1="126" y1="230" x2="127" y2="282">
+      <stop offset="0" stop-color="#fffdf9" />
+      <stop offset="0.21" stop-color="#c6c7d0" />
+      <stop offset="0.39" stop-color="#f1f1f5" />
+      <stop offset="0.7" stop-color="#9699a9" />
+      <stop offset="0.86" stop-color="#d7dbe7" />
+      <stop offset="1" stop-color="#777b8d" />
+    </linearGradient>
+    <linearGradient id="graphite-zentrix-connect-Socket-2" gradientUnits="userSpaceOnUse" x1="126" y1="325" x2="127" y2="377">
+      <stop offset="0" stop-color="#fffdf9" />
+      <stop offset="0.21" stop-color="#c6c7d0" />
+      <stop offset="0.39" stop-color="#f1f1f5" />
+      <stop offset="0.7" stop-color="#9699a9" />
+      <stop offset="0.86" stop-color="#d7dbe7" />
+      <stop offset="1" stop-color="#777b8d" />
+    </linearGradient>
+    <linearGradient id="graphite-zentrix-connect-Fastener-0" gradientUnits="userSpaceOnUse" x1="176.2" y1="100.2" x2="190.28" y2="117.8">
+      <stop offset="0" stop-color="#fffdf9" />
+      <stop offset="0.21" stop-color="#c6c7d0" />
+      <stop offset="0.39" stop-color="#f1f1f5" />
+      <stop offset="0.7" stop-color="#9699a9" />
+      <stop offset="0.86" stop-color="#d7dbe7" />
+      <stop offset="1" stop-color="#777b8d" />
+    </linearGradient>
+    <linearGradient id="graphite-zentrix-connect-Fastener-1" gradientUnits="userSpaceOnUse" x1="176.2" y1="392.2" x2="190.28" y2="409.8">
+      <stop offset="0" stop-color="#fffdf9" />
+      <stop offset="0.21" stop-color="#c6c7d0" />
+      <stop offset="0.39" stop-color="#f1f1f5" />
+      <stop offset="0.7" stop-color="#9699a9" />
+      <stop offset="0.86" stop-color="#d7dbe7" />
+      <stop offset="1" stop-color="#777b8d" />
+    </linearGradient>
+    <linearGradient id="graphite-zentrix-connect-Output-nickel" gradientUnits="userSpaceOnUse" x1="363" y1="218" x2="367" y2="290">
+      <stop offset="0" stop-color="#fffdf9" />
+      <stop offset="0.21" stop-color="#c6c7d0" />
+      <stop offset="0.39" stop-color="#f1f1f5" />
+      <stop offset="0.7" stop-color="#9699a9" />
+      <stop offset="0.86" stop-color="#d7dbe7" />
+      <stop offset="1" stop-color="#777b8d" />
+    </linearGradient>
+  </defs>
+  <g id="graphite-zentrix-connect-Finish-Enclosure">
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-zentrix-connect-Finish-Body)" />
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-zentrix-connect-Finish-Window-reflection)" />
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-zentrix-connect-Finish-Lower-reflection)" />
+    <g id="graphite-zentrix-connect-Finish-Lower-reflection-light">
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-zentrix-connect-Finish-Lower-reflection-light-1)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-zentrix-connect-Finish-Lower-reflection-light-2)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-zentrix-connect-Finish-Lower-reflection-light-3)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-zentrix-connect-Finish-Lower-reflection-light-4)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-zentrix-connect-Finish-Lower-reflection-light-5)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-zentrix-connect-Finish-Lower-reflection-light-6)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-zentrix-connect-Finish-Lower-reflection-light-7)" />
+    </g>
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-zentrix-connect-Finish-Rim-shadow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(256 256) scale(0.985) translate(-256 -256)" opacity="0.13" />
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-zentrix-connect-Finish-Rim-shadow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(256 256) scale(0.991) translate(-256 -256)" opacity="0.22" />
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-zentrix-connect-Finish-Rim-shadow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(256 256) scale(0.996) translate(-256 -256)" opacity="0.45" />
+    <path d="M28.8 215 V170 C28.8 113 39 83 65.7 56.8 C88.6 34 116.4 27 166 27 H345 C387 27 414 33 435 46" fill="none" stroke="url(#graphite-zentrix-connect-Finish-Top-fillet)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M53 438 C78 476 112 483 165 483 H344 C400 483 430 471 452 449" fill="none" stroke="url(#graphite-zentrix-connect-Finish-Lower-reflection)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <g id="graphite-zentrix-connect-Finish-Rolled-edge">
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-zentrix-connect-Finish-Soft-perimeter)" stroke-width="3.5" opacity="0.075" transform="translate(256 256) scale(0.985) translate(-256 -256)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-zentrix-connect-Finish-Soft-perimeter)" stroke-width="3.5" opacity="0.12" transform="translate(256 256) scale(0.991) translate(-256 -256)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-zentrix-connect-Finish-Soft-perimeter)" stroke-width="2.5" opacity="0.28" transform="translate(256 256) scale(0.996) translate(-256 -256)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-zentrix-connect-Finish-Soft-perimeter)" stroke-width="0.85" opacity="0.68" transform="translate(256 256) scale(0.998) translate(-256 -256)" />
+    </g>
+  </g>
+  <g id="graphite-zentrix-connect-Optical-manifold" transform="translate(29 32) scale(.88)">
+    <path d="M157 84 H192 C225 84 239 97 261 131 C293 184 312 202 370 210 Q400 214 402 238 V279 Q402 300 376 306 C318 319 296 342 263 383 Q239 425 197 427 H158 Q106 427 106 375 V137 Q106 84 157 84 Z" fill="#4e4f5f" transform="translate(1 5)" />
+    <path d="M157 84 H192 C225 84 239 97 261 131 C293 184 312 202 370 210 Q400 214 402 238 V279 Q402 300 376 306 C318 319 296 342 263 383 Q239 425 197 427 H158 Q106 427 106 375 V137 Q106 84 157 84 Z" fill="url(#graphite-zentrix-connect-Enamel-casting)" stroke="#818296" stroke-width="1.8" />
+    <path d="M157 84 H192 C225 84 239 97 261 131 C293 184 312 202 370 210 Q400 214 402 238 V279 Q402 300 376 306 C318 319 296 342 263 383 Q239 425 197 427 H158 Q106 427 106 375 V137 Q106 84 157 84 Z" fill="url(#graphite-zentrix-connect-Manifold-bevel)" />
+    <path d="M110 151 Q110 88 157 87 H191 Q224 88 246 116" fill="none" stroke="#dadde9" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" opacity=".88" />
+    <path d="M116 393 Q125 423 158 423 H196 Q228 422 248 396" fill="none" stroke="#474c5f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+    <g id="graphite-zentrix-connect-Three-inputs-one-output">
+      <path d="M49 160 H220 C269 160 267 175 291 236 Q307 244 355 244 H387" fill="none" stroke="#1f253a" stroke-width="33" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 2)" />
+      <path d="M49 160 H220 C269 160 267 175 291 236 Q307 244 355 244 H387" fill="none" stroke="url(#graphite-zentrix-connect-Cable-0)" stroke-width="31" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M49 160 H220 C269 160 267 175 291 236 Q307 244 355 244 H387" fill="none" stroke="url(#graphite-zentrix-connect-Woven-jacket)" stroke-width="28" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M48 152 H210" fill="none" stroke="#bdc7e8" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".35" />
+      <path d="M49 256 H220 C269 256 267 256 291 256 Q307 256 355 256 H387" fill="none" stroke="#1f253a" stroke-width="33" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 2)" />
+      <path d="M49 256 H220 C269 256 267 256 291 256 Q307 256 355 256 H387" fill="none" stroke="url(#graphite-zentrix-connect-Cable-1)" stroke-width="31" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M49 256 H220 C269 256 267 256 291 256 Q307 256 355 256 H387" fill="none" stroke="url(#graphite-zentrix-connect-Woven-jacket)" stroke-width="28" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M48 248 H210" fill="none" stroke="#bdc7e8" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".35" />
+      <path d="M49 351 H220 C269 351 267 335 291 279 Q307 268 355 268 H387" fill="none" stroke="#1f253a" stroke-width="33" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 2)" />
+      <path d="M49 351 H220 C269 351 267 335 291 279 Q307 268 355 268 H387" fill="none" stroke="url(#graphite-zentrix-connect-Cable-2)" stroke-width="31" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M49 351 H220 C269 351 267 335 291 279 Q307 268 355 268 H387" fill="none" stroke="url(#graphite-zentrix-connect-Woven-jacket)" stroke-width="28" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M48 343 H210" fill="none" stroke="#bdc7e8" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".35" />
+      <path d="M371 255 H459" fill="none" stroke="#232b46" stroke-width="56" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M372 253 H457" fill="none" stroke="url(#graphite-zentrix-connect-Trunk-jacket)" stroke-width="54" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M379 254 H456" fill="none" stroke="url(#graphite-zentrix-connect-Woven-jacket)" stroke-width="51" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+    <g id="graphite-zentrix-connect-Nickel-patch-panel">
+      <path d="M170 88 H201 Q220 88 220 107 V404 Q220 423 201 423 H170 Q151 423 151 404 V107 Q151 88 170 88 Z" fill="#0e111b" opacity="0.33" transform="translate(2 3)" filter="url(#graphite-zentrix-connect-Panel-shadow)" />
+      <rect x="151" y="87" width="69" height="336" rx="18" fill="url(#graphite-zentrix-connect-Panel-metal)" stroke="#78798f" stroke-width="1.4" />
+      <rect x="156" y="91" width="59" height="327" rx="14" fill="url(#graphite-zentrix-connect-Brushed-panel)" />
+      <rect x="199" y="136" width="19" height="48" rx="9" fill="#30333f" />
+      <rect x="145" y="132" width="31" height="56" rx="12" fill="url(#graphite-zentrix-connect-Socket-0)" stroke="#8a8c9f" stroke-width="1" />
+      <rect x="122" y="138" width="44" height="44" rx="6" fill="url(#graphite-zentrix-connect-Socket-0)" stroke="#707288" stroke-width="1" />
+      <rect x="109" y="140" width="27" height="40" rx="4" fill="url(#graphite-zentrix-connect-Socket-0)" stroke="#7c7e93" stroke-width="1.0" />
+      <path d="M112 144 V177" fill="none" stroke="#4b4b51" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".55" />
+      <path d="M113 145 V174" fill="none" stroke="#e9e9ec" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".63" />
+      <path d="M116 144 V177" fill="none" stroke="#4b4b51" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".55" />
+      <path d="M117 145 V174" fill="none" stroke="#e9e9ec" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".63" />
+      <path d="M120 144 V177" fill="none" stroke="#4b4b51" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".55" />
+      <path d="M121 145 V174" fill="none" stroke="#e9e9ec" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".63" />
+      <path d="M124 144 V177" fill="none" stroke="#4b4b51" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".55" />
+      <path d="M125 145 V174" fill="none" stroke="#e9e9ec" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".63" />
+      <path d="M128 144 V177" fill="none" stroke="#4b4b51" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".55" />
+      <path d="M129 145 V174" fill="none" stroke="#e9e9ec" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".63" />
+      <path d="M132 144 V177" fill="none" stroke="#4b4b51" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".55" />
+      <path d="M133 145 V174" fill="none" stroke="#e9e9ec" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".63" />
+      <path d="M138 143 V177" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".62" />
+      <rect x="199" y="232" width="19" height="48" rx="9" fill="#30333f" />
+      <rect x="145" y="228" width="31" height="56" rx="12" fill="url(#graphite-zentrix-connect-Socket-1)" stroke="#8a8c9f" stroke-width="1" />
+      <rect x="122" y="234" width="44" height="44" rx="6" fill="url(#graphite-zentrix-connect-Socket-1)" stroke="#707288" stroke-width="1" />
+      <rect x="109" y="236" width="27" height="40" rx="4" fill="url(#graphite-zentrix-connect-Socket-1)" stroke="#7c7e93" stroke-width="1.0" />
+      <path d="M112 240 V273" fill="none" stroke="#4b4b51" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".55" />
+      <path d="M113 241 V270" fill="none" stroke="#e9e9ec" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".63" />
+      <path d="M116 240 V273" fill="none" stroke="#4b4b51" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".55" />
+      <path d="M117 241 V270" fill="none" stroke="#e9e9ec" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".63" />
+      <path d="M120 240 V273" fill="none" stroke="#4b4b51" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".55" />
+      <path d="M121 241 V270" fill="none" stroke="#e9e9ec" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".63" />
+      <path d="M124 240 V273" fill="none" stroke="#4b4b51" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".55" />
+      <path d="M125 241 V270" fill="none" stroke="#e9e9ec" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".63" />
+      <path d="M128 240 V273" fill="none" stroke="#4b4b51" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".55" />
+      <path d="M129 241 V270" fill="none" stroke="#e9e9ec" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".63" />
+      <path d="M132 240 V273" fill="none" stroke="#4b4b51" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".55" />
+      <path d="M133 241 V270" fill="none" stroke="#e9e9ec" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".63" />
+      <path d="M138 239 V273" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".62" />
+      <rect x="199" y="327" width="19" height="48" rx="9" fill="#30333f" />
+      <rect x="145" y="323" width="31" height="56" rx="12" fill="url(#graphite-zentrix-connect-Socket-2)" stroke="#8a8c9f" stroke-width="1" />
+      <rect x="122" y="329" width="44" height="44" rx="6" fill="url(#graphite-zentrix-connect-Socket-2)" stroke="#707288" stroke-width="1" />
+      <rect x="109" y="331" width="27" height="40" rx="4" fill="url(#graphite-zentrix-connect-Socket-2)" stroke="#7c7e93" stroke-width="1.0" />
+      <path d="M112 335 V368" fill="none" stroke="#4b4b51" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".55" />
+      <path d="M113 336 V365" fill="none" stroke="#e9e9ec" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".63" />
+      <path d="M116 335 V368" fill="none" stroke="#4b4b51" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".55" />
+      <path d="M117 336 V365" fill="none" stroke="#e9e9ec" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".63" />
+      <path d="M120 335 V368" fill="none" stroke="#4b4b51" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".55" />
+      <path d="M121 336 V365" fill="none" stroke="#e9e9ec" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".63" />
+      <path d="M124 335 V368" fill="none" stroke="#4b4b51" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".55" />
+      <path d="M125 336 V365" fill="none" stroke="#e9e9ec" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".63" />
+      <path d="M128 335 V368" fill="none" stroke="#4b4b51" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".55" />
+      <path d="M129 336 V365" fill="none" stroke="#e9e9ec" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".63" />
+      <path d="M132 335 V368" fill="none" stroke="#4b4b51" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".55" />
+      <path d="M133 336 V365" fill="none" stroke="#e9e9ec" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" opacity=".63" />
+      <path d="M138 334 V368" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity=".62" />
+      <circle cx="185" cy="110.6" r="10.200000000000001" fill="#1d1f27" opacity=".56" />
+      <circle cx="185" cy="109" r="8.8" fill="url(#graphite-zentrix-connect-Fastener-0)" stroke="#72748a" stroke-width=".8" />
+      <circle cx="184.8" cy="109.1" r="2.552" fill="#626376" />
+      <circle cx="184.032" cy="107.328" r="1.2320000000000002" fill="#ffffff" opacity=".86" />
+      <path d="M181 105 l8 8" fill="none" stroke="#3d3d49" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="185" cy="402.6" r="10.200000000000001" fill="#1d1f27" opacity=".56" />
+      <circle cx="185" cy="401" r="8.8" fill="url(#graphite-zentrix-connect-Fastener-1)" stroke="#72748a" stroke-width=".8" />
+      <circle cx="184.8" cy="401.1" r="2.552" fill="#626376" />
+      <circle cx="184.032" cy="399.328" r="1.2320000000000002" fill="#ffffff" opacity=".86" />
+      <path d="M181 397 l8 8" fill="none" stroke="#3d3d49" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+    <g id="graphite-zentrix-connect-Output-collar">
+      <rect x="350" y="219" width="64" height="70" rx="9" fill="#31343e" transform="translate(0 2)" />
+      <rect x="350" y="218" width="64" height="70" rx="8" fill="url(#graphite-zentrix-connect-Output-nickel)" stroke="#7d7f94" stroke-width="1.4" />
+      <path d="M354 226 V280" fill="none" stroke="#e3e3e7" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity=".72" />
+      <path d="M410 227 V280" fill="none" stroke="#6e6f74" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" opacity=".68" />
+    </g>
+  </g>
+</svg>

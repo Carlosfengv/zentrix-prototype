@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.next-dev/
+next-env.d.ts
+.data/
+.env*
+!.env.example
+output/
+*.tsbuildinfo
+.DS_Store
+.playwright-cli/
+
+.npmrc

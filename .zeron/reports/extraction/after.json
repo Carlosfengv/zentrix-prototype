@@ -1,0 +1,4703 @@
+{
+  "formatVersion": 1,
+  "scope": {
+    "files": [
+      "src/app/api/v1/[...path]/route.ts",
+      "src/app/layout.tsx",
+      "src/app/page.tsx",
+      "src/app/workspace/page.tsx",
+      "src/features/connect/connect-mcp-detail.tsx",
+      "src/features/connect/connect-model-catalog.tsx",
+      "src/features/connect/connect-model-detail.tsx",
+      "src/features/connect/connect-model-icons.ts",
+      "src/features/connect/connect-model-labels.ts",
+      "src/features/connect/connect-routing.tsx",
+      "src/features/connect/mcp-catalog.tsx",
+      "src/features/directory/directory-workspace.tsx",
+      "src/features/eval/workspace-diagnostics.tsx",
+      "src/features/eval/workspace-trace-data.ts",
+      "src/features/shield/shield-data.ts",
+      "src/features/shield/shield-workspace.tsx",
+      "src/features/works/components/conversation-icons.ts",
+      "src/features/works/components/conversation-parts.tsx",
+      "src/features/works/components/conversation.tsx",
+      "src/features/works/components/session-actions.tsx",
+      "src/features/works/works-agent-detail.tsx",
+      "src/features/works/works-sessions.ts",
+      "src/features/workspace/product-navigation.tsx",
+      "src/features/workspace/product-scope-switcher.tsx",
+      "src/features/workspace/use-product-runtime.ts",
+      "src/features/workspace/use-workspace-tab-drag.ts",
+      "src/features/workspace/workspace-extension-settings.tsx",
+      "src/features/workspace/workspace-feature-pages.tsx",
+      "src/features/workspace/workspace-icons.tsx",
+      "src/features/workspace/workspace-personal-settings.tsx",
+      "src/features/workspace/workspace-products.ts",
+      "src/features/workspace/workspace-record-header.tsx",
+      "src/features/workspace/workspace-scope.ts",
+      "src/features/workspace/workspace-slots.ts",
+      "src/features/workspace/workspace-tab-actions.tsx",
+      "src/features/workspace/workspace-tab-icons.ts",
+      "src/features/workspace/workspace-tab-layout.ts",
+      "src/features/workspace/workspace-tab-search.tsx",
+      "src/features/workspace/workspace-title-bar.tsx",
+      "src/features/workspace/zentrix-logo.tsx",
+      "src/features/workspace/zentrix-workspace-views.tsx",
+      "src/features/workspace/zentrix-workspace.tsx",
+      "src/lib/api/client.ts",
+      "src/lib/api/hooks.tsx",
+      "src/providers/app-providers.tsx",
+      "src/providers/theme-bootstrap.ts",
+      "src/providers/theme.tsx",
+      "src/server/repositories/database.ts",
+      "src/server/services/mock-run.ts",
+      "src/server/services/mock-service.ts"
+    ],
+    "hashes": {
+      "src/app/api/v1/[...path]/route.ts": "f571ff4a2ad914821be9fa98b9a112c1655d8eda4b4f31807cb13c6dd0946b2c",
+      "src/app/layout.tsx": "c3d651843dc5f1f8c9e91fe5f3b6c7ae7d2d858f886c61679b39cb8b5fb72bff",
+      "src/app/page.tsx": "61bb6c8beb3300f4b06b1a9d88079d267ed8f7a741f970286dcf5e49fc5a1c19",
+      "src/app/workspace/page.tsx": "70ecff1da19bfad2550dcb935064c6e9f3a7f0982cc855a20369b85737d91a64",
+      "src/features/connect/connect-mcp-detail.tsx": "c8bfc826922d8010dbf56b70eb5f7df09f79ec278108f4f9f4684ed1e95d5137",
+      "src/features/connect/connect-model-catalog.tsx": "4b53b9f7d6e54ae1b9f2694797913597ee0bb6ac2641e428c5392c1bd3027349",
+      "src/features/connect/connect-model-detail.tsx": "e98809463aaa2020e898d4b2af91bca26dc3d26393698e2ea55d6898702a4c96",
+      "src/features/connect/connect-model-icons.ts": "dee196251187b68e22ca7c0b912a747235d36a6000757aa5daa209e0b402bbef",
+      "src/features/connect/connect-model-labels.ts": "423f3126d8d2fe7a3fcfabda4d0de581f5ef53f7fead8d8c5cac357d285a3461",
+      "src/features/connect/connect-routing.tsx": "d17df5857e8d540382a8f530d75ebb4cfdc9dd6bf86ba4e1c34762a08ba24a74",
+      "src/features/connect/mcp-catalog.tsx": "e1152240c1f02504a178c5c35209ef672e419556498c05bf7d47f2626a79b9dd",
+      "src/features/directory/directory-workspace.tsx": "b9c95d67aa4bc161e5b3df6116e978b050b911620e0820d73ea3aa52537b3bb6",
+      "src/features/eval/workspace-diagnostics.tsx": "fede106e4b9f612392e1c4f6b47b4f0fda674cfb46c5306323e0391474efffe2",
+      "src/features/eval/workspace-trace-data.ts": "74eb583df11be00a92cda0b38545ffabdcbdf177b2fae1d7c54098d602a60194",
+      "src/features/shield/shield-data.ts": "fa343f2496075b1249a786b51d54a3268d66fd392ce351df7a541b3a704c8b43",
+      "src/features/shield/shield-workspace.tsx": "582d25057f87e54b243f068fa74ac554f32ba83261a8257df6ce1041be761a58",
+      "src/features/works/components/conversation-icons.ts": "d9fbd520dc7c797f7370a8e9048c96ca8893f8ac35e9b88d87a243b214aec214",
+      "src/features/works/components/conversation-parts.tsx": "e47c00e730006ba0f46e8a9de2c056432daf84efc3c323754c4aae00ece97976",
+      "src/features/works/components/conversation.tsx": "1209dd878d717dc99e48cd4787a4c80d3aae2aefb02f6af3623144a403943caf",
+      "src/features/works/components/session-actions.tsx": "f0725e4b4df223fd2325f5b1528bf3d0f59f5680fe3aed004bb955d2549cc51b",
+      "src/features/works/works-agent-detail.tsx": "88aa8020650c4a1c9d867073a60f72d37fe2af0d957431c4bdda7b1354425686",
+      "src/features/works/works-sessions.ts": "eaf6b4c6d6dfb10e15f7402502d04de175057183650ea62af4a08076d7aa3a1d",
+      "src/features/workspace/product-navigation.tsx": "bd6140bc70e8f8f6aa6c26bcb7f00e3ac7dd9013e74fdd53d95d6b79b6416e02",
+      "src/features/workspace/product-scope-switcher.tsx": "0a1cc44b75d9dfb558543aac50f24a96ef1c7c2e1c6818a4684181fccae36982",
+      "src/features/workspace/use-product-runtime.ts": "a4cb4461a02fec4d756703969baf1ad082278698f9ca29fc11d32f3210d6b3b6",
+      "src/features/workspace/use-workspace-tab-drag.ts": "ba94dffff6c847f930ae17f689f42aaca1d4047f1b719e44e65e26dc51b234b0",
+      "src/features/workspace/workspace-extension-settings.tsx": "da0b357b8dad819ad90bbf9bd799c384fd4b863b715e8f9aa4294daf41e206d5",
+      "src/features/workspace/workspace-feature-pages.tsx": "d4f566cc521bd29098ad6fa38c7db3e9bf2d4792189c42d1075c50eab170a5b6",
+      "src/features/workspace/workspace-icons.tsx": "6b40f5d6e037d95eb6bd34f2ad8efda8604116fd9f6214708b8e3c22b005339a",
+      "src/features/workspace/workspace-personal-settings.tsx": "e2b5d652ecd393078c015ad226b3b849ad98630dfa8d31994fc4d4917e6b582c",
+      "src/features/workspace/workspace-products.ts": "7758630d6ed90b0b3a2d4b8d795576b7d0815362992c5364160bf29edf29a52c",
+      "src/features/workspace/workspace-record-header.tsx": "8971559af0c651c01e7772c10d5ecfa1ad6c9909f1ce176f946501e139321228",
+      "src/features/workspace/workspace-scope.ts": "774ad0c75bec482de7410ce189f68cda7342e305623f47377157899c3f04c4e6",
+      "src/features/workspace/workspace-slots.ts": "ea490cd4ed4ef62725f5bdb8eb598c132faf4aa27b7b88b923a5183abd7def40",
+      "src/features/workspace/workspace-tab-actions.tsx": "ec5c028b5163c1a034f202b52c3f87fb859092202481f7316d354f30ae204d1b",
+      "src/features/workspace/workspace-tab-icons.ts": "7ddf0e67d094b248cd790dfe1e0a3a025a1c5b411dd2d85daa4f94b88beed3e0",
+      "src/features/workspace/workspace-tab-layout.ts": "137d7d904737305b60f58910fb9048500d86ac807880560d6bce6d31087d8bbc",
+      "src/features/workspace/workspace-tab-search.tsx": "54287be899f041136a8d77d7cd6a3a28d3aceb44446b90e7a354ffec3db4fa9c",
+      "src/features/workspace/workspace-title-bar.tsx": "737a24ef4b62b32b9f9d3b9268af9e8e2947e79f691f79ea8910f4dfee754edf",
+      "src/features/workspace/zentrix-logo.tsx": "14225c5989b742da26bad9df2f685f1ce96df542ba5e6100dec156623ab148f3",
+      "src/features/workspace/zentrix-workspace-views.tsx": "cef2fe9ce5bc44bd182019f996737685e3abfa3bdd71df4b8309ba05ca9bc22a",
+      "src/features/workspace/zentrix-workspace.tsx": "27118c3664826644f87b6b9b10cd836631615efcc541b77c8ab24651f5215f0a",
+      "src/lib/api/client.ts": "3fdccc032cf037235e6e4524ff355bb0a3eb4c9b3ca84b067e14c58e2c94f5bc",
+      "src/lib/api/hooks.tsx": "926680b6244f74812d661c7248f8646b2162f4ab91d10a14b9cf45ed014ac223",
+      "src/providers/app-providers.tsx": "45fe34aaf5b2d4522a0f5c07cc287e191145884341f944da0a17a4173747755c",
+      "src/providers/theme-bootstrap.ts": "b2d8d2bc5c96b8537dca65da5700ef7e1e151b01086886252b4f524d745d4888",
+      "src/providers/theme.tsx": "1bfd0408fc690cf8f73d85290dab1654a064438dc545ad465391d468e4217c27",
+      "src/server/repositories/database.ts": "740e0e721bdcab2b538a77180855b3d805436d85d0975617f72e0615ae979e06",
+      "src/server/services/mock-run.ts": "098e3d7bfa0fa08cc2754660838cc4f8a1f64f1a2f0194de815227ab9bda6bcb",
+      "src/server/services/mock-service.ts": "12e3ebb4015c0b1334c614ac4ee366ad93f6e9f42d2292b7d5d3ddc6829ac717"
+    }
+  },
+  "inventory": {
+    "status": "unchecked",
+    "parserVersion": "5.9.3",
+    "components": [
+      {
+        "name": "MenuItem",
+        "source": "node_modules/.pnpm/@base-ui+react@1.4.1_@types+react@19.2.14_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/@base-ui/react/esm/menu/item/MenuItem.d.ts",
+        "category": "external",
+        "sourceCategory": "external",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 182,
+            "localName": "Menu.Item"
+          },
+          {
+            "file": "src/features/workspace/workspace-tab-actions.tsx",
+            "line": 51,
+            "localName": "Menu.Item"
+          },
+          {
+            "file": "src/features/workspace/workspace-tab-actions.tsx",
+            "line": 55,
+            "localName": "Menu.Item"
+          },
+          {
+            "file": "src/features/workspace/workspace-tab-actions.tsx",
+            "line": 59,
+            "localName": "Menu.Item"
+          },
+          {
+            "file": "src/features/workspace/workspace-tab-actions.tsx",
+            "line": 64,
+            "localName": "Menu.Item"
+          },
+          {
+            "file": "src/features/workspace/workspace-tab-actions.tsx",
+            "line": 65,
+            "localName": "Menu.Item"
+          },
+          {
+            "file": "src/features/workspace/workspace-tab-actions.tsx",
+            "line": 66,
+            "localName": "Menu.Item"
+          }
+        ]
+      },
+      {
+        "name": "MenuPopup",
+        "source": "node_modules/.pnpm/@base-ui+react@1.4.1_@types+react@19.2.14_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/@base-ui/react/esm/menu/popup/MenuPopup.d.ts",
+        "category": "external",
+        "sourceCategory": "external",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 180,
+            "localName": "Menu.Popup"
+          },
+          {
+            "file": "src/features/workspace/workspace-tab-actions.tsx",
+            "line": 49,
+            "localName": "Menu.Popup"
+          }
+        ]
+      },
+      {
+        "name": "MenuPortal",
+        "source": "node_modules/.pnpm/@base-ui+react@1.4.1_@types+react@19.2.14_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/@base-ui/react/esm/menu/portal/MenuPortal.d.ts",
+        "category": "external",
+        "sourceCategory": "external",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 178,
+            "localName": "Menu.Portal"
+          },
+          {
+            "file": "src/features/workspace/workspace-tab-actions.tsx",
+            "line": 47,
+            "localName": "Menu.Portal"
+          }
+        ]
+      },
+      {
+        "name": "MenuPositioner",
+        "source": "node_modules/.pnpm/@base-ui+react@1.4.1_@types+react@19.2.14_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/@base-ui/react/esm/menu/positioner/MenuPositioner.d.ts",
+        "category": "external",
+        "sourceCategory": "external",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 179,
+            "localName": "Menu.Positioner"
+          },
+          {
+            "file": "src/features/workspace/workspace-tab-actions.tsx",
+            "line": 48,
+            "localName": "Menu.Positioner"
+          }
+        ]
+      },
+      {
+        "name": "MenuRoot",
+        "source": "node_modules/.pnpm/@base-ui+react@1.4.1_@types+react@19.2.14_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/@base-ui/react/esm/menu/root/MenuRoot.d.ts",
+        "category": "external",
+        "sourceCategory": "external",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 177,
+            "localName": "Menu.Root"
+          },
+          {
+            "file": "src/features/workspace/workspace-tab-actions.tsx",
+            "line": 39,
+            "localName": "Menu.Root"
+          }
+        ]
+      },
+      {
+        "name": "MenuTrigger",
+        "source": "node_modules/.pnpm/@base-ui+react@1.4.1_@types+react@19.2.14_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/@base-ui/react/esm/menu/trigger/MenuTrigger.d.ts",
+        "category": "external",
+        "sourceCategory": "external",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-tab-actions.tsx",
+            "line": 46,
+            "localName": "Menu.Trigger"
+          }
+        ]
+      },
+      {
+        "name": "Separator",
+        "source": "node_modules/.pnpm/@base-ui+react@1.4.1_@types+react@19.2.14_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/@base-ui/react/esm/separator/Separator.d.ts",
+        "category": "external",
+        "sourceCategory": "external",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-tab-actions.tsx",
+            "line": 63,
+            "localName": "Menu.Separator"
+          }
+        ]
+      },
+      {
+        "name": "QueryClientProvider",
+        "source": "node_modules/.pnpm/@tanstack+react-query@5.108.4_@types+react@19.2.14_react@19.2.0/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.d.ts",
+        "category": "external",
+        "sourceCategory": "external",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/providers/app-providers.tsx",
+            "line": 14,
+            "localName": "QueryClientProvider"
+          }
+        ]
+      },
+      {
+        "name": "Fragment",
+        "source": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts",
+        "category": "external",
+        "sourceCategory": "external",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-scope-switcher.tsx",
+            "line": 77,
+            "localName": "Fragment"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 821,
+            "localName": "Fragment"
+          }
+        ]
+      },
+      {
+        "name": "Provider",
+        "source": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts",
+        "category": "external",
+        "sourceCategory": "external",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/lib/api/hooks.tsx",
+            "line": 13,
+            "localName": "ScopeContext.Provider"
+          },
+          {
+            "file": "src/providers/theme.tsx",
+            "line": 106,
+            "localName": "ThemeContext.Provider"
+          }
+        ]
+      },
+      {
+        "name": "MotionConfig",
+        "source": "node_modules/.pnpm/framer-motion@12.43.0_@emotion+is-prop-valid@1.4.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/framer-motion/dist/index.d.ts",
+        "category": "external",
+        "sourceCategory": "external",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/providers/app-providers.tsx",
+            "line": 15,
+            "localName": "MotionConfig"
+          }
+        ]
+      },
+      {
+        "name": "Image",
+        "source": "node_modules/.pnpm/next@15.5.29_@babel+core@7.29.13_@types+node@22.20.5_babel-plugin-macros@3.1.0_react-do_14bbd9abb4293b61fe80cfbee4de5831/node_modules/next/dist/client/image-component.d.ts",
+        "category": "external",
+        "sourceCategory": "external",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 27,
+            "localName": "Image"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 58,
+            "localName": "Image"
+          },
+          {
+            "file": "src/features/workspace/workspace-icons.tsx",
+            "line": 18,
+            "localName": "Image"
+          },
+          {
+            "file": "src/features/workspace/zentrix-logo.tsx",
+            "line": 41,
+            "localName": "Image"
+          }
+        ]
+      },
+      {
+        "name": "AiGatewayOverview",
+        "source": "src/components/blocks/ai-gateway-overview-01/ai-gateway-overview.tsx",
+        "category": "block",
+        "sourceCategory": "block",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 212,
+            "localName": "AiGatewayOverview"
+          }
+        ]
+      },
+      {
+        "name": "AiGatewaySessionList",
+        "source": "src/components/blocks/ai-gateway-session-list-01/ai-gateway-session-list.tsx",
+        "category": "block",
+        "sourceCategory": "block",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 259,
+            "localName": "AiGatewaySessionList"
+          }
+        ]
+      },
+      {
+        "name": "ArtifactCard",
+        "source": "src/components/blocks/chat-workspace-01/artifact-card.tsx",
+        "category": "block",
+        "sourceCategory": "block",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 225,
+            "localName": "ArtifactCard"
+          },
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 231,
+            "localName": "ArtifactCard"
+          }
+        ]
+      },
+      {
+        "name": "ChatWorkspace",
+        "source": "src/components/blocks/chat-workspace-01/chat-workspace.tsx",
+        "category": "block",
+        "sourceCategory": "block",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 254,
+            "localName": "ChatWorkspace"
+          }
+        ]
+      },
+      {
+        "name": "ContextWindowCompact",
+        "source": "src/components/blocks/context-window-02/context-window-compact.tsx",
+        "category": "block",
+        "sourceCategory": "block",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation-parts.tsx",
+            "line": 35,
+            "localName": "ContextWindowCompact"
+          }
+        ]
+      },
+      {
+        "name": "MemberDepartment",
+        "source": "src/components/blocks/member-department-01/member-department.tsx",
+        "category": "block",
+        "sourceCategory": "block",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/directory/directory-workspace.tsx",
+            "line": 109,
+            "localName": "MemberDepartment"
+          }
+        ]
+      },
+      {
+        "name": "ModelDetail02",
+        "source": "src/components/blocks/model-detail-02/model-detail-02.tsx",
+        "category": "block",
+        "sourceCategory": "block",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-detail.tsx",
+            "line": 73,
+            "localName": "ModelDetail02"
+          }
+        ]
+      },
+      {
+        "name": "PersonalSettings",
+        "source": "src/components/blocks/personal-settings-01/personal-settings.tsx",
+        "category": "block",
+        "sourceCategory": "block",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-personal-settings.tsx",
+            "line": 29,
+            "localName": "PersonalSettings"
+          }
+        ]
+      },
+      {
+        "name": "ResourceDetailPage",
+        "source": "src/components/blocks/resource-detail-page-01/resource-detail-page.tsx",
+        "category": "block",
+        "sourceCategory": "block",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 63,
+            "localName": "ResourceDetailPage"
+          }
+        ]
+      },
+      {
+        "name": "ResourceListItemIcon",
+        "source": "src/components/blocks/resource-list-table-01/resource-list-table.tsx",
+        "category": "block",
+        "sourceCategory": "block",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 65,
+            "localName": "ResourceListItemIcon"
+          }
+        ]
+      },
+      {
+        "name": "ResourceListTable",
+        "source": "src/components/blocks/resource-list-table-01/resource-list-table.tsx",
+        "category": "block",
+        "sourceCategory": "block",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/mcp-catalog.tsx",
+            "line": 11,
+            "localName": "ResourceListTable"
+          }
+        ]
+      },
+      {
+        "name": "RuleFlowEditor",
+        "source": "src/components/blocks/rule-flow-editor-01/rule-flow-editor.tsx",
+        "category": "block",
+        "sourceCategory": "block",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-routing.tsx",
+            "line": 53,
+            "localName": "RuleFlowEditor"
+          }
+        ]
+      },
+      {
+        "name": "UserAccount",
+        "source": "src/components/blocks/user-account-01/user-account.tsx",
+        "category": "block",
+        "sourceCategory": "block",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 89,
+            "localName": "UserAccount"
+          }
+        ]
+      },
+      {
+        "name": "AppShell",
+        "source": "src/components/ui/app-shell.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 695,
+            "localName": "AppShell"
+          }
+        ]
+      },
+      {
+        "name": "AppShellHeader",
+        "source": "src/components/ui/app-shell.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 704,
+            "localName": "AppShellHeader"
+          }
+        ]
+      },
+      {
+        "name": "AppShellMain",
+        "source": "src/components/ui/app-shell.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 861,
+            "localName": "AppShellMain"
+          }
+        ]
+      },
+      {
+        "name": "AppShellSidebar",
+        "source": "src/components/ui/app-shell.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 47,
+            "localName": "AppShellSidebar"
+          }
+        ]
+      },
+      {
+        "name": "ArtifactPanel",
+        "source": "src/components/ui/artifact-panel.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 249,
+            "localName": "ArtifactPanel"
+          }
+        ]
+      },
+      {
+        "name": "Badge",
+        "source": "src/components/ui/badge.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/eval/workspace-diagnostics.tsx",
+            "line": 48,
+            "localName": "Badge"
+          },
+          {
+            "file": "src/features/eval/workspace-diagnostics.tsx",
+            "line": 176,
+            "localName": "Badge"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 50,
+            "localName": "Badge"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 99,
+            "localName": "Badge"
+          },
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 192,
+            "localName": "Badge"
+          },
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 210,
+            "localName": "Badge"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 133,
+            "localName": "Badge"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 58,
+            "localName": "Badge"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 88,
+            "localName": "Badge"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 89,
+            "localName": "Badge"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 165,
+            "localName": "Badge"
+          }
+        ]
+      },
+      {
+        "name": "Breadcrumb",
+        "source": "src/components/ui/breadcrumb.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-record-header.tsx",
+            "line": 25,
+            "localName": "Breadcrumb"
+          }
+        ]
+      },
+      {
+        "name": "BreadcrumbItem",
+        "source": "src/components/ui/breadcrumb.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-record-header.tsx",
+            "line": 27,
+            "localName": "BreadcrumbItem"
+          },
+          {
+            "file": "src/features/workspace/workspace-record-header.tsx",
+            "line": 29,
+            "localName": "BreadcrumbItem"
+          }
+        ]
+      },
+      {
+        "name": "BreadcrumbLink",
+        "source": "src/components/ui/breadcrumb.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-record-header.tsx",
+            "line": 27,
+            "localName": "BreadcrumbLink"
+          }
+        ]
+      },
+      {
+        "name": "BreadcrumbList",
+        "source": "src/components/ui/breadcrumb.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-record-header.tsx",
+            "line": 26,
+            "localName": "BreadcrumbList"
+          }
+        ]
+      },
+      {
+        "name": "BreadcrumbPage",
+        "source": "src/components/ui/breadcrumb.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-record-header.tsx",
+            "line": 29,
+            "localName": "BreadcrumbPage"
+          }
+        ]
+      },
+      {
+        "name": "BreadcrumbSeparator",
+        "source": "src/components/ui/breadcrumb.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-record-header.tsx",
+            "line": 28,
+            "localName": "BreadcrumbSeparator"
+          }
+        ]
+      },
+      {
+        "name": "Button",
+        "source": "src/components/ui/button.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 154,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 174,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/directory/directory-workspace.tsx",
+            "line": 146,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/directory/directory-workspace.tsx",
+            "line": 147,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/eval/workspace-diagnostics.tsx",
+            "line": 55,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/eval/workspace-diagnostics.tsx",
+            "line": 106,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/eval/workspace-diagnostics.tsx",
+            "line": 159,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/eval/workspace-diagnostics.tsx",
+            "line": 185,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/eval/workspace-diagnostics.tsx",
+            "line": 197,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 66,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 100,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 125,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 130,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 131,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/works/components/conversation-parts.tsx",
+            "line": 17,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/works/components/conversation-parts.tsx",
+            "line": 33,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 49,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 200,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 208,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 234,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 49,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 84,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 85,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 86,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 123,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 137,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 226,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/workspace/product-scope-switcher.tsx",
+            "line": 33,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/workspace/product-scope-switcher.tsx",
+            "line": 66,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/workspace/workspace-extension-settings.tsx",
+            "line": 20,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/workspace/workspace-personal-settings.tsx",
+            "line": 54,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/workspace/workspace-personal-settings.tsx",
+            "line": 54,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/workspace/workspace-record-header.tsx",
+            "line": 35,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/workspace/workspace-record-header.tsx",
+            "line": 36,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/workspace/workspace-record-header.tsx",
+            "line": 37,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/workspace/workspace-tab-search.tsx",
+            "line": 65,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/workspace/workspace-tab-search.tsx",
+            "line": 90,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/workspace/workspace-tab-search.tsx",
+            "line": 100,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 47,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 125,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 126,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 146,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 217,
+            "localName": "Button"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 812,
+            "localName": "Button"
+          }
+        ]
+      },
+      {
+        "name": "Card",
+        "source": "src/components/ui/card.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 44,
+            "localName": "Card"
+          }
+        ]
+      },
+      {
+        "name": "CardContent",
+        "source": "src/components/ui/card.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 58,
+            "localName": "CardContent"
+          }
+        ]
+      },
+      {
+        "name": "CardDescription",
+        "source": "src/components/ui/card.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 65,
+            "localName": "CardDescription"
+          }
+        ]
+      },
+      {
+        "name": "CardFooter",
+        "source": "src/components/ui/card.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 71,
+            "localName": "CardFooter"
+          }
+        ]
+      },
+      {
+        "name": "CardGroup",
+        "source": "src/components/ui/card.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 162,
+            "localName": "CardGroup"
+          }
+        ]
+      },
+      {
+        "name": "CardHeader",
+        "source": "src/components/ui/card.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 62,
+            "localName": "CardHeader"
+          }
+        ]
+      },
+      {
+        "name": "CardTitle",
+        "source": "src/components/ui/card.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 63,
+            "localName": "CardTitle"
+          }
+        ]
+      },
+      {
+        "name": "ChatMessageAttachments",
+        "source": "src/components/ui/chat-message/attachments.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 225,
+            "localName": "ChatMessageAttachments"
+          }
+        ]
+      },
+      {
+        "name": "ChatMarkdown",
+        "source": "src/components/ui/chat-thread/markdown.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation-parts.tsx",
+            "line": 57,
+            "localName": "ChatMarkdown"
+          }
+        ]
+      },
+      {
+        "name": "ChatAssistantMessage",
+        "source": "src/components/ui/chat-thread/messages.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 226,
+            "localName": "ChatAssistantMessage"
+          }
+        ]
+      },
+      {
+        "name": "ChatDivider",
+        "source": "src/components/ui/chat-thread/messages.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 223,
+            "localName": "ChatDivider"
+          }
+        ]
+      },
+      {
+        "name": "ChatUserMessage",
+        "source": "src/components/ui/chat-thread/messages.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 224,
+            "localName": "ChatUserMessage"
+          }
+        ]
+      },
+      {
+        "name": "ContextWindowUsage",
+        "source": "src/components/ui/context-window/usage.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation-parts.tsx",
+            "line": 33,
+            "localName": "ContextWindowUsage"
+          }
+        ]
+      },
+      {
+        "name": "DataTable",
+        "source": "src/components/ui/data-table.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/eval/workspace-diagnostics.tsx",
+            "line": 86,
+            "localName": "DataTable"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 73,
+            "localName": "DataTable"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 107,
+            "localName": "DataTable"
+          }
+        ]
+      },
+      {
+        "name": "DetailList",
+        "source": "src/components/ui/detail-list.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 76,
+            "localName": "DetailList"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 49,
+            "localName": "DetailList"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 318,
+            "localName": "DetailList"
+          }
+        ]
+      },
+      {
+        "name": "DetailListItem",
+        "source": "src/components/ui/detail-list.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 76,
+            "localName": "DetailListItem"
+          },
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 76,
+            "localName": "DetailListItem"
+          },
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 76,
+            "localName": "DetailListItem"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 50,
+            "localName": "DetailListItem"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 320,
+            "localName": "DetailListItem"
+          }
+        ]
+      },
+      {
+        "name": "DetailListLabel",
+        "source": "src/components/ui/detail-list.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 76,
+            "localName": "DetailListLabel"
+          },
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 76,
+            "localName": "DetailListLabel"
+          },
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 76,
+            "localName": "DetailListLabel"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 50,
+            "localName": "DetailListLabel"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 321,
+            "localName": "DetailListLabel"
+          }
+        ]
+      },
+      {
+        "name": "DetailListValue",
+        "source": "src/components/ui/detail-list.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 76,
+            "localName": "DetailListValue"
+          },
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 76,
+            "localName": "DetailListValue"
+          },
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 76,
+            "localName": "DetailListValue"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 50,
+            "localName": "DetailListValue"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 322,
+            "localName": "DetailListValue"
+          }
+        ]
+      },
+      {
+        "name": "Dialog",
+        "source": "src/components/ui/dialog.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/directory/directory-workspace.tsx",
+            "line": 124,
+            "localName": "Dialog"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 126,
+            "localName": "Dialog"
+          },
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 66,
+            "localName": "Dialog"
+          },
+          {
+            "file": "src/features/workspace/workspace-extension-settings.tsx",
+            "line": 19,
+            "localName": "Dialog"
+          },
+          {
+            "file": "src/features/workspace/workspace-personal-settings.tsx",
+            "line": 49,
+            "localName": "Dialog"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 113,
+            "localName": "Dialog"
+          }
+        ]
+      },
+      {
+        "name": "DialogContent",
+        "source": "src/components/ui/dialog.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/directory/directory-workspace.tsx",
+            "line": 125,
+            "localName": "DialogContent"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 127,
+            "localName": "DialogContent"
+          },
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 67,
+            "localName": "DialogContent"
+          },
+          {
+            "file": "src/features/workspace/workspace-extension-settings.tsx",
+            "line": 21,
+            "localName": "DialogContent"
+          },
+          {
+            "file": "src/features/workspace/workspace-personal-settings.tsx",
+            "line": 50,
+            "localName": "DialogContent"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 115,
+            "localName": "DialogContent"
+          }
+        ]
+      },
+      {
+        "name": "DialogDescription",
+        "source": "src/components/ui/dialog.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/directory/directory-workspace.tsx",
+            "line": 128,
+            "localName": "DialogDescription"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 128,
+            "localName": "DialogDescription"
+          },
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 76,
+            "localName": "DialogDescription"
+          },
+          {
+            "file": "src/features/workspace/workspace-extension-settings.tsx",
+            "line": 24,
+            "localName": "DialogDescription"
+          },
+          {
+            "file": "src/features/workspace/workspace-personal-settings.tsx",
+            "line": 51,
+            "localName": "DialogDescription"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 121,
+            "localName": "DialogDescription"
+          }
+        ]
+      },
+      {
+        "name": "DialogFooter",
+        "source": "src/components/ui/dialog.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/directory/directory-workspace.tsx",
+            "line": 145,
+            "localName": "DialogFooter"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 129,
+            "localName": "DialogFooter"
+          },
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 83,
+            "localName": "DialogFooter"
+          },
+          {
+            "file": "src/features/workspace/workspace-personal-settings.tsx",
+            "line": 54,
+            "localName": "DialogFooter"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 124,
+            "localName": "DialogFooter"
+          }
+        ]
+      },
+      {
+        "name": "DialogHeader",
+        "source": "src/components/ui/dialog.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/directory/directory-workspace.tsx",
+            "line": 126,
+            "localName": "DialogHeader"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 128,
+            "localName": "DialogHeader"
+          },
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 74,
+            "localName": "DialogHeader"
+          },
+          {
+            "file": "src/features/workspace/workspace-extension-settings.tsx",
+            "line": 22,
+            "localName": "DialogHeader"
+          },
+          {
+            "file": "src/features/workspace/workspace-personal-settings.tsx",
+            "line": 51,
+            "localName": "DialogHeader"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 116,
+            "localName": "DialogHeader"
+          }
+        ]
+      },
+      {
+        "name": "DialogTitle",
+        "source": "src/components/ui/dialog.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/directory/directory-workspace.tsx",
+            "line": 127,
+            "localName": "DialogTitle"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 128,
+            "localName": "DialogTitle"
+          },
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 75,
+            "localName": "DialogTitle"
+          },
+          {
+            "file": "src/features/workspace/workspace-extension-settings.tsx",
+            "line": 23,
+            "localName": "DialogTitle"
+          },
+          {
+            "file": "src/features/workspace/workspace-personal-settings.tsx",
+            "line": 51,
+            "localName": "DialogTitle"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 117,
+            "localName": "DialogTitle"
+          }
+        ]
+      },
+      {
+        "name": "DropdownContent",
+        "source": "src/components/ui/dropdown.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 50,
+            "localName": "DropdownContent"
+          },
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 50,
+            "localName": "DropdownContent"
+          },
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 138,
+            "localName": "DropdownContent"
+          },
+          {
+            "file": "src/features/workspace/product-scope-switcher.tsx",
+            "line": 42,
+            "localName": "DropdownContent"
+          },
+          {
+            "file": "src/features/workspace/product-scope-switcher.tsx",
+            "line": 75,
+            "localName": "DropdownContent"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 813,
+            "localName": "DropdownContent"
+          }
+        ]
+      },
+      {
+        "name": "DropdownLabel",
+        "source": "src/components/ui/dropdown.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-scope-switcher.tsx",
+            "line": 79,
+            "localName": "DropdownLabel"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 823,
+            "localName": "DropdownLabel"
+          }
+        ]
+      },
+      {
+        "name": "DropdownMenu",
+        "source": "src/components/ui/dropdown.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 48,
+            "localName": "DropdownMenu"
+          },
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 48,
+            "localName": "DropdownMenu"
+          },
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 136,
+            "localName": "DropdownMenu"
+          },
+          {
+            "file": "src/features/workspace/product-scope-switcher.tsx",
+            "line": 30,
+            "localName": "DropdownMenu"
+          },
+          {
+            "file": "src/features/workspace/product-scope-switcher.tsx",
+            "line": 63,
+            "localName": "DropdownMenu"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 811,
+            "localName": "DropdownMenu"
+          }
+        ]
+      },
+      {
+        "name": "DropdownSeparator",
+        "source": "src/components/ui/dropdown.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 56,
+            "localName": "DropdownSeparator"
+          },
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 59,
+            "localName": "DropdownSeparator"
+          },
+          {
+            "file": "src/features/workspace/product-scope-switcher.tsx",
+            "line": 78,
+            "localName": "DropdownSeparator"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 822,
+            "localName": "DropdownSeparator"
+          }
+        ]
+      },
+      {
+        "name": "Empty",
+        "source": "src/components/ui/empty.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 168,
+            "localName": "Empty"
+          }
+        ]
+      },
+      {
+        "name": "EmptyActions",
+        "source": "src/components/ui/empty.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 174,
+            "localName": "EmptyActions"
+          }
+        ]
+      },
+      {
+        "name": "EmptyDescription",
+        "source": "src/components/ui/empty.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 172,
+            "localName": "EmptyDescription"
+          }
+        ]
+      },
+      {
+        "name": "EmptyHeader",
+        "source": "src/components/ui/empty.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 170,
+            "localName": "EmptyHeader"
+          }
+        ]
+      },
+      {
+        "name": "EmptyIllustration",
+        "source": "src/components/ui/empty.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 169,
+            "localName": "EmptyIllustration"
+          }
+        ]
+      },
+      {
+        "name": "EmptyMedia",
+        "source": "src/components/ui/empty.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 169,
+            "localName": "EmptyMedia"
+          }
+        ]
+      },
+      {
+        "name": "EmptyTitle",
+        "source": "src/components/ui/empty.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 171,
+            "localName": "EmptyTitle"
+          }
+        ]
+      },
+      {
+        "name": "Field",
+        "source": "src/components/ui/field.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 78,
+            "localName": "Field"
+          }
+        ]
+      },
+      {
+        "name": "FieldLabel",
+        "source": "src/components/ui/field.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 79,
+            "localName": "FieldLabel"
+          }
+        ]
+      },
+      {
+        "name": "FileType",
+        "source": "src/components/ui/file-type.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 51,
+            "localName": "FileType"
+          }
+        ]
+      },
+      {
+        "name": "InfoItem",
+        "source": "src/components/ui/info-item.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 75,
+            "localName": "InfoItem"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 195,
+            "localName": "InfoItem"
+          }
+        ]
+      },
+      {
+        "name": "InfoItemContent",
+        "source": "src/components/ui/info-item.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 75,
+            "localName": "InfoItemContent"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 197,
+            "localName": "InfoItemContent"
+          }
+        ]
+      },
+      {
+        "name": "InfoItemDescription",
+        "source": "src/components/ui/info-item.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 75,
+            "localName": "InfoItemDescription"
+          }
+        ]
+      },
+      {
+        "name": "InfoItemGroup",
+        "source": "src/components/ui/info-item.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 75,
+            "localName": "InfoItemGroup"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 191,
+            "localName": "InfoItemGroup"
+          }
+        ]
+      },
+      {
+        "name": "InfoItemLeading",
+        "source": "src/components/ui/info-item.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 75,
+            "localName": "InfoItemLeading"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 196,
+            "localName": "InfoItemLeading"
+          }
+        ]
+      },
+      {
+        "name": "InfoItemTitle",
+        "source": "src/components/ui/info-item.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 75,
+            "localName": "InfoItemTitle"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 197,
+            "localName": "InfoItemTitle"
+          }
+        ]
+      },
+      {
+        "name": "InfoItemTrailing",
+        "source": "src/components/ui/info-item.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 198,
+            "localName": "InfoItemTrailing"
+          }
+        ]
+      },
+      {
+        "name": "InlineNotice",
+        "source": "src/components/ui/inline-notice.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-routing.tsx",
+            "line": 44,
+            "localName": "InlineNotice"
+          }
+        ]
+      },
+      {
+        "name": "InlineNoticeContent",
+        "source": "src/components/ui/inline-notice.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-routing.tsx",
+            "line": 45,
+            "localName": "InlineNoticeContent"
+          }
+        ]
+      },
+      {
+        "name": "InputGroup",
+        "source": "src/components/ui/input-group.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 118,
+            "localName": "InputGroup"
+          },
+          {
+            "file": "src/features/eval/workspace-diagnostics.tsx",
+            "line": 94,
+            "localName": "InputGroup"
+          }
+        ]
+      },
+      {
+        "name": "InputGroupAddon",
+        "source": "src/components/ui/input-group.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 119,
+            "localName": "InputGroupAddon"
+          },
+          {
+            "file": "src/features/eval/workspace-diagnostics.tsx",
+            "line": 95,
+            "localName": "InputGroupAddon"
+          }
+        ]
+      },
+      {
+        "name": "InputGroupInput",
+        "source": "src/components/ui/input-group.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 120,
+            "localName": "InputGroupInput"
+          },
+          {
+            "file": "src/features/eval/workspace-diagnostics.tsx",
+            "line": 96,
+            "localName": "InputGroupInput"
+          }
+        ]
+      },
+      {
+        "name": "InputMessage",
+        "source": "src/components/ui/input-message.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 201,
+            "localName": "InputMessage"
+          }
+        ]
+      },
+      {
+        "name": "Input",
+        "source": "src/components/ui/input.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/directory/directory-workspace.tsx",
+            "line": 132,
+            "localName": "Input"
+          },
+          {
+            "file": "src/features/directory/directory-workspace.tsx",
+            "line": 134,
+            "localName": "Input"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 75,
+            "localName": "Input"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 109,
+            "localName": "Input"
+          },
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 80,
+            "localName": "Input"
+          },
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 81,
+            "localName": "Input"
+          },
+          {
+            "file": "src/features/workspace/workspace-personal-settings.tsx",
+            "line": 52,
+            "localName": "Input"
+          },
+          {
+            "file": "src/features/workspace/workspace-tab-search.tsx",
+            "line": 70,
+            "localName": "Input"
+          }
+        ]
+      },
+      {
+        "name": "MenuItem",
+        "source": "src/components/ui/menu-item.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 50,
+            "localName": "MenuItem"
+          },
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 51,
+            "localName": "MenuItem"
+          },
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 52,
+            "localName": "MenuItem"
+          },
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 57,
+            "localName": "MenuItem"
+          },
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 58,
+            "localName": "MenuItem"
+          },
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 60,
+            "localName": "MenuItem"
+          },
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 139,
+            "localName": "MenuItem"
+          },
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 140,
+            "localName": "MenuItem"
+          },
+          {
+            "file": "src/features/workspace/product-scope-switcher.tsx",
+            "line": 44,
+            "localName": "MenuItem"
+          },
+          {
+            "file": "src/features/workspace/product-scope-switcher.tsx",
+            "line": 81,
+            "localName": "MenuItem"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 830,
+            "localName": "MenuItem"
+          }
+        ]
+      },
+      {
+        "name": "MobileDrawer",
+        "source": "src/components/ui/mobile-drawer.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/eval/workspace-diagnostics.tsx",
+            "line": 144,
+            "localName": "MobileDrawer"
+          }
+        ]
+      },
+      {
+        "name": "ModelSelector",
+        "source": "src/components/ui/model-selector.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation-parts.tsx",
+            "line": 18,
+            "localName": "ModelSelector"
+          }
+        ]
+      },
+      {
+        "name": "NavItem",
+        "source": "src/components/ui/nav-item.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 65,
+            "localName": "NavItem"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 68,
+            "localName": "NavItem"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 139,
+            "localName": "NavItem"
+          }
+        ]
+      },
+      {
+        "name": "NavItemContent",
+        "source": "src/components/ui/nav-item.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 75,
+            "localName": "NavItemContent"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 145,
+            "localName": "NavItemContent"
+          }
+        ]
+      },
+      {
+        "name": "NavItemLabel",
+        "source": "src/components/ui/nav-item.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 75,
+            "localName": "NavItemLabel"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 81,
+            "localName": "NavItemLabel"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 145,
+            "localName": "NavItemLabel"
+          }
+        ]
+      },
+      {
+        "name": "NavItemLeading",
+        "source": "src/components/ui/nav-item.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 74,
+            "localName": "NavItemLeading"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 144,
+            "localName": "NavItemLeading"
+          }
+        ]
+      },
+      {
+        "name": "NavItemTrigger",
+        "source": "src/components/ui/nav-item.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 66,
+            "localName": "NavItemTrigger"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 72,
+            "localName": "NavItemTrigger"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 140,
+            "localName": "NavItemTrigger"
+          }
+        ]
+      },
+      {
+        "name": "NavMenu",
+        "source": "src/components/ui/nav-menu.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 63,
+            "localName": "NavMenu"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 63,
+            "localName": "NavMenu"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 135,
+            "localName": "NavMenu"
+          }
+        ]
+      },
+      {
+        "name": "PageBody",
+        "source": "src/components/ui/page-layout.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 33,
+            "localName": "PageBody"
+          }
+        ]
+      },
+      {
+        "name": "PageContent",
+        "source": "src/components/ui/page-layout.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 864,
+            "localName": "PageContent"
+          }
+        ]
+      },
+      {
+        "name": "PageContentHeader",
+        "source": "src/components/ui/page-layout.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-title-bar.tsx",
+            "line": 18,
+            "localName": "PageContentHeader"
+          }
+        ]
+      },
+      {
+        "name": "PageDescription",
+        "source": "src/components/ui/page-layout.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 77,
+            "localName": "PageDescription"
+          },
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 78,
+            "localName": "PageDescription"
+          },
+          {
+            "file": "src/features/directory/directory-workspace.tsx",
+            "line": 107,
+            "localName": "PageDescription"
+          },
+          {
+            "file": "src/features/eval/workspace-diagnostics.tsx",
+            "line": 85,
+            "localName": "PageDescription"
+          },
+          {
+            "file": "src/features/eval/workspace-diagnostics.tsx",
+            "line": 201,
+            "localName": "PageDescription"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 72,
+            "localName": "PageDescription"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 106,
+            "localName": "PageDescription"
+          },
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 103,
+            "localName": "PageDescription"
+          },
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 161,
+            "localName": "PageDescription"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 48,
+            "localName": "PageDescription"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 149,
+            "localName": "PageDescription"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 190,
+            "localName": "PageDescription"
+          }
+        ]
+      },
+      {
+        "name": "PageLayout",
+        "source": "src/components/ui/page-layout.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 863,
+            "localName": "PageLayout"
+          }
+        ]
+      },
+      {
+        "name": "PageTitle",
+        "source": "src/components/ui/page-layout.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-title-bar.tsx",
+            "line": 20,
+            "localName": "PageTitle"
+          }
+        ]
+      },
+      {
+        "name": "Popover",
+        "source": "src/components/ui/popover.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation-parts.tsx",
+            "line": 32,
+            "localName": "Popover"
+          },
+          {
+            "file": "src/features/workspace/workspace-tab-search.tsx",
+            "line": 56,
+            "localName": "Popover"
+          }
+        ]
+      },
+      {
+        "name": "PopoverContent",
+        "source": "src/components/ui/popover.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation-parts.tsx",
+            "line": 34,
+            "localName": "PopoverContent"
+          },
+          {
+            "file": "src/features/workspace/workspace-tab-search.tsx",
+            "line": 66,
+            "localName": "PopoverContent"
+          }
+        ]
+      },
+      {
+        "name": "PopoverTitle",
+        "source": "src/components/ui/popover.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-tab-search.tsx",
+            "line": 69,
+            "localName": "PopoverTitle"
+          }
+        ]
+      },
+      {
+        "name": "PopoverTrigger",
+        "source": "src/components/ui/popover.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation-parts.tsx",
+            "line": 33,
+            "localName": "PopoverTrigger"
+          },
+          {
+            "file": "src/features/workspace/workspace-tab-search.tsx",
+            "line": 65,
+            "localName": "PopoverTrigger"
+          }
+        ]
+      },
+      {
+        "name": "Select",
+        "source": "src/components/ui/select.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 124,
+            "localName": "Select"
+          },
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 139,
+            "localName": "Select"
+          },
+          {
+            "file": "src/features/directory/directory-workspace.tsx",
+            "line": 137,
+            "localName": "Select"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 76,
+            "localName": "Select"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 110,
+            "localName": "Select"
+          }
+        ]
+      },
+      {
+        "name": "SelectContent",
+        "source": "src/components/ui/select.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 126,
+            "localName": "SelectContent"
+          },
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 141,
+            "localName": "SelectContent"
+          },
+          {
+            "file": "src/features/directory/directory-workspace.tsx",
+            "line": 139,
+            "localName": "SelectContent"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 78,
+            "localName": "SelectContent"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 112,
+            "localName": "SelectContent"
+          }
+        ]
+      },
+      {
+        "name": "SelectItem",
+        "source": "src/components/ui/select.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 133,
+            "localName": "SelectItem"
+          },
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 142,
+            "localName": "SelectItem"
+          },
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 149,
+            "localName": "SelectItem"
+          },
+          {
+            "file": "src/features/directory/directory-workspace.tsx",
+            "line": 139,
+            "localName": "SelectItem"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 78,
+            "localName": "SelectItem"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 78,
+            "localName": "SelectItem"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 78,
+            "localName": "SelectItem"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 112,
+            "localName": "SelectItem"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 112,
+            "localName": "SelectItem"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 112,
+            "localName": "SelectItem"
+          }
+        ]
+      },
+      {
+        "name": "SelectTrigger",
+        "source": "src/components/ui/select.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 125,
+            "localName": "SelectTrigger"
+          },
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 140,
+            "localName": "SelectTrigger"
+          },
+          {
+            "file": "src/features/directory/directory-workspace.tsx",
+            "line": 138,
+            "localName": "SelectTrigger"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 77,
+            "localName": "SelectTrigger"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 111,
+            "localName": "SelectTrigger"
+          }
+        ]
+      },
+      {
+        "name": "SidebarIdentityAvatar",
+        "source": "src/components/ui/sidebar-identity-row.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 27,
+            "localName": "SidebarIdentityAvatar"
+          },
+          {
+            "file": "src/features/workspace/product-scope-switcher.tsx",
+            "line": 38,
+            "localName": "SidebarIdentityAvatar"
+          },
+          {
+            "file": "src/features/workspace/product-scope-switcher.tsx",
+            "line": 71,
+            "localName": "SidebarIdentityAvatar"
+          }
+        ]
+      },
+      {
+        "name": "SidebarIdentityRow",
+        "source": "src/components/ui/sidebar-identity-row.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-scope-switcher.tsx",
+            "line": 36,
+            "localName": "SidebarIdentityRow"
+          },
+          {
+            "file": "src/features/workspace/product-scope-switcher.tsx",
+            "line": 69,
+            "localName": "SidebarIdentityRow"
+          }
+        ]
+      },
+      {
+        "name": "Sidebar",
+        "source": "src/components/ui/sidebar.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 49,
+            "localName": "Sidebar"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 121,
+            "localName": "Sidebar"
+          }
+        ]
+      },
+      {
+        "name": "SidebarContent",
+        "source": "src/components/ui/sidebar.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 62,
+            "localName": "SidebarContent"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 127,
+            "localName": "SidebarContent"
+          }
+        ]
+      },
+      {
+        "name": "SidebarFooter",
+        "source": "src/components/ui/sidebar.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 88,
+            "localName": "SidebarFooter"
+          }
+        ]
+      },
+      {
+        "name": "SidebarHeader",
+        "source": "src/components/ui/sidebar.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 50,
+            "localName": "SidebarHeader"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 122,
+            "localName": "SidebarHeader"
+          }
+        ]
+      },
+      {
+        "name": "SidebarProvider",
+        "source": "src/components/ui/sidebar.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 48,
+            "localName": "SidebarProvider"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 694,
+            "localName": "SidebarProvider"
+          }
+        ]
+      },
+      {
+        "name": "SidebarTrigger",
+        "source": "src/components/ui/sidebar.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 125,
+            "localName": "SidebarTrigger"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 147,
+            "localName": "SidebarTrigger"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 150,
+            "localName": "SidebarTrigger"
+          }
+        ]
+      },
+      {
+        "name": "Switch",
+        "source": "src/components/ui/switch.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-extension-settings.tsx",
+            "line": 35,
+            "localName": "Switch"
+          }
+        ]
+      },
+      {
+        "name": "TabItem",
+        "source": "src/components/ui/tabs.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 179,
+            "localName": "TabItem"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 104,
+            "localName": "TabItem"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 732,
+            "localName": "TabItem"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 743,
+            "localName": "TabItem"
+          }
+        ]
+      },
+      {
+        "name": "TabPanel",
+        "source": "src/components/ui/tabs.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 181,
+            "localName": "TabPanel"
+          },
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 198,
+            "localName": "TabPanel"
+          },
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 203,
+            "localName": "TabPanel"
+          },
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 219,
+            "localName": "TabPanel"
+          },
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 224,
+            "localName": "TabPanel"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 106,
+            "localName": "TabPanel"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 876,
+            "localName": "TabPanel"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 886,
+            "localName": "TabPanel"
+          }
+        ]
+      },
+      {
+        "name": "Tabs",
+        "source": "src/components/ui/tabs.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 177,
+            "localName": "Tabs"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 102,
+            "localName": "Tabs"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 680,
+            "localName": "Tabs"
+          }
+        ]
+      },
+      {
+        "name": "TabsList",
+        "source": "src/components/ui/tabs.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 178,
+            "localName": "TabsList"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 103,
+            "localName": "TabsList"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 731,
+            "localName": "TabsList"
+          }
+        ]
+      },
+      {
+        "name": "ThinkingIndicator",
+        "source": "src/components/ui/thinking-indicator.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation-parts.tsx",
+            "line": 49,
+            "localName": "ThinkingIndicator"
+          }
+        ]
+      },
+      {
+        "name": "ThinkingStep",
+        "source": "src/components/ui/thinking-steps.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation-parts.tsx",
+            "line": 53,
+            "localName": "ThinkingStep"
+          }
+        ]
+      },
+      {
+        "name": "ThinkingStepDetails",
+        "source": "src/components/ui/thinking-steps.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation-parts.tsx",
+            "line": 54,
+            "localName": "ThinkingStepDetails"
+          }
+        ]
+      },
+      {
+        "name": "ThinkingSteps",
+        "source": "src/components/ui/thinking-steps.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation-parts.tsx",
+            "line": 51,
+            "localName": "ThinkingSteps"
+          }
+        ]
+      },
+      {
+        "name": "ThinkingStepsContent",
+        "source": "src/components/ui/thinking-steps.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation-parts.tsx",
+            "line": 53,
+            "localName": "ThinkingStepsContent"
+          }
+        ]
+      },
+      {
+        "name": "ThinkingStepsHeader",
+        "source": "src/components/ui/thinking-steps.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation-parts.tsx",
+            "line": 52,
+            "localName": "ThinkingStepsHeader"
+          }
+        ]
+      },
+      {
+        "name": "Toaster",
+        "source": "src/components/ui/toast.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/providers/app-providers.tsx",
+            "line": 16,
+            "localName": "Toaster"
+          }
+        ]
+      },
+      {
+        "name": "TooltipProvider",
+        "source": "src/components/ui/tooltip.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 61,
+            "localName": "TooltipProvider"
+          }
+        ]
+      },
+      {
+        "name": "TopNav",
+        "source": "src/components/ui/top-nav.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 705,
+            "localName": "TopNav"
+          }
+        ]
+      },
+      {
+        "name": "TopNavNavigation",
+        "source": "src/components/ui/top-nav.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 706,
+            "localName": "TopNavNavigation"
+          }
+        ]
+      },
+      {
+        "name": "ToolIcon",
+        "source": "src/features/connect/connect-mcp-detail.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 75,
+            "localName": "ToolIcon"
+          }
+        ]
+      },
+      {
+        "name": "ModelCard",
+        "source": "src/features/connect/connect-model-catalog.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 164,
+            "localName": "ModelCard"
+          }
+        ]
+      },
+      {
+        "name": "SearchIcon",
+        "source": "src/features/connect/connect-model-catalog.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 119,
+            "localName": "SearchIcon"
+          }
+        ]
+      },
+      {
+        "name": "TypeIcon",
+        "source": "src/features/connect/connect-model-catalog.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 130,
+            "localName": "TypeIcon"
+          }
+        ]
+      },
+      {
+        "name": "DirectoryMemberDetail",
+        "source": "src/features/directory/directory-workspace.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 89,
+            "localName": "DirectoryMemberDetail"
+          }
+        ]
+      },
+      {
+        "name": "DirectoryOrganization",
+        "source": "src/features/directory/directory-workspace.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 129,
+            "localName": "DirectoryOrganization"
+          }
+        ]
+      },
+      {
+        "name": "AgentMessageTrace",
+        "source": "src/features/eval/workspace-diagnostics.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/eval/workspace-diagnostics.tsx",
+            "line": 205,
+            "localName": "AgentMessageTrace"
+          }
+        ]
+      },
+      {
+        "name": "GatewayRequestLog",
+        "source": "src/features/eval/workspace-diagnostics.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 113,
+            "localName": "GatewayRequestLog"
+          }
+        ]
+      },
+      {
+        "name": "TraceDetail",
+        "source": "src/features/eval/workspace-diagnostics.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 77,
+            "localName": "TraceDetail"
+          }
+        ]
+      },
+      {
+        "name": "TraceDrawer",
+        "source": "src/features/eval/workspace-diagnostics.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 901,
+            "localName": "TraceDrawer"
+          }
+        ]
+      },
+      {
+        "name": "TraceIdentity",
+        "source": "src/features/eval/workspace-diagnostics.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/eval/workspace-diagnostics.tsx",
+            "line": 161,
+            "localName": "TraceIdentity"
+          },
+          {
+            "file": "src/features/eval/workspace-diagnostics.tsx",
+            "line": 202,
+            "localName": "TraceIdentity"
+          }
+        ]
+      },
+      {
+        "name": "PolicyStatus",
+        "source": "src/features/shield/shield-workspace.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 65,
+            "localName": "PolicyStatus"
+          }
+        ]
+      },
+      {
+        "name": "ShieldAuditDetail",
+        "source": "src/features/shield/shield-workspace.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 88,
+            "localName": "ShieldAuditDetail"
+          }
+        ]
+      },
+      {
+        "name": "ShieldAuditList",
+        "source": "src/features/shield/shield-workspace.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 141,
+            "localName": "ShieldAuditList"
+          }
+        ]
+      },
+      {
+        "name": "ShieldPolicyDetail",
+        "source": "src/features/shield/shield-workspace.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 87,
+            "localName": "ShieldPolicyDetail"
+          }
+        ]
+      },
+      {
+        "name": "ShieldPolicyList",
+        "source": "src/features/shield/shield-workspace.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 134,
+            "localName": "ShieldPolicyList"
+          }
+        ]
+      },
+      {
+        "name": "ChatDemoContextControl",
+        "source": "src/features/works/components/conversation-parts.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 205,
+            "localName": "ChatDemoContextControl"
+          }
+        ]
+      },
+      {
+        "name": "ChatDemoModelControls",
+        "source": "src/features/works/components/conversation-parts.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 204,
+            "localName": "ChatDemoModelControls"
+          }
+        ]
+      },
+      {
+        "name": "ChatDemoResponseContent",
+        "source": "src/features/works/components/conversation-parts.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 229,
+            "localName": "ChatDemoResponseContent"
+          }
+        ]
+      },
+      {
+        "name": "Plus",
+        "source": "src/features/works/components/conversation-parts.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation-parts.tsx",
+            "line": 17,
+            "localName": "Plus"
+          }
+        ]
+      },
+      {
+        "name": "ArrowRight",
+        "source": "src/features/works/components/conversation.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 208,
+            "localName": "ArrowRight"
+          }
+        ]
+      },
+      {
+        "name": "ArtifactAddMenu",
+        "source": "src/features/works/components/conversation.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 250,
+            "localName": "ArtifactAddMenu"
+          }
+        ]
+      },
+      {
+        "name": "Globe",
+        "source": "src/features/works/components/conversation.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 51,
+            "localName": "Globe"
+          }
+        ]
+      },
+      {
+        "name": "Plus",
+        "source": "src/features/works/components/conversation.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 49,
+            "localName": "Plus"
+          }
+        ]
+      },
+      {
+        "name": "WorkspaceDemo",
+        "source": "src/features/works/components/conversation.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 91,
+            "localName": "WorkspaceDemo"
+          }
+        ]
+      },
+      {
+        "name": "ChatWorkspaceSessionMenu",
+        "source": "src/features/works/components/session-actions.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/conversation.tsx",
+            "line": 255,
+            "localName": "ChatWorkspaceSessionMenu"
+          }
+        ]
+      },
+      {
+        "name": "More",
+        "source": "src/features/works/components/session-actions.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 49,
+            "localName": "More"
+          }
+        ]
+      },
+      {
+        "name": "Pin",
+        "source": "src/features/works/components/session-actions.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/components/session-actions.tsx",
+            "line": 47,
+            "localName": "Pin"
+          }
+        ]
+      },
+      {
+        "name": "Conversation",
+        "source": "src/features/works/works-agent-detail.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 127,
+            "localName": "Conversation"
+          }
+        ]
+      },
+      {
+        "name": "MoreIcon",
+        "source": "src/features/works/works-agent-detail.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 137,
+            "localName": "MoreIcon"
+          }
+        ]
+      },
+      {
+        "name": "WorksAgentDetail",
+        "source": "src/features/works/works-agent-detail.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 91,
+            "localName": "WorksAgentDetail"
+          }
+        ]
+      },
+      {
+        "name": "WorksSessionPanel",
+        "source": "src/features/works/works-agent-detail.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 150,
+            "localName": "WorksSessionPanel"
+          }
+        ]
+      },
+      {
+        "name": "ProductFeatureSidebar",
+        "source": "src/features/workspace/product-navigation.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 866,
+            "localName": "ProductFeatureSidebar"
+          }
+        ]
+      },
+      {
+        "name": "ProductNavigation",
+        "source": "src/features/workspace/product-navigation.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 696,
+            "localName": "ProductNavigation"
+          }
+        ]
+      },
+      {
+        "name": "ChevronDown",
+        "source": "src/features/workspace/product-scope-switcher.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-scope-switcher.tsx",
+            "line": 39,
+            "localName": "ChevronDown"
+          },
+          {
+            "file": "src/features/workspace/product-scope-switcher.tsx",
+            "line": 72,
+            "localName": "ChevronDown"
+          }
+        ]
+      },
+      {
+        "name": "ProductScopeSwitcher",
+        "source": "src/features/workspace/product-scope-switcher.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 128,
+            "localName": "ProductScopeSwitcher"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 148,
+            "localName": "ProductScopeSwitcher"
+          }
+        ]
+      },
+      {
+        "name": "WorkspaceExtensionSettings",
+        "source": "src/features/workspace/workspace-extension-settings.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 647,
+            "localName": "WorkspaceExtensionSettings"
+          }
+        ]
+      },
+      {
+        "name": "ConnectMcpDetail",
+        "source": "src/features/workspace/workspace-feature-pages.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 84,
+            "localName": "ConnectMcpDetail"
+          }
+        ]
+      },
+      {
+        "name": "ConnectModelCatalog",
+        "source": "src/features/workspace/workspace-feature-pages.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 117,
+            "localName": "ConnectModelCatalog"
+          }
+        ]
+      },
+      {
+        "name": "ConnectModelDetail",
+        "source": "src/features/workspace/workspace-feature-pages.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 80,
+            "localName": "ConnectModelDetail"
+          }
+        ]
+      },
+      {
+        "name": "McpAssets",
+        "source": "src/features/workspace/workspace-feature-pages.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 126,
+            "localName": "McpAssets"
+          }
+        ]
+      },
+      {
+        "name": "PersonalSettings",
+        "source": "src/features/workspace/workspace-feature-pages.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 106,
+            "localName": "PersonalSettings"
+          },
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 108,
+            "localName": "PersonalSettings"
+          },
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 115,
+            "localName": "PersonalSettings"
+          },
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 122,
+            "localName": "PersonalSettings"
+          }
+        ]
+      },
+      {
+        "name": "WorkspaceFeaturePage",
+        "source": "src/features/workspace/workspace-feature-pages.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 168,
+            "localName": "WorkspaceFeaturePage"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 175,
+            "localName": "WorkspaceFeaturePage"
+          }
+        ]
+      },
+      {
+        "name": "CloseIcon",
+        "source": "src/features/workspace/workspace-record-header.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-record-header.tsx",
+            "line": 37,
+            "localName": "CloseIcon"
+          }
+        ]
+      },
+      {
+        "name": "NextIcon",
+        "source": "src/features/workspace/workspace-record-header.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-record-header.tsx",
+            "line": 36,
+            "localName": "NextIcon"
+          }
+        ]
+      },
+      {
+        "name": "PreviousIcon",
+        "source": "src/features/workspace/workspace-record-header.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-record-header.tsx",
+            "line": 35,
+            "localName": "PreviousIcon"
+          }
+        ]
+      },
+      {
+        "name": "WorkspaceRecordHeader",
+        "source": "src/features/workspace/workspace-record-header.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-mcp-detail.tsx",
+            "line": 64,
+            "localName": "WorkspaceRecordHeader"
+          },
+          {
+            "file": "src/features/connect/connect-model-detail.tsx",
+            "line": 74,
+            "localName": "WorkspaceRecordHeader"
+          }
+        ]
+      },
+      {
+        "name": "PinActionIcon",
+        "source": "src/features/workspace/workspace-tab-actions.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-tab-actions.tsx",
+            "line": 60,
+            "localName": "PinActionIcon"
+          }
+        ]
+      },
+      {
+        "name": "WorkspaceTabActions",
+        "source": "src/features/workspace/workspace-tab-actions.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-tab-search.tsx",
+            "line": 89,
+            "localName": "WorkspaceTabActions"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 851,
+            "localName": "WorkspaceTabActions"
+          }
+        ]
+      },
+      {
+        "name": "AllTabsIcon",
+        "source": "src/features/workspace/workspace-tab-icons.ts",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-tab-search.tsx",
+            "line": 65,
+            "localName": "AllTabsIcon"
+          }
+        ]
+      },
+      {
+        "name": "CopyTabIcon",
+        "source": "src/features/workspace/workspace-tab-icons.ts",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 184,
+            "localName": "CopyTabIcon"
+          },
+          {
+            "file": "src/features/workspace/workspace-tab-actions.tsx",
+            "line": 56,
+            "localName": "CopyTabIcon"
+          }
+        ]
+      },
+      {
+        "name": "PinTabIcon",
+        "source": "src/features/workspace/workspace-tab-icons.ts",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 760,
+            "localName": "PinTabIcon"
+          }
+        ]
+      },
+      {
+        "name": "RefreshTabIcon",
+        "source": "src/features/workspace/workspace-tab-icons.ts",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-tab-actions.tsx",
+            "line": 52,
+            "localName": "RefreshTabIcon"
+          }
+        ]
+      },
+      {
+        "name": "ActionsIcon",
+        "source": "src/features/workspace/workspace-tab-search.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-tab-search.tsx",
+            "line": 90,
+            "localName": "ActionsIcon"
+          }
+        ]
+      },
+      {
+        "name": "CheckIcon",
+        "source": "src/features/workspace/workspace-tab-search.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-tab-search.tsx",
+            "line": 87,
+            "localName": "CheckIcon"
+          }
+        ]
+      },
+      {
+        "name": "CloseIcon",
+        "source": "src/features/workspace/workspace-tab-search.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-tab-search.tsx",
+            "line": 103,
+            "localName": "CloseIcon"
+          }
+        ]
+      },
+      {
+        "name": "WorkspaceTabSearch",
+        "source": "src/features/workspace/workspace-tab-search.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 708,
+            "localName": "WorkspaceTabSearch"
+          }
+        ]
+      },
+      {
+        "name": "WorkspaceTitleBar",
+        "source": "src/features/workspace/workspace-title-bar.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 130,
+            "localName": "WorkspaceTitleBar"
+          },
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 55,
+            "localName": "WorkspaceTitleBar"
+          },
+          {
+            "file": "src/features/workspace/workspace-record-header.tsx",
+            "line": 24,
+            "localName": "WorkspaceTitleBar"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 32,
+            "localName": "WorkspaceTitleBar"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 216,
+            "localName": "WorkspaceTitleBar"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 263,
+            "localName": "WorkspaceTitleBar"
+          }
+        ]
+      },
+      {
+        "name": "ZentrixLogo",
+        "source": "src/features/workspace/zentrix-logo.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 80,
+            "localName": "ZentrixLogo"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 123,
+            "localName": "ZentrixLogo"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 83,
+            "localName": "ZentrixLogo"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 118,
+            "localName": "ZentrixLogo"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 161,
+            "localName": "ZentrixLogo"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 81,
+            "localName": "ZentrixLogo"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 824,
+            "localName": "ZentrixLogo"
+          }
+        ]
+      },
+      {
+        "name": "GatewayOverview",
+        "source": "src/features/workspace/zentrix-workspace-views.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 110,
+            "localName": "GatewayOverview"
+          }
+        ]
+      },
+      {
+        "name": "GatewaySessions",
+        "source": "src/features/workspace/zentrix-workspace-views.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 124,
+            "localName": "GatewaySessions"
+          }
+        ]
+      },
+      {
+        "name": "ProductOverview",
+        "source": "src/features/workspace/zentrix-workspace-views.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 156,
+            "localName": "ProductOverview"
+          }
+        ]
+      },
+      {
+        "name": "SessionDetail",
+        "source": "src/features/workspace/zentrix-workspace-views.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 75,
+            "localName": "SessionDetail"
+          }
+        ]
+      },
+      {
+        "name": "SessionStatus",
+        "source": "src/features/workspace/zentrix-workspace-views.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 317,
+            "localName": "SessionStatus"
+          }
+        ]
+      },
+      {
+        "name": "WorkspaceHome",
+        "source": "src/features/workspace/zentrix-workspace-views.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 414,
+            "localName": "WorkspaceHome"
+          }
+        ]
+      },
+      {
+        "name": "WorkspaceProductManagement",
+        "source": "src/features/workspace/zentrix-workspace-views.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 405,
+            "localName": "WorkspaceProductManagement"
+          }
+        ]
+      },
+      {
+        "name": "WorkspaceRecordDetail",
+        "source": "src/features/workspace/zentrix-workspace-views.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/directory/directory-workspace.tsx",
+            "line": 159,
+            "localName": "WorkspaceRecordDetail"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 124,
+            "localName": "WorkspaceRecordDetail"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 140,
+            "localName": "WorkspaceRecordDetail"
+          }
+        ]
+      },
+      {
+        "name": "WorkspaceSurface",
+        "source": "src/features/workspace/zentrix-workspace-views.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-routing.tsx",
+            "line": 41,
+            "localName": "WorkspaceSurface"
+          },
+          {
+            "file": "src/features/directory/directory-workspace.tsx",
+            "line": 105,
+            "localName": "WorkspaceSurface"
+          },
+          {
+            "file": "src/features/eval/workspace-diagnostics.tsx",
+            "line": 84,
+            "localName": "WorkspaceSurface"
+          },
+          {
+            "file": "src/features/eval/workspace-diagnostics.tsx",
+            "line": 196,
+            "localName": "WorkspaceSurface"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 71,
+            "localName": "WorkspaceSurface"
+          },
+          {
+            "file": "src/features/shield/shield-workspace.tsx",
+            "line": 105,
+            "localName": "WorkspaceSurface"
+          },
+          {
+            "file": "src/features/works/works-agent-detail.tsx",
+            "line": 121,
+            "localName": "WorkspaceSurface"
+          },
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 102,
+            "localName": "WorkspaceSurface"
+          },
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 117,
+            "localName": "WorkspaceSurface"
+          },
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 126,
+            "localName": "WorkspaceSurface"
+          },
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 145,
+            "localName": "WorkspaceSurface"
+          },
+          {
+            "file": "src/features/workspace/workspace-feature-pages.tsx",
+            "line": 160,
+            "localName": "WorkspaceSurface"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 47,
+            "localName": "WorkspaceSurface"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 100,
+            "localName": "WorkspaceSurface"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 144,
+            "localName": "WorkspaceSurface"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 189,
+            "localName": "WorkspaceSurface"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace-views.tsx",
+            "line": 317,
+            "localName": "WorkspaceSurface"
+          }
+        ]
+      },
+      {
+        "name": "CheckIcon",
+        "source": "src/features/workspace/zentrix-workspace.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 835,
+            "localName": "CheckIcon"
+          }
+        ]
+      },
+      {
+        "name": "CollapsedSidebarTitleLeading",
+        "source": "src/features/workspace/zentrix-workspace.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 862,
+            "localName": "CollapsedSidebarTitleLeading"
+          }
+        ]
+      },
+      {
+        "name": "HomeIcon",
+        "source": "src/features/workspace/zentrix-workspace.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 735,
+            "localName": "HomeIcon"
+          }
+        ]
+      },
+      {
+        "name": "PlusIcon",
+        "source": "src/features/workspace/zentrix-workspace.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 812,
+            "localName": "PlusIcon"
+          }
+        ]
+      },
+      {
+        "name": "WorkspaceTabContents",
+        "source": "src/features/workspace/zentrix-workspace.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 888,
+            "localName": "WorkspaceTabContents"
+          }
+        ]
+      },
+      {
+        "name": "ZentrixWorkspace",
+        "source": "src/features/workspace/zentrix-workspace.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/app/workspace/page.tsx",
+            "line": 9,
+            "localName": "ZentrixWorkspace"
+          }
+        ]
+      },
+      {
+        "name": "MockScopeProvider",
+        "source": "src/lib/api/hooks.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/app/workspace/page.tsx",
+            "line": 9,
+            "localName": "MockScopeProvider"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 168,
+            "localName": "MockScopeProvider"
+          },
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 175,
+            "localName": "MockScopeProvider"
+          }
+        ]
+      },
+      {
+        "name": "Elevated",
+        "source": "src/lib/elevated.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/connect/connect-model-catalog.tsx",
+            "line": 181,
+            "localName": "Elevated"
+          },
+          {
+            "file": "src/features/workspace/workspace-tab-actions.tsx",
+            "line": 50,
+            "localName": "Elevated"
+          }
+        ]
+      },
+      {
+        "name": "IconProvider",
+        "source": "src/lib/icon-context.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/providers/app-providers.tsx",
+            "line": 16,
+            "localName": "IconProvider"
+          }
+        ]
+      },
+      {
+        "name": "PortalContainerProvider",
+        "source": "src/lib/portal-container-context.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/zentrix-workspace.tsx",
+            "line": 679,
+            "localName": "PortalContainerProvider"
+          }
+        ]
+      },
+      {
+        "name": "AppProviders",
+        "source": "src/providers/app-providers.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/app/layout.tsx",
+            "line": 15,
+            "localName": "AppProviders"
+          }
+        ]
+      },
+      {
+        "name": "ThemeProvider",
+        "source": "src/providers/theme.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/providers/app-providers.tsx",
+            "line": 16,
+            "localName": "ThemeProvider"
+          }
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "file": "src/features/connect/connect-model-catalog.tsx",
+        "line": 60,
+        "name": "ProviderIcon",
+        "reason": "Unresolved component or value alias; trace its source manually."
+      },
+      {
+        "file": "src/features/connect/connect-model-catalog.tsx",
+        "line": 146,
+        "name": "ProviderIcon",
+        "reason": "Unresolved component or value alias; trace its source manually."
+      },
+      {
+        "file": "src/features/connect/connect-model-detail.tsx",
+        "line": 70,
+        "name": "Icon",
+        "reason": "Unresolved component or value alias; trace its source manually."
+      },
+      {
+        "file": "src/features/eval/workspace-diagnostics.tsx",
+        "line": 95,
+        "name": "icons.search",
+        "reason": "Unresolved component or value alias; trace its source manually."
+      },
+      {
+        "file": "src/features/works/components/conversation.tsx",
+        "line": 49,
+        "name": "DropdownTrigger",
+        "reason": "Unresolved component or value alias; trace its source manually."
+      },
+      {
+        "file": "src/features/works/components/session-actions.tsx",
+        "line": 49,
+        "name": "DropdownTrigger",
+        "reason": "Unresolved component or value alias; trace its source manually."
+      },
+      {
+        "file": "src/features/works/works-agent-detail.tsx",
+        "line": 74,
+        "name": "SessionIcon",
+        "reason": "Unresolved component or value alias; trace its source manually."
+      },
+      {
+        "file": "src/features/works/works-agent-detail.tsx",
+        "line": 137,
+        "name": "DropdownTrigger",
+        "reason": "Unresolved component or value alias; trace its source manually."
+      },
+      {
+        "file": "src/features/workspace/product-navigation.tsx",
+        "line": 144,
+        "name": "Icon",
+        "reason": "Unresolved component or value alias; trace its source manually."
+      },
+      {
+        "file": "src/features/workspace/product-scope-switcher.tsx",
+        "line": 31,
+        "name": "DropdownTrigger",
+        "reason": "Unresolved component or value alias; trace its source manually."
+      },
+      {
+        "file": "src/features/workspace/product-scope-switcher.tsx",
+        "line": 64,
+        "name": "DropdownTrigger",
+        "reason": "Unresolved component or value alias; trace its source manually."
+      },
+      {
+        "file": "src/features/workspace/workspace-extension-settings.tsx",
+        "line": 20,
+        "name": "DialogTrigger",
+        "reason": "Unresolved component or value alias; trace its source manually."
+      },
+      {
+        "file": "src/features/workspace/zentrix-workspace-views.tsx",
+        "line": 196,
+        "name": "Icon",
+        "reason": "Unresolved component or value alias; trace its source manually."
+      },
+      {
+        "file": "src/features/workspace/zentrix-workspace-views.tsx",
+        "line": 198,
+        "name": "ChevronIcon",
+        "reason": "Unresolved component or value alias; trace its source manually."
+      },
+      {
+        "file": "src/features/workspace/zentrix-workspace.tsx",
+        "line": 84,
+        "name": "Icon",
+        "reason": "Unresolved component or value alias; trace its source manually."
+      },
+      {
+        "file": "src/features/workspace/zentrix-workspace.tsx",
+        "line": 153,
+        "name": "WorkspaceTitleLeadingProvider",
+        "reason": "Unresolved component or value alias; trace its source manually."
+      },
+      {
+        "file": "src/features/workspace/zentrix-workspace.tsx",
+        "line": 812,
+        "name": "DropdownTrigger",
+        "reason": "Unresolved component or value alias; trace its source manually."
+      },
+      {
+        "file": "src/features/workspace/zentrix-workspace.tsx",
+        "line": 877,
+        "name": "WorkspaceActivePanelProvider",
+        "reason": "Unresolved component or value alias; trace its source manually."
+      },
+      {
+        "file": "src/features/workspace/zentrix-workspace.tsx",
+        "line": 887,
+        "name": "WorkspaceActivePanelProvider",
+        "reason": "Unresolved component or value alias; trace its source manually."
+      }
+    ]
+  },
+  "tokenReferences": [
+    {
+      "file": "src/features/workspace/product-scope-switcher.tsx",
+      "line": 42,
+      "token": "--anchor-width"
+    },
+    {
+      "file": "src/features/workspace/product-scope-switcher.tsx",
+      "line": 75,
+      "token": "--anchor-width"
+    },
+    {
+      "file": "src/features/workspace/workspace-tab-actions.tsx",
+      "line": 50,
+      "token": "--available-height"
+    }
+  ],
+  "lint": {
+    "status": "unchecked",
+    "config": null,
+    "version": null,
+    "coverage": [],
+    "findings": [],
+    "error": null
+  },
+  "comparison": {
+    "status": "unchecked",
+    "new": null,
+    "existing": null,
+    "resolved": null,
+    "reason": "No pre-change report supplied."
+  },
+  "manualReview": "unchecked: public APIs, component alternatives, wrappers, token semantics, CSS, allowed customization, layout and browser states require review.",
+  "counts": {
+    "files": 50,
+    "componentKinds": 216,
+    "jsxUses": 480,
+    "unresolvedComponents": 19,
+    "explicitTokenKinds": 2,
+    "lintCheckedFiles": 0,
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "byCategory": {
+      "block": {
+        "kinds": 13,
+        "jsxUses": 14
+      },
+      "ui": {
+        "kinds": 111,
+        "jsxUses": 317
+      },
+      "internal": {
+        "kinds": 0,
+        "jsxUses": 0
+      },
+      "project": {
+        "kinds": 80,
+        "jsxUses": 122
+      },
+      "external": {
+        "kinds": 12,
+        "jsxUses": 27
+      }
+    },
+    "byRule": {}
+  },
+  "taskReview": {
+    "scope": "Independent extraction of the current Zentrix multi-product workspace into this directory. Original Zeron UI repository retained.",
+    "source": "Current local Zeron source snapshot; private workspace dependencies installed through a frozen Registry and packed CLI. Source hashes and the installation receipt are provenance evidence, not a claim of a public release.",
+    "checks": {
+      "typecheck": "passed",
+      "eslint": "passed for application/tests/scripts; managed Registry sources excluded by receipt",
+      "unitTests": {
+        "status": "passed",
+        "files": 5,
+        "tests": 29
+      },
+      "productionBuild": "passed",
+      "standaloneRuntime": "passed on temporary port 3052; models API and preview assets returned 200",
+      "independence": "passed; no documentation-site/source-repository imports or parent-directory package links",
+      "registryDoctor": "passed using this project’s bundled CLI and frozen Registry"
+    },
+    "browser": {
+      "normal": "32 models loaded via API; provider/type/search controls retained; model detail return retains search; API key creation persisted.",
+      "diagnostics": "Works NDJSON reply persisted (162 characters); chat → Trace drawer → Eval completed without runtime errors.",
+      "privateDark": "Member creation persisted; Graphite logos present; product rail buttons 40×40 at 1200px; MCP detail used inline feature-navigation collapse.",
+      "geometry": [
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "statuses": {
+            "passed": 4
+          }
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "statuses": {
+            "passed": 4
+          }
+        }
+      ],
+      "screenshots": [
+        "output/prototype-smoke.png",
+        "output/prototype-chat-trace-eval.png",
+        "output/prototype-private-directory-dark.png",
+        "output/prototype-mcp-compact-dark.png"
+      ]
+    },
+    "mock": "SQLite persists product trials/extensions, model/MCP resources, keys/preferences, sessions/messages/requests/traces, policy updates/audits and department/member changes. Stop before or after first token records cancellation. Tests use a separate temporary database. Only identified records created by verification were cleaned up.",
+    "componentReview": {
+      "strategy": "Preserve managed Zeron APIs and layout ownership; application-owned providers/adapters bind the HTTP data service. Bordered detail controls remain Button variant=tertiary.",
+      "dynamicAliases": "19 computed/context/compound aliases require manual source tracing; imports and workspaceIcons/modelProviderIcons/modelTypeIcons mappings reviewed. Automated inventory remains unchecked.",
+      "styleLint": "No private Zeron design-rule adapter configured in this consumer. Automated style lint is unchecked; normal ESLint, source review and rendered-control checks are separate passing evidence."
+    },
+    "limits": [
+      "Existing placeholder pages retained.",
+      "Analysis charts and some historic observation views retain seeded samples.",
+      "Tab view state is retained while switching within the browser page session; the entire tab set is not restored after a full reload.",
+      "No real model provider, production authentication or live credentials connected.",
+      "Source copy uses current source APIs; this is not a claim that all optional Zeron components or every page state were consumer-tested."
+    ]
+  }
+}

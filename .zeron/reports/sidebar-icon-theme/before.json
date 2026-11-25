@@ -1,0 +1,164 @@
+{
+  "formatVersion": 1,
+  "scope": {
+    "files": [
+      "src/features/workspace/workspace-icons.tsx",
+      "src/features/workspace/zentrix-workspace.module.css",
+      "src/providers/theme-bootstrap.ts",
+      "src/providers/theme.tsx"
+    ],
+    "hashes": {
+      "src/features/workspace/workspace-icons.tsx": "6b40f5d6e037d95eb6bd34f2ad8efda8604116fd9f6214708b8e3c22b005339a",
+      "src/features/workspace/zentrix-workspace.module.css": "c8aa4699c9339eecc0bfda4c51330818e59961db695d46ff7d03faf0f040ce6a",
+      "src/providers/theme-bootstrap.ts": "b2d8d2bc5c96b8537dca65da5700ef7e1e151b01086886252b4f524d745d4888",
+      "src/providers/theme.tsx": "1bfd0408fc690cf8f73d85290dab1654a064438dc545ad465391d468e4217c27"
+    }
+  },
+  "inventory": {
+    "status": "passed",
+    "parserVersion": "5.9.3",
+    "components": [
+      {
+        "name": "Provider",
+        "source": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts",
+        "category": "external",
+        "sourceCategory": "external",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/providers/theme.tsx",
+            "line": 106,
+            "localName": "ThemeContext.Provider"
+          }
+        ]
+      },
+      {
+        "name": "Image",
+        "source": "node_modules/.pnpm/next@15.5.29_@babel+core@7.29.13_@types+node@22.20.5_babel-plugin-macros@3.1.0_react-do_14bbd9abb4293b61fe80cfbee4de5831/node_modules/next/dist/client/image-component.d.ts",
+        "category": "external",
+        "sourceCategory": "external",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/workspace-icons.tsx",
+            "line": 18,
+            "localName": "Image"
+          }
+        ]
+      }
+    ],
+    "unknowns": []
+  },
+  "tokenReferences": [
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 19,
+      "token": "--motion-duration-moderate"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 53,
+      "token": "--surface-floating"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 57,
+      "token": "--motion-duration-moderate-exit"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 62,
+      "token": "--motion-duration-moderate-exit"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 84,
+      "token": "--workspace-tab-width"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 85,
+      "token": "--workspace-tab-width"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 86,
+      "token": "--workspace-tab-offset"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 90,
+      "token": "--layer-raised"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 91,
+      "token": "--radius-lg"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 92,
+      "token": "--surface-floating"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 93,
+      "token": "--border"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 99,
+      "token": "--motion-duration-moderate"
+    }
+  ],
+  "lint": {
+    "status": "unchecked",
+    "config": null,
+    "version": null,
+    "coverage": [],
+    "findings": [],
+    "error": null
+  },
+  "comparison": {
+    "status": "unchecked",
+    "new": null,
+    "existing": null,
+    "resolved": null,
+    "reason": "No pre-change report supplied."
+  },
+  "manualReview": "unchecked: public APIs, component alternatives, wrappers, token semantics, CSS, allowed customization, layout and browser states require review.",
+  "counts": {
+    "files": 4,
+    "componentKinds": 2,
+    "jsxUses": 2,
+    "unresolvedComponents": 0,
+    "explicitTokenKinds": 8,
+    "lintCheckedFiles": 0,
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "byCategory": {
+      "block": {
+        "kinds": 0,
+        "jsxUses": 0
+      },
+      "ui": {
+        "kinds": 0,
+        "jsxUses": 0
+      },
+      "internal": {
+        "kinds": 0,
+        "jsxUses": 0
+      },
+      "project": {
+        "kinds": 0,
+        "jsxUses": 0
+      },
+      "external": {
+        "kinds": 2,
+        "jsxUses": 2
+      }
+    },
+    "byRule": {}
+  }
+}

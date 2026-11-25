@@ -1,0 +1,5385 @@
+{
+  "models": [
+    {
+      "id": "glm-5.2",
+      "kind": "model",
+      "name": "GLM-5.2",
+      "description": "Long-context reasoning for agentic engineering, tool use, and reliable multi-step work.",
+      "category": "chat",
+      "typeLabel": "Chat",
+      "provider": "Z.ai",
+      "modelId": "glm-5.2",
+      "context": "1049k",
+      "maxOutput": "262k",
+      "createdAt": "2026-08-12",
+      "usageCount": 9820
+    },
+    {
+      "id": "kimi-k2",
+      "kind": "model",
+      "name": "Kimi K2",
+      "description": "A coding-focused agentic model for long-horizon implementation and repository tasks.",
+      "category": "chat",
+      "typeLabel": "Chat",
+      "provider": "Moonshot AI",
+      "modelId": "kimi-k2",
+      "context": "256k",
+      "maxOutput": "16k",
+      "createdAt": "2026-08-10",
+      "usageCount": 8640
+    },
+    {
+      "id": "deepseek-v3",
+      "kind": "model",
+      "name": "DeepSeek V3",
+      "description": "Efficient general reasoning for analysis, code generation, and multilingual support.",
+      "category": "chat",
+      "typeLabel": "Chat",
+      "provider": "DeepSeek",
+      "modelId": "deepseek-v3",
+      "context": "128k",
+      "maxOutput": "8k",
+      "createdAt": "2026-08-08",
+      "usageCount": 11420
+    },
+    {
+      "id": "qwen-max",
+      "kind": "model",
+      "name": "Qwen Max",
+      "description": "Balanced enterprise model for Chinese and English conversations with structured output.",
+      "category": "chat",
+      "typeLabel": "Chat",
+      "provider": "Alibaba Cloud",
+      "modelId": "qwen-max",
+      "context": "128k",
+      "maxOutput": "8k",
+      "createdAt": "2026-08-06",
+      "usageCount": 7230
+    },
+    {
+      "id": "gpt-4o",
+      "kind": "model",
+      "name": "GPT-4o",
+      "description": "Fast multimodal reasoning for interactive assistants and production workflows.",
+      "category": "chat",
+      "typeLabel": "Chat",
+      "provider": "OpenAI",
+      "modelId": "gpt-4o",
+      "context": "128k",
+      "maxOutput": "16k",
+      "createdAt": "2026-08-04",
+      "usageCount": 12060
+    },
+    {
+      "id": "claude-3-7-sonnet",
+      "kind": "model",
+      "name": "Claude 3.7 Sonnet",
+      "description": "Careful reasoning and code review with strong instruction following for complex tasks.",
+      "category": "chat",
+      "typeLabel": "Chat",
+      "provider": "Anthropic",
+      "modelId": "claude-3-7-sonnet",
+      "context": "200k",
+      "maxOutput": "64k",
+      "createdAt": "2026-08-01",
+      "usageCount": 9080
+    },
+    {
+      "id": "gemini-2.5-pro",
+      "kind": "model",
+      "name": "Gemini 2.5 Pro",
+      "description": "Multimodal analysis across long documents, codebases, images, and research material.",
+      "category": "chat",
+      "typeLabel": "Chat",
+      "provider": "Google",
+      "modelId": "gemini-2.5-pro",
+      "context": "1m",
+      "maxOutput": "64k",
+      "createdAt": "2026-07-30",
+      "usageCount": 6750
+    },
+    {
+      "id": "flux-1.1-pro",
+      "kind": "model",
+      "name": "FLUX 1.1 Pro",
+      "description": "High-fidelity image generation for product concepts and visual iteration.",
+      "category": "image",
+      "typeLabel": "Image",
+      "provider": "Black Forest Labs",
+      "modelId": "flux-1.1-pro",
+      "context": "Prompt",
+      "maxOutput": "1 image",
+      "createdAt": "2026-07-28",
+      "usageCount": 4180
+    },
+    {
+      "id": "text-embedding-3-large",
+      "kind": "model",
+      "name": "Text Embedding 3 Large",
+      "description": "Dense representations for semantic search, retrieval, clustering, and recommendations.",
+      "category": "embedding",
+      "typeLabel": "Embedding",
+      "provider": "OpenAI",
+      "modelId": "text-embedding-3-large",
+      "context": "8191",
+      "maxOutput": "3072 dims",
+      "createdAt": "2026-07-26",
+      "usageCount": 5920
+    },
+    {
+      "id": "bge-reranker-v2",
+      "kind": "model",
+      "name": "BGE Reranker v2",
+      "description": "Cross-encoder ranking for improving precision in retrieval augmented generation.",
+      "category": "rerank",
+      "typeLabel": "Rerank",
+      "provider": "BAAI",
+      "modelId": "bge-reranker-v2",
+      "context": "512",
+      "maxOutput": "Score",
+      "createdAt": "2026-07-23",
+      "usageCount": 3370
+    },
+    {
+      "id": "qwen-audio",
+      "kind": "model",
+      "name": "Qwen Audio",
+      "description": "Speech understanding and transcription for conversational audio workflows.",
+      "category": "speech",
+      "typeLabel": "Speech",
+      "provider": "Alibaba Cloud",
+      "modelId": "qwen-audio",
+      "context": "30 min",
+      "maxOutput": "Text",
+      "createdAt": "2026-07-20",
+      "usageCount": 2650
+    },
+    {
+      "id": "wan-2.1",
+      "kind": "model",
+      "name": "Wan 2.1",
+      "description": "Video generation for short product explainers and storyboard-driven concepts.",
+      "category": "video",
+      "typeLabel": "Video",
+      "provider": "Alibaba Cloud",
+      "modelId": "wan-2.1",
+      "context": "Prompt",
+      "maxOutput": "5 sec",
+      "createdAt": "2026-07-18",
+      "usageCount": 1890
+    },
+    {
+      "id": "glm-4.6",
+      "kind": "model",
+      "name": "GLM-4.6",
+      "description": "A balanced general model for Chinese language workflows, tool calls, and enterprise knowledge tasks.",
+      "category": "chat",
+      "typeLabel": "Chat",
+      "provider": "Z.ai",
+      "modelId": "glm-4.6",
+      "context": "200k",
+      "maxOutput": "16k",
+      "createdAt": "2026-07-16",
+      "usageCount": 8120
+    },
+    {
+      "id": "kimi-thinking",
+      "kind": "model",
+      "name": "Kimi Thinking",
+      "description": "Deliberate reasoning for research, planning, and multi-step technical problem solving.",
+      "category": "chat",
+      "typeLabel": "Chat",
+      "provider": "Moonshot AI",
+      "modelId": "kimi-thinking",
+      "context": "256k",
+      "maxOutput": "32k",
+      "createdAt": "2026-07-14",
+      "usageCount": 7310
+    },
+    {
+      "id": "deepseek-r1",
+      "kind": "model",
+      "name": "DeepSeek R1",
+      "description": "Reasoning-first inference for complex analysis, mathematics, and code-generation tasks.",
+      "category": "chat",
+      "typeLabel": "Chat",
+      "provider": "DeepSeek",
+      "modelId": "deepseek-r1",
+      "context": "128k",
+      "maxOutput": "32k",
+      "createdAt": "2026-07-12",
+      "usageCount": 10680
+    },
+    {
+      "id": "qwen-plus",
+      "kind": "model",
+      "name": "Qwen Plus",
+      "description": "Fast conversational generation with structured responses and strong bilingual support.",
+      "category": "chat",
+      "typeLabel": "Chat",
+      "provider": "Alibaba Cloud",
+      "modelId": "qwen-plus",
+      "context": "128k",
+      "maxOutput": "8k",
+      "createdAt": "2026-07-10",
+      "usageCount": 6940
+    },
+    {
+      "id": "gpt-4-1",
+      "kind": "model",
+      "name": "GPT-4.1",
+      "description": "Reliable coding, analysis, and long-context instruction following for production agents.",
+      "category": "chat",
+      "typeLabel": "Chat",
+      "provider": "OpenAI",
+      "modelId": "gpt-4.1",
+      "context": "1m",
+      "maxOutput": "32k",
+      "createdAt": "2026-07-08",
+      "usageCount": 10920
+    },
+    {
+      "id": "claude-3-5-haiku",
+      "kind": "model",
+      "name": "Claude 3.5 Haiku",
+      "description": "Low-latency assistance for concise answers, classification, and high-volume automation.",
+      "category": "chat",
+      "typeLabel": "Chat",
+      "provider": "Anthropic",
+      "modelId": "claude-3-5-haiku",
+      "context": "200k",
+      "maxOutput": "8k",
+      "createdAt": "2026-07-06",
+      "usageCount": 5680
+    },
+    {
+      "id": "gemini-2-5-flash",
+      "kind": "model",
+      "name": "Gemini 2.5 Flash",
+      "description": "Fast multimodal model for document extraction, image understanding, and everyday agent steps.",
+      "category": "chat",
+      "typeLabel": "Chat",
+      "provider": "Google",
+      "modelId": "gemini-2.5-flash",
+      "context": "1m",
+      "maxOutput": "16k",
+      "createdAt": "2026-07-04",
+      "usageCount": 6420
+    },
+    {
+      "id": "flux-kontext-pro",
+      "kind": "model",
+      "name": "FLUX Kontext Pro",
+      "description": "Reference-aware image generation and editing for high-quality visual production.",
+      "category": "image",
+      "typeLabel": "Image",
+      "provider": "Black Forest Labs",
+      "modelId": "flux-kontext-pro",
+      "context": "Image + prompt",
+      "maxOutput": "1 image",
+      "createdAt": "2026-07-02",
+      "usageCount": 3870
+    },
+    {
+      "id": "qwen-image",
+      "kind": "model",
+      "name": "Qwen Image",
+      "description": "Text-to-image generation for product concepts, campaign assets, and visual explorations.",
+      "category": "image",
+      "typeLabel": "Image",
+      "provider": "Alibaba Cloud",
+      "modelId": "qwen-image",
+      "context": "Prompt",
+      "maxOutput": "1 image",
+      "createdAt": "2026-06-30",
+      "usageCount": 3510
+    },
+    {
+      "id": "text-embedding-3-small",
+      "kind": "model",
+      "name": "Text Embedding 3 Small",
+      "description": "Cost-efficient semantic vectors for retrieval, grouping, recommendations, and intent matching.",
+      "category": "embedding",
+      "typeLabel": "Embedding",
+      "provider": "OpenAI",
+      "modelId": "text-embedding-3-small",
+      "context": "8191",
+      "maxOutput": "1536 dims",
+      "createdAt": "2026-06-28",
+      "usageCount": 7140
+    },
+    {
+      "id": "bge-m3",
+      "kind": "model",
+      "name": "BGE-M3",
+      "description": "Multilingual embeddings optimized for hybrid retrieval and enterprise knowledge bases.",
+      "category": "embedding",
+      "typeLabel": "Embedding",
+      "provider": "BAAI",
+      "modelId": "bge-m3",
+      "context": "8192",
+      "maxOutput": "1024 dims",
+      "createdAt": "2026-06-26",
+      "usageCount": 4890
+    },
+    {
+      "id": "qwen-vl-max",
+      "kind": "model",
+      "name": "Qwen VL Max",
+      "description": "Vision-language reasoning for extracting data from screenshots, documents, and diagrams.",
+      "category": "chat",
+      "typeLabel": "Vision",
+      "provider": "Alibaba Cloud",
+      "modelId": "qwen-vl-max",
+      "context": "128k",
+      "maxOutput": "8k",
+      "createdAt": "2026-06-24",
+      "usageCount": 5340
+    },
+    {
+      "id": "gemini-embedding-001",
+      "kind": "model",
+      "name": "Gemini Embedding 001",
+      "description": "Semantic vector generation for multimodal knowledge discovery and long-document retrieval.",
+      "category": "embedding",
+      "typeLabel": "Embedding",
+      "provider": "Google",
+      "modelId": "gemini-embedding-001",
+      "context": "2048",
+      "maxOutput": "3072 dims",
+      "createdAt": "2026-06-22",
+      "usageCount": 2950
+    },
+    {
+      "id": "gpt-4o-mini-tts",
+      "kind": "model",
+      "name": "GPT-4o mini TTS",
+      "description": "Natural speech synthesis for interactive assistants, narrated reports, and support experiences.",
+      "category": "speech",
+      "typeLabel": "Speech",
+      "provider": "OpenAI",
+      "modelId": "gpt-4o-mini-tts",
+      "context": "4k",
+      "maxOutput": "Audio",
+      "createdAt": "2026-06-20",
+      "usageCount": 3120
+    },
+    {
+      "id": "qwen-omni",
+      "kind": "model",
+      "name": "Qwen Omni",
+      "description": "Unified speech and text understanding for real-time conversational experiences.",
+      "category": "speech",
+      "typeLabel": "Speech",
+      "provider": "Alibaba Cloud",
+      "modelId": "qwen-omni",
+      "context": "30 min",
+      "maxOutput": "Text + audio",
+      "createdAt": "2026-06-18",
+      "usageCount": 2480
+    },
+    {
+      "id": "wan-2-2",
+      "kind": "model",
+      "name": "Wan 2.2",
+      "description": "Storyboard-aware video generation for product demos, social clips, and creative prototypes.",
+      "category": "video",
+      "typeLabel": "Video",
+      "provider": "Alibaba Cloud",
+      "modelId": "wan-2.2",
+      "context": "Prompt",
+      "maxOutput": "10 sec",
+      "createdAt": "2026-06-16",
+      "usageCount": 2270
+    },
+    {
+      "id": "bge-reranker-large",
+      "kind": "model",
+      "name": "BGE Reranker Large",
+      "description": "High-precision passage reranking for research assistants and retrieval-augmented answers.",
+      "category": "rerank",
+      "typeLabel": "Rerank",
+      "provider": "BAAI",
+      "modelId": "bge-reranker-large",
+      "context": "1024",
+      "maxOutput": "Score",
+      "createdAt": "2026-06-14",
+      "usageCount": 2740
+    },
+    {
+      "id": "glm-4v-plus",
+      "kind": "model",
+      "name": "GLM-4V Plus",
+      "description": "Visual understanding for screenshots, charts, scanned documents, and UI-oriented automation.",
+      "category": "chat",
+      "typeLabel": "Vision",
+      "provider": "Z.ai",
+      "modelId": "glm-4v-plus",
+      "context": "64k",
+      "maxOutput": "8k",
+      "createdAt": "2026-06-12",
+      "usageCount": 4210
+    },
+    {
+      "id": "claude-opus-4",
+      "kind": "model",
+      "name": "Claude Opus 4",
+      "description": "Deep analysis and expert-level coding for difficult agent workflows and sensitive reviews.",
+      "category": "chat",
+      "typeLabel": "Chat",
+      "provider": "Anthropic",
+      "modelId": "claude-opus-4",
+      "context": "200k",
+      "maxOutput": "32k",
+      "createdAt": "2026-06-10",
+      "usageCount": 7650
+    },
+    {
+      "id": "deepseek-ocr",
+      "kind": "model",
+      "name": "DeepSeek OCR",
+      "description": "Document OCR and layout extraction for converting scans into structured knowledge.",
+      "category": "chat",
+      "typeLabel": "Vision",
+      "provider": "DeepSeek",
+      "modelId": "deepseek-ocr",
+      "context": "64k",
+      "maxOutput": "16k",
+      "createdAt": "2026-06-08",
+      "usageCount": 3390
+    }
+  ],
+  "mcp": [
+    {
+      "id": "feishu-suite",
+      "name": "飞书套件",
+      "description": "飞书/Lark 全能套件，覆盖消息、文档、表格、日历、任务与 Wiki",
+      "status": "enabled",
+      "category": "办公协同",
+      "visibility": "所有用户",
+      "brandIcon": "bytedance",
+      "iconName": "message-circle",
+      "categoryId": "collaboration"
+    },
+    {
+      "id": "tencent-docs",
+      "name": "腾讯文档",
+      "description": "在线创建、编辑和管理文档、表格与演示内容",
+      "status": "enabled",
+      "category": "办公协同",
+      "visibility": "所有用户",
+      "brandIcon": "tencent",
+      "iconName": "file-text",
+      "categoryId": "collaboration"
+    },
+    {
+      "id": "wechat-work",
+      "name": "企业微信套件",
+      "description": "连接客户、群聊、日程、会议与通讯录等企业协作能力",
+      "status": "enabled",
+      "category": "办公协同",
+      "visibility": "所有用户",
+      "brandIcon": "wechat",
+      "iconName": "users",
+      "categoryId": "collaboration"
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "description": "连接频道、消息和工作流，协助团队同步项目进展",
+      "status": "enabled",
+      "category": "办公协同",
+      "visibility": "组织成员",
+      "brandIcon": "slack",
+      "iconName": "message-circle",
+      "categoryId": "collaboration"
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "description": "检索团队知识库并创建、更新页面和数据库内容",
+      "status": "enabled",
+      "category": "办公协同",
+      "visibility": "组织成员",
+      "brandIcon": "notion",
+      "iconName": "file-text",
+      "categoryId": "collaboration"
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom",
+      "description": "创建视频会议、查询日程并整理会议记录",
+      "status": "draft",
+      "category": "办公协同",
+      "visibility": "组织成员",
+      "brandIcon": "zoom",
+      "iconName": "calendar",
+      "categoryId": "collaboration"
+    },
+    {
+      "id": "confluence",
+      "name": "Confluence",
+      "description": "检索公司的项目文档、规范与团队知识库",
+      "status": "enabled",
+      "category": "办公协同",
+      "visibility": "所有用户",
+      "brandIcon": "confluence",
+      "iconName": "file-text",
+      "categoryId": "collaboration"
+    },
+    {
+      "id": "web-access",
+      "name": "Web Access（浏览器自动化）",
+      "description": "连接浏览器并执行网页检索、登录态操作与批量任务",
+      "status": "enabled",
+      "category": "代码开发",
+      "visibility": "所有用户",
+      "brandIcon": "chrome",
+      "iconName": "globe",
+      "categoryId": "developer-tools"
+    },
+    {
+      "id": "gitlab",
+      "name": "GitLab",
+      "description": "查询代码仓库、合并请求、流水线和发布状态",
+      "status": "enabled",
+      "category": "代码开发",
+      "visibility": "所有用户",
+      "brandIcon": "gitlab",
+      "iconName": "square-library",
+      "categoryId": "developer-tools"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "description": "管理仓库、Issue、Pull Request 与代码评审流程",
+      "status": "enabled",
+      "category": "代码开发",
+      "visibility": "组织成员",
+      "brandIcon": "github",
+      "iconName": "square-library",
+      "categoryId": "developer-tools"
+    },
+    {
+      "id": "jira",
+      "name": "Jira",
+      "description": "查询和更新研发任务、迭代计划与缺陷状态",
+      "status": "enabled",
+      "category": "代码开发",
+      "visibility": "所有用户",
+      "brandIcon": "jira",
+      "iconName": "list-checks",
+      "categoryId": "developer-tools"
+    },
+    {
+      "id": "linear",
+      "name": "Linear",
+      "description": "管理产品需求、开发任务和团队项目进度",
+      "status": "draft",
+      "category": "代码开发",
+      "visibility": "组织成员",
+      "brandIcon": "linear",
+      "iconName": "list-checks",
+      "categoryId": "developer-tools"
+    },
+    {
+      "id": "google-cloud",
+      "name": "Google Cloud",
+      "description": "查询云资源、日志、告警和服务运行状态",
+      "status": "enabled",
+      "category": "代码开发",
+      "visibility": "管理员",
+      "brandIcon": "google-cloud",
+      "iconName": "globe",
+      "categoryId": "developer-tools"
+    },
+    {
+      "id": "figma",
+      "name": "Figma",
+      "description": "读取设计稿、组件变量和页面结构并辅助设计交付",
+      "status": "enabled",
+      "category": "创意设计",
+      "visibility": "所有用户",
+      "brandIcon": "figma",
+      "iconName": "pencil",
+      "categoryId": "content"
+    },
+    {
+      "id": "canva",
+      "name": "Canva",
+      "description": "创建并管理社交媒体、演示和营销视觉内容",
+      "status": "enabled",
+      "category": "创意设计",
+      "visibility": "组织成员",
+      "brandIcon": "canva",
+      "iconName": "pencil",
+      "categoryId": "content"
+    },
+    {
+      "id": "word-generator",
+      "name": "Word 文档生成",
+      "description": "生成、排版并导出规范化 Word 文档",
+      "status": "enabled",
+      "category": "创意设计",
+      "visibility": "组织成员",
+      "brandIcon": "microsoft-word",
+      "iconName": "file-text",
+      "categoryId": "content"
+    },
+    {
+      "id": "google-slides",
+      "name": "Google Slides",
+      "description": "生成和编辑在线演示文稿、版式与演讲备注",
+      "status": "draft",
+      "category": "创意设计",
+      "visibility": "组织成员",
+      "brandIcon": "google-slides",
+      "iconName": "file-text",
+      "categoryId": "content"
+    },
+    {
+      "id": "dropbox",
+      "name": "Dropbox",
+      "description": "检索、整理和共享团队创意资产与交付文件",
+      "status": "enabled",
+      "category": "创意设计",
+      "visibility": "所有用户",
+      "brandIcon": "dropbox",
+      "iconName": "folder",
+      "categoryId": "content"
+    },
+    {
+      "id": "salesforce",
+      "name": "Salesforce",
+      "description": "查询客户、联系人、商机和销售活动记录",
+      "status": "enabled",
+      "category": "销售",
+      "visibility": "所有用户",
+      "brandIcon": "salesforce",
+      "iconName": "users",
+      "categoryId": "sales"
+    },
+    {
+      "id": "hubspot",
+      "name": "HubSpot",
+      "description": "管理线索、营销活动、客户跟进和销售管道",
+      "status": "enabled",
+      "category": "销售",
+      "visibility": "组织成员",
+      "brandIcon": "hubspot",
+      "iconName": "users",
+      "categoryId": "sales"
+    },
+    {
+      "id": "shopify",
+      "name": "Shopify",
+      "description": "查询商品、客户、订单和在线商店经营数据",
+      "status": "enabled",
+      "category": "销售",
+      "visibility": "组织成员",
+      "brandIcon": "shopify",
+      "iconName": "square-library",
+      "categoryId": "sales"
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "description": "查询支付、订阅、发票和客户交易状态",
+      "status": "draft",
+      "category": "销售",
+      "visibility": "管理员",
+      "brandIcon": "stripe",
+      "iconName": "shield",
+      "categoryId": "sales"
+    },
+    {
+      "id": "dynamics-sales",
+      "name": "Dynamics 365 Sales",
+      "description": "管理企业客户关系、销售预测和商机协作流程",
+      "status": "enabled",
+      "category": "销售",
+      "visibility": "组织成员",
+      "brandIcon": "microsoft-dynamics-sales",
+      "iconName": "users",
+      "categoryId": "sales"
+    }
+  ],
+  "modelServices": [
+    {
+      "id": "default",
+      "name": "默认模型服务",
+      "endpoint": "https://api.zentrix.dev/v1",
+      "provider": "glm",
+      "models": [
+        "gpt-4.1",
+        "DeepSeek-v4-pro",
+        "DeepSeek-v4-flash",
+        "GLM-5-Turbo"
+      ],
+      "status": "正常",
+      "usage": "400 M"
+    },
+    {
+      "id": "glm",
+      "name": "GLM 模型组",
+      "endpoint": "https://open.bigmodel.cn/api/paas/v4",
+      "provider": "glm",
+      "models": [
+        "GLM-5-Turbo",
+        "GLM-4.6"
+      ],
+      "status": "已用尽",
+      "usage": "800.2 M"
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek Production",
+      "endpoint": "https://api.deepseek.com",
+      "provider": "deepseek",
+      "models": [
+        "DeepSeek-v4-pro",
+        "DeepSeek-v4-flash"
+      ],
+      "status": "需要重新获取",
+      "usage": "—"
+    }
+  ],
+  "apiKeys": [
+    {
+      "id": "key-live",
+      "name": "Production automation",
+      "value": "zx_live_••••••••C4hA",
+      "createdAt": "2026-08-10",
+      "lastUsed": "2 分钟前",
+      "status": "正常"
+    },
+    {
+      "id": "key-dev",
+      "name": "Local development",
+      "value": "zx_dev_••••••••M2pQ",
+      "createdAt": "2026-07-26",
+      "lastUsed": "昨天",
+      "status": "正常"
+    },
+    {
+      "id": "key-old",
+      "name": "Legacy integration",
+      "value": "zx_live_••••••••K9rD",
+      "createdAt": "2026-06-12",
+      "lastUsed": "30 天前",
+      "status": "需要重新获取"
+    },
+    {
+      "id": "key-staging",
+      "name": "Staging gateway",
+      "value": "zx_test_••••••••R7vE",
+      "createdAt": "2026-08-05",
+      "lastUsed": "3 小时前",
+      "status": "正常"
+    },
+    {
+      "id": "key-analytics",
+      "name": "Usage analytics",
+      "value": "zx_live_••••••••A9kL",
+      "createdAt": "2026-07-18",
+      "lastUsed": "4 天前",
+      "status": "正常"
+    },
+    {
+      "id": "key-webhook",
+      "name": "Webhook delivery",
+      "value": "zx_live_••••••••W8sN",
+      "createdAt": "2026-07-11",
+      "lastUsed": "1 小时前",
+      "status": "正常"
+    },
+    {
+      "id": "key-playground",
+      "name": "Team playground",
+      "value": "zx_dev_••••••••P6xQ",
+      "createdAt": "2026-07-02",
+      "lastUsed": "6 天前",
+      "status": "正常"
+    },
+    {
+      "id": "key-embed",
+      "name": "Embed service",
+      "value": "zx_live_••••••••E2mB",
+      "createdAt": "2026-06-28",
+      "lastUsed": "昨天",
+      "status": "正常"
+    },
+    {
+      "id": "key-agent",
+      "name": "Agent runtime",
+      "value": "zx_live_••••••••G5dT",
+      "createdAt": "2026-06-21",
+      "lastUsed": "刚刚",
+      "status": "正常"
+    },
+    {
+      "id": "key-notebook",
+      "name": "Research notebook",
+      "value": "zx_dev_••••••••N1rC",
+      "createdAt": "2026-06-14",
+      "lastUsed": "12 天前",
+      "status": "正常"
+    },
+    {
+      "id": "key-migration",
+      "name": "Migration worker",
+      "value": "zx_live_••••••••M3uF",
+      "createdAt": "2026-06-06",
+      "lastUsed": "45 天前",
+      "status": "需要重新获取"
+    },
+    {
+      "id": "key-support",
+      "name": "Support console",
+      "value": "zx_live_••••••••S8pJ",
+      "createdAt": "2026-05-29",
+      "lastUsed": "2 天前",
+      "status": "正常"
+    },
+    {
+      "id": "key-evaluation",
+      "name": "Evaluation suite",
+      "value": "zx_dev_••••••••V4hD",
+      "createdAt": "2026-05-17",
+      "lastUsed": "20 天前",
+      "status": "正常"
+    },
+    {
+      "id": "key-archive",
+      "name": "Archive importer",
+      "value": "zx_live_••••••••H7qR",
+      "createdAt": "2026-04-30",
+      "lastUsed": "90 天前",
+      "status": "需要重新获取"
+    }
+  ],
+  "credentials": [
+    {
+      "id": "postgres",
+      "name": "Postgres Readonly",
+      "value": "DSN URL",
+      "brand": "postgresql",
+      "status": "正常"
+    },
+    {
+      "id": "github",
+      "name": "GitHub App",
+      "value": "App token",
+      "brand": "github",
+      "status": "正常"
+    },
+    {
+      "id": "slack",
+      "name": "Slack workspace",
+      "value": "Bot token",
+      "brand": "slack",
+      "status": "需要重新获取"
+    },
+    {
+      "id": "postgres-primary",
+      "name": "Postgres Primary",
+      "value": "DSN URL",
+      "brand": "postgresql",
+      "status": "正常"
+    },
+    {
+      "id": "github-deploy",
+      "name": "GitHub Deploy Bot",
+      "value": "Fine-grained token",
+      "brand": "github",
+      "status": "正常"
+    },
+    {
+      "id": "slack-alerts",
+      "name": "Slack Alerts",
+      "value": "Webhook URL",
+      "brand": "slack",
+      "status": "正常"
+    },
+    {
+      "id": "postgres-analytics",
+      "name": "Analytics Warehouse",
+      "value": "Connection string",
+      "brand": "postgresql",
+      "status": "正常"
+    },
+    {
+      "id": "github-issues",
+      "name": "GitHub Issues Sync",
+      "value": "App token",
+      "brand": "github",
+      "status": "正常"
+    },
+    {
+      "id": "slack-research",
+      "name": "Research Workspace",
+      "value": "Bot token",
+      "brand": "slack",
+      "status": "正常"
+    },
+    {
+      "id": "postgres-staging",
+      "name": "Postgres Staging",
+      "value": "DSN URL",
+      "brand": "postgresql",
+      "status": "正常"
+    },
+    {
+      "id": "github-actions",
+      "name": "GitHub Actions",
+      "value": "Installation token",
+      "brand": "github",
+      "status": "需要重新获取"
+    },
+    {
+      "id": "slack-ops",
+      "name": "Operations Slack",
+      "value": "Webhook URL",
+      "brand": "slack",
+      "status": "正常"
+    },
+    {
+      "id": "postgres-backup",
+      "name": "Backup Database",
+      "value": "Connection string",
+      "brand": "postgresql",
+      "status": "正常"
+    },
+    {
+      "id": "github-docs",
+      "name": "GitHub Docs Sync",
+      "value": "Fine-grained token",
+      "brand": "github",
+      "status": "正常"
+    },
+    {
+      "id": "slack-legacy",
+      "name": "Legacy Slack Bot",
+      "value": "Bot token",
+      "brand": "slack",
+      "status": "需要重新获取"
+    }
+  ],
+  "profile": {
+    "displayName": "Carlos",
+    "email": "carlos@zentrix.dev",
+    "avatarLabel": "C",
+    "devices": [
+      {
+        "id": "current",
+        "name": "macOS",
+        "lastActive": "现在",
+        "location": "中国上海",
+        "current": true
+      },
+      {
+        "id": "office",
+        "name": "macOS",
+        "lastActive": "今天 17:51",
+        "location": "中国上海"
+      },
+      {
+        "id": "travel",
+        "name": "macOS",
+        "lastActive": "7 月 16 日 12:57",
+        "location": "日本东京"
+      }
+    ]
+  },
+  "members": [
+    {
+      "id": "carlos-wei",
+      "name": "Carlos Wei",
+      "email": "carlos.wei@zentrix.example",
+      "avatarUrl": "/sample-avatar.png",
+      "functionGroup": "平台工程",
+      "phone": "+86 138 0000 0101",
+      "status": "active",
+      "departmentId": "platform",
+      "departmentPath": [
+        "研发中心",
+        "平台研发"
+      ]
+    },
+    {
+      "id": "dou-shangmin",
+      "name": "窦尚敏",
+      "email": "shangmin.dou@zentrix.example",
+      "avatarUrl": "/figma/nav-menu-agent-avatar.png",
+      "functionGroup": "平台工程",
+      "phone": "+86 138 0000 0102",
+      "status": "active",
+      "departmentId": "platform",
+      "departmentPath": [
+        "研发中心",
+        "平台研发"
+      ]
+    },
+    {
+      "id": "wang-chenglong",
+      "name": "王承龙",
+      "email": "chenglong.wang@zentrix.example",
+      "functionGroup": "质量保障",
+      "phone": "+86 138 0000 0103",
+      "status": "active",
+      "departmentId": "quality",
+      "departmentPath": [
+        "研发中心",
+        "测试中心"
+      ]
+    },
+    {
+      "id": "liu-siya",
+      "name": "刘思雅",
+      "email": "siya.liu@zentrix.example",
+      "functionGroup": "质量保障",
+      "status": "invited",
+      "departmentId": "quality",
+      "departmentPath": [
+        "研发中心",
+        "测试中心"
+      ]
+    },
+    {
+      "id": "zhou-rui",
+      "name": "周睿",
+      "email": "rui.zhou@zentrix.example",
+      "avatarUrl": "/figma/zstack-account-menu/avatar.jpeg",
+      "functionGroup": "前端工程",
+      "phone": "+86 138 0000 0105",
+      "status": "active",
+      "departmentId": "frontend",
+      "departmentPath": [
+        "研发中心",
+        "前端研发"
+      ]
+    },
+    {
+      "id": "lin-yue",
+      "name": "林悦",
+      "email": "yue.lin@zentrix.example",
+      "functionGroup": "前端工程",
+      "phone": "+86 138 0000 0106",
+      "status": "active",
+      "departmentId": "frontend",
+      "departmentPath": [
+        "研发中心",
+        "前端研发"
+      ]
+    },
+    {
+      "id": "chen-mo",
+      "name": "陈默",
+      "email": "mo.chen@zentrix.example",
+      "functionGroup": "后端工程",
+      "phone": "+86 138 0000 0107",
+      "status": "active",
+      "departmentId": "backend",
+      "departmentPath": [
+        "研发中心",
+        "后端研发"
+      ]
+    },
+    {
+      "id": "xu-yan",
+      "name": "徐妍",
+      "email": "yan.xu@zentrix.example",
+      "functionGroup": "后端工程",
+      "status": "suspended",
+      "departmentId": "backend",
+      "departmentPath": [
+        "研发中心",
+        "后端研发"
+      ]
+    },
+    {
+      "id": "tang-qi",
+      "name": "唐祺",
+      "email": "qi.tang@zentrix.example",
+      "functionGroup": "管理层",
+      "phone": "+86 138 0000 0109",
+      "status": "active",
+      "departmentId": "executive",
+      "departmentPath": [
+        "执行办公室"
+      ]
+    },
+    {
+      "id": "zhao-ning",
+      "name": "赵宁",
+      "email": "ning.zhao@zentrix.example",
+      "functionGroup": "人力资源",
+      "phone": "+86 138 0000 0110",
+      "status": "active",
+      "departmentId": "people",
+      "departmentPath": [
+        "人力资源部"
+      ]
+    },
+    {
+      "id": "wu-fan",
+      "name": "吴凡",
+      "email": "fan.wu@zentrix.example",
+      "functionGroup": "财务",
+      "phone": "+86 138 0000 0111",
+      "status": "active",
+      "departmentId": "finance",
+      "departmentPath": [
+        "财务部"
+      ]
+    },
+    {
+      "id": "sun-hao",
+      "name": "孙浩",
+      "email": "hao.sun@zentrix.example",
+      "functionGroup": "海外销售",
+      "phone": "+86 138 0000 0112",
+      "status": "active",
+      "departmentId": "international-sales",
+      "departmentPath": [
+        "海外销售部"
+      ]
+    },
+    {
+      "id": "he-jing",
+      "name": "何静",
+      "email": "jing.he@zentrix.example",
+      "functionGroup": "国内销售",
+      "status": "departed",
+      "departmentId": "domestic-sales",
+      "departmentPath": [
+        "国内销售部"
+      ],
+      "leftAt": "2026-06-30"
+    }
+  ],
+  "departments": [
+    {
+      "id": "research-and-development",
+      "name": "研发中心",
+      "owner": {
+        "name": "User",
+        "email": "user@zstack.io",
+        "avatarUrl": "/sample-avatar.png"
+      },
+      "status": "active",
+      "children": [
+        {
+          "id": "platform",
+          "name": "平台组",
+          "status": "active"
+        },
+        {
+          "id": "quality",
+          "name": "测试组",
+          "status": "active"
+        },
+        {
+          "id": "frontend",
+          "name": "前端组",
+          "status": "active"
+        },
+        {
+          "id": "backend",
+          "name": "后端组",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "name": "人力资源",
+      "owner": {
+        "name": "User",
+        "email": "user@zstack.io"
+      },
+      "status": "active",
+      "children": [
+        {
+          "id": "recruiting",
+          "name": "招聘组",
+          "status": "active"
+        },
+        {
+          "id": "people-partner",
+          "name": "人力伙伴组",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "财务",
+      "owner": {
+        "name": "User",
+        "email": "user@zstack.io"
+      },
+      "status": "active",
+      "children": [
+        {
+          "id": "accounting",
+          "name": "会计组",
+          "status": "active"
+        },
+        {
+          "id": "financial-planning",
+          "name": "财务规划组",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "international-sales",
+      "name": "国际销售",
+      "owner": {
+        "name": "User",
+        "email": "user@zstack.io"
+      },
+      "status": "active",
+      "children": [
+        {
+          "id": "apac-sales",
+          "name": "亚太销售组",
+          "status": "active"
+        },
+        {
+          "id": "emea-sales",
+          "name": "欧洲销售组",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "domestic-sales",
+      "name": "国内销售",
+      "owner": {
+        "name": "User",
+        "email": "user@zstack.io"
+      },
+      "status": "active",
+      "children": [
+        {
+          "id": "east-sales",
+          "name": "华东销售组",
+          "status": "active"
+        },
+        {
+          "id": "south-sales",
+          "name": "华南销售组",
+          "status": "active"
+        },
+        {
+          "id": "north-sales",
+          "name": "华北销售组",
+          "status": "active"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "prompt-injection",
+      "name": "提示注入检测",
+      "phase": "输入",
+      "action": "拦截",
+      "enabled": true
+    },
+    {
+      "id": "personal-data",
+      "name": "个人信息脱敏",
+      "phase": "输出",
+      "action": "脱敏",
+      "enabled": true
+    },
+    {
+      "id": "tool-allowlist",
+      "name": "工具调用白名单",
+      "phase": "工具调用",
+      "action": "拦截",
+      "enabled": true
+    },
+    {
+      "id": "credential-leak",
+      "name": "凭证泄露检测",
+      "phase": "输出",
+      "action": "记录",
+      "enabled": false
+    }
+  ],
+  "audits": [
+    {
+      "id": "audit-006",
+      "time": "09/10 16:48:19",
+      "kind": "request",
+      "summary": "检测到覆盖系统指令的尝试",
+      "policy": "提示注入检测",
+      "actor": "网关护栏",
+      "outcome": "blocked",
+      "requestId": "req-shield-104"
+    },
+    {
+      "id": "audit-005",
+      "time": "09/10 16:41:07",
+      "kind": "request",
+      "summary": "已遮盖回复中的手机号",
+      "policy": "个人信息脱敏",
+      "actor": "网关护栏",
+      "outcome": "redacted",
+      "requestId": "req-shield-103"
+    },
+    {
+      "id": "audit-004",
+      "time": "09/10 16:22:15",
+      "kind": "request",
+      "summary": "工具调用超出允许范围",
+      "policy": "工具调用白名单",
+      "actor": "网关护栏",
+      "outcome": "blocked",
+      "requestId": "req-shield-102"
+    },
+    {
+      "id": "audit-003",
+      "time": "09/10 15:56:42",
+      "kind": "request",
+      "summary": "请求通过输入检查",
+      "policy": "提示注入检测",
+      "actor": "网关护栏",
+      "outcome": "allowed",
+      "requestId": "req-shield-101"
+    },
+    {
+      "id": "audit-002",
+      "time": "09/10 15:37:04",
+      "kind": "configuration",
+      "summary": "复核工具调用白名单配置",
+      "policy": "工具调用白名单",
+      "actor": "安全管理员",
+      "outcome": "updated"
+    },
+    {
+      "id": "audit-001",
+      "time": "09/10 15:12:30",
+      "kind": "configuration",
+      "summary": "确认策略变更记录",
+      "policy": "个人信息脱敏",
+      "actor": "审计管理员",
+      "outcome": "updated"
+    }
+  ],
+  "requests": [
+    {
+      "id": "req-works-theme",
+      "timestamp": "2026-10-20T01:38:00.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "Sonnet 5.5",
+      "provider": "Anthropic",
+      "status": 200,
+      "durationMs": 6820
+    },
+    {
+      "id": "req-gateway-001",
+      "timestamp": "2026-10-20T01:36:25.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 504,
+      "durationMs": 380
+    },
+    {
+      "id": "req-gateway-002",
+      "timestamp": "2026-10-20T01:34:50.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 693
+    },
+    {
+      "id": "req-gateway-003",
+      "timestamp": "2026-10-20T01:33:15.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 1006
+    },
+    {
+      "id": "req-gateway-004",
+      "timestamp": "2026-10-20T01:31:40.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 1319
+    },
+    {
+      "id": "req-gateway-005",
+      "timestamp": "2026-10-20T01:30:05.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 1632
+    },
+    {
+      "id": "req-gateway-006",
+      "timestamp": "2026-10-20T01:28:30.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 1945
+    },
+    {
+      "id": "req-gateway-007",
+      "timestamp": "2026-10-20T01:26:55.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 2258
+    },
+    {
+      "id": "req-gateway-008",
+      "timestamp": "2026-10-20T01:25:20.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 2571
+    },
+    {
+      "id": "req-gateway-009",
+      "timestamp": "2026-10-20T01:23:45.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 2884
+    },
+    {
+      "id": "req-gateway-010",
+      "timestamp": "2026-10-20T01:22:10.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 504,
+      "durationMs": 497
+    },
+    {
+      "id": "req-gateway-011",
+      "timestamp": "2026-10-20T01:20:35.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 810
+    },
+    {
+      "id": "req-gateway-012",
+      "timestamp": "2026-10-20T01:19:00.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 1123
+    },
+    {
+      "id": "req-gateway-013",
+      "timestamp": "2026-10-20T01:17:25.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 1436
+    },
+    {
+      "id": "req-gateway-014",
+      "timestamp": "2026-10-20T01:15:50.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 1749
+    },
+    {
+      "id": "req-gateway-015",
+      "timestamp": "2026-10-20T01:14:15.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 2062
+    },
+    {
+      "id": "req-gateway-016",
+      "timestamp": "2026-10-20T01:12:40.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 2375
+    },
+    {
+      "id": "req-gateway-017",
+      "timestamp": "2026-10-20T01:11:05.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 2688
+    },
+    {
+      "id": "req-gateway-018",
+      "timestamp": "2026-10-20T01:09:30.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 3001
+    },
+    {
+      "id": "req-gateway-019",
+      "timestamp": "2026-10-20T01:07:55.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 504,
+      "durationMs": 614
+    },
+    {
+      "id": "req-gateway-020",
+      "timestamp": "2026-10-20T01:06:20.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 927
+    },
+    {
+      "id": "req-gateway-021",
+      "timestamp": "2026-10-20T01:04:45.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 1240
+    },
+    {
+      "id": "req-gateway-022",
+      "timestamp": "2026-10-20T01:03:10.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 1553
+    },
+    {
+      "id": "req-gateway-023",
+      "timestamp": "2026-10-20T01:01:35.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 1866
+    },
+    {
+      "id": "req-gateway-024",
+      "timestamp": "2026-10-20T01:00:00.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 2179
+    },
+    {
+      "id": "req-gateway-025",
+      "timestamp": "2026-10-20T00:58:25.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 2492
+    },
+    {
+      "id": "req-gateway-026",
+      "timestamp": "2026-10-20T00:56:50.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 2805
+    },
+    {
+      "id": "req-gateway-027",
+      "timestamp": "2026-10-20T00:55:15.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 418
+    },
+    {
+      "id": "req-gateway-028",
+      "timestamp": "2026-10-20T00:53:40.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 504,
+      "durationMs": 731
+    },
+    {
+      "id": "req-gateway-029",
+      "timestamp": "2026-10-20T00:52:05.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 1044
+    },
+    {
+      "id": "req-gateway-030",
+      "timestamp": "2026-10-20T00:50:30.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 1357
+    },
+    {
+      "id": "req-gateway-031",
+      "timestamp": "2026-10-20T00:48:55.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 1670
+    },
+    {
+      "id": "req-gateway-032",
+      "timestamp": "2026-10-20T00:47:20.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 1983
+    },
+    {
+      "id": "req-gateway-033",
+      "timestamp": "2026-10-20T00:45:45.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 2296
+    },
+    {
+      "id": "req-gateway-034",
+      "timestamp": "2026-10-20T00:44:10.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 2609
+    },
+    {
+      "id": "req-gateway-035",
+      "timestamp": "2026-10-20T00:42:35.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 2922
+    },
+    {
+      "id": "req-gateway-036",
+      "timestamp": "2026-10-20T00:41:00.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 535
+    },
+    {
+      "id": "req-gateway-037",
+      "timestamp": "2026-10-20T00:39:25.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 504,
+      "durationMs": 848
+    },
+    {
+      "id": "req-gateway-038",
+      "timestamp": "2026-10-20T00:37:50.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 1161
+    },
+    {
+      "id": "req-gateway-039",
+      "timestamp": "2026-10-20T00:36:15.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 1474
+    },
+    {
+      "id": "req-gateway-040",
+      "timestamp": "2026-10-20T00:34:40.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 1787
+    },
+    {
+      "id": "req-gateway-041",
+      "timestamp": "2026-10-20T00:33:05.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 2100
+    },
+    {
+      "id": "req-gateway-042",
+      "timestamp": "2026-10-20T00:31:30.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 2413
+    },
+    {
+      "id": "req-gateway-043",
+      "timestamp": "2026-10-20T00:29:55.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 2726
+    },
+    {
+      "id": "req-gateway-044",
+      "timestamp": "2026-10-20T00:28:20.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 3039
+    },
+    {
+      "id": "req-gateway-045",
+      "timestamp": "2026-10-20T00:26:45.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 652
+    },
+    {
+      "id": "req-gateway-046",
+      "timestamp": "2026-10-20T00:25:10.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 504,
+      "durationMs": 965
+    },
+    {
+      "id": "req-gateway-047",
+      "timestamp": "2026-10-20T00:23:35.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 1278
+    },
+    {
+      "id": "req-gateway-048",
+      "timestamp": "2026-10-20T00:22:00.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 1591
+    },
+    {
+      "id": "req-gateway-049",
+      "timestamp": "2026-10-20T00:20:25.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 1904
+    },
+    {
+      "id": "req-gateway-050",
+      "timestamp": "2026-10-20T00:18:50.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 2217
+    },
+    {
+      "id": "req-gateway-051",
+      "timestamp": "2026-10-20T00:17:15.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 2530
+    },
+    {
+      "id": "req-gateway-052",
+      "timestamp": "2026-10-20T00:15:40.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 2843
+    },
+    {
+      "id": "req-gateway-053",
+      "timestamp": "2026-10-20T00:14:05.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 456
+    },
+    {
+      "id": "req-gateway-054",
+      "timestamp": "2026-10-20T00:12:30.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 769
+    },
+    {
+      "id": "req-gateway-055",
+      "timestamp": "2026-10-20T00:10:55.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 504,
+      "durationMs": 1082
+    },
+    {
+      "id": "req-gateway-056",
+      "timestamp": "2026-10-20T00:09:20.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 1395
+    },
+    {
+      "id": "req-gateway-057",
+      "timestamp": "2026-10-20T00:07:45.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 1708
+    },
+    {
+      "id": "req-gateway-058",
+      "timestamp": "2026-10-20T00:06:10.000Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "model": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "status": 200,
+      "durationMs": 2021
+    },
+    {
+      "id": "req-gateway-059",
+      "timestamp": "2026-10-20T00:04:35.000Z",
+      "method": "POST",
+      "path": "/v1/responses",
+      "model": "GPT-4.1",
+      "provider": "OpenAI",
+      "status": 200,
+      "durationMs": 2334
+    }
+  ],
+  "traces": [
+    {
+      "title": "设置页主题调整",
+      "requestId": "req-works-theme",
+      "data": {
+        "id": "tr-req-works-theme",
+        "messageId": "result",
+        "startedAt": "2026-10-20T01:38:00.000Z",
+        "spans": [
+          {
+            "id": "tr-req-works-theme:agent",
+            "parentId": null,
+            "kind": "agent",
+            "name": "生成聊天回复",
+            "operation": "invoke_agent",
+            "startOffsetMs": 0,
+            "durationMs": 6820,
+            "status": "success"
+          },
+          {
+            "id": "tr-req-works-theme:gateway",
+            "parentId": "tr-req-works-theme:agent",
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 6820,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-works-theme"
+            }
+          },
+          {
+            "id": "tr-req-works-theme:routing",
+            "parentId": "tr-req-works-theme:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "Sonnet 5.5",
+              "provider": "Anthropic"
+            }
+          },
+          {
+            "id": "tr-req-works-theme:model",
+            "parentId": "tr-req-works-theme:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 6775,
+            "status": "success",
+            "model": "Sonnet 5.5",
+            "provider": "Anthropic"
+          }
+        ]
+      },
+      "shieldScore": 98
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-001",
+      "data": {
+        "id": "tr-req-gateway-001",
+        "startedAt": "2026-10-20T01:36:25.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-001:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 380,
+            "status": "error",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 504,
+              "request.id": "req-gateway-001"
+            }
+          },
+          {
+            "id": "tr-req-gateway-001:routing",
+            "parentId": "tr-req-gateway-001:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-001:model",
+            "parentId": "tr-req-gateway-001:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 335,
+            "status": "error",
+            "model": "GPT-4.1",
+            "provider": "OpenAI",
+            "error": {
+              "code": "UPSTREAM_TIMEOUT",
+              "message": "示例请求等待上游模型响应超时。"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-002",
+      "data": {
+        "id": "tr-req-gateway-002",
+        "startedAt": "2026-10-20T01:34:50.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-002:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 693,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-002"
+            }
+          },
+          {
+            "id": "tr-req-gateway-002:routing",
+            "parentId": "tr-req-gateway-002:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-002:model",
+            "parentId": "tr-req-gateway-002:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 648,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-003",
+      "data": {
+        "id": "tr-req-gateway-003",
+        "startedAt": "2026-10-20T01:33:15.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-003:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 1006,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-003"
+            }
+          },
+          {
+            "id": "tr-req-gateway-003:routing",
+            "parentId": "tr-req-gateway-003:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-003:model",
+            "parentId": "tr-req-gateway-003:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 961,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-004",
+      "data": {
+        "id": "tr-req-gateway-004",
+        "startedAt": "2026-10-20T01:31:40.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-004:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 1319,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-004"
+            }
+          },
+          {
+            "id": "tr-req-gateway-004:routing",
+            "parentId": "tr-req-gateway-004:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-004:model",
+            "parentId": "tr-req-gateway-004:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1274,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-005",
+      "data": {
+        "id": "tr-req-gateway-005",
+        "startedAt": "2026-10-20T01:30:05.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-005:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 1632,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-005"
+            }
+          },
+          {
+            "id": "tr-req-gateway-005:routing",
+            "parentId": "tr-req-gateway-005:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-005:model",
+            "parentId": "tr-req-gateway-005:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1587,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-006",
+      "data": {
+        "id": "tr-req-gateway-006",
+        "startedAt": "2026-10-20T01:28:30.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-006:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 1945,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-006"
+            }
+          },
+          {
+            "id": "tr-req-gateway-006:routing",
+            "parentId": "tr-req-gateway-006:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-006:model",
+            "parentId": "tr-req-gateway-006:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1900,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-007",
+      "data": {
+        "id": "tr-req-gateway-007",
+        "startedAt": "2026-10-20T01:26:55.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-007:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 2258,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-007"
+            }
+          },
+          {
+            "id": "tr-req-gateway-007:routing",
+            "parentId": "tr-req-gateway-007:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-007:model",
+            "parentId": "tr-req-gateway-007:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 2213,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-008",
+      "data": {
+        "id": "tr-req-gateway-008",
+        "startedAt": "2026-10-20T01:25:20.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-008:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 2571,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-008"
+            }
+          },
+          {
+            "id": "tr-req-gateway-008:routing",
+            "parentId": "tr-req-gateway-008:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-008:model",
+            "parentId": "tr-req-gateway-008:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 2526,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-009",
+      "data": {
+        "id": "tr-req-gateway-009",
+        "startedAt": "2026-10-20T01:23:45.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-009:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 2884,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-009"
+            }
+          },
+          {
+            "id": "tr-req-gateway-009:routing",
+            "parentId": "tr-req-gateway-009:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-009:model",
+            "parentId": "tr-req-gateway-009:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 2839,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-010",
+      "data": {
+        "id": "tr-req-gateway-010",
+        "startedAt": "2026-10-20T01:22:10.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-010:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 497,
+            "status": "error",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 504,
+              "request.id": "req-gateway-010"
+            }
+          },
+          {
+            "id": "tr-req-gateway-010:routing",
+            "parentId": "tr-req-gateway-010:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-010:model",
+            "parentId": "tr-req-gateway-010:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 452,
+            "status": "error",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek",
+            "error": {
+              "code": "UPSTREAM_TIMEOUT",
+              "message": "示例请求等待上游模型响应超时。"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-011",
+      "data": {
+        "id": "tr-req-gateway-011",
+        "startedAt": "2026-10-20T01:20:35.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-011:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 810,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-011"
+            }
+          },
+          {
+            "id": "tr-req-gateway-011:routing",
+            "parentId": "tr-req-gateway-011:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-011:model",
+            "parentId": "tr-req-gateway-011:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 765,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-012",
+      "data": {
+        "id": "tr-req-gateway-012",
+        "startedAt": "2026-10-20T01:19:00.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-012:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 1123,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-012"
+            }
+          },
+          {
+            "id": "tr-req-gateway-012:routing",
+            "parentId": "tr-req-gateway-012:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-012:model",
+            "parentId": "tr-req-gateway-012:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1078,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-013",
+      "data": {
+        "id": "tr-req-gateway-013",
+        "startedAt": "2026-10-20T01:17:25.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-013:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 1436,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-013"
+            }
+          },
+          {
+            "id": "tr-req-gateway-013:routing",
+            "parentId": "tr-req-gateway-013:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-013:model",
+            "parentId": "tr-req-gateway-013:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1391,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-014",
+      "data": {
+        "id": "tr-req-gateway-014",
+        "startedAt": "2026-10-20T01:15:50.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-014:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 1749,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-014"
+            }
+          },
+          {
+            "id": "tr-req-gateway-014:routing",
+            "parentId": "tr-req-gateway-014:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-014:model",
+            "parentId": "tr-req-gateway-014:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1704,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-015",
+      "data": {
+        "id": "tr-req-gateway-015",
+        "startedAt": "2026-10-20T01:14:15.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-015:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 2062,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-015"
+            }
+          },
+          {
+            "id": "tr-req-gateway-015:routing",
+            "parentId": "tr-req-gateway-015:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-015:model",
+            "parentId": "tr-req-gateway-015:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 2017,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-016",
+      "data": {
+        "id": "tr-req-gateway-016",
+        "startedAt": "2026-10-20T01:12:40.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-016:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 2375,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-016"
+            }
+          },
+          {
+            "id": "tr-req-gateway-016:routing",
+            "parentId": "tr-req-gateway-016:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-016:model",
+            "parentId": "tr-req-gateway-016:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 2330,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-017",
+      "data": {
+        "id": "tr-req-gateway-017",
+        "startedAt": "2026-10-20T01:11:05.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-017:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 2688,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-017"
+            }
+          },
+          {
+            "id": "tr-req-gateway-017:routing",
+            "parentId": "tr-req-gateway-017:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-017:model",
+            "parentId": "tr-req-gateway-017:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 2643,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-018",
+      "data": {
+        "id": "tr-req-gateway-018",
+        "startedAt": "2026-10-20T01:09:30.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-018:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 3001,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-018"
+            }
+          },
+          {
+            "id": "tr-req-gateway-018:routing",
+            "parentId": "tr-req-gateway-018:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-018:model",
+            "parentId": "tr-req-gateway-018:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 2956,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-019",
+      "data": {
+        "id": "tr-req-gateway-019",
+        "startedAt": "2026-10-20T01:07:55.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-019:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 614,
+            "status": "error",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 504,
+              "request.id": "req-gateway-019"
+            }
+          },
+          {
+            "id": "tr-req-gateway-019:routing",
+            "parentId": "tr-req-gateway-019:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-019:model",
+            "parentId": "tr-req-gateway-019:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 569,
+            "status": "error",
+            "model": "GPT-4.1",
+            "provider": "OpenAI",
+            "error": {
+              "code": "UPSTREAM_TIMEOUT",
+              "message": "示例请求等待上游模型响应超时。"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-020",
+      "data": {
+        "id": "tr-req-gateway-020",
+        "startedAt": "2026-10-20T01:06:20.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-020:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 927,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-020"
+            }
+          },
+          {
+            "id": "tr-req-gateway-020:routing",
+            "parentId": "tr-req-gateway-020:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-020:model",
+            "parentId": "tr-req-gateway-020:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 882,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-021",
+      "data": {
+        "id": "tr-req-gateway-021",
+        "startedAt": "2026-10-20T01:04:45.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-021:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 1240,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-021"
+            }
+          },
+          {
+            "id": "tr-req-gateway-021:routing",
+            "parentId": "tr-req-gateway-021:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-021:model",
+            "parentId": "tr-req-gateway-021:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1195,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-022",
+      "data": {
+        "id": "tr-req-gateway-022",
+        "startedAt": "2026-10-20T01:03:10.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-022:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 1553,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-022"
+            }
+          },
+          {
+            "id": "tr-req-gateway-022:routing",
+            "parentId": "tr-req-gateway-022:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-022:model",
+            "parentId": "tr-req-gateway-022:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1508,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-023",
+      "data": {
+        "id": "tr-req-gateway-023",
+        "startedAt": "2026-10-20T01:01:35.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-023:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 1866,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-023"
+            }
+          },
+          {
+            "id": "tr-req-gateway-023:routing",
+            "parentId": "tr-req-gateway-023:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-023:model",
+            "parentId": "tr-req-gateway-023:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1821,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-024",
+      "data": {
+        "id": "tr-req-gateway-024",
+        "startedAt": "2026-10-20T01:00:00.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-024:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 2179,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-024"
+            }
+          },
+          {
+            "id": "tr-req-gateway-024:routing",
+            "parentId": "tr-req-gateway-024:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-024:model",
+            "parentId": "tr-req-gateway-024:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 2134,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-025",
+      "data": {
+        "id": "tr-req-gateway-025",
+        "startedAt": "2026-10-20T00:58:25.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-025:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 2492,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-025"
+            }
+          },
+          {
+            "id": "tr-req-gateway-025:routing",
+            "parentId": "tr-req-gateway-025:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-025:model",
+            "parentId": "tr-req-gateway-025:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 2447,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-026",
+      "data": {
+        "id": "tr-req-gateway-026",
+        "startedAt": "2026-10-20T00:56:50.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-026:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 2805,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-026"
+            }
+          },
+          {
+            "id": "tr-req-gateway-026:routing",
+            "parentId": "tr-req-gateway-026:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-026:model",
+            "parentId": "tr-req-gateway-026:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 2760,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-027",
+      "data": {
+        "id": "tr-req-gateway-027",
+        "startedAt": "2026-10-20T00:55:15.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-027:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 418,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-027"
+            }
+          },
+          {
+            "id": "tr-req-gateway-027:routing",
+            "parentId": "tr-req-gateway-027:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-027:model",
+            "parentId": "tr-req-gateway-027:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 373,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-028",
+      "data": {
+        "id": "tr-req-gateway-028",
+        "startedAt": "2026-10-20T00:53:40.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-028:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 731,
+            "status": "error",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 504,
+              "request.id": "req-gateway-028"
+            }
+          },
+          {
+            "id": "tr-req-gateway-028:routing",
+            "parentId": "tr-req-gateway-028:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-028:model",
+            "parentId": "tr-req-gateway-028:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 686,
+            "status": "error",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek",
+            "error": {
+              "code": "UPSTREAM_TIMEOUT",
+              "message": "示例请求等待上游模型响应超时。"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-029",
+      "data": {
+        "id": "tr-req-gateway-029",
+        "startedAt": "2026-10-20T00:52:05.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-029:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 1044,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-029"
+            }
+          },
+          {
+            "id": "tr-req-gateway-029:routing",
+            "parentId": "tr-req-gateway-029:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-029:model",
+            "parentId": "tr-req-gateway-029:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 999,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-030",
+      "data": {
+        "id": "tr-req-gateway-030",
+        "startedAt": "2026-10-20T00:50:30.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-030:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 1357,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-030"
+            }
+          },
+          {
+            "id": "tr-req-gateway-030:routing",
+            "parentId": "tr-req-gateway-030:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-030:model",
+            "parentId": "tr-req-gateway-030:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1312,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-031",
+      "data": {
+        "id": "tr-req-gateway-031",
+        "startedAt": "2026-10-20T00:48:55.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-031:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 1670,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-031"
+            }
+          },
+          {
+            "id": "tr-req-gateway-031:routing",
+            "parentId": "tr-req-gateway-031:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-031:model",
+            "parentId": "tr-req-gateway-031:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1625,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-032",
+      "data": {
+        "id": "tr-req-gateway-032",
+        "startedAt": "2026-10-20T00:47:20.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-032:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 1983,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-032"
+            }
+          },
+          {
+            "id": "tr-req-gateway-032:routing",
+            "parentId": "tr-req-gateway-032:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-032:model",
+            "parentId": "tr-req-gateway-032:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1938,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-033",
+      "data": {
+        "id": "tr-req-gateway-033",
+        "startedAt": "2026-10-20T00:45:45.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-033:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 2296,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-033"
+            }
+          },
+          {
+            "id": "tr-req-gateway-033:routing",
+            "parentId": "tr-req-gateway-033:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-033:model",
+            "parentId": "tr-req-gateway-033:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 2251,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-034",
+      "data": {
+        "id": "tr-req-gateway-034",
+        "startedAt": "2026-10-20T00:44:10.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-034:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 2609,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-034"
+            }
+          },
+          {
+            "id": "tr-req-gateway-034:routing",
+            "parentId": "tr-req-gateway-034:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-034:model",
+            "parentId": "tr-req-gateway-034:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 2564,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-035",
+      "data": {
+        "id": "tr-req-gateway-035",
+        "startedAt": "2026-10-20T00:42:35.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-035:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 2922,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-035"
+            }
+          },
+          {
+            "id": "tr-req-gateway-035:routing",
+            "parentId": "tr-req-gateway-035:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-035:model",
+            "parentId": "tr-req-gateway-035:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 2877,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-036",
+      "data": {
+        "id": "tr-req-gateway-036",
+        "startedAt": "2026-10-20T00:41:00.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-036:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 535,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-036"
+            }
+          },
+          {
+            "id": "tr-req-gateway-036:routing",
+            "parentId": "tr-req-gateway-036:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-036:model",
+            "parentId": "tr-req-gateway-036:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 490,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-037",
+      "data": {
+        "id": "tr-req-gateway-037",
+        "startedAt": "2026-10-20T00:39:25.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-037:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 848,
+            "status": "error",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 504,
+              "request.id": "req-gateway-037"
+            }
+          },
+          {
+            "id": "tr-req-gateway-037:routing",
+            "parentId": "tr-req-gateway-037:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-037:model",
+            "parentId": "tr-req-gateway-037:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 803,
+            "status": "error",
+            "model": "GPT-4.1",
+            "provider": "OpenAI",
+            "error": {
+              "code": "UPSTREAM_TIMEOUT",
+              "message": "示例请求等待上游模型响应超时。"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-038",
+      "data": {
+        "id": "tr-req-gateway-038",
+        "startedAt": "2026-10-20T00:37:50.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-038:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 1161,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-038"
+            }
+          },
+          {
+            "id": "tr-req-gateway-038:routing",
+            "parentId": "tr-req-gateway-038:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-038:model",
+            "parentId": "tr-req-gateway-038:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1116,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-039",
+      "data": {
+        "id": "tr-req-gateway-039",
+        "startedAt": "2026-10-20T00:36:15.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-039:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 1474,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-039"
+            }
+          },
+          {
+            "id": "tr-req-gateway-039:routing",
+            "parentId": "tr-req-gateway-039:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-039:model",
+            "parentId": "tr-req-gateway-039:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1429,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-040",
+      "data": {
+        "id": "tr-req-gateway-040",
+        "startedAt": "2026-10-20T00:34:40.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-040:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 1787,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-040"
+            }
+          },
+          {
+            "id": "tr-req-gateway-040:routing",
+            "parentId": "tr-req-gateway-040:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-040:model",
+            "parentId": "tr-req-gateway-040:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1742,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-041",
+      "data": {
+        "id": "tr-req-gateway-041",
+        "startedAt": "2026-10-20T00:33:05.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-041:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 2100,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-041"
+            }
+          },
+          {
+            "id": "tr-req-gateway-041:routing",
+            "parentId": "tr-req-gateway-041:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-041:model",
+            "parentId": "tr-req-gateway-041:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 2055,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-042",
+      "data": {
+        "id": "tr-req-gateway-042",
+        "startedAt": "2026-10-20T00:31:30.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-042:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 2413,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-042"
+            }
+          },
+          {
+            "id": "tr-req-gateway-042:routing",
+            "parentId": "tr-req-gateway-042:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-042:model",
+            "parentId": "tr-req-gateway-042:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 2368,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-043",
+      "data": {
+        "id": "tr-req-gateway-043",
+        "startedAt": "2026-10-20T00:29:55.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-043:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 2726,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-043"
+            }
+          },
+          {
+            "id": "tr-req-gateway-043:routing",
+            "parentId": "tr-req-gateway-043:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-043:model",
+            "parentId": "tr-req-gateway-043:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 2681,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-044",
+      "data": {
+        "id": "tr-req-gateway-044",
+        "startedAt": "2026-10-20T00:28:20.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-044:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 3039,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-044"
+            }
+          },
+          {
+            "id": "tr-req-gateway-044:routing",
+            "parentId": "tr-req-gateway-044:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-044:model",
+            "parentId": "tr-req-gateway-044:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 2994,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-045",
+      "data": {
+        "id": "tr-req-gateway-045",
+        "startedAt": "2026-10-20T00:26:45.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-045:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 652,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-045"
+            }
+          },
+          {
+            "id": "tr-req-gateway-045:routing",
+            "parentId": "tr-req-gateway-045:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-045:model",
+            "parentId": "tr-req-gateway-045:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 607,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-046",
+      "data": {
+        "id": "tr-req-gateway-046",
+        "startedAt": "2026-10-20T00:25:10.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-046:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 965,
+            "status": "error",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 504,
+              "request.id": "req-gateway-046"
+            }
+          },
+          {
+            "id": "tr-req-gateway-046:routing",
+            "parentId": "tr-req-gateway-046:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-046:model",
+            "parentId": "tr-req-gateway-046:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 920,
+            "status": "error",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek",
+            "error": {
+              "code": "UPSTREAM_TIMEOUT",
+              "message": "示例请求等待上游模型响应超时。"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-047",
+      "data": {
+        "id": "tr-req-gateway-047",
+        "startedAt": "2026-10-20T00:23:35.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-047:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 1278,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-047"
+            }
+          },
+          {
+            "id": "tr-req-gateway-047:routing",
+            "parentId": "tr-req-gateway-047:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-047:model",
+            "parentId": "tr-req-gateway-047:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1233,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-048",
+      "data": {
+        "id": "tr-req-gateway-048",
+        "startedAt": "2026-10-20T00:22:00.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-048:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 1591,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-048"
+            }
+          },
+          {
+            "id": "tr-req-gateway-048:routing",
+            "parentId": "tr-req-gateway-048:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-048:model",
+            "parentId": "tr-req-gateway-048:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1546,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-049",
+      "data": {
+        "id": "tr-req-gateway-049",
+        "startedAt": "2026-10-20T00:20:25.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-049:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 1904,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-049"
+            }
+          },
+          {
+            "id": "tr-req-gateway-049:routing",
+            "parentId": "tr-req-gateway-049:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-049:model",
+            "parentId": "tr-req-gateway-049:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1859,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-050",
+      "data": {
+        "id": "tr-req-gateway-050",
+        "startedAt": "2026-10-20T00:18:50.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-050:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 2217,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-050"
+            }
+          },
+          {
+            "id": "tr-req-gateway-050:routing",
+            "parentId": "tr-req-gateway-050:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-050:model",
+            "parentId": "tr-req-gateway-050:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 2172,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-051",
+      "data": {
+        "id": "tr-req-gateway-051",
+        "startedAt": "2026-10-20T00:17:15.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-051:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 2530,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-051"
+            }
+          },
+          {
+            "id": "tr-req-gateway-051:routing",
+            "parentId": "tr-req-gateway-051:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-051:model",
+            "parentId": "tr-req-gateway-051:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 2485,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-052",
+      "data": {
+        "id": "tr-req-gateway-052",
+        "startedAt": "2026-10-20T00:15:40.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-052:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 2843,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-052"
+            }
+          },
+          {
+            "id": "tr-req-gateway-052:routing",
+            "parentId": "tr-req-gateway-052:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-052:model",
+            "parentId": "tr-req-gateway-052:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 2798,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-053",
+      "data": {
+        "id": "tr-req-gateway-053",
+        "startedAt": "2026-10-20T00:14:05.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-053:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 456,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-053"
+            }
+          },
+          {
+            "id": "tr-req-gateway-053:routing",
+            "parentId": "tr-req-gateway-053:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-053:model",
+            "parentId": "tr-req-gateway-053:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 411,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-054",
+      "data": {
+        "id": "tr-req-gateway-054",
+        "startedAt": "2026-10-20T00:12:30.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-054:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 769,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-054"
+            }
+          },
+          {
+            "id": "tr-req-gateway-054:routing",
+            "parentId": "tr-req-gateway-054:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-054:model",
+            "parentId": "tr-req-gateway-054:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 724,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-055",
+      "data": {
+        "id": "tr-req-gateway-055",
+        "startedAt": "2026-10-20T00:10:55.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-055:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 1082,
+            "status": "error",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 504,
+              "request.id": "req-gateway-055"
+            }
+          },
+          {
+            "id": "tr-req-gateway-055:routing",
+            "parentId": "tr-req-gateway-055:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-055:model",
+            "parentId": "tr-req-gateway-055:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1037,
+            "status": "error",
+            "model": "GPT-4.1",
+            "provider": "OpenAI",
+            "error": {
+              "code": "UPSTREAM_TIMEOUT",
+              "message": "示例请求等待上游模型响应超时。"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-056",
+      "data": {
+        "id": "tr-req-gateway-056",
+        "startedAt": "2026-10-20T00:09:20.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-056:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 1395,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-056"
+            }
+          },
+          {
+            "id": "tr-req-gateway-056:routing",
+            "parentId": "tr-req-gateway-056:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-056:model",
+            "parentId": "tr-req-gateway-056:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1350,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-057",
+      "data": {
+        "id": "tr-req-gateway-057",
+        "startedAt": "2026-10-20T00:07:45.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-057:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 1708,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-057"
+            }
+          },
+          {
+            "id": "tr-req-gateway-057:routing",
+            "parentId": "tr-req-gateway-057:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-057:model",
+            "parentId": "tr-req-gateway-057:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1663,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/chat/completions",
+      "requestId": "req-gateway-058",
+      "data": {
+        "id": "tr-req-gateway-058",
+        "startedAt": "2026-10-20T00:06:10.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-058:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/chat/completions",
+            "startOffsetMs": 0,
+            "durationMs": 2021,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/chat/completions",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-058"
+            }
+          },
+          {
+            "id": "tr-req-gateway-058:routing",
+            "parentId": "tr-req-gateway-058:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "DeepSeek V4 Pro",
+              "provider": "DeepSeek"
+            }
+          },
+          {
+            "id": "tr-req-gateway-058:model",
+            "parentId": "tr-req-gateway-058:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 1976,
+            "status": "success",
+            "model": "DeepSeek V4 Pro",
+            "provider": "DeepSeek"
+          }
+        ]
+      }
+    },
+    {
+      "title": "POST /v1/responses",
+      "requestId": "req-gateway-059",
+      "data": {
+        "id": "tr-req-gateway-059",
+        "startedAt": "2026-10-20T00:04:35.000Z",
+        "spans": [
+          {
+            "id": "tr-req-gateway-059:gateway",
+            "parentId": null,
+            "kind": "agent",
+            "name": "网关请求",
+            "operation": "POST /v1/responses",
+            "startOffsetMs": 0,
+            "durationMs": 2334,
+            "status": "success",
+            "attributes": {
+              "http.request.method": "POST",
+              "url.path": "/v1/responses",
+              "http.response.status_code": 200,
+              "request.id": "req-gateway-059"
+            }
+          },
+          {
+            "id": "tr-req-gateway-059:routing",
+            "parentId": "tr-req-gateway-059:gateway",
+            "kind": "tool",
+            "name": "选择上游模型",
+            "operation": "gateway.route",
+            "startOffsetMs": 0,
+            "durationMs": 45,
+            "status": "success",
+            "output": {
+              "model": "GPT-4.1",
+              "provider": "OpenAI"
+            }
+          },
+          {
+            "id": "tr-req-gateway-059:model",
+            "parentId": "tr-req-gateway-059:gateway",
+            "kind": "chat",
+            "name": "调用上游模型",
+            "operation": "chat.completion",
+            "startOffsetMs": 45,
+            "durationMs": 2289,
+            "status": "success",
+            "model": "GPT-4.1",
+            "provider": "OpenAI"
+          }
+        ]
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "id": "works-theme",
+      "title": "设置页主题调整",
+      "description": "为设置页补充主题切换、使用说明和界面预览。",
+      "agent": "Zeron",
+      "tools": [],
+      "traces": {}
+    },
+    {
+      "id": "openclaw-market-briefing",
+      "title": "搜集 OpenClaw 市场情报",
+      "description": "每 24 小时一帮我搜集 OpenClaw 市场情报",
+      "agent": "Zeron",
+      "badge": "定时任务",
+      "messages": [
+        {
+          "id": "openclaw-market-briefing:user:2",
+          "role": "user",
+          "text": "搜集最近24小时 OpenClaw 的市场情报，并整理成一份简报。",
+          "startedAt": "2026-08-18T13:49:29.278Z"
+        },
+        {
+          "id": "openclaw-market-briefing:assistant:1:2",
+          "role": "assistant",
+          "parentId": "openclaw-market-briefing:user:2",
+          "startedAt": "2026-08-18T13:49:41.637Z",
+          "text": "市场情报已生成：产品侧有新版本发布，生态侧出现新的企业级可观测性工具，竞争侧关注 Google 和 Microsoft 的相关动态。",
+          "model": "Zeron Agent",
+          "provider": "Zeron",
+          "reasoning": "先聚合新闻、发布日志和公开市场信息，再筛选影响产品和生态的事件。",
+          "metrics": {
+            "inputTokens": 842,
+            "outputTokens": 536,
+            "durationMs": 12359
+          },
+          "stopped": false
+        }
+      ],
+      "tools": [
+        {
+          "id": "tool:market-search-01",
+          "kind": "tool",
+          "seq": 4,
+          "time": 1787060971674,
+          "name": "web_search",
+          "argumentsText": "{\"query\":\"OpenClaw market news last 24 hours\"}",
+          "result": "Found product updates, ecosystem funding news, and enterprise adoption coverage.",
+          "status": "success",
+          "durationMs": 5894
+        }
+      ],
+      "traces": {
+        "openclaw-market-briefing:assistant:1:2": {
+          "title": "搜集 OpenClaw 市场情报",
+          "requestId": "req-openclaw-market-briefing:assistant:1:2",
+          "data": {
+            "id": "tr-openclaw-market-briefing:assistant:1:2",
+            "messageId": "openclaw-market-briefing:assistant:1:2",
+            "startedAt": "2026-08-18T13:49:29.278Z",
+            "spans": [
+              {
+                "id": "tr-openclaw-market-briefing:assistant:1:2",
+                "parentId": null,
+                "kind": "agent",
+                "name": "生成聊天回复",
+                "operation": "invoke_agent",
+                "startOffsetMs": 0,
+                "durationMs": 12359,
+                "status": "success",
+                "usage": {
+                  "inputTokens": 842,
+                  "outputTokens": 536
+                },
+                "output": {
+                  "role": "assistant",
+                  "content": "市场情报已生成：产品侧有新版本发布，生态侧出现新的企业级可观测性工具，竞争侧关注 Google 和 Microsoft 的相关动态。"
+                }
+              },
+              {
+                "id": "tr-openclaw-market-briefing:assistant:1:2:tool:market-search-01",
+                "parentId": "tr-openclaw-market-briefing:assistant:1:2",
+                "kind": "tool",
+                "name": "web_search",
+                "operation": "execute_tool",
+                "startOffsetMs": 2396,
+                "durationMs": 5894,
+                "status": "success",
+                "input": "{\"query\":\"OpenClaw market news last 24 hours\"}",
+                "output": "Found product updates, ecosystem funding news, and enterprise adoption coverage."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "build-an-agent",
+      "title": "如何构建 Agent",
+      "description": "梳理一个可上线 Agent 的架构和实现步骤",
+      "agent": "Zeron",
+      "messages": [
+        {
+          "id": "build-an-agent:user:2",
+          "role": "user",
+          "text": "如何构建一个可以调用工具、记录轨迹并持续评估的 Agent？",
+          "startedAt": "2026-08-18T14:49:40.284Z"
+        },
+        {
+          "id": "build-an-agent:assistant:1:2",
+          "role": "assistant",
+          "parentId": "build-an-agent:user:2",
+          "startedAt": "2026-08-18T14:49:50.637Z",
+          "text": "建议从单一任务闭环开始：定义输入输出和工具权限，持久化每个 turn 的事件，再用可回放的 trace 建立测试集和评估指标。",
+          "model": "Zeron Agent",
+          "provider": "Zeron",
+          "reasoning": "需要从任务边界、工具契约、状态记录和评估闭环四个方面组织答案。",
+          "metrics": {
+            "inputTokens": 1115,
+            "outputTokens": 487,
+            "durationMs": 10353
+          },
+          "stopped": false
+        }
+      ],
+      "tools": [
+        {
+          "id": "tool:architecture-search-01",
+          "kind": "tool",
+          "seq": 4,
+          "time": 1787064582871,
+          "name": "knowledge_search",
+          "argumentsText": "{\"query\":\"agent architecture tools tracing evaluations\"}",
+          "result": "Retrieved internal guidance for tool contracts, trace schemas, and task evaluations.",
+          "status": "success",
+          "durationMs": 3697
+        }
+      ],
+      "traces": {
+        "build-an-agent:assistant:1:2": {
+          "title": "如何构建 Agent",
+          "requestId": "req-build-an-agent:assistant:1:2",
+          "data": {
+            "id": "tr-build-an-agent:assistant:1:2",
+            "messageId": "build-an-agent:assistant:1:2",
+            "startedAt": "2026-08-18T14:49:40.284Z",
+            "spans": [
+              {
+                "id": "tr-build-an-agent:assistant:1:2",
+                "parentId": null,
+                "kind": "agent",
+                "name": "生成聊天回复",
+                "operation": "invoke_agent",
+                "startOffsetMs": 0,
+                "durationMs": 10353,
+                "status": "success",
+                "usage": {
+                  "inputTokens": 1115,
+                  "outputTokens": 487
+                },
+                "output": {
+                  "role": "assistant",
+                  "content": "建议从单一任务闭环开始：定义输入输出和工具权限，持久化每个 turn 的事件，再用可回放的 trace 建立测试集和评估指标。"
+                }
+              },
+              {
+                "id": "tr-build-an-agent:assistant:1:2:tool:architecture-search-01",
+                "parentId": "tr-build-an-agent:assistant:1:2",
+                "kind": "tool",
+                "name": "knowledge_search",
+                "operation": "execute_tool",
+                "startOffsetMs": 2587,
+                "durationMs": 3697,
+                "status": "success",
+                "input": "{\"query\":\"agent architecture tools tracing evaluations\"}",
+                "output": "Retrieved internal guidance for tool contracts, trace schemas, and task evaluations."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "release-confirmation",
+      "title": "发布策略等待确认",
+      "description": "确认生产环境发布策略后继续执行",
+      "agent": "Zeron carlos test",
+      "badge": "待确认",
+      "badgeStatus": "warning",
+      "messages": [
+        {
+          "id": "release-confirmation:user:2",
+          "role": "user",
+          "text": "请准备生产环境发布策略，并在执行前等待我的确认。",
+          "startedAt": "2026-08-18T15:49:40.284Z"
+        },
+        {
+          "id": "release-confirmation:assistant:1:1",
+          "role": "assistant",
+          "parentId": "release-confirmation:user:2",
+          "startedAt": "2026-08-18T15:49:40.637Z",
+          "text": "发布策略已准备完成，等待你确认后再继续执行。",
+          "model": "Zeron Agent",
+          "provider": "Zeron",
+          "reasoning": "",
+          "metrics": {
+            "inputTokens": 420,
+            "outputTokens": 96,
+            "durationMs": 353
+          },
+          "stopped": false
+        }
+      ],
+      "tools": [],
+      "traces": {
+        "release-confirmation:assistant:1:1": {
+          "title": "发布策略等待确认",
+          "requestId": "req-release-confirmation:assistant:1:1",
+          "data": {
+            "id": "tr-release-confirmation:assistant:1:1",
+            "messageId": "release-confirmation:assistant:1:1",
+            "startedAt": "2026-08-18T15:49:40.284Z",
+            "spans": [
+              {
+                "id": "tr-release-confirmation:assistant:1:1",
+                "parentId": null,
+                "kind": "agent",
+                "name": "生成聊天回复",
+                "operation": "invoke_agent",
+                "startOffsetMs": 0,
+                "durationMs": 353,
+                "status": "success",
+                "usage": {
+                  "inputTokens": 420,
+                  "outputTokens": 96
+                },
+                "output": {
+                  "role": "assistant",
+                  "content": "发布策略已准备完成，等待你确认后再继续执行。"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

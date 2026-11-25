@@ -1,0 +1,357 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-labelledby="graphite-zenova-works-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="graphite-zenova-works-title">Zenova Works™</title>
+  <defs>
+    <linearGradient id="graphite-zenova-works-Finish-Body" gradientUnits="userSpaceOnUse" x1="78" y1="28" x2="438" y2="490">
+      <stop offset="0" stop-color="#535866" />
+      <stop offset="0.35" stop-color="#292c36" />
+      <stop offset="0.74" stop-color="#171921" />
+      <stop offset="1" stop-color="#242733" />
+    </linearGradient>
+    <radialGradient id="graphite-zenova-works-Finish-Window-reflection" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(66 62) scale(205 165)">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.23" />
+      <stop offset="0.42" stop-color="#ffffff" stop-opacity="0.065" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="graphite-zenova-works-Finish-Lower-reflection" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(395 489) scale(170 89)">
+      <stop offset="0" stop-color="#70788f" stop-opacity="0.3" />
+      <stop offset="0.68" stop-color="#70788f" stop-opacity="0.06" />
+      <stop offset="1" stop-color="#70788f" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="graphite-zenova-works-Finish-Rim-shadow" gradientUnits="userSpaceOnUse" x1="82" y1="35" x2="388" y2="453">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.78" />
+      <stop offset="0.36" stop-color="#e7eaf9" stop-opacity="0.1" />
+      <stop offset="0.65" stop-color="#34354a" stop-opacity="0.035" />
+      <stop offset="1" stop-color="#242335" stop-opacity="0.21" />
+    </linearGradient>
+    <linearGradient id="graphite-zenova-works-Finish-Top-fillet" gradientUnits="userSpaceOnUse" x1="54" y1="35" x2="315" y2="109">
+      <stop offset="0" stop-color="#fafaff" stop-opacity="0.94" />
+      <stop offset="0.35" stop-color="#fafaff" stop-opacity="0.48" />
+      <stop offset="1" stop-color="#fafaff" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="graphite-zenova-works-Finish-Lower-reflection-light-1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(33.60 43.20) scale(142.34 139.26)">
+      <stop offset="0" stop-color="#b5b7ba" stop-opacity="0.6300" />
+      <stop offset="0.2" stop-color="#b5b7ba" stop-opacity="0.5806" />
+      <stop offset="0.4" stop-color="#b5b7ba" stop-opacity="0.4445" />
+      <stop offset="0.6" stop-color="#b5b7ba" stop-opacity="0.2580" />
+      <stop offset="0.8" stop-color="#b5b7ba" stop-opacity="0.0816" />
+      <stop offset="0.93" stop-color="#b5b7ba" stop-opacity="0.0115" />
+      <stop offset="1" stop-color="#b5b7ba" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="graphite-zenova-works-Finish-Lower-reflection-light-2" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(330.13 478.40) scale(427.01 382.98)">
+      <stop offset="0" stop-color="#13151c" stop-opacity="0.6300" />
+      <stop offset="0.2" stop-color="#13151c" stop-opacity="0.5806" />
+      <stop offset="0.4" stop-color="#13151c" stop-opacity="0.4445" />
+      <stop offset="0.6" stop-color="#13151c" stop-opacity="0.2580" />
+      <stop offset="0.8" stop-color="#13151c" stop-opacity="0.0816" />
+      <stop offset="0.93" stop-color="#13151c" stop-opacity="0.0115" />
+      <stop offset="1" stop-color="#13151c" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="graphite-zenova-works-Finish-Lower-reflection-light-3" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(404.27 43.20) scale(266.88 182.78)">
+      <stop offset="0" stop-color="#1e2227" stop-opacity="0.6300" />
+      <stop offset="0.2" stop-color="#1e2227" stop-opacity="0.5806" />
+      <stop offset="0.4" stop-color="#1e2227" stop-opacity="0.4445" />
+      <stop offset="0.6" stop-color="#1e2227" stop-opacity="0.2580" />
+      <stop offset="0.8" stop-color="#1e2227" stop-opacity="0.0816" />
+      <stop offset="0.93" stop-color="#1e2227" stop-opacity="0.0115" />
+      <stop offset="1" stop-color="#1e2227" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="graphite-zenova-works-Finish-Lower-reflection-light-4" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(181.87 188.27) scale(280.22 100.10)">
+      <stop offset="0" stop-color="#393d4b" stop-opacity="0.6300" />
+      <stop offset="0.2" stop-color="#393d4b" stop-opacity="0.5806" />
+      <stop offset="0.4" stop-color="#393d4b" stop-opacity="0.4445" />
+      <stop offset="0.6" stop-color="#393d4b" stop-opacity="0.2580" />
+      <stop offset="0.8" stop-color="#393d4b" stop-opacity="0.0816" />
+      <stop offset="0.93" stop-color="#393d4b" stop-opacity="0.0115" />
+      <stop offset="1" stop-color="#393d4b" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="graphite-zenova-works-Finish-Lower-reflection-light-5" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(181.87 405.87) scale(213.50 152.32)">
+      <stop offset="0" stop-color="#171922" stop-opacity="0.6300" />
+      <stop offset="0.2" stop-color="#171922" stop-opacity="0.5806" />
+      <stop offset="0.4" stop-color="#171922" stop-opacity="0.4445" />
+      <stop offset="0.6" stop-color="#171922" stop-opacity="0.2580" />
+      <stop offset="0.8" stop-color="#171922" stop-opacity="0.0816" />
+      <stop offset="0.93" stop-color="#171922" stop-opacity="0.0115" />
+      <stop offset="1" stop-color="#171922" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="graphite-zenova-works-Finish-Lower-reflection-light-6" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(107.73 260.80) scale(84.51 121.86)">
+      <stop offset="0" stop-color="#171a25" stop-opacity="0.6300" />
+      <stop offset="0.2" stop-color="#171a25" stop-opacity="0.5806" />
+      <stop offset="0.4" stop-color="#171a25" stop-opacity="0.4445" />
+      <stop offset="0.6" stop-color="#171a25" stop-opacity="0.2580" />
+      <stop offset="0.8" stop-color="#171a25" stop-opacity="0.0816" />
+      <stop offset="0.93" stop-color="#171a25" stop-opacity="0.0115" />
+      <stop offset="1" stop-color="#171a25" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="graphite-zenova-works-Finish-Lower-reflection-light-7" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(33.60 188.27) scale(84.51 121.86)">
+      <stop offset="0" stop-color="#3b3e44" stop-opacity="0.6300" />
+      <stop offset="0.2" stop-color="#3b3e44" stop-opacity="0.5806" />
+      <stop offset="0.4" stop-color="#3b3e44" stop-opacity="0.4445" />
+      <stop offset="0.6" stop-color="#3b3e44" stop-opacity="0.2580" />
+      <stop offset="0.8" stop-color="#3b3e44" stop-opacity="0.0816" />
+      <stop offset="0.93" stop-color="#3b3e44" stop-opacity="0.0115" />
+      <stop offset="1" stop-color="#3b3e44" stop-opacity="0.0000" />
+    </radialGradient>
+    <linearGradient id="graphite-zenova-works-Finish-Soft-perimeter" gradientUnits="userSpaceOnUse" x1="55" y1="38" x2="387" y2="420">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.88" />
+      <stop offset="0.19" stop-color="#f3f3fb" stop-opacity="0.53" />
+      <stop offset="0.43" stop-color="#bfc1d7" stop-opacity="0.05" />
+      <stop offset="0.68" stop-color="#343343" stop-opacity="0.025" />
+      <stop offset="1" stop-color="#908fa7" stop-opacity="0.23" />
+    </linearGradient>
+    <linearGradient id="graphite-zenova-works-Tape-edge" gradientUnits="userSpaceOnUse" x1="111" y1="300" x2="357" y2="364">
+      <stop offset="0.0" stop-color="#7083a7" />
+      <stop offset="0.5" stop-color="#4d586f" />
+      <stop offset="1.0" stop-color="#a8b8d9" />
+    </linearGradient>
+    <linearGradient id="graphite-zenova-works-Guide-168" gradientUnits="userSpaceOnUse" x1="152.5" y1="350.5" x2="177.3" y2="381.5">
+      <stop offset="0" stop-color="#fffdf9" />
+      <stop offset="0.21" stop-color="#c6c7d0" />
+      <stop offset="0.39" stop-color="#f1f1f5" />
+      <stop offset="0.7" stop-color="#9699a9" />
+      <stop offset="0.86" stop-color="#d7dbe7" />
+      <stop offset="1" stop-color="#777b8d" />
+    </linearGradient>
+    <linearGradient id="graphite-zenova-works-Guide-345" gradientUnits="userSpaceOnUse" x1="329.5" y1="350.5" x2="354.3" y2="381.5">
+      <stop offset="0" stop-color="#fffdf9" />
+      <stop offset="0.21" stop-color="#c6c7d0" />
+      <stop offset="0.39" stop-color="#f1f1f5" />
+      <stop offset="0.7" stop-color="#9699a9" />
+      <stop offset="0.86" stop-color="#d7dbe7" />
+      <stop offset="1" stop-color="#777b8d" />
+    </linearGradient>
+    <linearGradient id="graphite-zenova-works-Playback-head" gradientUnits="userSpaceOnUse" x1="225" y1="320" x2="282" y2="378">
+      <stop offset="0" stop-color="#fffdf9" />
+      <stop offset="0.21" stop-color="#c6c7d0" />
+      <stop offset="0.39" stop-color="#f1f1f5" />
+      <stop offset="0.7" stop-color="#9699a9" />
+      <stop offset="0.86" stop-color="#d7dbe7" />
+      <stop offset="1" stop-color="#777b8d" />
+    </linearGradient>
+    <linearGradient id="graphite-zenova-works-Head-face" gradientUnits="userSpaceOnUse" x1="231" y1="320" x2="278" y2="370">
+      <stop offset="0.0" stop-color="#faf9fb" />
+      <stop offset="0.5" stop-color="#d5d7e2" />
+      <stop offset="1.0" stop-color="#b6bbcc" />
+    </linearGradient>
+    <filter id="graphite-zenova-works-Left-reel-shadow" filterUnits="userSpaceOnUse" x="-48" y="-48" width="608" height="608" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4" />
+    </filter>
+    <radialGradient id="graphite-zenova-works-Left-tape" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(134 170) scale(125 128)">
+      <stop offset="0.0" stop-color="#424550" />
+      <stop offset="0.5" stop-color="#242735" />
+      <stop offset="1.0" stop-color="#14151d" />
+    </radialGradient>
+    <linearGradient id="graphite-zenova-works-Left-reel-metal" gradientUnits="userSpaceOnUse" x1="76" y1="105" x2="234" y2="284">
+      <stop offset="0" stop-color="#e3f0ff" />
+      <stop offset="0.2" stop-color="#aecfff" />
+      <stop offset="0.55" stop-color="#80acf2" />
+      <stop offset="0.75" stop-color="#90b7f6" />
+      <stop offset="1" stop-color="#5475b4" />
+    </linearGradient>
+    <radialGradient id="graphite-zenova-works-Left-rolled-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(95 119) scale(124 78)">
+      <stop offset="0.0" stop-color="#ffffff" stop-opacity="0.36" />
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.055" />
+      <stop offset="1.0" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="graphite-zenova-works-Left-Hole-rim-0" gradientUnits="userSpaceOnUse" x1="151" y1="109" x2="151" y2="265">
+      <stop offset="0.0" stop-color="#767986" />
+      <stop offset="0.5" stop-color="#a5a8b8" />
+      <stop offset="1.0" stop-color="#ebeaf1" />
+    </linearGradient>
+    <linearGradient id="graphite-zenova-works-Left-Hole-rim-1" gradientUnits="userSpaceOnUse" x1="151" y1="109" x2="151" y2="265">
+      <stop offset="0.0" stop-color="#767986" />
+      <stop offset="0.5" stop-color="#a5a8b8" />
+      <stop offset="1.0" stop-color="#ebeaf1" />
+    </linearGradient>
+    <linearGradient id="graphite-zenova-works-Left-Hole-rim-2" gradientUnits="userSpaceOnUse" x1="151" y1="109" x2="151" y2="265">
+      <stop offset="0.0" stop-color="#767986" />
+      <stop offset="0.5" stop-color="#a5a8b8" />
+      <stop offset="1.0" stop-color="#ebeaf1" />
+    </linearGradient>
+    <linearGradient id="graphite-zenova-works-Left-hub" gradientUnits="userSpaceOnUse" x1="131" y1="166" x2="169" y2="221">
+      <stop offset="0" stop-color="#fffdf9" />
+      <stop offset="0.21" stop-color="#c6c7d0" />
+      <stop offset="0.39" stop-color="#f1f1f5" />
+      <stop offset="0.7" stop-color="#9699a9" />
+      <stop offset="0.86" stop-color="#d7dbe7" />
+      <stop offset="1" stop-color="#777b8d" />
+    </linearGradient>
+    <linearGradient id="graphite-zenova-works-Left-hub-face" gradientUnits="userSpaceOnUse" x1="133" y1="172" x2="163" y2="215">
+      <stop offset="0.0" stop-color="#f6f6fa" />
+      <stop offset="0.5" stop-color="#d3d4dd" />
+      <stop offset="1.0" stop-color="#aeb2c1" />
+    </linearGradient>
+    <linearGradient id="graphite-zenova-works-Left-axle" gradientUnits="userSpaceOnUse" x1="142.8" y1="182.8" x2="155.92" y2="199.2">
+      <stop offset="0" stop-color="#fffdf9" />
+      <stop offset="0.21" stop-color="#c6c7d0" />
+      <stop offset="0.39" stop-color="#f1f1f5" />
+      <stop offset="0.7" stop-color="#9699a9" />
+      <stop offset="0.86" stop-color="#d7dbe7" />
+      <stop offset="1" stop-color="#777b8d" />
+    </linearGradient>
+    <filter id="graphite-zenova-works-Right-reel-shadow" filterUnits="userSpaceOnUse" x="-48" y="-48" width="608" height="608" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4" />
+    </filter>
+    <radialGradient id="graphite-zenova-works-Right-tape" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(345 170) scale(125 128)">
+      <stop offset="0.0" stop-color="#424550" />
+      <stop offset="0.5" stop-color="#242735" />
+      <stop offset="1.0" stop-color="#14151d" />
+    </radialGradient>
+    <linearGradient id="graphite-zenova-works-Right-reel-metal" gradientUnits="userSpaceOnUse" x1="287" y1="105" x2="445" y2="284">
+      <stop offset="0" stop-color="#fbfaf9" />
+      <stop offset="0.2" stop-color="#ececf1" />
+      <stop offset="0.55" stop-color="#c6c9d5" />
+      <stop offset="0.75" stop-color="#e1e1e9" />
+      <stop offset="1" stop-color="#a7aec4" />
+    </linearGradient>
+    <radialGradient id="graphite-zenova-works-Right-rolled-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(306 119) scale(124 78)">
+      <stop offset="0.0" stop-color="#ffffff" stop-opacity="0.36" />
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.055" />
+      <stop offset="1.0" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="graphite-zenova-works-Right-Hole-rim-0" gradientUnits="userSpaceOnUse" x1="362" y1="109" x2="362" y2="265">
+      <stop offset="0.0" stop-color="#767986" />
+      <stop offset="0.5" stop-color="#a5a8b8" />
+      <stop offset="1.0" stop-color="#ebeaf1" />
+    </linearGradient>
+    <linearGradient id="graphite-zenova-works-Right-Hole-rim-1" gradientUnits="userSpaceOnUse" x1="362" y1="109" x2="362" y2="265">
+      <stop offset="0.0" stop-color="#767986" />
+      <stop offset="0.5" stop-color="#a5a8b8" />
+      <stop offset="1.0" stop-color="#ebeaf1" />
+    </linearGradient>
+    <linearGradient id="graphite-zenova-works-Right-Hole-rim-2" gradientUnits="userSpaceOnUse" x1="362" y1="109" x2="362" y2="265">
+      <stop offset="0.0" stop-color="#767986" />
+      <stop offset="0.5" stop-color="#a5a8b8" />
+      <stop offset="1.0" stop-color="#ebeaf1" />
+    </linearGradient>
+    <linearGradient id="graphite-zenova-works-Right-hub" gradientUnits="userSpaceOnUse" x1="342" y1="166" x2="380" y2="221">
+      <stop offset="0" stop-color="#fffdf9" />
+      <stop offset="0.21" stop-color="#c6c7d0" />
+      <stop offset="0.39" stop-color="#f1f1f5" />
+      <stop offset="0.7" stop-color="#9699a9" />
+      <stop offset="0.86" stop-color="#d7dbe7" />
+      <stop offset="1" stop-color="#777b8d" />
+    </linearGradient>
+    <linearGradient id="graphite-zenova-works-Right-hub-face" gradientUnits="userSpaceOnUse" x1="344" y1="172" x2="374" y2="215">
+      <stop offset="0.0" stop-color="#f6f6fa" />
+      <stop offset="0.5" stop-color="#d3d4dd" />
+      <stop offset="1.0" stop-color="#aeb2c1" />
+    </linearGradient>
+    <linearGradient id="graphite-zenova-works-Right-axle" gradientUnits="userSpaceOnUse" x1="353.8" y1="182.8" x2="366.92" y2="199.2">
+      <stop offset="0" stop-color="#fffdf9" />
+      <stop offset="0.21" stop-color="#c6c7d0" />
+      <stop offset="0.39" stop-color="#f1f1f5" />
+      <stop offset="0.7" stop-color="#9699a9" />
+      <stop offset="0.86" stop-color="#d7dbe7" />
+      <stop offset="1" stop-color="#777b8d" />
+    </linearGradient>
+    <radialGradient id="graphite-zenova-works-Blue-key" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(408 352) scale(32 32)">
+      <stop offset="0.0" stop-color="#cce8ff" />
+      <stop offset="0.5" stop-color="#80acf2" />
+      <stop offset="1.0" stop-color="#3765b2" />
+    </radialGradient>
+  </defs>
+  <g id="graphite-zenova-works-Finish-Enclosure">
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-zenova-works-Finish-Body)" />
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-zenova-works-Finish-Window-reflection)" />
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-zenova-works-Finish-Lower-reflection)" />
+    <g id="graphite-zenova-works-Finish-Lower-reflection-light">
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-zenova-works-Finish-Lower-reflection-light-1)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-zenova-works-Finish-Lower-reflection-light-2)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-zenova-works-Finish-Lower-reflection-light-3)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-zenova-works-Finish-Lower-reflection-light-4)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-zenova-works-Finish-Lower-reflection-light-5)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-zenova-works-Finish-Lower-reflection-light-6)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-zenova-works-Finish-Lower-reflection-light-7)" />
+    </g>
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-zenova-works-Finish-Rim-shadow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(256 256) scale(0.985) translate(-256 -256)" opacity="0.13" />
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-zenova-works-Finish-Rim-shadow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(256 256) scale(0.991) translate(-256 -256)" opacity="0.22" />
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-zenova-works-Finish-Rim-shadow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(256 256) scale(0.996) translate(-256 -256)" opacity="0.45" />
+    <path d="M28.8 215 V170 C28.8 113 39 83 65.7 56.8 C88.6 34 116.4 27 166 27 H345 C387 27 414 33 435 46" fill="none" stroke="url(#graphite-zenova-works-Finish-Top-fillet)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M53 438 C78 476 112 483 165 483 H344 C400 483 430 471 452 449" fill="none" stroke="url(#graphite-zenova-works-Finish-Lower-reflection)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <g id="graphite-zenova-works-Finish-Rolled-edge">
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-zenova-works-Finish-Soft-perimeter)" stroke-width="3.5" opacity="0.075" transform="translate(256 256) scale(0.985) translate(-256 -256)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-zenova-works-Finish-Soft-perimeter)" stroke-width="3.5" opacity="0.12" transform="translate(256 256) scale(0.991) translate(-256 -256)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-zenova-works-Finish-Soft-perimeter)" stroke-width="2.5" opacity="0.28" transform="translate(256 256) scale(0.996) translate(-256 -256)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-zenova-works-Finish-Soft-perimeter)" stroke-width="0.85" opacity="0.68" transform="translate(256 256) scale(0.998) translate(-256 -256)" />
+    </g>
+  </g>
+  <g id="graphite-zenova-works-Tape-transport" transform="translate(22 -2) scale(.915)">
+    <g id="graphite-zenova-works-Magnetic-tape">
+      <path d="M93 246 L158 369 Q164 385 177 367 L227 313 Q236 306 246 312 L264 319 Q280 312 288 319 L335 367 Q347 383 355 367 L420 231" fill="none" stroke="#101217" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M93 246 L158 369 Q164 385 177 367 L227 313 Q236 306 246 312 L264 319 Q280 312 288 319 L335 367 Q347 383 355 367 L420 231" fill="none" stroke="url(#graphite-zenova-works-Tape-edge)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+    <g id="graphite-zenova-works-Head-and-guides">
+      <circle cx="168" cy="367.6" r="16.9" fill="#1d1f27" opacity=".56" />
+      <circle cx="168" cy="366" r="15.5" fill="url(#graphite-zenova-works-Guide-168)" stroke="#72748a" stroke-width=".8" />
+      <circle cx="167.8" cy="366.1" r="4.495" fill="#626376" />
+      <circle cx="166.295" cy="363.055" r="2.1700000000000004" fill="#ffffff" opacity=".86" />
+      <circle cx="345" cy="367.6" r="16.9" fill="#1d1f27" opacity=".56" />
+      <circle cx="345" cy="366" r="15.5" fill="url(#graphite-zenova-works-Guide-345)" stroke="#72748a" stroke-width=".8" />
+      <circle cx="344.8" cy="366.1" r="4.495" fill="#626376" />
+      <circle cx="343.295" cy="363.055" r="2.1700000000000004" fill="#ffffff" opacity=".86" />
+      <rect x="225" y="324" width="56" height="54" rx="8" fill="#151927" />
+      <rect x="225" y="320" width="56" height="53" rx="8" fill="url(#graphite-zenova-works-Playback-head)" />
+      <rect x="229" y="322" width="48" height="46" rx="5" fill="url(#graphite-zenova-works-Head-face)" />
+    </g>
+    <g id="graphite-zenova-works-Left-reel">
+      <path d="M51 191 a100 100 0 1 0 200 0 a100 100 0 1 0 -200 0 Z" fill="#0e111b" opacity="0.55" transform="translate(0 6)" filter="url(#graphite-zenova-works-Left-reel-shadow)" />
+      <circle cx="151" cy="192" r="101" fill="#313133" />
+      <circle cx="151" cy="191" r="97" fill="url(#graphite-zenova-works-Left-tape)" />
+      <circle cx="151" cy="191" r="43" fill="none" stroke="#0b0b0d" stroke-width=".65" opacity=".28" />
+      <circle cx="151" cy="191" r="49" fill="none" stroke="#0b0b0d" stroke-width=".65" opacity=".28" />
+      <circle cx="151" cy="191" r="56" fill="none" stroke="#0b0b0d" stroke-width=".65" opacity=".28" />
+      <circle cx="151" cy="191" r="63" fill="none" stroke="#0b0b0d" stroke-width=".65" opacity=".28" />
+      <circle cx="151" cy="191" r="70" fill="none" stroke="#0b0b0d" stroke-width=".65" opacity=".28" />
+      <circle cx="151" cy="191" r="78" fill="none" stroke="#0b0b0d" stroke-width=".65" opacity=".28" />
+      <circle cx="151" cy="191" r="85" fill="none" stroke="#0b0b0d" stroke-width=".65" opacity=".28" />
+      <circle cx="151" cy="191" r="91" fill="none" stroke="#0b0b0d" stroke-width=".65" opacity=".28" />
+      <path d="M51 191 a100 100 0 1 0 200 0 a100 100 0 1 0 -200 0 Z M111.000 121.000 Q151.000 99.000 190.000 121.000 Q198.000 125.000 192.000 134.000 L172.000 160.000 Q169.000 165.000 162.000 163.000 Q151.000 159.000 140.000 163.000 Q133.000 165.000 129.000 159.000 L109.000 134.000 Q102.000 126.000 111.000 121.000 Z M231.622 191.359 Q230.674 237.000 192.122 259.775 Q184.658 264.703 179.863 255.007 L167.347 224.687 Q164.517 219.588 169.749 214.526 Q178.713 207.000 180.749 195.474 Q182.517 188.412 189.713 187.947 L221.363 183.127 Q231.792 181.065 231.622 191.359 Z M110.378 260.641 Q71.326 237.000 70.878 192.225 Q70.342 183.297 81.137 183.993 L113.653 188.313 Q119.483 188.412 121.251 195.474 Q123.287 207.000 132.251 214.526 Q137.483 219.588 134.287 226.053 L122.637 255.873 Q119.208 265.935 110.378 260.641 Z" fill="#64656c" fill-rule="evenodd" transform="translate(0 3)" />
+      <path d="M51 191 a100 100 0 1 0 200 0 a100 100 0 1 0 -200 0 Z M111.000 121.000 Q151.000 99.000 190.000 121.000 Q198.000 125.000 192.000 134.000 L172.000 160.000 Q169.000 165.000 162.000 163.000 Q151.000 159.000 140.000 163.000 Q133.000 165.000 129.000 159.000 L109.000 134.000 Q102.000 126.000 111.000 121.000 Z M231.622 191.359 Q230.674 237.000 192.122 259.775 Q184.658 264.703 179.863 255.007 L167.347 224.687 Q164.517 219.588 169.749 214.526 Q178.713 207.000 180.749 195.474 Q182.517 188.412 189.713 187.947 L221.363 183.127 Q231.792 181.065 231.622 191.359 Z M110.378 260.641 Q71.326 237.000 70.878 192.225 Q70.342 183.297 81.137 183.993 L113.653 188.313 Q119.483 188.412 121.251 195.474 Q123.287 207.000 132.251 214.526 Q137.483 219.588 134.287 226.053 L122.637 255.873 Q119.208 265.935 110.378 260.641 Z" fill="url(#graphite-zenova-works-Left-reel-metal)" fill-rule="evenodd" stroke="#a9aab8" stroke-width="1.1" />
+      <path d="M51 191 a100 100 0 1 0 200 0 a100 100 0 1 0 -200 0 Z M111.000 121.000 Q151.000 99.000 190.000 121.000 Q198.000 125.000 192.000 134.000 L172.000 160.000 Q169.000 165.000 162.000 163.000 Q151.000 159.000 140.000 163.000 Q133.000 165.000 129.000 159.000 L109.000 134.000 Q102.000 126.000 111.000 121.000 Z M231.622 191.359 Q230.674 237.000 192.122 259.775 Q184.658 264.703 179.863 255.007 L167.347 224.687 Q164.517 219.588 169.749 214.526 Q178.713 207.000 180.749 195.474 Q182.517 188.412 189.713 187.947 L221.363 183.127 Q231.792 181.065 231.622 191.359 Z M110.378 260.641 Q71.326 237.000 70.878 192.225 Q70.342 183.297 81.137 183.993 L113.653 188.313 Q119.483 188.412 121.251 195.474 Q123.287 207.000 132.251 214.526 Q137.483 219.588 134.287 226.053 L122.637 255.873 Q119.208 265.935 110.378 260.641 Z" fill="url(#graphite-zenova-works-Left-rolled-light)" fill-rule="evenodd" />
+      <circle cx="151" cy="191" r="99" fill="none" stroke="#ffffff" stroke-width="1" opacity=".65" />
+      <path d="M111.000 121.000 Q151.000 99.000 190.000 121.000 Q198.000 125.000 192.000 134.000 L172.000 160.000 Q169.000 165.000 162.000 163.000 Q151.000 159.000 140.000 163.000 Q133.000 165.000 129.000 159.000 L109.000 134.000 Q102.000 126.000 111.000 121.000 Z" fill="none" stroke="url(#graphite-zenova-works-Left-Hole-rim-0)" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M231.622 191.359 Q230.674 237.000 192.122 259.775 Q184.658 264.703 179.863 255.007 L167.347 224.687 Q164.517 219.588 169.749 214.526 Q178.713 207.000 180.749 195.474 Q182.517 188.412 189.713 187.947 L221.363 183.127 Q231.792 181.065 231.622 191.359 Z" fill="none" stroke="url(#graphite-zenova-works-Left-Hole-rim-1)" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M110.378 260.641 Q71.326 237.000 70.878 192.225 Q70.342 183.297 81.137 183.993 L113.653 188.313 Q119.483 188.412 121.251 195.474 Q123.287 207.000 132.251 214.526 Q137.483 219.588 134.287 226.053 L122.637 255.873 Q119.208 265.935 110.378 260.641 Z" fill="none" stroke="url(#graphite-zenova-works-Left-Hole-rim-2)" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="151" cy="192" r="31" fill="#42434e" opacity=".62" />
+      <circle cx="151" cy="191" r="30" fill="url(#graphite-zenova-works-Left-hub)" />
+      <circle cx="151" cy="191" r="24" fill="url(#graphite-zenova-works-Left-hub-face)" />
+      <circle cx="151" cy="192.6" r="9.6" fill="#1d1f27" opacity=".56" />
+      <circle cx="151" cy="191" r="8.2" fill="url(#graphite-zenova-works-Left-axle)" stroke="#72748a" stroke-width=".8" />
+      <circle cx="150.8" cy="191.1" r="2.3779999999999997" fill="#626376" />
+      <circle cx="150.098" cy="189.442" r="1.148" fill="#ffffff" opacity=".86" />
+    </g>
+    <g id="graphite-zenova-works-Right-reel">
+      <path d="M262 191 a100 100 0 1 0 200 0 a100 100 0 1 0 -200 0 Z" fill="#0e111b" opacity="0.55" transform="translate(0 6)" filter="url(#graphite-zenova-works-Right-reel-shadow)" />
+      <circle cx="362" cy="192" r="101" fill="#313133" />
+      <circle cx="362" cy="191" r="97" fill="url(#graphite-zenova-works-Right-tape)" />
+      <circle cx="362" cy="191" r="43" fill="none" stroke="#0b0b0d" stroke-width=".65" opacity=".28" />
+      <circle cx="362" cy="191" r="49" fill="none" stroke="#0b0b0d" stroke-width=".65" opacity=".28" />
+      <circle cx="362" cy="191" r="56" fill="none" stroke="#0b0b0d" stroke-width=".65" opacity=".28" />
+      <circle cx="362" cy="191" r="63" fill="none" stroke="#0b0b0d" stroke-width=".65" opacity=".28" />
+      <circle cx="362" cy="191" r="70" fill="none" stroke="#0b0b0d" stroke-width=".65" opacity=".28" />
+      <circle cx="362" cy="191" r="78" fill="none" stroke="#0b0b0d" stroke-width=".65" opacity=".28" />
+      <circle cx="362" cy="191" r="85" fill="none" stroke="#0b0b0d" stroke-width=".65" opacity=".28" />
+      <circle cx="362" cy="191" r="91" fill="none" stroke="#0b0b0d" stroke-width=".65" opacity=".28" />
+      <path d="M262 191 a100 100 0 1 0 200 0 a100 100 0 1 0 -200 0 Z M322.000 121.000 Q362.000 99.000 401.000 121.000 Q409.000 125.000 403.000 134.000 L383.000 160.000 Q380.000 165.000 373.000 163.000 Q362.000 159.000 351.000 163.000 Q344.000 165.000 340.000 159.000 L320.000 134.000 Q313.000 126.000 322.000 121.000 Z M442.622 191.359 Q441.674 237.000 403.122 259.775 Q395.658 264.703 390.863 255.007 L378.347 224.687 Q375.517 219.588 380.749 214.526 Q389.713 207.000 391.749 195.474 Q393.517 188.412 400.713 187.947 L432.363 183.127 Q442.792 181.065 442.622 191.359 Z M321.378 260.641 Q282.326 237.000 281.878 192.225 Q281.342 183.297 292.137 183.993 L324.653 188.313 Q330.483 188.412 332.251 195.474 Q334.287 207.000 343.251 214.526 Q348.483 219.588 345.287 226.053 L333.637 255.873 Q330.208 265.935 321.378 260.641 Z" fill="#64656c" fill-rule="evenodd" transform="translate(0 3)" />
+      <path d="M262 191 a100 100 0 1 0 200 0 a100 100 0 1 0 -200 0 Z M322.000 121.000 Q362.000 99.000 401.000 121.000 Q409.000 125.000 403.000 134.000 L383.000 160.000 Q380.000 165.000 373.000 163.000 Q362.000 159.000 351.000 163.000 Q344.000 165.000 340.000 159.000 L320.000 134.000 Q313.000 126.000 322.000 121.000 Z M442.622 191.359 Q441.674 237.000 403.122 259.775 Q395.658 264.703 390.863 255.007 L378.347 224.687 Q375.517 219.588 380.749 214.526 Q389.713 207.000 391.749 195.474 Q393.517 188.412 400.713 187.947 L432.363 183.127 Q442.792 181.065 442.622 191.359 Z M321.378 260.641 Q282.326 237.000 281.878 192.225 Q281.342 183.297 292.137 183.993 L324.653 188.313 Q330.483 188.412 332.251 195.474 Q334.287 207.000 343.251 214.526 Q348.483 219.588 345.287 226.053 L333.637 255.873 Q330.208 265.935 321.378 260.641 Z" fill="url(#graphite-zenova-works-Right-reel-metal)" fill-rule="evenodd" stroke="#a9aab8" stroke-width="1.1" />
+      <path d="M262 191 a100 100 0 1 0 200 0 a100 100 0 1 0 -200 0 Z M322.000 121.000 Q362.000 99.000 401.000 121.000 Q409.000 125.000 403.000 134.000 L383.000 160.000 Q380.000 165.000 373.000 163.000 Q362.000 159.000 351.000 163.000 Q344.000 165.000 340.000 159.000 L320.000 134.000 Q313.000 126.000 322.000 121.000 Z M442.622 191.359 Q441.674 237.000 403.122 259.775 Q395.658 264.703 390.863 255.007 L378.347 224.687 Q375.517 219.588 380.749 214.526 Q389.713 207.000 391.749 195.474 Q393.517 188.412 400.713 187.947 L432.363 183.127 Q442.792 181.065 442.622 191.359 Z M321.378 260.641 Q282.326 237.000 281.878 192.225 Q281.342 183.297 292.137 183.993 L324.653 188.313 Q330.483 188.412 332.251 195.474 Q334.287 207.000 343.251 214.526 Q348.483 219.588 345.287 226.053 L333.637 255.873 Q330.208 265.935 321.378 260.641 Z" fill="url(#graphite-zenova-works-Right-rolled-light)" fill-rule="evenodd" />
+      <circle cx="362" cy="191" r="99" fill="none" stroke="#ffffff" stroke-width="1" opacity=".65" />
+      <path d="M322.000 121.000 Q362.000 99.000 401.000 121.000 Q409.000 125.000 403.000 134.000 L383.000 160.000 Q380.000 165.000 373.000 163.000 Q362.000 159.000 351.000 163.000 Q344.000 165.000 340.000 159.000 L320.000 134.000 Q313.000 126.000 322.000 121.000 Z" fill="none" stroke="url(#graphite-zenova-works-Right-Hole-rim-0)" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M442.622 191.359 Q441.674 237.000 403.122 259.775 Q395.658 264.703 390.863 255.007 L378.347 224.687 Q375.517 219.588 380.749 214.526 Q389.713 207.000 391.749 195.474 Q393.517 188.412 400.713 187.947 L432.363 183.127 Q442.792 181.065 442.622 191.359 Z" fill="none" stroke="url(#graphite-zenova-works-Right-Hole-rim-1)" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M321.378 260.641 Q282.326 237.000 281.878 192.225 Q281.342 183.297 292.137 183.993 L324.653 188.313 Q330.483 188.412 332.251 195.474 Q334.287 207.000 343.251 214.526 Q348.483 219.588 345.287 226.053 L333.637 255.873 Q330.208 265.935 321.378 260.641 Z" fill="none" stroke="url(#graphite-zenova-works-Right-Hole-rim-2)" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="362" cy="192" r="31" fill="#42434e" opacity=".62" />
+      <circle cx="362" cy="191" r="30" fill="url(#graphite-zenova-works-Right-hub)" />
+      <circle cx="362" cy="191" r="24" fill="url(#graphite-zenova-works-Right-hub-face)" />
+      <circle cx="362" cy="192.6" r="9.6" fill="#1d1f27" opacity=".56" />
+      <circle cx="362" cy="191" r="8.2" fill="url(#graphite-zenova-works-Right-axle)" stroke="#72748a" stroke-width=".8" />
+      <circle cx="361.8" cy="191.1" r="2.3779999999999997" fill="#626376" />
+      <circle cx="361.098" cy="189.442" r="1.148" fill="#ffffff" opacity=".86" />
+    </g>
+    <g id="graphite-zenova-works-Run-key">
+      <circle cx="414" cy="362" r="23" fill="#121520" />
+      <circle cx="414" cy="362" r="19.5" fill="url(#graphite-zenova-works-Blue-key)" stroke="#86879b" stroke-width="1.2" />
+      <path d="M398 361 Q399 347 412 345" fill="none" stroke="#d7ddf1" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity=".77" />
+    </g>
+  </g>
+</svg>

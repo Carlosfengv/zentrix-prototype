@@ -1,0 +1,150 @@
+{
+  "formatVersion": 1,
+  "scope": {
+    "files": [
+      "src/features/workspace/workspace-icons.tsx",
+      "src/features/workspace/zentrix-workspace.module.css",
+      "src/providers/theme-bootstrap.ts",
+      "src/providers/theme.tsx"
+    ],
+    "hashes": {
+      "src/features/workspace/workspace-icons.tsx": "817d0ab8aa2c5fc2924190590512a2261f132a31e3d0b5e6cd87f332786ad34f",
+      "src/features/workspace/zentrix-workspace.module.css": "730c4b794ac221857c0ff39f577fb697517b567f30f5077bcd5681d02bf80c97",
+      "src/providers/theme-bootstrap.ts": "f62e2a70ce9fb602711a4f6605d117bb5d9ad7360cae3fad2904f815bad999db",
+      "src/providers/theme.tsx": "6e280ae6477a3e88d2153f433c3f624c9b293dc2ffbcb2a529d03370cc466ec5"
+    }
+  },
+  "inventory": {
+    "status": "passed",
+    "parserVersion": "5.9.3",
+    "components": [
+      {
+        "name": "Provider",
+        "source": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts",
+        "category": "external",
+        "sourceCategory": "external",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/providers/theme.tsx",
+            "line": 120,
+            "localName": "ThemeContext.Provider"
+          }
+        ]
+      }
+    ],
+    "unknowns": []
+  },
+  "tokenReferences": [
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 17,
+      "token": "--motion-duration-moderate"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 51,
+      "token": "--surface-floating"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 55,
+      "token": "--motion-duration-moderate-exit"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 60,
+      "token": "--motion-duration-moderate-exit"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 82,
+      "token": "--workspace-tab-width"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 83,
+      "token": "--workspace-tab-width"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 84,
+      "token": "--workspace-tab-offset"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 88,
+      "token": "--layer-raised"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 89,
+      "token": "--radius-lg"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 90,
+      "token": "--surface-floating"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 91,
+      "token": "--border"
+    },
+    {
+      "file": "src/features/workspace/zentrix-workspace.module.css",
+      "line": 97,
+      "token": "--motion-duration-moderate"
+    }
+  ],
+  "lint": {
+    "status": "unchecked",
+    "config": null,
+    "version": null,
+    "coverage": [],
+    "findings": [],
+    "error": null
+  },
+  "comparison": {
+    "status": "unchecked",
+    "new": null,
+    "existing": null,
+    "resolved": null,
+    "reason": "Missing baseline coverage or changed lint version/rules/config; attribution is unverified."
+  },
+  "manualReview": "unchecked: public APIs, component alternatives, wrappers, token semantics, CSS, allowed customization, layout and browser states require review.",
+  "counts": {
+    "files": 4,
+    "componentKinds": 1,
+    "jsxUses": 1,
+    "unresolvedComponents": 0,
+    "explicitTokenKinds": 8,
+    "lintCheckedFiles": 0,
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "byCategory": {
+      "block": {
+        "kinds": 0,
+        "jsxUses": 0
+      },
+      "ui": {
+        "kinds": 0,
+        "jsxUses": 0
+      },
+      "internal": {
+        "kinds": 0,
+        "jsxUses": 0
+      },
+      "project": {
+        "kinds": 0,
+        "jsxUses": 0
+      },
+      "external": {
+        "kinds": 1,
+        "jsxUses": 1
+      }
+    },
+    "byRule": {}
+  }
+}

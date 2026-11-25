@@ -1,0 +1,58 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "model-selector-01",
+  "title": "Model Selector",
+  "description": "Controlled model selection with relative ratings, thinking and search settings.",
+  "dependencies": [
+    "@lobehub/icons@5.16.0"
+  ],
+  "registryDependencies": [
+    "http://127.0.0.1:3051/model-selector.json"
+  ],
+  "files": [
+    {
+      "path": "packages/blocks/src/application/model-selector-01/index.ts",
+      "content": "export { ModelSelector } from \"./model-selector\";\nexport { modelSelectorEnLabels, modelSelectorZhLabels } from \"./model-selector-labels\";\nexport { createModelSelectorDemoModels, modelSelectorDemoValue } from \"./model-selector-demo-data\";\nexport type { ModelSelectorLabels, ModelSelectorModel, ModelSelectorProps, ModelSelectorRating, ModelSelectorValue } from \"./model-selector-types\";\n",
+      "type": "registry:component",
+      "target": "components/blocks/model-selector-01/index.ts"
+    },
+    {
+      "path": "packages/blocks/src/application/model-selector-01/model-selector.tsx",
+      "content": "\"use client\";\n// Compatibility entry point; the shared component lives in @zeron/ui.\nexport { ModelSelector } from \"@ui/model-selector\";\n",
+      "type": "registry:component",
+      "target": "components/blocks/model-selector-01/model-selector.tsx"
+    },
+    {
+      "path": "packages/blocks/src/application/model-selector-01/model-selector-types.ts",
+      "content": "export type { ModelSelectorLabels, ModelSelectorModel, ModelSelectorProps, ModelSelectorRating, ModelSelectorValue } from \"@ui/model-selector\";\n",
+      "type": "registry:component",
+      "target": "components/blocks/model-selector-01/model-selector-types.ts"
+    },
+    {
+      "path": "packages/blocks/src/application/model-selector-01/model-selector-labels.ts",
+      "content": "export { modelSelectorEnLabels, modelSelectorZhLabels } from \"@ui/model-selector\";\n",
+      "type": "registry:component",
+      "target": "components/blocks/model-selector-01/model-selector-labels.ts"
+    },
+    {
+      "path": "packages/blocks/src/application/model-selector-01/model-selector-demo-data.ts",
+      "content": "import { createElement } from \"react\";\nimport ClaudeColor from \"@lobehub/icons/es/Claude/components/Color\";\nimport type { ModelSelectorModel, ModelSelectorValue } from \"./model-selector-types\";\n/** Screenshot fixtures, not live model availability, benchmarks or prices. */\nexport function createModelSelectorDemoModels(locale = \"en\"): ModelSelectorModel[] {\n    const zh = locale.startsWith(\"zh\");\n    const claudeLogo = createElement(ClaudeColor, { size: 16, \"aria-hidden\": true });\n    return [\n        { id: \"opus-5.5\", name: \"Opus 5.5\", icon: claudeLogo, description: zh ? \"处理最复杂的问题\" : \"Hardest problems\", ratings: { speed: 2, quality: 5, cost: 5 }, firstTokenSeconds: 1.8, costPerMillionTokens: 75 },\n        { id: \"sonnet-5.5\", name: \"Sonnet 5.5\", icon: claudeLogo, description: zh ? \"日常工作\" : \"Everyday work\", ratings: { speed: 4, quality: 4, cost: 3 }, firstTokenSeconds: 0.9, costPerMillionTokens: 15 },\n        { id: \"haiku-5.5\", name: \"Haiku 5.5\", icon: claudeLogo, description: zh ? \"快速、轻量\" : \"Quick and light\", ratings: { speed: 5, quality: 3, cost: 1 }, firstTokenSeconds: 0.3, costPerMillionTokens: 5 },\n        { id: \"auto\", name: \"Auto\", icon: \"✦\", description: zh ? \"为每条消息自动选择\" : \"Picks per message\" },\n    ];\n}\nexport const modelSelectorDemoValue: ModelSelectorValue = {\n    modelId: \"sonnet-5.5\",\n    extendedThinking: false,\n    webSearch: false,\n};\n",
+      "type": "registry:component",
+      "target": "components/blocks/model-selector-01/model-selector-demo-data.ts"
+    }
+  ],
+  "meta": {
+    "zeron": {
+      "framework": "react",
+      "react": "^19.0.0",
+      "tailwind": "^4.0.0",
+      "kind": "data-block"
+    }
+  },
+  "categories": [
+    "application",
+    "ai",
+    "agent"
+  ],
+  "type": "registry:block"
+}

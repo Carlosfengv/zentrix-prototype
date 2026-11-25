@@ -1,0 +1,69 @@
+{
+  "scope": "Independent extraction of the current Zentrix multi-product workspace into this directory. Original Zeron UI repository retained.",
+  "source": "Current local Zeron source snapshot; private workspace dependencies installed through a frozen Registry and packed CLI. Source hashes and the installation receipt are provenance evidence, not a claim of a public release.",
+  "checks": {
+    "typecheck": "passed",
+    "eslint": "passed for application/tests/scripts; managed Registry sources excluded by receipt",
+    "unitTests": {
+      "status": "passed",
+      "files": 6,
+      "tests": 36
+    },
+    "productionBuild": "passed",
+    "standaloneRuntime": "passed on temporary port 3052; models API and preview assets returned 200",
+    "independence": "passed; no documentation-site/source-repository imports or parent-directory package links",
+    "registryDoctor": "passed using this project’s bundled CLI and frozen Registry"
+  },
+  "browser": {
+    "sidebarIconTheme": {
+      "status": "passed",
+      "development": "6 combinations of OS light/dark and application system/light/dark; 2 live OS theme changes",
+      "production": "Same 6 combinations and live OS changes passed on temporary standalone port 3052",
+      "visualReview": "Light and dark sidebar screenshots inspected. Icons inherit semantic foreground, preserve alpha layers, remain 16×16px with flex-shrink: 0 and no inversion filter.",
+      "runtimeErrors": 0,
+      "evidence": "output/playwright/sidebar-icon-theme-production/verification.json"
+    },
+    "normal": "32 models loaded via API; provider/type/search controls retained; model detail return retains search; API key creation persisted.",
+    "diagnostics": "Works NDJSON reply persisted (162 characters); chat → Trace drawer → Eval completed without runtime errors.",
+    "privateDark": "Member creation persisted; Graphite logos present; product rail buttons 40×40 at 1200px; MCP detail used inline feature-navigation collapse.",
+    "geometry": [
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "statuses": {
+          "passed": 4
+        }
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "statuses": {
+          "passed": 4
+        }
+      }
+    ],
+    "screenshots": [
+      "output/prototype-smoke.png",
+      "output/prototype-chat-trace-eval.png",
+      "output/prototype-private-directory-dark.png",
+      "output/prototype-mcp-compact-dark.png"
+    ]
+  },
+  "mock": "SQLite persists product trials/extensions, model/MCP resources, keys/preferences, sessions/messages/requests/traces, policy updates/audits and department/member changes. Stop before or after first token records cancellation. Tests use a separate temporary database. Only identified records created by verification were cleaned up.",
+  "componentReview": {
+    "strategy": "Preserve managed Zeron APIs and layout ownership; application-owned providers/adapters bind the HTTP data service. Bordered detail controls remain Button variant=tertiary.",
+    "dynamicAliases": "19 computed/context/compound aliases require manual source tracing; imports and workspaceIcons/modelProviderIcons/modelTypeIcons mappings reviewed. Automated inventory remains unchecked.",
+    "styleLint": "No private Zeron design-rule adapter configured in this consumer. Automated style lint is unchecked; normal ESLint, source review and rendered-control checks are separate passing evidence."
+  },
+  "limits": [
+    "Existing placeholder pages retained.",
+    "Analysis charts and some historic observation views retain seeded samples.",
+    "Tab view state is retained while switching within the browser page session; the entire tab set is not restored after a full reload.",
+    "No real model provider, production authentication or live credentials connected.",
+    "Source copy uses current source APIs; this is not a claim that all optional Zeron components or every page state were consumer-tested."
+  ]
+}

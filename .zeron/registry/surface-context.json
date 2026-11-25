@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "surface-context",
+  "title": "Surface Context",
+  "description": "React context that carries the current semantic substrate role through nested and portaled content.",
+  "registryDependencies": [
+    "http://127.0.0.1:3051/surface-classes.json"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/system/surface-context.tsx",
+      "content": "\"use client\";\nimport { createContext, useContext, type ReactNode } from \"react\";\nimport type { SurfaceRole } from \"@lib/surface-classes\";\nexport { resolveSurface } from \"@lib/surface-classes\";\nconst SurfaceContext = createContext<SurfaceRole>(\"base\");\nexport function useSurface(): SurfaceRole {\n    return useContext(SurfaceContext);\n}\nexport function SurfaceProvider({ role, children, }: {\n    role: SurfaceRole;\n    children: ReactNode;\n}) {\n    return (<SurfaceContext.Provider value={role}>{children}</SurfaceContext.Provider>);\n}\n",
+      "type": "registry:lib",
+      "target": "lib/surface-context.tsx"
+    }
+  ],
+  "meta": {
+    "zeron": {
+      "framework": "react",
+      "react": "^19.0.0",
+      "tailwind": "^4.0.0",
+      "kind": "ui"
+    }
+  },
+  "type": "registry:lib"
+}

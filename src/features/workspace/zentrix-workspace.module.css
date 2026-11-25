@@ -1,0 +1,125 @@
+.workspace {
+  --border-width-hairline: 1px;
+}
+
+.workspaceIcon {
+  display: inline-block;
+  background-color: currentColor;
+  mask-mode: alpha;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+/* Scale a separate frame so Chromium does not round the hairline up to 1px. */
+.productRailLogo::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius-lg) * 2);
+  pointer-events: none;
+  transform: scale(0.5);
+  transform-origin: top left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .featureNavigation,
+  .tabContent[data-content-transition] {
+    animation-duration: var(--motion-duration-moderate);
+    animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .tabContent[data-content-transition="enter"] {
+    animation-name: product-fade-in;
+  }
+
+  .tabContent[data-content-transition="reenter"] {
+    animation-name: workspace-content-reenter;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .featureNavigation {
+    animation-name: product-fade-in;
+  }
+}
+
+@keyframes product-fade-in {
+  from { opacity: 0.8; }
+}
+
+@keyframes workspace-content-reenter {
+  from { opacity: 0.8; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tabPanel[data-ending-style][inert],
+  .featurePage[data-exiting][inert] {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--surface-floating);
+  }
+
+  .tabPanel[data-ending-style][inert] {
+    animation: workspace-content-fade-out var(--motion-duration-moderate-exit) ease-out both;
+  }
+
+  .featurePage[data-exiting][inert] {
+    display: block;
+    animation: workspace-page-fade-out var(--motion-duration-moderate-exit) ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featurePage[data-exiting][inert] {
+    display: none;
+  }
+}
+
+@keyframes workspace-content-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes workspace-page-fade-out {
+  to {
+    opacity: 0;
+    display: none;
+  }
+}
+
+.workspaceTab {
+  flex: 0 0 var(--workspace-tab-width);
+  width: var(--workspace-tab-width);
+  translate: var(--workspace-tab-offset, none);
+}
+
+.workspaceTab[data-workspace-tab-dragged] {
+  z-index: var(--layer-raised);
+  border-radius: var(--radius-lg);
+  background: var(--surface-floating);
+  outline: 1px solid var(--border);
+  outline-offset: -1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-workspace-tabs-dragging] .workspaceTab:not([data-workspace-tab-dragged]) {
+    transition: translate var(--motion-duration-moderate) ease-out;
+  }
+}
+
+/* The workspace shell supplies the frame for embedded page blocks. */
+.tabContent [data-slot="page-layout"] {
+  padding: 0;
+}
+
+.tabContent [data-slot="page-layout"] > :is([data-slot="page-content"], [data-slot="page-sidebar"]) {
+  background-color: transparent;
+  border-style: none;
+  border-radius: 0;
+}

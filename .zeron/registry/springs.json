@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "springs",
+  "title": "Spring Animations",
+  "description": "Spring animation token presets for Framer Motion (fast, moderate, slow).",
+  "files": [
+    {
+      "path": "packages/ui/src/system/springs.ts",
+      "content": "// Generated from packages/ui/src/tokens/semantic-tokens.mjs. Do not edit.\n// CSS duration utilities and these Framer Motion tiers share one source.\n// Use spring.<tier> for entry and spring.<tier>.exit for dismissal.\nexport const spring = {\n    fast: {\n        type: \"spring\" as const,\n        duration: 0.08,\n        bounce: 0,\n        exit: { duration: 0.06 },\n    },\n    moderate: {\n        type: \"spring\" as const,\n        duration: 0.16,\n        bounce: 0,\n        exit: { duration: 0.12 },\n    },\n    slow: {\n        type: \"spring\" as const,\n        duration: 0.24,\n        bounce: 0.12,\n        exit: { duration: 0.16 },\n    },\n} as const;\n// Fallback delay (ms) for deferred-unmount timers. The safety buffer keeps a\n// throttled/background tab from leaving an exited portal mounted forever.\nexport const exitFallbackMs = (tier: {\n    exit: {\n        duration: number;\n    };\n}) => Math.round(tier.exit.duration * 1000) + 100;\n",
+      "type": "registry:lib",
+      "target": "lib/springs.ts"
+    }
+  ],
+  "meta": {
+    "zeron": {
+      "framework": "react",
+      "react": "^19.0.0",
+      "tailwind": "^4.0.0",
+      "kind": "ui"
+    }
+  },
+  "type": "registry:lib"
+}

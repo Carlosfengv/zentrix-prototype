@@ -1,0 +1,336 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-labelledby="graphite-app-center-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="graphite-app-center-title">应用中心</title>
+  <defs>
+    <linearGradient id="graphite-app-center-Finish-Body" gradientUnits="userSpaceOnUse" x1="78" y1="28" x2="438" y2="490">
+      <stop offset="0" stop-color="#535866" />
+      <stop offset="0.35" stop-color="#292c36" />
+      <stop offset="0.74" stop-color="#171921" />
+      <stop offset="1" stop-color="#242733" />
+    </linearGradient>
+    <radialGradient id="graphite-app-center-Finish-Window-reflection" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(66 62) scale(205 165)">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.23" />
+      <stop offset="0.42" stop-color="#ffffff" stop-opacity="0.065" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="graphite-app-center-Finish-Lower-reflection" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(395 489) scale(170 89)">
+      <stop offset="0" stop-color="#70788f" stop-opacity="0.3" />
+      <stop offset="0.68" stop-color="#70788f" stop-opacity="0.06" />
+      <stop offset="1" stop-color="#70788f" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="graphite-app-center-Finish-Rim-shadow" gradientUnits="userSpaceOnUse" x1="82" y1="35" x2="388" y2="453">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.78" />
+      <stop offset="0.36" stop-color="#e7eaf9" stop-opacity="0.1" />
+      <stop offset="0.65" stop-color="#34354a" stop-opacity="0.035" />
+      <stop offset="1" stop-color="#242335" stop-opacity="0.21" />
+    </linearGradient>
+    <linearGradient id="graphite-app-center-Finish-Top-fillet" gradientUnits="userSpaceOnUse" x1="54" y1="35" x2="315" y2="109">
+      <stop offset="0" stop-color="#fafaff" stop-opacity="0.94" />
+      <stop offset="0.35" stop-color="#fafaff" stop-opacity="0.48" />
+      <stop offset="1" stop-color="#fafaff" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="graphite-app-center-Finish-Lower-reflection-light-1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(33.60 43.20) scale(142.34 139.26)">
+      <stop offset="0" stop-color="#b5b7ba" stop-opacity="0.6300" />
+      <stop offset="0.2" stop-color="#b5b7ba" stop-opacity="0.5806" />
+      <stop offset="0.4" stop-color="#b5b7ba" stop-opacity="0.4445" />
+      <stop offset="0.6" stop-color="#b5b7ba" stop-opacity="0.2580" />
+      <stop offset="0.8" stop-color="#b5b7ba" stop-opacity="0.0816" />
+      <stop offset="0.93" stop-color="#b5b7ba" stop-opacity="0.0115" />
+      <stop offset="1" stop-color="#b5b7ba" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="graphite-app-center-Finish-Lower-reflection-light-2" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(330.13 478.40) scale(427.01 382.98)">
+      <stop offset="0" stop-color="#13151c" stop-opacity="0.6300" />
+      <stop offset="0.2" stop-color="#13151c" stop-opacity="0.5806" />
+      <stop offset="0.4" stop-color="#13151c" stop-opacity="0.4445" />
+      <stop offset="0.6" stop-color="#13151c" stop-opacity="0.2580" />
+      <stop offset="0.8" stop-color="#13151c" stop-opacity="0.0816" />
+      <stop offset="0.93" stop-color="#13151c" stop-opacity="0.0115" />
+      <stop offset="1" stop-color="#13151c" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="graphite-app-center-Finish-Lower-reflection-light-3" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(404.27 43.20) scale(266.88 182.78)">
+      <stop offset="0" stop-color="#1e2227" stop-opacity="0.6300" />
+      <stop offset="0.2" stop-color="#1e2227" stop-opacity="0.5806" />
+      <stop offset="0.4" stop-color="#1e2227" stop-opacity="0.4445" />
+      <stop offset="0.6" stop-color="#1e2227" stop-opacity="0.2580" />
+      <stop offset="0.8" stop-color="#1e2227" stop-opacity="0.0816" />
+      <stop offset="0.93" stop-color="#1e2227" stop-opacity="0.0115" />
+      <stop offset="1" stop-color="#1e2227" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="graphite-app-center-Finish-Lower-reflection-light-4" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(181.87 188.27) scale(280.22 100.10)">
+      <stop offset="0" stop-color="#393d4b" stop-opacity="0.6300" />
+      <stop offset="0.2" stop-color="#393d4b" stop-opacity="0.5806" />
+      <stop offset="0.4" stop-color="#393d4b" stop-opacity="0.4445" />
+      <stop offset="0.6" stop-color="#393d4b" stop-opacity="0.2580" />
+      <stop offset="0.8" stop-color="#393d4b" stop-opacity="0.0816" />
+      <stop offset="0.93" stop-color="#393d4b" stop-opacity="0.0115" />
+      <stop offset="1" stop-color="#393d4b" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="graphite-app-center-Finish-Lower-reflection-light-5" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(181.87 405.87) scale(213.50 152.32)">
+      <stop offset="0" stop-color="#171922" stop-opacity="0.6300" />
+      <stop offset="0.2" stop-color="#171922" stop-opacity="0.5806" />
+      <stop offset="0.4" stop-color="#171922" stop-opacity="0.4445" />
+      <stop offset="0.6" stop-color="#171922" stop-opacity="0.2580" />
+      <stop offset="0.8" stop-color="#171922" stop-opacity="0.0816" />
+      <stop offset="0.93" stop-color="#171922" stop-opacity="0.0115" />
+      <stop offset="1" stop-color="#171922" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="graphite-app-center-Finish-Lower-reflection-light-6" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(107.73 260.80) scale(84.51 121.86)">
+      <stop offset="0" stop-color="#171a25" stop-opacity="0.6300" />
+      <stop offset="0.2" stop-color="#171a25" stop-opacity="0.5806" />
+      <stop offset="0.4" stop-color="#171a25" stop-opacity="0.4445" />
+      <stop offset="0.6" stop-color="#171a25" stop-opacity="0.2580" />
+      <stop offset="0.8" stop-color="#171a25" stop-opacity="0.0816" />
+      <stop offset="0.93" stop-color="#171a25" stop-opacity="0.0115" />
+      <stop offset="1" stop-color="#171a25" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="graphite-app-center-Finish-Lower-reflection-light-7" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(33.60 188.27) scale(84.51 121.86)">
+      <stop offset="0" stop-color="#3b3e44" stop-opacity="0.6300" />
+      <stop offset="0.2" stop-color="#3b3e44" stop-opacity="0.5806" />
+      <stop offset="0.4" stop-color="#3b3e44" stop-opacity="0.4445" />
+      <stop offset="0.6" stop-color="#3b3e44" stop-opacity="0.2580" />
+      <stop offset="0.8" stop-color="#3b3e44" stop-opacity="0.0816" />
+      <stop offset="0.93" stop-color="#3b3e44" stop-opacity="0.0115" />
+      <stop offset="1" stop-color="#3b3e44" stop-opacity="0.0000" />
+    </radialGradient>
+    <linearGradient id="graphite-app-center-Finish-Soft-perimeter" gradientUnits="userSpaceOnUse" x1="55" y1="38" x2="387" y2="420">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.88" />
+      <stop offset="0.19" stop-color="#f3f3fb" stop-opacity="0.53" />
+      <stop offset="0.43" stop-color="#bfc1d7" stop-opacity="0.05" />
+      <stop offset="0.68" stop-color="#343343" stop-opacity="0.025" />
+      <stop offset="1" stop-color="#908fa7" stop-opacity="0.23" />
+    </linearGradient>
+    <linearGradient id="graphite-app-center-Switch-deck" gradientUnits="userSpaceOnUse" x1="98" y1="102" x2="407" y2="403">
+      <stop offset="0.0" stop-color="#292c36" />
+      <stop offset="0.5" stop-color="#191b25" />
+      <stop offset="1.0" stop-color="#10111a" />
+    </linearGradient>
+    <linearGradient id="graphite-app-center-Switch-body" gradientUnits="userSpaceOnUse" x1="294" y1="192" x2="379" y2="253">
+      <stop offset="0.0" stop-color="#191b28" />
+      <stop offset="0.5" stop-color="#363a49" />
+      <stop offset="1.0" stop-color="#171822" />
+    </linearGradient>
+    <linearGradient id="graphite-app-center-Switch-blue" gradientUnits="userSpaceOnUse" x1="319" y1="210" x2="345" y2="242">
+      <stop offset="0.0" stop-color="#80acf2" />
+      <stop offset="0.5" stop-color="#638cdb" />
+      <stop offset="1.0" stop-color="#4267ad" />
+    </linearGradient>
+    <filter id="graphite-app-center-Cobalt-key-shadow" filterUnits="userSpaceOnUse" x="-48" y="-48" width="608" height="608" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3.1" />
+    </filter>
+    <linearGradient id="graphite-app-center-Cobalt-key-mould" gradientUnits="userSpaceOnUse" x1="104" y1="114" x2="245" y2="252">
+      <stop offset="0" stop-color="#708fc5" />
+      <stop offset="0.35" stop-color="#5576a8" />
+      <stop offset="0.78" stop-color="#354e7b" />
+      <stop offset="1" stop-color="#283854" />
+    </linearGradient>
+    <linearGradient id="graphite-app-center-Cobalt-key-side-light" gradientUnits="userSpaceOnUse" x1="100" y1="119" x2="120" y2="242">
+      <stop offset="0.0" stop-color="#f0f2fa" stop-opacity="0.30" />
+      <stop offset="0.5" stop-color="#d6dcf0" stop-opacity="0.14" />
+      <stop offset="1.0" stop-color="#d8def1" stop-opacity="0.015" />
+    </linearGradient>
+    <linearGradient id="graphite-app-center-Cobalt-key-side-shade" gradientUnits="userSpaceOnUse" x1="232" y1="112" x2="251" y2="247">
+      <stop offset="0.0" stop-color="#2b2f3d" stop-opacity="0.025" />
+      <stop offset="0.5" stop-color="#1c2132" stop-opacity="0.1" />
+      <stop offset="1.0" stop-color="#0f121c" stop-opacity="0.28" />
+    </linearGradient>
+    <linearGradient id="graphite-app-center-Cobalt-key-dish" gradientUnits="userSpaceOnUse" x1="110" y1="109" x2="237" y2="218">
+      <stop offset="0" stop-color="#aecfff" />
+      <stop offset="0.28" stop-color="#80acf2" />
+      <stop offset="0.72" stop-color="#638cdb" />
+      <stop offset="1" stop-color="#4267ad" />
+    </linearGradient>
+    <radialGradient id="graphite-app-center-Cobalt-key-dish-reflection" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(201.17000000000002 192.8) scale(120.80000000000001 74.0)">
+      <stop offset="0.0" stop-color="#eceff8" stop-opacity="0.13" />
+      <stop offset="0.5" stop-color="#b4bfe5" stop-opacity="0.07" />
+      <stop offset="1.0" stop-color="#757fa0" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="graphite-app-center-Cobalt-key-rim" gradientUnits="userSpaceOnUse" x1="110" y1="108" x2="239" y2="224">
+      <stop offset="0.0" stop-color="#ffffff" stop-opacity="0.83" />
+      <stop offset="0.5" stop-color="#eaedf7" stop-opacity="0.36" />
+      <stop offset="1.0" stop-color="#363e57" stop-opacity="0.37" />
+    </linearGradient>
+    <filter id="graphite-app-center-Azure-key-shadow" filterUnits="userSpaceOnUse" x="-48" y="-48" width="608" height="608" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3.1" />
+    </filter>
+    <linearGradient id="graphite-app-center-Azure-key-mould" gradientUnits="userSpaceOnUse" x1="104" y1="265" x2="245" y2="403">
+      <stop offset="0" stop-color="#99b1d1" />
+      <stop offset="0.35" stop-color="#748daf" />
+      <stop offset="0.78" stop-color="#4f6281" />
+      <stop offset="1" stop-color="#3c506c" />
+    </linearGradient>
+    <linearGradient id="graphite-app-center-Azure-key-side-light" gradientUnits="userSpaceOnUse" x1="100" y1="270" x2="120" y2="393">
+      <stop offset="0.0" stop-color="#f0f2fa" stop-opacity="0.30" />
+      <stop offset="0.5" stop-color="#d6dcf0" stop-opacity="0.14" />
+      <stop offset="1.0" stop-color="#d8def1" stop-opacity="0.015" />
+    </linearGradient>
+    <linearGradient id="graphite-app-center-Azure-key-side-shade" gradientUnits="userSpaceOnUse" x1="232" y1="263" x2="251" y2="398">
+      <stop offset="0.0" stop-color="#2b2f3d" stop-opacity="0.025" />
+      <stop offset="0.5" stop-color="#1c2132" stop-opacity="0.1" />
+      <stop offset="1.0" stop-color="#0f121c" stop-opacity="0.28" />
+    </linearGradient>
+    <linearGradient id="graphite-app-center-Azure-key-dish" gradientUnits="userSpaceOnUse" x1="110" y1="260" x2="237" y2="369">
+      <stop offset="0" stop-color="#c5d9f6" />
+      <stop offset="0.28" stop-color="#95afcf" />
+      <stop offset="0.72" stop-color="#7999c2" />
+      <stop offset="1" stop-color="#637ba6" />
+    </linearGradient>
+    <radialGradient id="graphite-app-center-Azure-key-dish-reflection" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(201.17000000000002 343.8) scale(120.80000000000001 74.0)">
+      <stop offset="0.0" stop-color="#eceff8" stop-opacity="0.13" />
+      <stop offset="0.5" stop-color="#b4bfe5" stop-opacity="0.07" />
+      <stop offset="1.0" stop-color="#757fa0" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="graphite-app-center-Azure-key-rim" gradientUnits="userSpaceOnUse" x1="110" y1="259" x2="239" y2="375">
+      <stop offset="0.0" stop-color="#ffffff" stop-opacity="0.83" />
+      <stop offset="0.5" stop-color="#eaedf7" stop-opacity="0.36" />
+      <stop offset="1.0" stop-color="#363e57" stop-opacity="0.37" />
+    </linearGradient>
+    <filter id="graphite-app-center-Porcelain-key-shadow" filterUnits="userSpaceOnUse" x="-48" y="-48" width="608" height="608" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3.1" />
+    </filter>
+    <linearGradient id="graphite-app-center-Porcelain-key-mould" gradientUnits="userSpaceOnUse" x1="260" y1="265" x2="406" y2="403">
+      <stop offset="0" stop-color="#c8ccd6" />
+      <stop offset="0.35" stop-color="#b0b5c5" />
+      <stop offset="0.78" stop-color="#8a95ab" />
+      <stop offset="1" stop-color="#646f85" />
+    </linearGradient>
+    <linearGradient id="graphite-app-center-Porcelain-key-side-light" gradientUnits="userSpaceOnUse" x1="256" y1="270" x2="276" y2="393">
+      <stop offset="0.0" stop-color="#f0f2fa" stop-opacity="0.30" />
+      <stop offset="0.5" stop-color="#d6dcf0" stop-opacity="0.14" />
+      <stop offset="1.0" stop-color="#d8def1" stop-opacity="0.015" />
+    </linearGradient>
+    <linearGradient id="graphite-app-center-Porcelain-key-side-shade" gradientUnits="userSpaceOnUse" x1="393" y1="263" x2="412" y2="398">
+      <stop offset="0.0" stop-color="#2b2f3d" stop-opacity="0.025" />
+      <stop offset="0.5" stop-color="#1c2132" stop-opacity="0.1" />
+      <stop offset="1.0" stop-color="#0f121c" stop-opacity="0.28" />
+    </linearGradient>
+    <linearGradient id="graphite-app-center-Porcelain-key-dish" gradientUnits="userSpaceOnUse" x1="266" y1="260" x2="398" y2="369">
+      <stop offset="0" stop-color="#fbfaf9" />
+      <stop offset="0.28" stop-color="#ececf1" />
+      <stop offset="0.72" stop-color="#c6c9d5" />
+      <stop offset="1" stop-color="#a7aec4" />
+    </linearGradient>
+    <radialGradient id="graphite-app-center-Porcelain-key-dish-reflection" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(360.52 343.8) scale(124.80000000000001 74.0)">
+      <stop offset="0.0" stop-color="#eceff8" stop-opacity="0.13" />
+      <stop offset="0.5" stop-color="#b4bfe5" stop-opacity="0.07" />
+      <stop offset="1.0" stop-color="#757fa0" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="graphite-app-center-Porcelain-key-rim" gradientUnits="userSpaceOnUse" x1="266" y1="259" x2="400" y2="375">
+      <stop offset="0.0" stop-color="#ffffff" stop-opacity="0.83" />
+      <stop offset="0.5" stop-color="#eaedf7" stop-opacity="0.36" />
+      <stop offset="1.0" stop-color="#363e57" stop-opacity="0.37" />
+    </linearGradient>
+    <filter id="graphite-app-center-Lifted-key-shadow" filterUnits="userSpaceOnUse" x="-48" y="-48" width="608" height="608" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3.1" />
+    </filter>
+    <linearGradient id="graphite-app-center-Lifted-key-mould" gradientUnits="userSpaceOnUse" x1="271" y1="86" x2="406" y2="222">
+      <stop offset="0" stop-color="#bec7db" />
+      <stop offset="0.35" stop-color="#9eacc6" />
+      <stop offset="0.78" stop-color="#7988a7" />
+      <stop offset="1" stop-color="#596988" />
+    </linearGradient>
+    <linearGradient id="graphite-app-center-Lifted-key-side-light" gradientUnits="userSpaceOnUse" x1="267" y1="91" x2="287" y2="212">
+      <stop offset="0.0" stop-color="#f0f2fa" stop-opacity="0.30" />
+      <stop offset="0.5" stop-color="#d6dcf0" stop-opacity="0.14" />
+      <stop offset="1.0" stop-color="#d8def1" stop-opacity="0.015" />
+    </linearGradient>
+    <linearGradient id="graphite-app-center-Lifted-key-side-shade" gradientUnits="userSpaceOnUse" x1="393" y1="84" x2="412" y2="217">
+      <stop offset="0.0" stop-color="#2b2f3d" stop-opacity="0.025" />
+      <stop offset="0.5" stop-color="#1c2132" stop-opacity="0.1" />
+      <stop offset="1.0" stop-color="#0f121c" stop-opacity="0.28" />
+    </linearGradient>
+    <linearGradient id="graphite-app-center-Lifted-key-dish" gradientUnits="userSpaceOnUse" x1="277" y1="81" x2="398" y2="188">
+      <stop offset="0" stop-color="#e1e0eb" />
+      <stop offset="0.28" stop-color="#ccd0df" />
+      <stop offset="0.72" stop-color="#a7aec4" />
+      <stop offset="1" stop-color="#91a2c6" />
+    </linearGradient>
+    <radialGradient id="graphite-app-center-Lifted-key-dish-reflection" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(364.15 163.6) scale(116.0 73.0)">
+      <stop offset="0.0" stop-color="#eceff8" stop-opacity="0.13" />
+      <stop offset="0.5" stop-color="#b4bfe5" stop-opacity="0.07" />
+      <stop offset="1.0" stop-color="#757fa0" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="graphite-app-center-Lifted-key-rim" gradientUnits="userSpaceOnUse" x1="277" y1="80" x2="400" y2="194">
+      <stop offset="0.0" stop-color="#ffffff" stop-opacity="0.83" />
+      <stop offset="0.5" stop-color="#eaedf7" stop-opacity="0.36" />
+      <stop offset="1.0" stop-color="#363e57" stop-opacity="0.37" />
+    </linearGradient>
+  </defs>
+  <g id="graphite-app-center-Finish-Enclosure">
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-app-center-Finish-Body)" />
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-app-center-Finish-Window-reflection)" />
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-app-center-Finish-Lower-reflection)" />
+    <g id="graphite-app-center-Finish-Lower-reflection-light">
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-app-center-Finish-Lower-reflection-light-1)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-app-center-Finish-Lower-reflection-light-2)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-app-center-Finish-Lower-reflection-light-3)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-app-center-Finish-Lower-reflection-light-4)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-app-center-Finish-Lower-reflection-light-5)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-app-center-Finish-Lower-reflection-light-6)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-app-center-Finish-Lower-reflection-light-7)" />
+    </g>
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-app-center-Finish-Rim-shadow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(256 256) scale(0.985) translate(-256 -256)" opacity="0.13" />
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-app-center-Finish-Rim-shadow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(256 256) scale(0.991) translate(-256 -256)" opacity="0.22" />
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-app-center-Finish-Rim-shadow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(256 256) scale(0.996) translate(-256 -256)" opacity="0.45" />
+    <path d="M28.8 215 V170 C28.8 113 39 83 65.7 56.8 C88.6 34 116.4 27 166 27 H345 C387 27 414 33 435 46" fill="none" stroke="url(#graphite-app-center-Finish-Top-fillet)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M53 438 C78 476 112 483 165 483 H344 C400 483 430 471 452 449" fill="none" stroke="url(#graphite-app-center-Finish-Lower-reflection)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <g id="graphite-app-center-Finish-Rolled-edge">
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-app-center-Finish-Soft-perimeter)" stroke-width="3.5" opacity="0.075" transform="translate(256 256) scale(0.985) translate(-256 -256)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-app-center-Finish-Soft-perimeter)" stroke-width="3.5" opacity="0.12" transform="translate(256 256) scale(0.991) translate(-256 -256)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-app-center-Finish-Soft-perimeter)" stroke-width="2.5" opacity="0.28" transform="translate(256 256) scale(0.996) translate(-256 -256)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-app-center-Finish-Soft-perimeter)" stroke-width="0.85" opacity="0.68" transform="translate(256 256) scale(0.998) translate(-256 -256)" />
+    </g>
+  </g>
+  <g id="graphite-app-center-Four-key-macropad" transform="translate(-1 4)">
+    <g id="graphite-app-center-Switch-plate">
+      <path d="M121 97 H392 Q421 97 421 126 V381 Q421 410 392 410 H121 Q92 410 92 381 V126 Q92 97 121 97 Z" fill="url(#graphite-app-center-Switch-deck)" stroke="#84869a" stroke-width="3.3" />
+      <g id="graphite-app-center-Exposed-switch">
+        <rect x="295" y="189" width="78" height="61" rx="9" fill="url(#graphite-app-center-Switch-body)" stroke="#3d414f" stroke-width="1.1" />
+        <rect x="309" y="205" width="49" height="39" rx="6" fill="#212942" stroke="#414a67" stroke-width="1.5" />
+        <rect x="317" y="209" width="33" height="30" rx="4" fill="url(#graphite-app-center-Switch-blue)" />
+        <path d="M330 211 H337 V220 H345 V227 H337 V236 H330 V227 H322 V220 H330 Z" fill="#222c4f" stroke="#717da5" stroke-width=".7" />
+      </g>
+    </g>
+    <g id="graphite-app-center-Cobalt-key">
+      <path d="M120 104 H231 Q251 104 251 124 V232 Q251 252 231 252 H120 Q100 252 100 232 V124 Q100 104 120 104 Z" fill="#0e111b" opacity="0.53" transform="translate(1.5 3.8)" filter="url(#graphite-app-center-Cobalt-key-shadow)" />
+      <path d="M120 104 H231 Q251 104 251 124 V232 Q251 252 231 252 H120 Q100 252 100 232 V124 Q100 104 120 104 Z" fill="url(#graphite-app-center-Cobalt-key-mould)" stroke="#363c52" stroke-width="1.5" />
+      <path d="M104 118 Q109 110 116 109 L113 204 Q113 215 120 220 L106 244 Q101 240 101 229 Z" fill="url(#graphite-app-center-Cobalt-key-side-light)" />
+      <path d="M238 113 Q249 115 249 126 V232 Q249 240 244 244 L229 219 Q242 215 241 202 Z" fill="url(#graphite-app-center-Cobalt-key-side-shade)" />
+      <path d="M130 108 L223 108 C236 108 239 114 240 128 L243 198 C244 212 238 218 224 221 Q175.5 227 124 220 C111 218 108 209 109 196 L112 129 C113 114 117 108 130 108 Z" fill="url(#graphite-app-center-Cobalt-key-dish)" />
+      <path d="M130 108 L223 108 C236 108 239 114 240 128 L243 198 C244 212 238 218 224 221 Q175.5 227 124 220 C111 218 108 209 109 196 L112 129 C113 114 117 108 130 108 Z" fill="url(#graphite-app-center-Cobalt-key-dish-reflection)" />
+      <path d="M130 108 L223 108 C236 108 239 114 240 128 L243 198 C244 212 238 218 224 221 Q175.5 227 124 220 C111 218 108 209 109 196 L112 129 C113 114 117 108 130 108 Z" fill="none" stroke="url(#graphite-app-center-Cobalt-key-rim)" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M115 215 Q175.5 228 235 215" fill="none" stroke="#e5e9f6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity=".42" />
+    </g>
+    <g id="graphite-app-center-Azure-key">
+      <path d="M120 255 H231 Q251 255 251 275 V383 Q251 403 231 403 H120 Q100 403 100 383 V275 Q100 255 120 255 Z" fill="#0e111b" opacity="0.53" transform="translate(1.5 3.8)" filter="url(#graphite-app-center-Azure-key-shadow)" />
+      <path d="M120 255 H231 Q251 255 251 275 V383 Q251 403 231 403 H120 Q100 403 100 383 V275 Q100 255 120 255 Z" fill="url(#graphite-app-center-Azure-key-mould)" stroke="#363c52" stroke-width="1.5" />
+      <path d="M104 269 Q109 261 116 260 L113 355 Q113 366 120 371 L106 395 Q101 391 101 380 Z" fill="url(#graphite-app-center-Azure-key-side-light)" />
+      <path d="M238 264 Q249 266 249 277 V383 Q249 391 244 395 L229 370 Q242 366 241 353 Z" fill="url(#graphite-app-center-Azure-key-side-shade)" />
+      <path d="M130 259 L223 259 C236 259 239 265 240 279 L243 349 C244 363 238 369 224 372 Q175.5 378 124 371 C111 369 108 360 109 347 L112 280 C113 265 117 259 130 259 Z" fill="url(#graphite-app-center-Azure-key-dish)" />
+      <path d="M130 259 L223 259 C236 259 239 265 240 279 L243 349 C244 363 238 369 224 372 Q175.5 378 124 371 C111 369 108 360 109 347 L112 280 C113 265 117 259 130 259 Z" fill="url(#graphite-app-center-Azure-key-dish-reflection)" />
+      <path d="M130 259 L223 259 C236 259 239 265 240 279 L243 349 C244 363 238 369 224 372 Q175.5 378 124 371 C111 369 108 360 109 347 L112 280 C113 265 117 259 130 259 Z" fill="none" stroke="url(#graphite-app-center-Azure-key-rim)" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M115 366 Q175.5 379 235 366" fill="none" stroke="#e5e9f6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity=".42" />
+    </g>
+    <g id="graphite-app-center-Porcelain-key">
+      <path d="M276 255 H392 Q412 255 412 275 V383 Q412 403 392 403 H276 Q256 403 256 383 V275 Q256 255 276 255 Z" fill="#0e111b" opacity="0.53" transform="translate(1.5 3.8)" filter="url(#graphite-app-center-Porcelain-key-shadow)" />
+      <path d="M276 255 H392 Q412 255 412 275 V383 Q412 403 392 403 H276 Q256 403 256 383 V275 Q256 255 276 255 Z" fill="url(#graphite-app-center-Porcelain-key-mould)" stroke="#363c52" stroke-width="1.5" />
+      <path d="M260 269 Q265 261 272 260 L269 355 Q269 366 276 371 L262 395 Q257 391 257 380 Z" fill="url(#graphite-app-center-Porcelain-key-side-light)" />
+      <path d="M399 264 Q410 266 410 277 V383 Q410 391 405 395 L390 370 Q403 366 402 353 Z" fill="url(#graphite-app-center-Porcelain-key-side-shade)" />
+      <path d="M286 259 L384 259 C397 259 400 265 401 279 L404 349 C405 363 399 369 385 372 Q334.0 378 280 371 C267 369 264 360 265 347 L268 280 C269 265 273 259 286 259 Z" fill="url(#graphite-app-center-Porcelain-key-dish)" />
+      <path d="M286 259 L384 259 C397 259 400 265 401 279 L404 349 C405 363 399 369 385 372 Q334.0 378 280 371 C267 369 264 360 265 347 L268 280 C269 265 273 259 286 259 Z" fill="url(#graphite-app-center-Porcelain-key-dish-reflection)" />
+      <path d="M286 259 L384 259 C397 259 400 265 401 279 L404 349 C405 363 399 369 385 372 Q334.0 378 280 371 C267 369 264 360 265 347 L268 280 C269 265 273 259 286 259 Z" fill="none" stroke="url(#graphite-app-center-Porcelain-key-rim)" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M271 366 Q334.0 379 396 366" fill="none" stroke="#e5e9f6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity=".42" />
+    </g>
+    <g id="graphite-app-center-Lifted-key-assembly" transform="rotate(10 336 164)">
+      <g id="graphite-app-center-Lifted-key">
+        <path d="M287 76 H392 Q412 76 412 96 V202 Q412 222 392 222 H287 Q267 222 267 202 V96 Q267 76 287 76 Z" fill="#0e111b" opacity="0.53" transform="translate(1.5 3.8)" filter="url(#graphite-app-center-Lifted-key-shadow)" />
+        <path d="M287 76 H392 Q412 76 412 96 V202 Q412 222 392 222 H287 Q267 222 267 202 V96 Q267 76 287 76 Z" fill="url(#graphite-app-center-Lifted-key-mould)" stroke="#363c52" stroke-width="1.5" />
+        <path d="M271 90 Q276 82 283 81 L280 174 Q280 185 287 190 L273 214 Q268 210 268 199 Z" fill="url(#graphite-app-center-Lifted-key-side-light)" />
+        <path d="M399 85 Q410 87 410 98 V202 Q410 210 405 214 L390 189 Q403 185 402 172 Z" fill="url(#graphite-app-center-Lifted-key-side-shade)" />
+        <path d="M297 80 L384 80 C397 80 400 86 401 100 L404 168 C405 182 399 188 385 191 Q339.5 197 291 190 C278 188 275 179 276 166 L279 101 C280 86 284 80 297 80 Z" fill="url(#graphite-app-center-Lifted-key-dish)" />
+        <path d="M297 80 L384 80 C397 80 400 86 401 100 L404 168 C405 182 399 188 385 191 Q339.5 197 291 190 C278 188 275 179 276 166 L279 101 C280 86 284 80 297 80 Z" fill="url(#graphite-app-center-Lifted-key-dish-reflection)" />
+        <path d="M297 80 L384 80 C397 80 400 86 401 100 L404 168 C405 182 399 188 385 191 Q339.5 197 291 190 C278 188 275 179 276 166 L279 101 C280 86 284 80 297 80 Z" fill="none" stroke="url(#graphite-app-center-Lifted-key-rim)" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M282 185 Q339.5 198 396 185" fill="none" stroke="#e5e9f6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity=".42" />
+      </g>
+    </g>
+  </g>
+</svg>

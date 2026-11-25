@@ -1,0 +1,98 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-workspace-01",
+  "title": "Chat Workspace",
+  "description": "Resizable conversations and an independent content panel for code review, Markdown, images and web previews.",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://127.0.0.1:3051/chat-thread.json",
+    "http://127.0.0.1:3051/artifact-panel.json",
+    "http://127.0.0.1:3051/artifact-card.json",
+    "http://127.0.0.1:3051/button.json",
+    "http://127.0.0.1:3051/resizable.json",
+    "http://127.0.0.1:3051/icon-context.json",
+    "http://127.0.0.1:3051/utils.json"
+  ],
+  "files": [
+    {
+      "path": "packages/blocks/src/application/chat-workspace-01/artifact-tabs.tsx",
+      "content": "\"use client\";\nexport { ArtifactTabs, visibleArtifactIds } from \"@ui/artifact-panel/tabs\";\n",
+      "type": "registry:component",
+      "target": "components/blocks/chat-workspace-01/artifact-tabs.tsx"
+    },
+    {
+      "path": "packages/blocks/src/application/chat-workspace-01/artifact-card.tsx",
+      "content": "\"use client\";\nimport { ArtifactCard as SharedArtifactCard } from \"@ui/artifact-card\";\nimport { resolveArtifactLabels } from \"@ui/artifact-panel/labels\";\nimport { artifactReviewStatus, artifactSizeText, safeArtifactUrl } from \"@ui/artifact-panel/utils\";\nimport type { ArtifactCardProps } from \"./chat-workspace-types\";\n/** Compatibility adapter for full workspace resources and their review rules. */\nexport function ArtifactCard({ labels: overrides, locale, ...props }: ArtifactCardProps) {\n    const labels = resolveArtifactLabels(locale, overrides);\n    return <SharedArtifactCard {...props} labels={labels} locale={locale} getReviewStatus={artifactReviewStatus} getDescription={(resource) => resource.kind === \"url\"\n            ? safeArtifactUrl(resource.url, true) ?? labels.unavailableUrl\n            : artifactSizeText(resource, locale)}/>;\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/chat-workspace-01/artifact-card.tsx"
+    },
+    {
+      "path": "packages/blocks/src/application/chat-workspace-01/artifact-code-preview.tsx",
+      "content": "\"use client\";\nexport { ArtifactCodePreview } from \"@ui/artifact-panel/code-preview\";\n",
+      "type": "registry:component",
+      "target": "components/blocks/chat-workspace-01/artifact-code-preview.tsx"
+    },
+    {
+      "path": "packages/blocks/src/application/chat-workspace-01/artifact-labels.ts",
+      "content": "export { artifactEnLabels, artifactZhLabels, resolveArtifactLabels } from \"@ui/artifact-panel/labels\";\n",
+      "type": "registry:component",
+      "target": "components/blocks/chat-workspace-01/artifact-labels.ts"
+    },
+    {
+      "path": "packages/blocks/src/application/chat-workspace-01/artifact-panel.tsx",
+      "content": "\"use client\";\nexport { ArtifactPanel } from \"@ui/artifact-panel\";\n",
+      "type": "registry:component",
+      "target": "components/blocks/chat-workspace-01/artifact-panel.tsx"
+    },
+    {
+      "path": "packages/blocks/src/application/chat-workspace-01/artifact-preview.tsx",
+      "content": "\"use client\";\nexport { ArtifactPreview, ArtifactPreviewBoundary } from \"@ui/artifact-panel/preview\";\n",
+      "type": "registry:component",
+      "target": "components/blocks/chat-workspace-01/artifact-preview.tsx"
+    },
+    {
+      "path": "packages/blocks/src/application/chat-workspace-01/artifact-utils.ts",
+      "content": "export { artifactVersionKey, artifactViews, artifactIsReviewable, artifactReviewStatus, getPendingReviewResources, safeArtifactUrl, artifactText, artifactSizeText, downloadArtifact } from \"@ui/artifact-panel/utils\";\n",
+      "type": "registry:component",
+      "target": "components/blocks/chat-workspace-01/artifact-utils.ts"
+    },
+    {
+      "path": "packages/blocks/src/application/chat-workspace-01/chat-workspace-demo-data.ts",
+      "content": "import type { ArtifactResource } from \"./chat-workspace-types\";\n/** Local fixtures. URL/image hosts may replace these two asset addresses. */\nexport function createChatWorkspaceDemoResources(locale = \"en\", assetBase = \"/demos/chat-workspace\"): ArtifactResource[] {\n    const zh = locale.toLowerCase().startsWith(\"zh\");\n    return [\n        {\n            id: \"theme\", version: \"1\", kind: \"code\", name: \"theme.ts\", path: \"src/lib/theme.ts\", messageId: \"result\", review: \"pending\",\n            previousContent: `export type Theme = \"light\" | \"dark\";\\n\\nexport function readTheme(): Theme {\\n  return \"light\";\\n}\\n\\nexport function applyTheme(theme: Theme) {\\n  document.documentElement.classList.toggle(\"dark\", theme === \"dark\");\\n}\\n`,\n            content: `export type Theme = \"light\" | \"dark\" | \"system\";\\n\\nconst storageKey = \"workspace-theme\";\\n\\nexport function readTheme(): Theme {\\n  if (typeof window === \"undefined\") return \"system\";\\n  const saved = localStorage.getItem(storageKey);\\n  return saved === \"light\" || saved === \"dark\" ? saved : \"system\";\\n}\\n\\nexport function applyTheme(theme: Theme) {\\n  const dark = theme === \"system\"\\n    ? matchMedia(\"(prefers-color-scheme: dark)\").matches\\n    : theme === \"dark\";\\n  document.documentElement.classList.toggle(\"dark\", dark);\\n  localStorage.setItem(storageKey, theme);\\n}\\n`,\n        },\n        {\n            id: \"readme\", version: \"1\", kind: \"markdown\", name: \"README.md\", path: \"docs/README.md\", messageId: \"result\", review: \"pending\",\n            previousContent: \"# Appearance\\n\\nChoose a light or dark theme.\\n\",\n            content: zh ? `# 外观设置\\n\\n让工作区跟随你的习惯。现在支持 **浅色、深色、跟随系统** 三种主题。\\n\\n## 使用方式\\n\\n1. 打开「设置 → 外观」。\\n2. 选择喜欢的主题。\\n3. 选择会保存在当前浏览器，下次访问自动应用。\\n\\n| 主题 | 行为 |\\n| --- | --- |\\n| 浅色 | 始终使用浅色外观 |\\n| 深色 | 始终使用深色外观 |\\n| 跟随系统 | 打开页面时读取系统偏好 |\\n\\n## 验收清单\\n\\n- [x] 主题切换即时生效\\n- [x] 刷新后保留选择\\n- [x] 首次访问默认跟随系统\\n\\n> 右侧可以预览文档、阅读源码，也可以检查本次变更。\\n` : `# Appearance\\n\\nA workspace that feels like yours. Choose **Light, Dark or System** and keep your preference between visits.\\n\\n## Getting started\\n\\n1. Open **Settings → Appearance**.\\n2. Choose your preferred theme.\\n3. Your choice is saved in this browser and restored on the next visit.\\n\\n| Theme | Behavior |\\n| --- | --- |\\n| Light | Always use the light appearance |\\n| Dark | Always use the dark appearance |\\n| System | Read your system preference when the page opens |\\n\\n## Acceptance checklist\\n\\n- [x] Theme changes apply immediately\\n- [x] Your choice survives a refresh\\n- [x] First visits default to the system preference\\n\\n> Preview the document, read its source, or review the changes in this panel.\\n`,\n        },\n        { id: \"design\", version: \"1\", kind: \"image\", name: \"appearance.svg\", path: \"design/appearance.svg\", url: `${assetBase}/appearance.svg`, size: 2883, alt: zh ? \"外观设置设计稿，展示浅色、深色与跟随系统三种选项\" : \"Appearance design showing light, dark and system options\", messageId: \"result\" },\n        { id: \"website\", version: \"1\", kind: \"url\", name: zh ? \"页面预览\" : \"Live preview\", url: `${assetBase}/preview.html`, messageId: \"result\" },\n        { id: \"archive\", version: \"1\", kind: \"file\", name: \"release-notes.zip\", mimeType: \"application/zip\", size: 24576, messageId: \"result\" },\n    ];\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/chat-workspace-01/chat-workspace-demo-data.ts"
+    },
+    {
+      "path": "packages/blocks/src/application/chat-workspace-01/chat-workspace-types.ts",
+      "content": "import type { HTMLAttributes, ReactNode } from \"react\";\nimport type { ChatThreadProps } from \"@ui/chat-thread\";\nimport type { ResizablePanelGroupProps } from \"@ui/resizable\";\nimport type { ArtifactResource, ArtifactLabels } from \"@ui/artifact-panel\";\nimport type { IconComponent } from \"@lib/icon-context\";\nexport type { ArtifactReviewStatus, ArtifactReviewDecision, ArtifactView, ArtifactResource, ArtifactLabels, ArtifactPanelProps } from \"@ui/artifact-panel\";\nexport interface ArtifactCardProps extends Omit<HTMLAttributes<HTMLDivElement>, \"children\"> {\n    resources: readonly ArtifactResource[];\n    title?: string;\n    onOpen: (resource: ArtifactResource) => void;\n    labels?: Partial<ArtifactLabels>;\n    locale?: string;\n}\nexport interface ChatWorkspaceProps extends ChatThreadProps {\n    /** Usually ArtifactPanel; this slot can also contain a host-owned viewer. */\n    artifacts: ReactNode;\n    title?: string;\n    /** Host-owned session actions, shown beside the content pane controls. */\n    headerActions?: ReactNode;\n    /** Supplies the title bar while keeping the workspace's own controls available. */\n    renderHeader?: (header: {\n        title: string;\n        actions: ReactNode;\n    }) => ReactNode;\n    /** Replaces the wide-layout content toggle glyph when the pane has a host-specific purpose. */\n    panelToggleIcon?: IconComponent;\n    panelOpen?: boolean;\n    defaultPanelOpen?: boolean;\n    onPanelOpenChange?: (open: boolean) => void;\n    activePane?: \"chat\" | \"artifacts\";\n    defaultActivePane?: \"chat\" | \"artifacts\";\n    onActivePaneChange?: (pane: \"chat\" | \"artifacts\") => void;\n    chatDefaultSize?: string;\n    chatMinSize?: string;\n    artifactMinSize?: string;\n    onLayoutChanged?: ResizablePanelGroupProps[\"onLayoutChanged\"];\n    workspaceLabels?: Partial<ArtifactLabels>;\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/chat-workspace-01/chat-workspace-types.ts"
+    },
+    {
+      "path": "packages/blocks/src/application/chat-workspace-01/chat-workspace.tsx",
+      "content": "\"use client\";\nimport { useEffect, useId, useRef, useState, type Ref } from \"react\";\nimport { ChatThread } from \"@ui/chat-thread\";\nimport { Button } from \"@ui/button\";\nimport { ResizableHandle, ResizablePanel, ResizablePanelGroup, type ResizablePanelProps } from \"@ui/resizable\";\nimport { useIcon } from \"@lib/icon-context\";\nimport { cn } from \"@lib/utils\";\nimport { resolveArtifactLabels } from \"@ui/artifact-panel/labels\";\nimport type { ChatWorkspaceProps } from \"./chat-workspace-types\";\ntype PanelHandle = NonNullable<ResizablePanelProps[\"panelRef\"]> extends Ref<infer T> ? T : never;\nexport function ChatWorkspace({ artifacts, title, headerActions, renderHeader, panelToggleIcon, panelOpen, defaultPanelOpen = true, onPanelOpenChange, activePane, defaultActivePane = \"chat\", onActivePaneChange, chatDefaultSize = \"38%\", chatMinSize = \"280px\", artifactMinSize = \"320px\", onLayoutChanged, workspaceLabels, className, ...threadProps }: ChatWorkspaceProps) {\n    const labels = resolveArtifactLabels(threadProps.locale, workspaceLabels);\n    const [internalOpen, setInternalOpen] = useState(defaultPanelOpen);\n    const [internalPane, setInternalPane] = useState(defaultActivePane);\n    const open = panelOpen ?? internalOpen;\n    const pane = activePane ?? internalPane;\n    const [wide, setWide] = useState(true);\n    const root = useRef<HTMLDivElement>(null);\n    const chat = useRef<PanelHandle>(null);\n    const desktopSize = useRef(chatDefaultSize);\n    const chatId = useId();\n    const artifactId = useId();\n    const CollapseIcon = useIcon(\"layout-align-right\");\n    const ExpandIcon = useIcon(\"layout-align-left\");\n    const PanelIcon = panelToggleIcon ?? (open ? CollapseIcon : ExpandIcon);\n    useEffect(() => {\n        const node = root.current;\n        if (!node)\n            return;\n        const observer = new ResizeObserver(() => setWide(node.clientWidth >= 760));\n        setWide(node.clientWidth >= 760);\n        observer.observe(node);\n        return () => observer.disconnect();\n    }, []);\n    useEffect(() => {\n        chat.current?.resize(wide ? open ? desktopSize.current : \"100%\" : open && pane === \"artifacts\" ? \"0%\" : \"100%\");\n    }, [wide, open, pane]);\n    const setOpen = (next: boolean) => {\n        if (panelOpen === undefined)\n            setInternalOpen(next);\n        onPanelOpenChange?.(next);\n    };\n    const setPane = (next: \"chat\" | \"artifacts\") => {\n        if (activePane === undefined)\n            setInternalPane(next);\n        onActivePaneChange?.(next);\n        if (next === \"artifacts\")\n            setOpen(true);\n    };\n    const hideChat = !wide && open && pane === \"artifacts\";\n    const hideArtifacts = !open || (!wide && pane === \"chat\");\n    useEffect(() => {\n        if (!hideChat)\n            return;\n        const frame = requestAnimationFrame(() => root.current?.querySelector<HTMLElement>('[data-slot=\"artifact-panel\"] [role=\"tab\"][aria-selected=\"true\"]')?.focus());\n        return () => cancelAnimationFrame(frame);\n    }, [hideChat]);\n    const headerControls = <>\n      {headerActions}\n      {wide ? <Button variant=\"ghost\" iconOnly active={open && !!panelToggleIcon} aria-label={open ? labels.hidePanel : labels.showPanel} aria-expanded={open} aria-controls={artifactId} onClick={() => setOpen(!open)}><PanelIcon aria-hidden/></Button> :\n            <div className=\"flex items-center gap-1\">\n          <Button variant=\"ghost\" size=\"sm\" active={!hideChat} aria-pressed={!hideChat} onClick={() => setPane(\"chat\")}>{labels.conversation}</Button>\n          <Button variant=\"ghost\" size=\"sm\" active={hideChat} aria-pressed={hideChat} onClick={() => setPane(\"artifacts\")}>{labels.preview}</Button>\n        </div>}\n  </>;\n    const heading = title ?? labels.workspace;\n    return <div ref={root} data-block=\"chat-workspace-01\" data-layout={wide ? \"horizontal\" : \"single\"} className={cn(\"flex size-full min-h-0 min-w-0 flex-col overflow-hidden bg-surface-floating text-fg-default\", className)}>\n    {renderHeader ? renderHeader({ title: heading, actions: headerControls }) : (<div className=\"flex shrink-0 items-center justify-between gap-3 border-b-hairline border-border px-4 py-2\">\n        <span data-slot=\"workspace-title\" className=\"min-w-0 flex-1 truncate text-body font-medium\" title={heading}>{heading}</span>\n        <div className=\"flex shrink-0 items-center gap-1\">{headerControls}</div>\n      </div>)}\n    <ResizablePanelGroup orientation=\"horizontal\" disabled={!wide || !open} aria-label={labels.workspace} className=\"min-h-0 flex-1\" onLayoutChanged={(layout, meta) => {\n            if (meta.isUserInteraction && wide && open && layout[chatId] > 10 && layout[chatId] < 90)\n                desktopSize.current = `${layout[chatId]}%`;\n            onLayoutChanged?.(layout, meta);\n        }}>\n      <ResizablePanel id={chatId} panelRef={chat} defaultSize={chatDefaultSize} minSize={wide && open ? chatMinSize : \"0%\"} className={cn(\"overflow-hidden\", hideChat && \"invisible\")} inert={hideChat} aria-hidden={hideChat || undefined}>\n        <ChatThread {...threadProps}/>\n      </ResizablePanel>\n      <ResizableHandle withHandle aria-label={labels.resize} className={(!wide || !open) ? \"hidden\" : undefined}/>\n      <ResizablePanel id={artifactId} minSize={wide && open ? artifactMinSize : \"0%\"} className={cn(\"overflow-hidden\", hideArtifacts && \"invisible\")} inert={hideArtifacts} aria-hidden={hideArtifacts || undefined}>\n        {artifacts}\n      </ResizablePanel>\n    </ResizablePanelGroup>\n  </div>;\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/chat-workspace-01/chat-workspace.tsx"
+    },
+    {
+      "path": "packages/blocks/src/application/chat-workspace-01/index.ts",
+      "content": "export { ChatWorkspace } from \"./chat-workspace\";\nexport { ArtifactPanel } from \"./artifact-panel\";\nexport { ArtifactCard } from \"./artifact-card\";\nexport { artifactEnLabels, artifactZhLabels } from \"./artifact-labels\";\nexport { createChatWorkspaceDemoResources } from \"./chat-workspace-demo-data\";\nexport { getPendingReviewResources } from \"./artifact-utils\";\nexport type { ArtifactCardProps, ArtifactLabels, ArtifactPanelProps, ArtifactResource, ArtifactReviewDecision, ArtifactReviewStatus, ArtifactView, ChatWorkspaceProps } from \"./chat-workspace-types\";\n",
+      "type": "registry:component",
+      "target": "components/blocks/chat-workspace-01/index.ts"
+    }
+  ],
+  "meta": {
+    "zeron": {
+      "framework": "react",
+      "react": "^19.0.0",
+      "tailwind": "^4.0.0",
+      "kind": "data-block"
+    }
+  },
+  "categories": [
+    "application",
+    "ai",
+    "agent"
+  ],
+  "type": "registry:block"
+}

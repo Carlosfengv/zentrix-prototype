@@ -1,0 +1,10 @@
+packages: []
+
+overrides:
+  "@types/hast": "3.0.5"
+
+onlyBuiltDependencies:
+  - "@swc/core"
+  - esbuild
+  - sharp
+  - unrs-resolver

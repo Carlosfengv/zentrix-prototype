@@ -1,0 +1,192 @@
+"use client";
+
+import { useMemo, useRef, useState } from "react";
+import { Menu } from "@base-ui/react/menu";
+import { modelCatalogItems, type ResourceCatalogItem } from "@/components/blocks/resource-catalog-01";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardGroup, CardHeader, CardTitle } from "@/components/ui/card";
+import { Empty, EmptyActions, EmptyDescription, EmptyHeader, EmptyIllustration, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
+import { useIcon } from "@/lib/icon-context";
+import { Elevated } from "@/lib/elevated";
+import { usePortalContainer } from "@/lib/portal-container-context";
+import { toast } from "@/components/ui/toast";
+import { modelProviderIcons, modelTypeIcons } from "./connect-model-icons";
+import { connectModelDescription } from "./connect-model-labels";
+import { CopyTabIcon, RefreshTabIcon as ReloadIcon } from "../workspace/workspace-tab-icons";
+import { useMockCollection } from "@/lib/api/hooks";
+
+
+
+const typeLabels: Record<string, string> = {
+  Chat: "对话",
+  Vision: "视觉理解",
+  Image: "图像生成",
+  Embedding: "嵌入",
+  Rerank: "重排序",
+  Speech: "语音",
+  Video: "视频",
+};
+const emptyModels: readonly ResourceCatalogItem[] = [];
+const modelTypes = [...new Set(modelCatalogItems.map((item) => item.typeLabel))];
+const typeOptions = [{ value: "all", label: "全部类型" }, ...modelTypes.map((value) => ({ value, label: typeLabels[value] ?? value }))];
+const providers = [...new Set(modelCatalogItems.map((item) => item.provider))].toSorted((a, b) => a.localeCompare(b));
+
+type ModelAction = (item: ResourceCatalogItem, records: readonly ResourceCatalogItem[]) => void;
+type ModelMenuAction = (item: ResourceCatalogItem, x: number, y: number, trigger: HTMLElement | null) => void;
+
+function ModelCard({ item, index, onOpen, onOpenNewTab, onMenu }: {
+  item: ResourceCatalogItem; index?: number; onOpen: (item: ResourceCatalogItem) => void; onOpenNewTab: (item: ResourceCatalogItem) => void; onMenu: ModelMenuAction;
+}) {
+  const ProviderIcon = modelProviderIcons[item.provider as keyof typeof modelProviderIcons];
+  return (
+    <Card index={index} role="listitem" aria-label={item.name} label={`查看 ${item.name} 详情`} onClick={() => onOpen(item)}
+      onClickCapture={(event) => {
+        if (event.metaKey || event.ctrlKey) { event.preventDefault(); event.stopPropagation(); onOpenNewTab(item); }
+      }}
+      onMouseDown={(event) => { if (event.button === 1) event.preventDefault(); }}
+      onAuxClick={(event) => { if (event.button === 1) { event.preventDefault(); onOpenNewTab(item); } }}
+      onContextMenu={(event) => { event.preventDefault(); onMenu(item, event.clientX, event.clientY, event.currentTarget.querySelector("button")); }}
+      onKeyDown={(event) => {
+        if (event.key !== "ContextMenu" && !(event.shiftKey && event.key === "F10")) return;
+        event.preventDefault();
+        const bounds = event.currentTarget.getBoundingClientRect();
+        onMenu(item, bounds.left, bounds.bottom, event.currentTarget.querySelector("button"));
+      }}
+      className="bg-card pb-0 transition duration-fast ease-out hover:border-border hover:bg-hover hover:shadow-control motion-reduce:transition-none">
+      <CardContent className="flex items-start gap-2 px-4 pt-4">
+        <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-hover">
+          {ProviderIcon && <ProviderIcon size={24} />}
+        </span>
+        <CardHeader className="flex min-w-0 flex-1 flex-col gap-0 p-0">
+          <CardTitle className="truncate" title={item.name}>{item.name}</CardTitle>
+          <p className="mt-1 text-label text-fg-muted">{item.provider} · {typeLabels[item.typeLabel] ?? item.typeLabel}</p>
+          <CardDescription title={connectModelDescription(item.id)} className="mt-1 line-clamp-3 text-label text-fg-subtle">
+            {connectModelDescription(item.id)}
+          </CardDescription>
+        </CardHeader>
+      </CardContent>
+      <div aria-hidden className="mx-4 mt-3 border-t border-border-subtle" />
+      <CardFooter className="mt-auto flex-wrap justify-between gap-2 px-4 py-3 text-label text-fg-muted tabular-nums">
+        <span>上下文：{item.context}</span>
+        <span>最大输出：{item.maxOutput}</span>
+      </CardFooter>
+    </Card>
+  );
+}
+
+/** Model catalog content adapted from resource-catalog-01 for the existing workspace surface. */
+export function ConnectModelCatalog({ onOpen, onOpenNewTab }: { onOpen: ModelAction; onOpenNewTab: ModelAction }) {
+  const SearchIcon = useIcon("search");
+  const modelQuery = useMockCollection<ResourceCatalogItem>("connect/models");
+  const models = modelQuery.data ?? emptyModels;
+  const [query, setQuery] = useState("");
+  const [modelType, setModelType] = useState("all");
+  const [provider, setProvider] = useState("all");
+  const [menu, setMenu] = useState<{ item: ResourceCatalogItem; x: number; y: number } | null>(null);
+  const menuTrigger = useRef<HTMLElement | null>(null);
+  const menuActionChosen = useRef(false);
+  const portal = usePortalContainer();
+  const menuPosition = useMemo(() => ({ getBoundingClientRect: () => DOMRect.fromRect({ x: menu?.x ?? 0, y: menu?.y ?? 0 }) }), [menu?.x, menu?.y]);
+  const normalizedQuery = query.trim().toLocaleLowerCase();
+  const hasConditions = Boolean(query) || modelType !== "all" || provider !== "all";
+  const visibleModels = useMemo(() => models.filter((item) => (
+    (modelType === "all" || item.typeLabel === modelType)
+    && (provider === "all" || item.provider === provider)
+    && (!normalizedQuery || `${item.name} ${item.modelId} ${item.provider} ${item.description} ${connectModelDescription(item.id)} ${typeLabels[item.typeLabel]}`.toLocaleLowerCase().includes(normalizedQuery))
+  )), [models, modelType, provider, normalizedQuery]);
+
+  function resetConditions() {
+    setQuery("");
+    setModelType("all");
+    setProvider("all");
+  }
+
+  async function refreshModels() {
+    const result = await modelQuery.refetch();
+    if (result.error) toast.error(result.error.message);
+    else toast.success("模型列表已刷新");
+  }
+
+  return (
+    <div className="@container space-y-4">
+      {modelQuery.isPending && <p role="status" className="text-body text-fg-muted">正在加载模型…</p>}
+      {modelQuery.error && <p role="alert" className="text-body text-fg-danger">{modelQuery.error.message}</p>}
+      <div role="search" aria-label="筛选模型" className="flex flex-wrap items-center gap-2">
+        <div className="w-full min-w-0 @3xl:w-auto @3xl:flex-1">
+          <InputGroup>
+            <InputGroupAddon><SearchIcon aria-hidden size={16} /></InputGroupAddon>
+            <InputGroupInput aria-label="搜索模型" placeholder="搜索模型名称、ID 或厂商…" type="search" value={query} onChange={(event) => setQuery(event.target.value)} />
+          </InputGroup>
+        </div>
+        <div className="w-full min-w-0 @xl:w-auto @xl:flex-1 @3xl:w-40 @3xl:flex-none">
+          <Select value={modelType} onValueChange={setModelType}>
+            <SelectTrigger aria-label="模型类型" />
+            <SelectContent>
+              {typeOptions.map(({ value, label: text }) => {
+                const TypeIcon = modelTypeIcons[value as keyof typeof modelTypeIcons] ?? modelTypeIcons.all;
+                const label = <span className="flex min-w-0 items-center gap-2">
+                  <TypeIcon aria-hidden size={16} className="shrink-0" />
+                  <span className="truncate">{text}</span>
+                </span>;
+                return <SelectItem key={value} value={value} label={label} textValue={text}>{label}</SelectItem>;
+              })}
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="w-full min-w-0 @xl:w-auto @xl:flex-1 @3xl:w-48 @3xl:flex-none">
+          <Select value={provider} onValueChange={setProvider}>
+            <SelectTrigger aria-label="模型厂商" />
+            <SelectContent>
+              <SelectItem value="all">全部厂商</SelectItem>
+              {providers.map((name) => {
+                const ProviderIcon = modelProviderIcons[name];
+                const label = <span className="flex min-w-0 items-center gap-2">
+                  <span aria-hidden className="flex shrink-0"><ProviderIcon size={16} /></span>
+                  <span className="truncate">{name}</span>
+                </span>;
+                return <SelectItem key={name} value={name} label={label} textValue={name}>{label}</SelectItem>;
+              })}
+            </SelectContent>
+          </Select>
+        </div>
+        <Button leadingIcon={ReloadIcon} onClick={hasConditions ? resetConditions : refreshModels} variant="ghost">
+          {hasConditions ? "重置" : "刷新"}
+        </Button>
+      </div>
+      <div className="flex items-center justify-between gap-3 text-label text-fg-muted">
+        <span role="status">{visibleModels.length} 个模型</span>
+      </div>
+      {visibleModels.length > 0 ? (
+        <CardGroup role="list" aria-label="模型列表" columns={3} border="outlined" separated proximityHover={false}
+          style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 320px), 1fr))" }}>
+          {visibleModels.map((item) => <ModelCard key={item.id} item={item} onOpen={(value) => onOpen(value, visibleModels)} onOpenNewTab={(value) => onOpenNewTab(value, visibleModels)}
+            onMenu={(value, x, y, trigger) => { menuTrigger.current = trigger; menuActionChosen.current = false; setMenu({ item: value, x, y }); }} />)}
+        </CardGroup>
+      ) : (
+        <Empty reason={normalizedQuery ? "no-results" : "no-filter-results"} scope="section" announce>
+          <EmptyMedia><EmptyIllustration variant={normalizedQuery ? "search" : "filter"} /></EmptyMedia>
+          <EmptyHeader>
+            <EmptyTitle>没有匹配的模型</EmptyTitle>
+            <EmptyDescription>尝试更换关键词、模型类型或厂商，或重置筛选查看全部模型。</EmptyDescription>
+          </EmptyHeader>
+          <EmptyActions><Button leadingIcon={ReloadIcon} onClick={resetConditions} variant="secondary">重置筛选</Button></EmptyActions>
+        </Empty>
+      )}
+      <Menu.Root open={menu !== null} modal={false} onOpenChange={(open) => { if (!open) setMenu(null); }}>
+        <Menu.Portal container={portal ?? undefined}>
+          <Menu.Positioner anchor={menuPosition} positionMethod="fixed" side="bottom" align="start" className="z-popover">
+            <Menu.Popup aria-label="模型操作" finalFocus={() => menuActionChosen.current ? false : menuTrigger.current?.isConnected ? menuTrigger.current : false}
+              render={<Elevated className="min-w-44 rounded-xl p-1 outline-none" />}>
+              <Menu.Item className="flex h-control-md cursor-pointer items-center gap-2 rounded-lg px-2 text-body text-fg-default outline-none data-highlighted:bg-hover"
+                onClick={() => { if (menu) { menuActionChosen.current = true; onOpenNewTab(menu.item, visibleModels); setMenu(null); } }}>
+                <CopyTabIcon aria-hidden size={16} className="shrink-0" />在新标签中打开
+              </Menu.Item>
+            </Menu.Popup>
+          </Menu.Positioner>
+        </Menu.Portal>
+      </Menu.Root>
+    </div>
+  );
+}

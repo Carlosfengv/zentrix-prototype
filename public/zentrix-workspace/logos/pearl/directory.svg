@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-labelledby="pearl-zentrix-directory-title">
+  <title id="pearl-zentrix-directory-title">Zentrix Directory™</title>
+  <defs>
+    <linearGradient id="pearl-zentrix-directory-Finish-Body" gradientUnits="userSpaceOnUse" x1="78" y1="28" x2="438" y2="490">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.35" stop-color="#fafcfe" />
+      <stop offset="0.74" stop-color="#f4f8fc" />
+      <stop offset="1" stop-color="#e8eff6" />
+    </linearGradient>
+    <radialGradient id="pearl-zentrix-directory-Finish-Window-reflection" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(66 62) scale(205 165)">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.23" />
+      <stop offset="0.42" stop-color="#ffffff" stop-opacity="0.065" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="pearl-zentrix-directory-Finish-Lower-reflection" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(395 489) scale(170 89)">
+      <stop offset="0" stop-color="#b6c7d9" stop-opacity="0.3" />
+      <stop offset="0.68" stop-color="#bfd0de" stop-opacity="0.06" />
+      <stop offset="1" stop-color="#dfebf6" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="pearl-zentrix-directory-Finish-Rim-shadow" gradientUnits="userSpaceOnUse" x1="82" y1="35" x2="388" y2="453">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.78" />
+      <stop offset="0.36" stop-color="#e0e9f1" stop-opacity="0.1" />
+      <stop offset="0.65" stop-color="#7188a0" stop-opacity="0.035" />
+      <stop offset="1" stop-color="#71879b" stop-opacity="0.21" />
+    </linearGradient>
+    <linearGradient id="pearl-zentrix-directory-Finish-Top-fillet" gradientUnits="userSpaceOnUse" x1="54" y1="35" x2="315" y2="109">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.94" />
+      <stop offset="0.35" stop-color="#ffffff" stop-opacity="0.48" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="pearl-zentrix-directory-Finish-Lower-reflection-light-1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(256.00 330.13) scale(213.50 155.68)">
+      <stop offset="0" stop-color="#b6cbde" stop-opacity="0.2646" />
+      <stop offset="0.2" stop-color="#b6cbde" stop-opacity="0.2439" />
+      <stop offset="0.4" stop-color="#b6cbde" stop-opacity="0.1867" />
+      <stop offset="0.6" stop-color="#b6cbde" stop-opacity="0.1084" />
+      <stop offset="0.8" stop-color="#b6cbde" stop-opacity="0.0343" />
+      <stop offset="0.93" stop-color="#b6cbde" stop-opacity="0.0048" />
+      <stop offset="1" stop-color="#b6cbde" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="pearl-zentrix-directory-Finish-Lower-reflection-light-2" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(478.40 256.00) scale(111.20 231.30)">
+      <stop offset="0" stop-color="#dce8f1" stop-opacity="0.2646" />
+      <stop offset="0.2" stop-color="#dce8f1" stop-opacity="0.2439" />
+      <stop offset="0.4" stop-color="#dce8f1" stop-opacity="0.1867" />
+      <stop offset="0.6" stop-color="#dce8f1" stop-opacity="0.1084" />
+      <stop offset="0.8" stop-color="#dce8f1" stop-opacity="0.0343" />
+      <stop offset="0.93" stop-color="#dce8f1" stop-opacity="0.0048" />
+      <stop offset="1" stop-color="#dce8f1" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="pearl-zentrix-directory-Finish-Lower-reflection-light-3" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(478.40 478.40) scale(280.22 102.30)">
+      <stop offset="0" stop-color="#f2f8ff" stop-opacity="0.2646" />
+      <stop offset="0.2" stop-color="#f2f8ff" stop-opacity="0.2439" />
+      <stop offset="0.4" stop-color="#f2f8ff" stop-opacity="0.1867" />
+      <stop offset="0.6" stop-color="#f2f8ff" stop-opacity="0.1084" />
+      <stop offset="0.8" stop-color="#f2f8ff" stop-opacity="0.0343" />
+      <stop offset="0.93" stop-color="#f2f8ff" stop-opacity="0.0048" />
+      <stop offset="1" stop-color="#f2f8ff" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="pearl-zentrix-directory-Finish-Lower-reflection-light-4" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(256.00 181.87) scale(142.34 142.34)">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.2646" />
+      <stop offset="0.2" stop-color="#ffffff" stop-opacity="0.2439" />
+      <stop offset="0.4" stop-color="#ffffff" stop-opacity="0.1867" />
+      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.1084" />
+      <stop offset="0.8" stop-color="#ffffff" stop-opacity="0.0343" />
+      <stop offset="0.93" stop-color="#ffffff" stop-opacity="0.0048" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="pearl-zentrix-directory-Finish-Lower-reflection-light-5" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(404.27 33.60) scale(280.22 102.30)">
+      <stop offset="0" stop-color="#e0eaf2" stop-opacity="0.2646" />
+      <stop offset="0.2" stop-color="#e0eaf2" stop-opacity="0.2439" />
+      <stop offset="0.4" stop-color="#e0eaf2" stop-opacity="0.1867" />
+      <stop offset="0.6" stop-color="#e0eaf2" stop-opacity="0.1084" />
+      <stop offset="0.8" stop-color="#e0eaf2" stop-opacity="0.0343" />
+      <stop offset="0.93" stop-color="#e0eaf2" stop-opacity="0.0048" />
+      <stop offset="1" stop-color="#e0eaf2" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="pearl-zentrix-directory-Finish-Lower-reflection-light-6" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(33.60 181.87) scale(84.51 124.54)">
+      <stop offset="0" stop-color="#eef4f9" stop-opacity="0.2646" />
+      <stop offset="0.2" stop-color="#eef4f9" stop-opacity="0.2439" />
+      <stop offset="0.4" stop-color="#eef4f9" stop-opacity="0.1867" />
+      <stop offset="0.6" stop-color="#eef4f9" stop-opacity="0.1084" />
+      <stop offset="0.8" stop-color="#eef4f9" stop-opacity="0.0343" />
+      <stop offset="0.93" stop-color="#eef4f9" stop-opacity="0.0048" />
+      <stop offset="1" stop-color="#eef4f9" stop-opacity="0.0000" />
+    </radialGradient>
+    <radialGradient id="pearl-zentrix-directory-Finish-Lower-reflection-light-7" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(107.73 107.73) scale(280.22 102.30)">
+      <stop offset="0" stop-color="#fafcfe" stop-opacity="0.2646" />
+      <stop offset="0.2" stop-color="#fafcfe" stop-opacity="0.2439" />
+      <stop offset="0.4" stop-color="#fafcfe" stop-opacity="0.1867" />
+      <stop offset="0.6" stop-color="#fafcfe" stop-opacity="0.1084" />
+      <stop offset="0.8" stop-color="#fafcfe" stop-opacity="0.0343" />
+      <stop offset="0.93" stop-color="#fafcfe" stop-opacity="0.0048" />
+      <stop offset="1" stop-color="#fafcfe" stop-opacity="0.0000" />
+    </radialGradient>
+    <linearGradient id="pearl-zentrix-directory-Finish-Soft-perimeter" gradientUnits="userSpaceOnUse" x1="55" y1="38" x2="387" y2="420">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.88" />
+      <stop offset="0.19" stop-color="#f0f6fb" stop-opacity="0.53" />
+      <stop offset="0.43" stop-color="#b6c9db" stop-opacity="0.05" />
+      <stop offset="0.68" stop-color="#92a8bc" stop-opacity="0.025" />
+      <stop offset="1" stop-color="#8298ac" stop-opacity="0.23" />
+    </linearGradient>
+    <linearGradient id="pearl-zentrix-directory-Back-board" gradientUnits="userSpaceOnUse" x1="78" y1="69" x2="438" y2="455">
+      <stop offset="0.0" stop-color="#566374" />
+      <stop offset="0.5" stop-color="#313a45" />
+      <stop offset="1.0" stop-color="#1c2530" />
+    </linearGradient>
+    <linearGradient id="pearl-zentrix-directory-Ivory-paper" gradientUnits="userSpaceOnUse" x1="345" y1="175" x2="421" y2="178">
+      <stop offset="0.0" stop-color="#fffdf9" />
+      <stop offset="0.5" stop-color="#ebeef1" />
+      <stop offset="1.0" stop-color="#bcc5d0" />
+    </linearGradient>
+    <linearGradient id="pearl-zentrix-directory-Index-tab-0" gradientUnits="userSpaceOnUse" x1="395" y1="115" x2="441" y2="183">
+      <stop offset="0.0" stop-color="#ffffff" />
+      <stop offset="0.5" stop-color="#e5edf4" />
+      <stop offset="1.0" stop-color="#bdccda" />
+    </linearGradient>
+    <linearGradient id="pearl-zentrix-directory-Index-tab-1" gradientUnits="userSpaceOnUse" x1="395" y1="206" x2="441" y2="274">
+      <stop offset="0.0" stop-color="#d8edff" />
+      <stop offset="0.5" stop-color="#a9cfee" />
+      <stop offset="1.0" stop-color="#80aad2" />
+    </linearGradient>
+    <linearGradient id="pearl-zentrix-directory-Index-tab-2" gradientUnits="userSpaceOnUse" x1="395" y1="297" x2="441" y2="365">
+      <stop offset="0.0" stop-color="#b5daff" />
+      <stop offset="0.5" stop-color="#87b7e8" />
+      <stop offset="1.0" stop-color="#5285bb" />
+    </linearGradient>
+    <linearGradient id="pearl-zentrix-directory-Pigmented-leather" gradientUnits="userSpaceOnUse" x1="86" y1="66" x2="394" y2="440">
+      <stop offset="0" stop-color="#6e747d" />
+      <stop offset="0.22" stop-color="#424850" />
+      <stop offset="0.64" stop-color="#30363f" />
+      <stop offset="1" stop-color="#242c35" />
+    </linearGradient>
+    <pattern id="pearl-zentrix-directory-Leather-grain" patternUnits="userSpaceOnUse" width="23" height="19">
+      <path d="M2 4 q2 -1.5 4 0 m4 6 q2 -1 4 0 M17 16 l3 -1.4" fill="none" stroke="#e8eff7" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" opacity=".15" />
+      <path d="M0 13 l2 -1 m12 -8 q2.5 1 4 -1 M6 16 l3 -1" fill="none" stroke="#0d141d" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" opacity=".18" />
+    </pattern>
+    <radialGradient id="pearl-zentrix-directory-Leather-shoulder" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(93 69) scale(242 145)">
+      <stop offset="0.0" stop-color="#a2b5cb" stop-opacity="0.22" />
+      <stop offset="0.5" stop-color="#72869d" stop-opacity="0.07" />
+      <stop offset="1.0" stop-color="#b8cce2" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="pearl-zentrix-directory-Rounded-spine" gradientUnits="userSpaceOnUse" x1="65" y1="248" x2="110" y2="248">
+      <stop offset="0" stop-color="#222a33" />
+      <stop offset="0.18" stop-color="#414852" />
+      <stop offset="0.37" stop-color="#596370" />
+      <stop offset="0.84" stop-color="#353c45" />
+      <stop offset="1" stop-color="#20272e" />
+    </linearGradient>
+    <linearGradient id="pearl-zentrix-directory-Inlay-metal" gradientUnits="userSpaceOnUse" x1="204" y1="204" x2="289" y2="288">
+      <stop offset="0" stop-color="#fffaf4" />
+      <stop offset="0.21" stop-color="#b9b7b9" />
+      <stop offset="0.39" stop-color="#f2eff0" />
+      <stop offset="0.7" stop-color="#94989d" />
+      <stop offset="0.86" stop-color="#d4d6d9" />
+      <stop offset="1" stop-color="#71777f" />
+    </linearGradient>
+    <linearGradient id="pearl-zentrix-directory-Parent-porcelain" gradientUnits="userSpaceOnUse" x1="238" y1="188" x2="263" y2="217">
+      <stop offset="0.0" stop-color="#fffdf9" />
+      <stop offset="0.5" stop-color="#eeebea" />
+      <stop offset="1.0" stop-color="#d8d5d7" />
+    </linearGradient>
+    <linearGradient id="pearl-zentrix-directory-Child-left-porcelain" gradientUnits="userSpaceOnUse" x1="187" y1="268" x2="212" y2="297">
+      <stop offset="0.0" stop-color="#fffdf9" />
+      <stop offset="0.5" stop-color="#eeebea" />
+      <stop offset="1.0" stop-color="#d8d5d7" />
+    </linearGradient>
+    <linearGradient id="pearl-zentrix-directory-Child-right-porcelain" gradientUnits="userSpaceOnUse" x1="290" y1="268" x2="315" y2="297">
+      <stop offset="0.0" stop-color="#fffdf9" />
+      <stop offset="0.5" stop-color="#eeebea" />
+      <stop offset="1.0" stop-color="#d8d5d7" />
+    </linearGradient>
+  </defs>
+  <g id="pearl-zentrix-directory-Finish-Enclosure">
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#pearl-zentrix-directory-Finish-Body)" />
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#pearl-zentrix-directory-Finish-Window-reflection)" />
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#pearl-zentrix-directory-Finish-Lower-reflection)" />
+    <g id="pearl-zentrix-directory-Finish-Lower-reflection-light">
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#pearl-zentrix-directory-Finish-Lower-reflection-light-1)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#pearl-zentrix-directory-Finish-Lower-reflection-light-2)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#pearl-zentrix-directory-Finish-Lower-reflection-light-3)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#pearl-zentrix-directory-Finish-Lower-reflection-light-4)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#pearl-zentrix-directory-Finish-Lower-reflection-light-5)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#pearl-zentrix-directory-Finish-Lower-reflection-light-6)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#pearl-zentrix-directory-Finish-Lower-reflection-light-7)" />
+    </g>
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#pearl-zentrix-directory-Finish-Rim-shadow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(256 256) scale(0.985) translate(-256 -256)" opacity="0.13" />
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#pearl-zentrix-directory-Finish-Rim-shadow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(256 256) scale(0.991) translate(-256 -256)" opacity="0.22" />
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#pearl-zentrix-directory-Finish-Rim-shadow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(256 256) scale(0.996) translate(-256 -256)" opacity="0.45" />
+    <path d="M28.8 215 V170 C28.8 113 39 83 65.7 56.8 C88.6 34 116.4 27 166 27 H345 C387 27 414 33 435 46" fill="none" stroke="url(#pearl-zentrix-directory-Finish-Top-fillet)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M53 438 C78 476 112 483 165 483 H344 C400 483 430 471 452 449" fill="none" stroke="url(#pearl-zentrix-directory-Finish-Lower-reflection)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <g id="pearl-zentrix-directory-Finish-Rolled-edge">
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#pearl-zentrix-directory-Finish-Soft-perimeter)" stroke-width="3.5" opacity="0.075" transform="translate(256 256) scale(0.985) translate(-256 -256)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#pearl-zentrix-directory-Finish-Soft-perimeter)" stroke-width="3.5" opacity="0.12" transform="translate(256 256) scale(0.991) translate(-256 -256)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#pearl-zentrix-directory-Finish-Soft-perimeter)" stroke-width="2.5" opacity="0.28" transform="translate(256 256) scale(0.996) translate(-256 -256)" />
+      <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#pearl-zentrix-directory-Finish-Soft-perimeter)" stroke-width="0.85" opacity="0.68" transform="translate(256 256) scale(0.998) translate(-256 -256)" />
+    </g>
+  <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="#7894ad" stroke-width="1.5" stroke-opacity=".40" /></g>
+  <g id="pearl-zentrix-directory-Bound-index-book" transform="translate(55 47) scale(.81)">
+    <g id="pearl-zentrix-directory-Paper-block">
+      <path d="M123 62 H396 Q429 62 429 95 V421 Q429 454 396 454 H123 Q90 454 90 421 V95 Q90 62 123 62 Z" fill="url(#pearl-zentrix-directory-Back-board)" stroke="#242d37" stroke-width="2" />
+      <path d="M122 63 H389 Q418 63 418 92 V413 Q418 442 389 442 H122 Q93 442 93 413 V92 Q93 63 122 63 Z" fill="url(#pearl-zentrix-directory-Ivory-paper)" stroke="#969ea9" stroke-width="1.3" />
+      <path d="M378 79 Q380 83 380 101 V415 Q379 427 375 433" fill="none" stroke="#9ba2ad" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round" opacity=".66" />
+      <path d="M384 79 Q386 83 386 101 V415 Q385 427 381 433" fill="none" stroke="#9ba2ad" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round" opacity=".66" />
+      <path d="M390 79 Q392 83 392 101 V415 Q391 427 387 433" fill="none" stroke="#9ba2ad" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round" opacity=".66" />
+      <path d="M397 79 Q399 83 399 101 V415 Q398 427 394 433" fill="none" stroke="#9ba2ad" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round" opacity=".66" />
+      <path d="M401 79 Q403 83 403 101 V415 Q402 427 398 433" fill="none" stroke="#9ba2ad" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round" opacity=".66" />
+      <path d="M406 79 Q408 83 408 101 V415 Q407 427 403 433" fill="none" stroke="#9ba2ad" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round" opacity=".66" />
+      <path d="M411 79 Q413 83 413 101 V415 Q412 427 408 433" fill="none" stroke="#9ba2ad" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round" opacity=".66" />
+      <path d="M415 79 Q417 83 417 101 V415 Q416 427 412 433" fill="none" stroke="#9ba2ad" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round" opacity=".66" />
+      <path d="M381 115 H417 Q440 115 440 136 V172 Q440 193 419 193 H381 Z" fill="#333c47" transform="translate(0 2)" opacity=".55" />
+      <path d="M381 115 H417 Q440 115 440 136 V172 Q440 193 419 193 H381 Z" fill="url(#pearl-zentrix-directory-Index-tab-0)" stroke="#a6aeb9" stroke-width="1" />
+      <path d="M381 206 H417 Q440 206 440 227 V263 Q440 284 419 284 H381 Z" fill="#333c47" transform="translate(0 2)" opacity=".55" />
+      <path d="M381 206 H417 Q440 206 440 227 V263 Q440 284 419 284 H381 Z" fill="url(#pearl-zentrix-directory-Index-tab-1)" stroke="#a6aeb9" stroke-width="1" />
+      <path d="M381 297 H417 Q440 297 440 318 V354 Q440 375 419 375 H381 Z" fill="#333c47" transform="translate(0 2)" opacity=".55" />
+      <path d="M381 297 H417 Q440 297 440 318 V354 Q440 375 419 375 H381 Z" fill="url(#pearl-zentrix-directory-Index-tab-2)" stroke="#a6aeb9" stroke-width="1" />
+    </g>
+    <g id="pearl-zentrix-directory-Leather-cover">
+      <path d="M101 54 H357 Q393 54 393 93 V411 Q393 444 358 445 H95 Q66 445 66 416 V86 Q66 54 101 54 Z" fill="#1d2631" transform="translate(1 4)" />
+      <path d="M101 54 H357 Q393 54 393 93 V411 Q393 444 358 445 H95 Q66 445 66 416 V86 Q66 54 101 54 Z" fill="url(#pearl-zentrix-directory-Pigmented-leather)" stroke="#45505d" stroke-width="2.0" />
+      <path d="M101 54 H357 Q393 54 393 93 V411 Q393 444 358 445 H95 Q66 445 66 416 V86 Q66 54 101 54 Z" fill="url(#pearl-zentrix-directory-Leather-shoulder)" />
+      <path d="M101 54 H357 Q393 54 393 93 V411 Q393 444 358 445 H95 Q66 445 66 416 V86 Q66 54 101 54 Z" fill="url(#pearl-zentrix-directory-Leather-grain)" />
+      <path d="M115 57 H355 Q386 57 389 83" fill="none" stroke="#a6b3c0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity=".73" />
+      <path d="M100 55 H108 V445 H96 Q66 445 66 414 V86 Q66 55 100 55 Z" fill="url(#pearl-zentrix-directory-Rounded-spine)" />
+      <path d="M109 58 V442" fill="none" stroke="#657387" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M68 137 Q77 133 103 136" fill="none" stroke="#1f2f41" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M68 134 Q79 131 102 134" fill="none" stroke="#8390a1" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" opacity=".74" />
+      <path d="M68 353 Q77 349 103 352" fill="none" stroke="#1f2f41" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M68 350 Q79 347 102 350" fill="none" stroke="#8390a1" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" opacity=".74" />
+      <path d="M118 66 H356 Q382 66 382 94 V410 Q382 433 358 433 H117" fill="none" stroke="#192431" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" opacity=".64" />
+      <path d="M118 66 H356 Q382 66 382 94 V410 Q382 433 358 433 H117" fill="none" stroke="#c7cbd1" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" opacity=".92" />
+    </g>
+    <g id="pearl-zentrix-directory-Organisation-inlay">
+      <path d="M250 205 V241 M199 270 V257 Q199 244 211 244 H289 Q302 244 302 257 V270" fill="none" stroke="#1a2532" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 2)" opacity=".78" />
+      <path d="M250 205 V241 M199 270 V257 Q199 244 211 244 H289 Q302 244 302 257 V270" fill="none" stroke="url(#pearl-zentrix-directory-Inlay-metal)" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="250" cy="204.0" r="18.5" fill="#1a2736" opacity=".75" />
+      <circle cx="250" cy="202" r="17.5" fill="url(#pearl-zentrix-directory-Parent-porcelain)" stroke="#c3c7cd" stroke-width="1.1" />
+      <circle cx="199" cy="284.0" r="18" fill="#1a2736" opacity=".75" />
+      <circle cx="199" cy="282" r="17" fill="url(#pearl-zentrix-directory-Child-left-porcelain)" stroke="#c3c7cd" stroke-width="1.1" />
+      <circle cx="302" cy="284.0" r="18" fill="#1a2736" opacity=".75" />
+      <circle cx="302" cy="282" r="17" fill="url(#pearl-zentrix-directory-Child-right-porcelain)" stroke="#c3c7cd" stroke-width="1.1" />
+    </g>
+  </g>
+</svg>
