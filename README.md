@@ -32,7 +32,9 @@ pnpm verify:independence
 
 `pnpm build` 生成带静态素材的 `.next/standalone`。`pnpm start` 默认使用端口 3050；例如 `PORT=3060 pnpm start` 可更换端口。开发构建使用 `.next-dev`，生产构建使用 `.next`，两者可以同时验证。
 
-默认数据库为项目根目录的 `.data/prototype.sqlite`。`MOCK_DATABASE_PATH` 可指定其他持久目录。开发和 `pnpm start` 使用同一路径，重启服务不会重新覆盖已有数据。云端部署需要给这个文件配置持久磁盘。
+本地默认数据库为项目根目录的 `.data/prototype.sqlite`。`MOCK_DATABASE_PATH` 可指定其他文件。开发和 `pnpm start` 使用同一路径，重启服务不会重新覆盖已有数据。
+
+Vercel 部署默认使用 `/tmp/zentrix-prototype.sqlite` 运行演示。相对的 `MOCK_DATABASE_PATH` 从临时目录解析，绝对路径直接使用。每个函数实例独立初始化示例数据，实例回收后演示改动会重置。
 
 运行服务后，恢复初始演示数据：
 

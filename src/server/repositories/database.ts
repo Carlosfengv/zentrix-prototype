@@ -1,5 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, resolve } from "node:path";
 import seed from "../mock/seed.json";
 
@@ -23,7 +24,10 @@ function seedDatabase(db: DatabaseSync) {
 
 export function database() {
   if (state.zentrixMockDatabase) return state.zentrixMockDatabase;
-  const file = resolve(process.env.MOCK_DATABASE_PATH ?? ".data/prototype.sqlite");
+  const vercelDeployment = process.env.VERCEL === "1" && process.env.VERCEL_ENV !== "development";
+  const directory = vercelDeployment ? tmpdir() : process.cwd();
+  const defaultPath = vercelDeployment ? "zentrix-prototype.sqlite" : ".data/prototype.sqlite";
+  const file = resolve(directory, process.env.MOCK_DATABASE_PATH || defaultPath);
   mkdirSync(dirname(file), { recursive: true });
   const db = new DatabaseSync(file);
   db.exec("PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS records(scope TEXT NOT NULL, collection TEXT NOT NULL, id TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(scope, collection, id)); CREATE TABLE IF NOT EXISTS metadata(key TEXT PRIMARY KEY, value TEXT NOT NULL);");
