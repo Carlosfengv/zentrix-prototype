@@ -10,13 +10,7 @@ import {
   useMemo,
   type ReactNode,
 } from "react";
-
-type Theme = "system" | "light" | "dark";
-const themeStorageKey = "zentrix-prototype.theme";
-
-function isTheme(value: string | null): value is Theme {
-  return value === "system" || value === "light" || value === "dark";
-}
+import { classicDarkTheme, isDarkTheme, isTheme, themeStorageKey, type Theme } from "./theme-preferences";
 
 interface ThemeContextValue {
   theme: Theme;
@@ -72,12 +66,12 @@ function ThemeProvider({
     const root = document.documentElement;
     const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
     const applyTheme = () => {
-      const resolvedTheme = theme === "system"
-        ? systemTheme.matches ? "dark" : "light"
-        : theme;
+      const dark = theme === "system" ? systemTheme.matches : isDarkTheme(theme);
+      const resolvedTheme = dark ? "dark" : "light";
+      const classic = theme === classicDarkTheme;
       const animate = hasAppliedRef.current;
       hasAppliedRef.current = true;
-      if (root.classList.contains(resolvedTheme)) return;
+      if (root.classList.contains(resolvedTheme) && root.classList.contains(classicDarkTheme) === classic) return;
 
       if (animate) {
         root.classList.add("transitioning");
@@ -85,6 +79,7 @@ function ThemeProvider({
       }
       root.classList.remove("light", "dark");
       root.classList.add(resolvedTheme);
+      root.classList.toggle(classicDarkTheme, classic);
       if (animate) {
         if (transitionTimeoutRef.current) clearTimeout(transitionTimeoutRef.current);
         transitionTimeoutRef.current = setTimeout(

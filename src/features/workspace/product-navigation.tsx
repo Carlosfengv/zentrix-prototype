@@ -11,6 +11,7 @@ import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarProvider,
 import { SidebarIdentityAvatar } from "@/components/ui/sidebar-identity-row";
 import { useIcons } from "@/lib/icon-context";
 import { useThemeContext } from "@/providers/theme";
+import { isTheme, themeOptions } from "@/providers/theme-preferences";
 import { cn } from "@/lib/utils";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ProductScopeSwitcher, type ProductScopeSwitcherProps } from "./product-scope-switcher";
@@ -36,6 +37,7 @@ export const ProductNavigation = memo(function ProductNavigation({ account, acti
   onSignOut: () => Promise<void>;
 }) {
   const icons = useIcons();
+  const ChevronRight = icons["chevron-right"];
   const { theme, setTheme } = useThemeContext();
 
   return (
@@ -90,14 +92,23 @@ export const ProductNavigation = memo(function ProductNavigation({ account, acti
                 compact
                 user={{ name: account.displayName, email: account.email,
                   avatar: <SidebarIdentityAvatar tone="brand" className="rounded-lg">{account.avatarLabel}</SidebarIdentityAvatar> }}
-                theme={theme}
-                onThemeChange={setTheme}
-                onOpenSettings={onSettingsOpen}
                 onSignOut={onSignOut}
-                extraSections={[{ items: [
-                  { id: "usage", label: "个人用量", icon: icons.clock, onSelect: onUsageOpen },
-                  { id: "switch-account", label: "切换账号", onSelect: onSwitchAccount },
-                ] }]}
+                extraSections={[
+                  { items: [{
+                    id: "theme", label: "主题", icon: icons.sun,
+                    trailing: <ChevronRight aria-hidden className="size-4" />,
+                    submenu: {
+                      options: [...themeOptions],
+                      value: theme,
+                      onValueChange: (value) => { if (isTheme(value)) setTheme(value); },
+                    },
+                  }] },
+                  { items: [{ id: "settings", label: "个人设置", icon: icons.settings, onSelect: onSettingsOpen }] },
+                  { items: [
+                    { id: "usage", label: "个人用量", icon: icons.clock, onSelect: onUsageOpen },
+                    { id: "switch-account", label: "切换账号", onSelect: onSwitchAccount },
+                  ] },
+                ]}
               />
             </SidebarFooter>
           </TooltipProvider>

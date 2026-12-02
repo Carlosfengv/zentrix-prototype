@@ -539,6 +539,51 @@
   --layer-tooltip: 60;
 }
 
+/* Classic dark uses the colors and shadows from the previous Zeron snapshot. */
+:root.dark-classic {
+  --surface-base: #1B1B1B;
+  --surface-raised: #292929;
+  --surface-floating: #1F1F1F;
+  --surface-overlay: #292929;
+  --surface-top: #404040;
+  --card-background: #292929;
+  --primary-action: #0060D2;
+  --primary-action-hover: #004DAF;
+  --primary-action-active: #003B8B;
+  --neutral-action: #737373;
+  --neutral-action-hover: #525252;
+  --neutral-action-active: #404040;
+  --destructive-action: #DC2626;
+  --destructive-action-hover: #B91C1C;
+  --destructive-action-active: #991B1B;
+  --danger-surface-subtle: #450A0A;
+  --danger-surface: #991B1B;
+  --danger-surface-raised: #B91C1C;
+  --warning-surface-subtle: #451A03;
+  --warning-surface: #92400E;
+  --warning-surface-raised: #B45309;
+  --success-surface: #123B25;
+  --info-surface: #1E40AF;
+  --info-surface-raised: #1D4ED8;
+  --neutral-status-surface: #262626;
+  --neutral-status-surface-raised: #404040;
+  --input: #404040;
+  --input-hover: rgb(245 245 245 / 0.24);
+  --alert-info-surface: #0C2846;
+  --alert-warning-surface: #451A03;
+  --alert-danger-surface: #450A0A;
+  --dm-hi-base: rgba(255,255,255,0.01);
+  --dm-hi-mid: rgba(255,255,255,0.02);
+  --dm-hi-high: rgba(255,255,255,0.04);
+  --dm-ring-base: rgba(255,255,255,0.02);
+  --dm-ring-mid: rgba(255,255,255,0.04);
+  --dm-drop: rgba(0,0,0,0.18);
+  --shadow-raised: inset 0 1px 0 0 var(--dm-hi-base), inset 0 0 0 1px var(--dm-ring-base), 0 1px 1px -0.5px var(--dm-drop);
+  --shadow-floating-drop: 0 1px 1px -0.5px var(--dm-drop), 0 3px 3px -1.5px var(--dm-drop);
+  --shadow-floating: inset 0 1px 0 0 var(--dm-hi-mid), inset 0 0 0 1px var(--dm-ring-base), 0 0 0 1px rgba(0,0,0,0.12), 0 1px 1px -0.5px var(--dm-drop), 0 3px 3px -1.5px var(--dm-drop);
+  --shadow-overlay: inset 0 1px 0 0 var(--dm-hi-high), inset 0 0 0 1px var(--dm-ring-mid), 0 0 0 1px rgba(0,0,0,0.16), 0 1px 1px -0.5px var(--dm-drop), 0 3px 3px -1.5px var(--dm-drop), 0 6px 6px -3px var(--dm-drop), 0 12px 12px -6px var(--dm-drop);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

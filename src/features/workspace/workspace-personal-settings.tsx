@@ -11,6 +11,7 @@ import { NavMenu } from "@/components/ui/nav-menu";
 import { PageDescription } from "@/components/ui/page-layout";
 import { toast } from "@/components/ui/toast";
 import { useThemeContext } from "@/providers/theme";
+import { isTheme, themeOptions } from "@/providers/theme-preferences";
 import { mockRequest } from "@/lib/api/client";
 import { mockKey, useMockCollection, useMockMutation, useMockRecord, useMockScope } from "@/lib/api/hooks";
 import type { MockAccount } from "./workspace-scope";
@@ -78,7 +79,7 @@ export function WorkspacePersonalSettings({ accountIdentity, canManageKeys = fal
             <PageDescription className="mt-0">此功能尚未接入 Web 预览。</PageDescription>
           </WorkspaceSurface>
         ) : (
-          <PersonalSettings {...props} view={view} showNavigation={false}
+          <PersonalSettings {...props} view={view} showNavigation={false} themeOptions={themeOptions}
             data={{ profile: profile.data ?? accountIdentity, apiKeys: keys.data ?? [], modelServices: services.data ?? [], credentials: credentials.data ?? [],
               preferences: { ...personalSettingsDefaultPreferences, ...preferences.data, theme } }}
             loading={{ profile: profile.isPending, preferences: preferences.isPending, keys: view === "keys" && keys.isPending, models: view === "models" && services.isPending, credentials: view === "credentials" && credentials.isPending }}
@@ -95,7 +96,7 @@ export function WorkspacePersonalSettings({ accountIdentity, canManageKeys = fal
               onPreferencesChange: async (next) => {
                 await mockRequest("account/preferences", { scope, method: "PATCH", body: next });
                 client.setQueryData(mockKey(scope, "account/preferences"), next);
-                if (next.theme === "light" || next.theme === "dark" || next.theme === "system") setTheme(next.theme);
+                if (next.theme !== theme && isTheme(next.theme)) setTheme(next.theme);
               },
             }}
           />

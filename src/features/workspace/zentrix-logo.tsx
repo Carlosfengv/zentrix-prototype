@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useThemeContext } from "@/providers/theme";
+import { isDarkTheme } from "@/providers/theme-preferences";
 import { cn } from "@/lib/utils";
 
 const logoAssetVersion = "fe10846e14ea";
@@ -32,7 +33,7 @@ export function ZentrixLogo({
   className,
 }: ZentrixLogoProps) {
   const { theme } = useThemeContext();
-  const finish = theme === "dark" ? "graphite" : "pearl";
+  const finish = isDarkTheme(theme) ? "graphite" : "pearl";
 
   return (
     <picture className={cn("inline-flex shrink-0", className)} data-active={active || undefined}>
