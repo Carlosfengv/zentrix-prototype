@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "chat-workspace-01",
+  "type": "registry:block",
   "title": "Chat Workspace",
   "description": "Resizable conversations and an independent content panel for code review, Markdown, images and web previews.",
   "dependencies": [],
@@ -93,6 +94,5 @@
     "application",
     "ai",
     "agent"
-  ],
-  "type": "registry:block"
+  ]
 }

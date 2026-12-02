@@ -1,10 +1,11 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "context-window-02",
+  "type": "registry:block",
   "title": "上下文窗口 · 精简版",
   "description": "紧凑的上下文用量、分类矩阵、文件展开与对话操作。",
   "dependencies": [
-    "@lobehub/icons@5.16.0"
+    "@lobehub/icons@^5.16.0"
   ],
   "registryDependencies": [
     "http://127.0.0.1:3051/context-window.json"
@@ -71,6 +72,5 @@
     "application",
     "agent",
     "monitoring"
-  ],
-  "type": "registry:block"
+  ]
 }

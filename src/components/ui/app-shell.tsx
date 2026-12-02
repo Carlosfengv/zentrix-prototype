@@ -32,7 +32,7 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(({ layout = "sidebar"
         ]
         : "flex flex-col", className)} {...props}/>));
 AppShell.displayName = "AppShell";
-const AppShellSidebar = forwardRef<HTMLDivElement, AppShellSidebarProps>(({ side = "left", width, className, style, ...props }, ref) => (<div ref={ref} data-slot="app-shell-sidebar" data-side={side} className={cn("col-start-1 row-span-2 min-h-0 data-[side=right]:col-start-2", "w-[var(--app-shell-sidebar-width)]", width === undefined && "[&:has(>_[data-slot=sidebar])]:w-max", "max-xl:w-0", width !== undefined && "[&:has(>_[data-slot=sidebar][data-collapsible=offcanvas][data-state=collapsed])]:w-0", className)} style={{ "--app-shell-sidebar-width": width ?? "260px", ...style } as CSSProperties} {...props}/>));
+const AppShellSidebar = forwardRef<HTMLDivElement, AppShellSidebarProps>(({ side = "left", width, className, style, ...props }, ref) => (<div ref={ref} data-slot="app-shell-sidebar" data-side={side} className={cn("col-start-1 row-span-2 min-h-0 data-[side=right]:col-start-2", "w-[var(--app-shell-sidebar-width)]", width === undefined && "[&:has(>_[data-slot=sidebar])]:w-max", "max-xl:w-0", width !== undefined && "[&:has(>_[data-slot=sidebar][data-collapsible=offcanvas][data-state=collapsed])]:w-0", className)} style={{ "--app-shell-sidebar-width": width ?? "240px", ...style } as CSSProperties} {...props}/>));
 AppShellSidebar.displayName = "AppShellSidebar";
 const AppShellHeader = forwardRef<HTMLElement, AppShellHeaderProps>(({ className, ...props }, ref) => (<header ref={ref} data-slot="app-shell-header" className={cn("col-start-2 sticky top-0 z-raised min-w-0", className)} {...props}/>));
 AppShellHeader.displayName = "AppShellHeader";

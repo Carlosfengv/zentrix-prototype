@@ -319,6 +319,8 @@ export interface PersonalSettingsProps extends Omit<ComponentPropsWithoutRef<"di
     brand?: ReactNode;
     account?: ReactNode;
     labels?: PersonalSettingsLabels;
+    /** Appearance choices supplied by the host application. */
+    themeOptions?: readonly { value: string; label: string }[];
     localeOptions?: readonly {
         value: string;
         label: string;
@@ -370,7 +372,7 @@ function RowActions<Action extends string>({ items, label, onAction, pending = f
     return <DropdownMenu><DropdownTrigger render={<Button aria-label={`${label} 的操作`} disabled={pending} type="button" variant="ghost" iconOnly><MoreIcon aria-hidden size={16} strokeWidth={1.5}/></Button>}/><DropdownContent align="end" className="w-32">{items.map((item, index) => <MenuItem index={index} key={item} label={item} onSelect={() => onAction(item)}/>)}</DropdownContent></DropdownMenu>;
 }
 /** Personal account settings with model services, API keys, credentials, profile, and usage pages. */
-export function PersonalSettings({ account, actions, brand, className, data, defaultView = "keys", embedded = false, enabledViews, labels, loading, localeOptions, lockedNavigation = false, onViewChange, operationState, renderContentHeader, showNavigation = true, view: controlledView, ...props }: PersonalSettingsProps) {
+export function PersonalSettings({ account, actions, brand, className, data, defaultView = "keys", embedded = false, enabledViews, labels, loading, localeOptions, lockedNavigation = false, onViewChange, operationState, renderContentHeader, showNavigation = true, themeOptions, view: controlledView, ...props }: PersonalSettingsProps) {
     const SearchIcon = useIcon("search");
     const PlusIcon = useIcon("plus");
     const CopyIcon = useIcon("copy");
@@ -427,7 +429,7 @@ export function PersonalSettings({ account, actions, brand, className, data, def
                         <InputGroupInput aria-label={copy.search} className="h-full min-h-0" onChange={(event) => setQuery(event.target.value)} placeholder={copy.search} value={query}/>
                       </InputGroup>
                       {loading?.models ? <EmptyRows>正在加载模型服务…</EmptyRows> : <ModelServicesTable actions={actions} pending={operationState?.pending} services={services}/>}
-                    </div>) : view === "keys" ? (loading?.keys ? <EmptyRows>正在加载 API key…</EmptyRows> : <ApiKeysTable actions={actions} apiKeys={resourceData.apiKeys} copyIcon={CopyIcon} pending={operationState?.pending} plusIcon={PlusIcon}/>) : view === "credentials" ? (loading?.credentials ? <EmptyRows>正在加载凭证…</EmptyRows> : <CredentialsTable actions={actions} credentials={resourceData.credentials} pending={operationState?.pending} plusIcon={PlusIcon}/>) : view === "preferences" ? (loading?.preferences ? <EmptyRows>正在加载偏好设置…</EmptyRows> : <PreferencesSettings actions={actions} localeOptions={localeOptions} preferences={data?.preferences ?? defaultPreferences}/>) : loading?.profile ? <EmptyRows>正在加载个人资料…</EmptyRows> : <ProfileSettings actions={actions} pending={operationState?.pending} profile={resourceData.profile}/>}
+                    </div>) : view === "keys" ? (loading?.keys ? <EmptyRows>正在加载 API key…</EmptyRows> : <ApiKeysTable actions={actions} apiKeys={resourceData.apiKeys} copyIcon={CopyIcon} pending={operationState?.pending} plusIcon={PlusIcon}/>) : view === "credentials" ? (loading?.credentials ? <EmptyRows>正在加载凭证…</EmptyRows> : <CredentialsTable actions={actions} credentials={resourceData.credentials} pending={operationState?.pending} plusIcon={PlusIcon}/>) : view === "preferences" ? (loading?.preferences ? <EmptyRows>正在加载偏好设置…</EmptyRows> : <PreferencesSettings actions={actions} localeOptions={localeOptions} preferences={data?.preferences ?? defaultPreferences} themeOptions={themeOptions}/>) : loading?.profile ? <EmptyRows>正在加载个人资料…</EmptyRows> : <ProfileSettings actions={actions} pending={operationState?.pending} profile={resourceData.profile}/>}
                 </div>
               </>)}
           </section>
@@ -534,9 +536,10 @@ const defaultPreferences: PersonalSettingsPreferences = {
     timeZone: "asia-shanghai",
 };
 export { defaultPreferences as personalSettingsDefaultPreferences };
-function PreferencesSettings({ actions, preferences, localeOptions }: {
+function PreferencesSettings({ actions, preferences, localeOptions, themeOptions }: {
     actions?: PersonalSettingsActions;
     preferences: PersonalSettingsPreferences;
+    themeOptions?: PersonalSettingsProps["themeOptions"];
     localeOptions?: readonly {
         value: string;
         label: string;
@@ -560,7 +563,7 @@ function PreferencesSettings({ actions, preferences, localeOptions }: {
     return <div className="w-full space-y-9">
     <SettingsSection title="外观">
       <InfoItemGroup>
-        <PreferenceInfoItem description="选择此设备上的 Zentrix 外观主题。" title="主题"><PreferenceSelect ariaLabel="主题" disabled={disabled} onChange={setTheme} options={[{ value: "light", label: "浅色" }, { value: "dark", label: "深色" }, { value: "system", label: "跟随系统" }]} value={theme}/></PreferenceInfoItem>
+        <PreferenceInfoItem description="选择此设备上的 Zentrix 外观主题。" title="主题"><PreferenceSelect ariaLabel="主题" disabled={disabled} onChange={setTheme} options={themeOptions ?? [{ value: "light", label: "浅色" }, { value: "dark", label: "深色" }, { value: "system", label: "跟随系统" }]} value={theme}/></PreferenceInfoItem>
         <PreferenceInfoItem badge="Beta" description="提高界面对比度，增强信息可见性。" title="高对比度"><PreferenceSelect ariaLabel="高对比度" disabled={disabled} onChange={setHighContrast} options={[{ value: "system", label: "跟随系统" }, { value: "on", label: "开启" }, { value: "off", label: "关闭" }]} value={highContrast}/></PreferenceInfoItem>
       </InfoItemGroup>
     </SettingsSection>

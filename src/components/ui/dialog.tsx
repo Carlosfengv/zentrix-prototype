@@ -28,7 +28,7 @@ const DialogTrigger = DialogPrimitive.Trigger;
 const DialogClose = DialogPrimitive.Close;
 export type DialogPlacement = "center" | "left" | "right" | "top" | "bottom";
 export interface DialogContentProps extends HTMLAttributes<HTMLDivElement> {
-    size?: "sm" | "lg";
+    size?: "sm" | "md" | "lg" | "xl";
     /** Where the panel is positioned in the viewport or provided container. */
     placement?: DialogPlacement;
     /** Override the opening transition of the popup and backdrop. */
@@ -91,7 +91,7 @@ const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(({ classNam
         <DialogPrimitive.Backdrop forceRender={nestedBackdrop} render={(backdropProps, state) => {
             const exiting = state.transitionStatus === "ending";
             const { style: _style, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, onAnimationEnd: _onAnimationEnd, onAnimationIteration: _onAnimationIteration, ...rest } = backdropProps as React.HTMLAttributes<HTMLDivElement>;
-            return (<motion.div {...rest} data-slot="dialog-backdrop" className={cn(container ? "absolute" : "fixed", "inset-0 z-popover bg-scrim backdrop-blur-[2px]", backdropClassName)} style={backdropStyle} initial={{ opacity: 0 }} animate={{ opacity: exiting ? 0 : 1 }} transition={exiting ? spring.slow.exit : enterTransition ?? spring.slow}/>);
+            return (<motion.div {...rest} data-slot="dialog-backdrop" className={cn(container ? "absolute" : "fixed", "inset-0 z-overlay bg-scrim backdrop-blur-[2px]", backdropClassName)} style={backdropStyle} initial={{ opacity: 0 }} animate={{ opacity: exiting ? 0 : 1 }} transition={exiting ? spring.slow.exit : enterTransition ?? spring.slow}/>);
         }}/>
         <DialogPrimitive.Popup ref={ref} initialFocus={initialFocus} render={(popupProps, state) => {
             const exiting = state.transitionStatus === "ending";
@@ -101,7 +101,8 @@ const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(({ classNam
             {...rest} 
             // …then the consumer's `<DialogContent>` props (className,
             // event handlers, data-*, etc.) land on the visible motion.div.
-            {...(props as Omit<React.HTMLAttributes<HTMLDivElement>, "onDrag" | "onDragStart" | "onDragEnd" | "onAnimationStart" | "onAnimationEnd" | "onAnimationIteration">)} className={cn(container ? "absolute" : "fixed", placement === "center" && "left-1/2 top-1/2", "z-popover w-[calc(100%-2rem)]", surfaceClasses(dialogSurface, "overlay"), "p-6 focus:outline-none", size === "sm" && "max-w-[400px]", size === "lg" && "max-w-[540px]", "rounded-xl", placement !== "center" && edgePlacementClasses[placement], placement === "left" || placement === "right"
+            {...(props as Omit<React.HTMLAttributes<HTMLDivElement>, "onDrag" | "onDragStart" | "onDragEnd" | "onAnimationStart" | "onAnimationEnd" | "onAnimationIteration">)} className={cn(container ? "absolute" : "fixed", placement === "center" && "left-1/2 top-1/2", "z-popover w-[calc(100%-2rem)]", surfaceClasses(dialogSurface, "overlay"), "p-6 focus:outline-none", size === "sm" && "max-w-[400px]", size === "md" && "max-w-[480px]", size === "lg" && "max-w-[540px]", size === "xl" && "max-w-[640px]", "rounded-xl", placement === "center" &&
+                    (container ? "max-h-[calc(100%-2rem)]" : "max-h-[calc(100dvh-2rem)]"), placement !== "center" && edgePlacementClasses[placement], placement === "left" || placement === "right"
                     ? container
                         ? "h-full max-h-full"
                         : "h-dvh max-h-dvh"
@@ -109,7 +110,7 @@ const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(({ classNam
                         ? container
                             ? "max-h-full"
                             : "max-h-dvh"
-                        : undefined, placement !== "center" && "overflow-y-auto overscroll-contain", className)} data-placement={placement} style={{
+                        : undefined, "overflow-y-auto overscroll-contain", className)} data-placement={placement} style={{
                     ...(baseStyle as React.CSSProperties | undefined),
                     ...(props.style as React.CSSProperties | undefined),
                 }} initial={placement === "center"
@@ -146,12 +147,12 @@ const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(({ classNam
 });
 DialogContent.displayName = "DialogContent";
 function DialogHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-    return (<div className={cn("flex flex-col gap-1.5 mb-4", className)} {...props}/>);
+    return (<div className={cn("flex flex-col gap-1.5 mb-4 pr-8", className)} {...props}/>);
 }
 function DialogFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
     return (<div className={cn("flex justify-end gap-2 mt-6", className)} {...props}/>);
 }
-const DialogTitle = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadingElement>>(({ className, ...props }, ref) => (<DialogPrimitive.Title ref={ref} className={cn("text-title text-fg-default font-bold", className)} {...props}/>));
+const DialogTitle = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadingElement>>(({ className, ...props }, ref) => (<DialogPrimitive.Title ref={ref} className={cn("text-subtitle font-semibold tracking-tight text-fg-default", className)} {...props}/>));
 DialogTitle.displayName = "DialogTitle";
 const DialogDescription = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLParagraphElement>>(({ className, ...props }, ref) => (<DialogPrimitive.Description ref={ref} className={cn("text-body text-fg-muted", className)} {...props}/>));
 DialogDescription.displayName = "DialogDescription";

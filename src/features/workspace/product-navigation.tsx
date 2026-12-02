@@ -39,9 +39,9 @@ export const ProductNavigation = memo(function ProductNavigation({ account, acti
   const { theme, setTheme } = useThemeContext();
 
   return (
-    <AppShellSidebar className="max-xl:w-max">
+    <AppShellSidebar width="calc(5rem + var(--border-width-hairline))" className="max-xl:w-[calc(3.5rem+var(--border-width-hairline))]">
       <SidebarProvider breakpointBehavior="collapse" open={false}>
-        <Sidebar ariaLabel="产品侧栏" className="relative h-full max-xl:block!" collapsible="icon" width="max-content" collapsedWidth="max-content">
+        <Sidebar ariaLabel="产品侧栏" className="relative h-full max-xl:block!" collapsible="icon" width="100%" collapsedWidth="100%">
           <SidebarHeader className="flex justify-center">
             <button
               type="button"

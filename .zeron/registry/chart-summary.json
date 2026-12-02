@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "chart-summary",
+  "type": "registry:ui",
   "title": "Chart Summary",
   "description": "Visx time-series and donut summaries with accessible data, locale-aware feedback, and an optional host copy override.",
   "dependencies": [
@@ -31,6 +32,5 @@
       "tailwind": "^4.0.0",
       "kind": "ui"
     }
-  },
-  "type": "registry:ui"
+  }
 }

@@ -54,7 +54,7 @@ export interface SelBlock extends Rect {
         ];
     };
 }
-// A contiguous run of selected/checked rows, with a stable id so Motion
+// A contiguous run of selected/checked rows, with a stable id so framer-motion
 // can morph it across renders rather than exit+re-enter.
 export type Run = {
     start: number;

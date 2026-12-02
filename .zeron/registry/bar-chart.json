@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "bar-chart",
+  "type": "registry:ui",
   "title": "BarChart",
   "description": "Values must be finite and non-negative; invalid values stay in source data but do not create bars or affect domains. barGap is a band ratio (0.2); barWidth, groupGap and stackGap use pixels. Default margin is 40px, entrance 1100ms, round caps and grow animation. Depth helpers never register extra series.",
   "dependencies": [
@@ -81,6 +82,5 @@
       "tailwind": "^4.0.0",
       "kind": "ui"
     }
-  },
-  "type": "registry:ui"
+  }
 }

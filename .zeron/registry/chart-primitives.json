@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "chart-primitives",
+  "type": "registry:ui",
   "title": "Chart Primitives",
   "description": "Stable series colors, formatters, legends, accessible data tables and segmented capacity/distribution bars without a chart engine.",
   "dependencies": [
@@ -26,6 +27,5 @@
       "tailwind": "^4.0.0",
       "kind": "ui"
     }
-  },
-  "type": "registry:ui"
+  }
 }

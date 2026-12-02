@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "resource-detail-layout",
+  "type": "registry:ui",
   "title": "Resource Detail Layout",
   "description": "Full-width resource detail preset with record navigation, summary actions, tabs, and a responsive primary-with-aside body.",
   "dependencies": [
@@ -25,6 +26,5 @@
       "tailwind": "^4.0.0",
       "kind": "ui"
     }
-  },
-  "type": "registry:ui"
+  }
 }

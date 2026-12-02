@@ -15,6 +15,7 @@ export interface IconDefinitions {
     GridTableIcon: unknown;
     LayoutTable02Icon: unknown;
     InformationCircleIcon: unknown;
+    InputTextIcon: unknown;
     WorkflowCircle01Icon: unknown;
     ArrowDown01Icon: unknown;
     ArrowLeft01Icon: unknown;
@@ -98,6 +99,7 @@ export const iconAliases = {
     "doc-data-grid": "grid",
     "doc-data-table": "table",
     "doc-info-item": "info",
+    "doc-input": "text-input",
     "doc-page-layout": "layout-columns",
     "doc-semantic-tokens": "chip",
     "doc-stepper": "workflow",
@@ -122,6 +124,7 @@ export function createIconMap(icons: IconDefinitions, options?: CreateHugeIconOp
         "grid": createHugeIcon(icons.GridTableIcon, options),
         "table": createHugeIcon(icons.LayoutTable02Icon, options),
         "info": createHugeIcon(icons.InformationCircleIcon, options),
+        "text-input": createHugeIcon(icons.InputTextIcon, options),
         "workflow": createHugeIcon(icons.WorkflowCircle01Icon, options),
         "layout-align-left": createHugeIcon(icons.LayoutAlignLeftIcon, options),
         "layout-align-right": createHugeIcon(icons.LayoutAlignRightIcon, options),

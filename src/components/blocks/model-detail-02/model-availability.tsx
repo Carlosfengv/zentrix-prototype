@@ -8,7 +8,6 @@ import { ChartDataTable, ChartLegend, chartColor } from "@/components/ui/chart-p
 import { Container, ContainerBody } from "@/components/ui/container";
 import { MetricCard } from "@/components/ui/metric-card";
 import { StatusOverview } from "@/components/ui/status-overview";
-import { useModelDetailText } from "./model-detail-02-context";
 import { cn } from "@/lib/utils";
 export type AvailabilityState = "available" | "degraded" | "unavailable";
 export interface AvailabilityTimelineSegment {
@@ -129,24 +128,23 @@ function TimelineCard({ availability, markers, rangeLabel, timeline, }: {
     rangeLabel: string;
     timeline: readonly AvailabilityTimelineSegment[];
 }) {
-    const t = useModelDetailText();
     const end = Math.max(1, timeline.length);
     const items = timeline.map((segment, index) => ({
         id: `${index}-${segment.label}`,
         status: overviewStates[segment.state],
-        ariaLabel: `${segment.label}: ${t(segment.state)}`,
+        ariaLabel: `${segment.label}: ${segment.state}`,
     }));
-    return (<StatusOverview ariaLabel={t("Availability timeline for the last 72 hours")} content={{
+    return (<StatusOverview ariaLabel="Availability timeline for the last 72 hours" content={{
             type: "timeline",
             start: 0,
             end,
             items,
             markers: markers.map((marker) => ({
                 at: Math.min(end, Math.max(0, marker.at)),
-                label: t(marker.label),
+                label: marker.label,
             })),
-        }} emptyContent={t("No availability data")} label={t("Availability over the last 3 days")} rangeLabel={rangeLabel} summary={{
-            label: t("Availability"),
+        }} emptyContent="No availability data" label="Availability over the last 3 days" rangeLabel={rangeLabel} summary={{
+            label: "Availability",
             value: formatPercent(availability),
             status: "operational",
         }}/>);
@@ -158,7 +156,6 @@ function TrendCard({ chartData, directAvailability, locale, routedAvailability, 
     routedAvailability: number;
     timeZone: string;
 }) {
-    const t = useModelDetailText();
     const titleId = useId();
     const [visibleSeries, setVisibleSeries] = useState({ routed: true, direct: true });
     const axisFormatter = useMemo(() => new Intl.DateTimeFormat(locale, {
@@ -176,12 +173,12 @@ function TrendCard({ chartData, directAvailability, locale, routedAvailability, 
     const series = [
         {
             key: "routed" as const,
-            label: t("OpenRouter Availability"),
+            label: "OpenRouter Availability",
             value: routedAvailability,
         },
         {
             key: "direct" as const,
-            label: t("Without Routing"),
+            label: "Without Routing",
             value: directAvailability,
         },
     ];
@@ -189,20 +186,20 @@ function TrendCard({ chartData, directAvailability, locale, routedAvailability, 
       <Card>
         <CardHeader>
           <h3 id={titleId}>
-            <CardTitle>{t("Availability over the last 24 hours")}</CardTitle>
+            <CardTitle>Availability over the last 24 hours</CardTitle>
           </h3>
         </CardHeader>
         <CardContent>
-          <div className="min-w-0" aria-label={t("Availability over the last 24 hours")}>
+          <div className="min-w-0" aria-label="Availability over the last 24 hours">
             <LineChart className="h-[320px]" aspectRatio="auto" data={chartData.filter(point => Number.isFinite(point.timestamp)).map(point => ({ ...point, routed: point.routed !== null && Number.isFinite(point.routed) ? point.routed : null, direct: point.direct !== null && Number.isFinite(point.direct) ? point.direct : null }))} xDataKey="timestamp" yDomain={[75, 100]} margin={{ bottom: 36, left: 48, right: 8, top: 12 }} animationDuration={0} yDomainTween={false}>
               <Grid horizontal rowTickValues={[75, 82, 89, 96, 100]}/><XAxis numTicks={7} formatDate={date => axisFormatter.format(date)}/><YAxis tickValues={[75, 82, 89, 96, 100]} formatValue={value => `${value}%`}/>
               {series.filter(item => visibleSeries[item.key]).map(item => <Line key={item.key} dataKey={item.key} stroke={chartConfig[item.key].color} strokeWidth={2} curve={curveMonotoneX} fadeEdges={false} animate={false} showMarkers={chartData.length === 1}/>)}
               <ChartTooltip showDatePill={false} indicatorDasharray="3 3" content={({ point }) => <TooltipContent title={tooltipFormatter.format(Number(point.timestamp))} rows={series.filter(item => visibleSeries[item.key]).map(item => ({ label: item.label, color: chartConfig[item.key].color, value: formatPercent(typeof point[item.key] === "number" ? point[item.key] as number : null) }))}/>}/>
             </LineChart>
-            <ChartDataTable summary={t("View data")} caption={`${t("Availability")} (%) · ${timeZone}`} columns={[t("Time"), ...series.map(item => item.label)]} rows={chartData.map((point, index) => ({ id: String(index), label: Number.isFinite(point.timestamp) ? tooltipFormatter.format(point.timestamp) : "—", values: [formatPercent(point.routed), formatPercent(point.direct)] }))}/>
+            <ChartDataTable caption={`Availability (%) · ${timeZone}`} columns={["Time", ...series.map(item => item.label)]} rows={chartData.map((point, index) => ({ id: String(index), label: Number.isFinite(point.timestamp) ? tooltipFormatter.format(point.timestamp) : "—", values: [formatPercent(point.routed), formatPercent(point.direct)] }))}/>
           </div>
 
-          <ChartLegend aria-label={t("Chart series")} className="mt-3" items={series.map((item) => ({ id: item.key, label: item.label, color: chartConfig[item.key].color, value: formatPercent(item.value), pressed: visibleSeries[item.key] }))} onSelect={(id) => {
+          <ChartLegend aria-label="Chart series" className="mt-3" items={series.map((item) => ({ id: item.key, label: item.label, color: chartConfig[item.key].color, value: formatPercent(item.value), pressed: visibleSeries[item.key] }))} onSelect={(id) => {
             if (id !== "routed" && id !== "direct")
                 return;
             setVisibleSeries((current) => ({ ...current, [id]: !current[id] }));
@@ -213,40 +210,38 @@ function TrendCard({ chartData, directAvailability, locale, routedAvailability, 
 }
 /** A routing-aware service availability summary with a 72-hour status strip and 24-hour comparison chart. */
 export function AvailabilityMonitor({ availability = 99.3, chartData = defaultChartData, className, contained = true, description = "Uptime is the percentage of the past 3 days that at least one provider was responding to requests. Availability is the percentage of time that inference was successfully served. OpenRouter continuously monitors and uses the next-best provider when one returns an error.", directAvailability = 95.58, endpointsHref = "https://openrouter.ai/docs/api/api-reference/endpoints/list-endpoints", learnMoreHref = "https://openrouter.ai/docs/provider-routing", locale = "en-US", rangeLabel = "Sep 5, 9 AM - Sep 8, 9 AM", routedAvailability = 99.84, timeZone = "Asia/Shanghai", timeline = defaultTimeline, timelineMarkers = defaultTimelineMarkers, title = "Uptime", uptime = 100, ...props }: AvailabilityMonitorProps) {
-    const t = useModelDetailText();
     const titleId = useId();
-    const localizedTimeline = useMemo(() => {
-        if (timeline !== defaultTimeline || locale === "en-US")
-            return timeline;
-        const formatter = new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", hour: "numeric", timeZone });
-        return timeline.map((segment, index) => ({ ...segment, label: formatter.format(Date.UTC(2026, 8, 5, 1) + index * 60 * 60 * 1000) }));
-    }, [timeline, locale, timeZone]);
     const content = (<div className="flex min-w-0 flex-col gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        <MetricCard label={t("Uptime (3d)")} tone="positive" value={formatPercent(uptime)}/>
-        <MetricCard label={t("Availability (3d)")} tone="positive" value={formatPercent(availability)}/>
+        <MetricCard label="Uptime (3d)" tone="positive" value={formatPercent(uptime)}/>
+        <MetricCard label="Availability (3d)" tone="positive" value={formatPercent(availability)}/>
       </div>
 
-      <TimelineCard availability={availability} markers={timelineMarkers} rangeLabel={rangeLabel} timeline={localizedTimeline}/>
+      <TimelineCard availability={availability} markers={timelineMarkers} rangeLabel={rangeLabel} timeline={timeline}/>
 
       <TrendCard chartData={chartData} directAvailability={directAvailability} locale={locale} routedAvailability={routedAvailability} timeZone={timeZone}/>
 
-      {!endpointsHref && !learnMoreHref ? <p className="text-body text-fg-muted">{t("Requests can fail over to a healthy provider when the routing rules allow it.")}</p> : (<p className="text-body text-fg-muted">
-        {t("When an error occurs in an upstream provider, we can recover by routing to another healthy provider, if your request filters allow it. You can access per-provider uptime data programmatically through the")}{" "}
+      <p className="text-body text-fg-muted">
+        When an error occurs in an upstream provider, we can recover by routing to
+        another healthy provider, if your request filters allow it. You can access
+        per-provider uptime data programmatically through the{" "}
         {endpointsHref ? (<a className="font-medium text-fg-default underline underline-offset-2 hover:text-fg-brand" href={endpointsHref}>
-            {t("Endpoints API")}</a>) : (<span className="font-medium text-fg-default">{t("Endpoints API")}</span>)}
+            Endpoints API
+          </a>) : (<span className="font-medium text-fg-default">Endpoints API</span>)}
         .{" "}
         {learnMoreHref ? (<a className="font-medium text-fg-default underline underline-offset-2 hover:text-fg-brand" href={learnMoreHref}>
-            {t("Learn more")}</a>) : (<span className="font-medium text-fg-default">{t("Learn more")}</span>)}{" "}
-        {t("about our load balancing and customization options.")}</p>)}
+            Learn more
+          </a>) : (<span className="font-medium text-fg-default">Learn more</span>)}{" "}
+        about our load balancing and customization options.
+      </p>
     </div>);
     return (<section aria-labelledby={titleId} className={cn("mx-auto flex w-full max-w-[1024px] flex-col gap-4", className)} {...props}>
       <header className="space-y-1.5">
         <h2 className="text-heading font-semibold text-fg-default" id={titleId}>
-          {t(title)}
+          {title}
         </h2>
         <p className="text-body text-fg-muted">
-          {t(description)}
+          {description}
         </p>
       </header>
 

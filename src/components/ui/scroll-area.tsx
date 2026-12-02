@@ -56,7 +56,7 @@ const ScrollBar = forwardRef<ComponentRef<typeof ScrollAreaPrimitive.Scrollbar>,
     // Base UI keeps the scrollbar mounted while scrollable; visibility is
     // a plain opacity transition off its hover/scroll state attributes,
     // matching the cue fade — 160ms in, 120ms out (exits faster, per the
-    // animation guidelines); spring tokens are Motion configs and
+    // animation guidelines); spring tokens are framer-motion configs and
     // don't apply here.
     className={cn(
         // The 10px track stays as a comfortable hit target; the thumb inside

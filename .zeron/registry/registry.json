@@ -102,8 +102,8 @@
       "title": "ChatThread",
       "description": "Composable conversations with anchored history, streaming messages, persistent composer and host-owned checkpoint restoration.",
       "dependencies": [
-        "@hugeicons/react@1.1.6",
-        "@hugeicons/core-free-icons@4.3.5",
+        "@hugeicons/react@^1.1.6",
+        "@hugeicons/core-free-icons@^4.1.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -341,7 +341,7 @@
         }
       ],
       "dependencies": [
-        "@hugeicons/core-free-icons@4.3.5",
+        "@hugeicons/core-free-icons@^4.1.1",
         "tw-animate-css@^1.4.0"
       ],
       "meta": {
@@ -359,9 +359,9 @@
       "title": "Markdown",
       "description": "Safe GFM content with tables, optional CodeBlock rendering and an accessible streaming indicator.",
       "dependencies": [
-        "react-markdown@10.1.0",
-        "remark-gfm@4.0.1",
-        "remark-breaks@4.0.0",
+        "react-markdown@^10.1.0",
+        "remark-gfm@^4.0.1",
+        "remark-breaks@^4.0.0",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -398,6 +398,7 @@
           "color-background": "var(--surface-base)",
           "color-foreground": "var(--fg-default)",
           "color-ring": "var(--focus-ring)",
+          "radius-concentric": "max(0px, calc(var(--concentric-outer, var(--radius-xl)) - var(--concentric-pad, var(--spacing))))",
           "color-fg-on-danger-strong": "var(--fg-on-danger-strong)",
           "color-fg-on-warning-strong": "var(--fg-on-warning-strong)",
           "color-fg-on-success-strong": "var(--fg-on-success-strong)",
@@ -437,6 +438,9 @@
           "color-destructive-action": "var(--destructive-action)",
           "color-destructive-action-hover": "var(--destructive-action-hover)",
           "color-destructive-action-active": "var(--destructive-action-active)",
+          "color-warning-action": "var(--warning-action)",
+          "color-warning-action-hover": "var(--warning-action-hover)",
+          "color-warning-action-active": "var(--warning-action-active)",
           "color-muted": "var(--muted)",
           "color-secondary-action": "var(--secondary-action)",
           "color-secondary-action-hover": "var(--secondary-action-hover)",
@@ -500,12 +504,18 @@
           "shadow-floating-drop": "var(--shadow-floating-drop)",
           "shadow-floating": "var(--shadow-floating)",
           "shadow-overlay": "var(--shadow-overlay)",
+          "text-micro": "var(--font-size-micro)",
+          "text-micro--line-height": "var(--line-height-micro)",
           "text-label": "var(--font-size-label)",
           "text-label--line-height": "var(--line-height-label)",
+          "text-ui": "var(--font-size-ui)",
+          "text-ui--line-height": "var(--line-height-ui)",
           "text-code": "var(--font-size-code)",
           "text-code--line-height": "var(--line-height-code)",
           "text-body": "var(--font-size-body)",
           "text-body--line-height": "var(--line-height-body)",
+          "text-subtitle": "var(--font-size-subtitle)",
+          "text-subtitle--line-height": "var(--line-height-subtitle)",
           "text-title": "var(--font-size-title)",
           "text-title--line-height": "var(--line-height-title)",
           "text-heading": "var(--font-size-heading)",
@@ -569,6 +579,9 @@
           "destructive-action": "#DC2626",
           "destructive-action-hover": "#B91C1C",
           "destructive-action-active": "#991B1B",
+          "warning-action": "#F59E0B",
+          "warning-action-hover": "#D97706",
+          "warning-action-active": "#C26606",
           "muted": "#F6F8FB",
           "secondary-action": "#F6F8FB",
           "secondary-action-hover": "#F1F4F9",
@@ -595,8 +608,8 @@
           "inverse-background-active": "#001748",
           "border": "rgb(52 57 71 / 0.12)",
           "border-subtle": "rgb(52 57 71 / 0.07)",
-          "input": "#E5E5E5",
-          "input-hover": "rgb(23 23 23 / 0.24)",
+          "input": "rgb(52 57 71 / 0.16)",
+          "input-hover": "rgb(52 57 71 / 0.28)",
           "danger-border": "#B91C1C",
           "warning-border": "#D06700",
           "success-border": "#23864B",
@@ -627,24 +640,30 @@
           "surface-overlay": "#FFFFFF",
           "surface-top": "#FFFFFF",
           "shadow-color": "rgb(0 0 0 / 0.06)",
-          "dm-hi-base": "rgba(255,255,255,0.01)",
-          "dm-hi-mid": "rgba(255,255,255,0.02)",
-          "dm-hi-high": "rgba(255,255,255,0.04)",
-          "dm-ring-base": "rgba(255,255,255,0.02)",
-          "dm-ring-mid": "rgba(255,255,255,0.04)",
-          "dm-drop": "rgba(0,0,0,0.18)",
+          "dm-hi-base": "rgb(255 255 255 / 0.05)",
+          "dm-hi-mid": "rgb(255 255 255 / 0.07)",
+          "dm-hi-high": "rgb(255 255 255 / 0.10)",
+          "dm-ring-base": "rgb(255 255 255 / 0.07)",
+          "dm-ring-mid": "rgb(255 255 255 / 0.10)",
+          "dm-drop": "rgb(0 0 0 / 0.38)",
           "shadow-control": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
           "shadow-knob": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
-          "shadow-raised": "0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color)",
-          "shadow-floating-drop": "0 1px 1px -0.5px var(--shadow-color), 0 3px 3px -1.5px var(--shadow-color)",
-          "shadow-floating": "0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color), 0 3px 3px -1.5px var(--shadow-color)",
-          "shadow-overlay": "0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color), 0 3px 3px -1.5px var(--shadow-color), 0 6px 6px -3px var(--shadow-color), 0 12px 12px -6px var(--shadow-color)",
+          "shadow-raised": "0 0 0 0.5px rgb(52 57 71 / 0.12), 0 1px 2px -0.5px rgb(0 0 0 / 0.05)",
+          "shadow-floating-drop": "0 1px 2px -0.5px rgb(0 0 0 / 0.05), 0 4px 10px -2px rgb(0 0 0 / 0.06)",
+          "shadow-floating": "0 0 0 0.5px rgb(52 57 71 / 0.12), 0 1px 2px -0.5px rgb(0 0 0 / 0.05), 0 4px 10px -2px rgb(0 0 0 / 0.06)",
+          "shadow-overlay": "0 0 0 0.5px rgb(52 57 71 / 0.12), 0 1px 2px -0.5px rgb(0 0 0 / 0.05), 0 4px 10px -2px rgb(0 0 0 / 0.06), 0 12px 24px -6px rgb(0 0 0 / 0.07), 0 22px 40px -12px rgb(0 0 0 / 0.08)",
+          "font-size-micro": "0.6875rem",
+          "line-height-micro": "1rem",
           "font-size-label": "0.75rem",
           "line-height-label": "1rem",
+          "font-size-ui": "0.8125rem",
+          "line-height-ui": "1.125rem",
           "font-size-code": "0.8125rem",
           "line-height-code": "1.5rem",
           "font-size-body": "0.875rem",
           "line-height-body": "1.25rem",
+          "font-size-subtitle": "0.9375rem",
+          "line-height-subtitle": "1.375rem",
           "font-size-title": "1.125rem",
           "line-height-title": "1.625rem",
           "font-size-heading": "1.5rem",
@@ -711,15 +730,18 @@
           "neutral": "#8B9095",
           "brand-hover": "#439FFD",
           "brand-active": "#72B9FE",
-          "primary-action": "#0060D2",
-          "primary-action-hover": "#004DAF",
-          "primary-action-active": "#003B8B",
-          "neutral-action": "#737373",
-          "neutral-action-hover": "#525252",
-          "neutral-action-active": "#404040",
-          "destructive-action": "#DC2626",
-          "destructive-action-hover": "#B91C1C",
-          "destructive-action-active": "#991B1B",
+          "primary-action": "#0A66DA",
+          "primary-action-hover": "#1872E6",
+          "primary-action-active": "#0054BF",
+          "neutral-action": "#363A45",
+          "neutral-action-hover": "#434856",
+          "neutral-action-active": "#2D303A",
+          "destructive-action": "#C81E1E",
+          "destructive-action-hover": "#DC2626",
+          "destructive-action-active": "#A61B1B",
+          "warning-action": "#F59E0B",
+          "warning-action-hover": "#FBBF24",
+          "warning-action-active": "#D97706",
           "muted": "#2F3136",
           "secondary-action": "#2F3136",
           "secondary-action-hover": "#42444A",
@@ -729,25 +751,25 @@
           "destructive": "#FC4932",
           "destructive-hover": "#FD725B",
           "destructive-active": "#FD9983",
-          "danger-surface-subtle": "#450A0A",
-          "danger-surface": "#991B1B",
-          "danger-surface-raised": "#B91C1C",
-          "warning-surface-subtle": "#451A03",
-          "warning-surface": "#92400E",
-          "warning-surface-raised": "#B45309",
-          "success-surface": "#123B25",
-          "info-surface": "#1E40AF",
-          "info-surface-raised": "#1D4ED8",
-          "neutral-status-surface": "#262626",
-          "neutral-status-surface-raised": "#404040",
+          "danger-surface-subtle": "#2A0F12",
+          "danger-surface": "#3B1518",
+          "danger-surface-raised": "#4F1C21",
+          "warning-surface-subtle": "#291A0A",
+          "warning-surface": "#38230D",
+          "warning-surface-raised": "#4C3012",
+          "success-surface": "#122D20",
+          "info-surface": "#122544",
+          "info-surface-raised": "#1A345E",
+          "neutral-status-surface": "#23252C",
+          "neutral-status-surface-raised": "#2E313B",
           "scrim": "rgba(17, 17, 17, 0.60)",
           "inverse-background": "#DEE5EF",
           "inverse-background-hover": "#B6C6DF",
           "inverse-background-active": "#7994BF",
           "border": "rgb(255 255 255 / 0.08)",
           "border-subtle": "rgb(255 255 255 / 0.05)",
-          "input": "#404040",
-          "input-hover": "rgb(245 245 245 / 0.24)",
+          "input": "rgb(255 255 255 / 0.12)",
+          "input-hover": "rgb(255 255 255 / 0.22)",
           "danger-border": "#FCA5A5",
           "warning-border": "#FF9314",
           "success-border": "#55C779",
@@ -761,10 +783,10 @@
           "scrollbar-thumb": "rgb(255 255 255 / 0.08)",
           "scrollbar-thumb-hover": "rgb(255 255 255 / 0.12)",
           "scrollbar-thumb-active": "rgb(255 255 255 / 0.16)",
-          "alert-info-surface": "#0C2846",
-          "alert-warning-surface": "#451A03",
-          "alert-danger-surface": "#450A0A",
-          "card-background": "#292929",
+          "alert-info-surface": "#122544",
+          "alert-warning-surface": "#38230D",
+          "alert-danger-surface": "#3B1518",
+          "card-background": "#1C1D22",
           "chart-1": "#1483FD",
           "chart-2": "#22D3EE",
           "chart-3": "#FBBF24",
@@ -772,30 +794,36 @@
           "chart-5": "#A78BFA",
           "chart-6": "#A3A3A3",
           "chart-7": "#F87171",
-          "surface-base": "#1B1B1B",
-          "surface-raised": "#292929",
-          "surface-floating": "#1F1F1F",
-          "surface-overlay": "#292929",
-          "surface-top": "#404040",
+          "surface-base": "#141518",
+          "surface-raised": "#1C1D22",
+          "surface-floating": "#23252C",
+          "surface-overlay": "#282A33",
+          "surface-top": "#313440",
           "shadow-color": "rgb(0 0 0 / 0.06)",
-          "dm-hi-base": "rgba(255,255,255,0.01)",
-          "dm-hi-mid": "rgba(255,255,255,0.02)",
-          "dm-hi-high": "rgba(255,255,255,0.04)",
-          "dm-ring-base": "rgba(255,255,255,0.02)",
-          "dm-ring-mid": "rgba(255,255,255,0.04)",
-          "dm-drop": "rgba(0,0,0,0.18)",
+          "dm-hi-base": "rgb(255 255 255 / 0.05)",
+          "dm-hi-mid": "rgb(255 255 255 / 0.07)",
+          "dm-hi-high": "rgb(255 255 255 / 0.10)",
+          "dm-ring-base": "rgb(255 255 255 / 0.07)",
+          "dm-ring-mid": "rgb(255 255 255 / 0.10)",
+          "dm-drop": "rgb(0 0 0 / 0.38)",
           "shadow-control": "0 1px 2px 0 rgb(0 0 0 / 0.25)",
           "shadow-knob": "0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3)",
-          "shadow-raised": "inset 0 1px 0 0 var(--dm-hi-base), inset 0 0 0 1px var(--dm-ring-base), 0 1px 1px -0.5px var(--dm-drop)",
-          "shadow-floating-drop": "0 1px 1px -0.5px var(--dm-drop), 0 3px 3px -1.5px var(--dm-drop)",
-          "shadow-floating": "inset 0 1px 0 0 var(--dm-hi-mid), inset 0 0 0 1px var(--dm-ring-base), 0 0 0 1px rgba(0,0,0,0.12), 0 1px 1px -0.5px var(--dm-drop), 0 3px 3px -1.5px var(--dm-drop)",
-          "shadow-overlay": "inset 0 1px 0 0 var(--dm-hi-high), inset 0 0 0 1px var(--dm-ring-mid), 0 0 0 1px rgba(0,0,0,0.16), 0 1px 1px -0.5px var(--dm-drop), 0 3px 3px -1.5px var(--dm-drop), 0 6px 6px -3px var(--dm-drop), 0 12px 12px -6px var(--dm-drop)",
+          "shadow-raised": "inset 0 0.5px 0 0 var(--dm-hi-base), inset 0 0 0 0.5px var(--dm-ring-base), 0 1px 2px 0 var(--dm-drop)",
+          "shadow-floating-drop": "0 4px 12px -2px var(--dm-drop), 0 10px 24px -6px rgb(0 0 0 / 0.32)",
+          "shadow-floating": "inset 0 0.5px 0 0 var(--dm-hi-mid), inset 0 0 0 0.5px var(--dm-ring-base), 0 4px 12px -2px var(--dm-drop), 0 10px 24px -6px rgb(0 0 0 / 0.32)",
+          "shadow-overlay": "inset 0 0.5px 0 0 var(--dm-hi-high), inset 0 0 0 0.5px var(--dm-ring-mid), 0 12px 32px -4px rgb(0 0 0 / 0.48), 0 24px 48px -12px rgb(0 0 0 / 0.42)",
+          "font-size-micro": "0.6875rem",
+          "line-height-micro": "1rem",
           "font-size-label": "0.75rem",
           "line-height-label": "1rem",
+          "font-size-ui": "0.8125rem",
+          "line-height-ui": "1.125rem",
           "font-size-code": "0.8125rem",
           "line-height-code": "1.5rem",
           "font-size-body": "0.875rem",
           "line-height-body": "1.25rem",
+          "font-size-subtitle": "0.9375rem",
+          "line-height-subtitle": "1.375rem",
           "font-size-title": "1.125rem",
           "line-height-title": "1.625rem",
           "font-size-heading": "1.5rem",
@@ -867,6 +895,21 @@
         },
         ".z-tooltip": {
           "z-index": "var(--layer-tooltip)"
+        },
+        ".concentric-lg": {
+          "--concentric-outer": "var(--radius-lg)",
+          "--concentric-pad": "var(--spacing)"
+        },
+        ".concentric-xl": {
+          "--concentric-outer": "var(--radius-xl)",
+          "--concentric-pad": "var(--spacing)"
+        },
+        ".concentric-2xl": {
+          "--concentric-outer": "var(--radius-2xl)",
+          "--concentric-pad": "var(--spacing)"
+        },
+        ".rounded-concentric": {
+          "border-radius": "max(0px, calc(var(--concentric-outer, var(--radius-xl)) - var(--concentric-pad, var(--spacing))))"
         }
       },
       "dependencies": [
@@ -929,8 +972,8 @@
       "title": "Utilities",
       "description": "Utility function for merging Tailwind CSS classes with clsx and tailwind-merge.",
       "dependencies": [
-        "clsx@2.1.1",
-        "tailwind-merge@3.4.0"
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.4.0"
       ],
       "files": [
         {
@@ -1071,8 +1114,8 @@
       "title": "Icon Context",
       "description": "Named icon slots with a HugeIcons default set; swap any icon via IconProvider.",
       "dependencies": [
-        "@hugeicons/core-free-icons@4.3.5",
-        "@hugeicons/react@1.1.6"
+        "@hugeicons/core-free-icons@^4.1.1",
+        "@hugeicons/react@^1.1.6"
       ],
       "registryDependencies": [],
       "files": [
@@ -1113,7 +1156,7 @@
       "description": "Optional HugeIcons Pro provider with Stroke Standard, Bulk Rounded, and Duotone Rounded variants. Requires a HugeIcons Pro license and private npm registry access.",
       "dependencies": [
         "@hugeicons-pro/core-stroke-standard",
-        "@hugeicons-pro/core-bulk-rounded@4.4.0",
+        "@hugeicons-pro/core-bulk-rounded",
         "@hugeicons-pro/core-duotone-rounded"
       ],
       "registryDependencies": [
@@ -1203,7 +1246,7 @@
       "title": "useMergeSplitBlocks",
       "description": "React hook + renderer for the selected-background merge/split animation. When one row bridges or splits two contiguous selected runs, their inner edges glide together (or apart) and swap to a single block, instead of one block spring-growing over the union.",
       "dependencies": [
-        "motion@12.42.2"
+        "motion@^12.42.2"
       ],
       "registryDependencies": [
         "http://127.0.0.1:3051/springs.json",
@@ -1252,8 +1295,8 @@
       "title": "Accordion (Base UI)",
       "description": "Collapsible accordion with animated height transitions, spring-animated chevron, and proximity hover in grouped mode. Base UI flavor.",
       "dependencies": [
-        "motion@12.42.2",
-        "@base-ui/react@1.4.1",
+        "motion@^12.42.2",
+        "@base-ui/react@^1.4.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -1370,8 +1413,8 @@
       "title": "Avatar",
       "description": "Circle and rounded image or fallback primitives for people, agents, and accounts, with status badges, three sizes, overlapping groups, and compact user details.",
       "dependencies": [
-        "@base-ui/react@1.4.1",
-        "class-variance-authority@0.7.1",
+        "@base-ui/react@^1.4.1",
+        "class-variance-authority@^0.7.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -1400,7 +1443,7 @@
       "title": "Badge",
       "description": "Compact label with semantic statuses, strong fills, and named or custom categorical colors.",
       "dependencies": [
-        "class-variance-authority@0.7.1",
+        "class-variance-authority@^0.7.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -1434,7 +1477,7 @@
       "title": "Breadcrumb",
       "description": "Composable breadcrumb navigation with links, current-page state, custom separators, ellipsis, responsive wrapping, and polymorphic link rendering.",
       "dependencies": [
-        "@base-ui/react@1.4.1",
+        "@base-ui/react@^1.4.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -1465,8 +1508,8 @@
       "title": "Button (Base UI)",
       "description": "Animated button with variants (primary, neutral, destructive, secondary, tertiary, ghost), icon support, and loading spinner. Base UI flavor.",
       "dependencies": [
-        "@base-ui/react@1.4.1",
-        "class-variance-authority@0.7.1",
+        "@base-ui/react@^1.4.1",
+        "class-variance-authority@^0.7.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -1512,7 +1555,7 @@
       "title": "Data Table",
       "description": "Feature-rich TanStack data table with sorting, filters, pagination, selection, pinning, and accessible Skeleton loading and empty states.",
       "dependencies": [
-        "@tanstack/react-table@8.21.3",
+        "@tanstack/react-table@^8.21.3",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -1553,7 +1596,7 @@
       "title": "Command",
       "description": "cmdk-based command primitives with a replaceable input slot for searchable menus and structured query controls.",
       "dependencies": [
-        "cmdk@1.1.1",
+        "cmdk@^1.1.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -1584,7 +1627,7 @@
       "title": "MenuItem",
       "description": "Accessible menu row primitive with icon, selection, and keyboard-menu integration.",
       "dependencies": [
-        "motion@12.42.2",
+        "motion@^12.42.2",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -1616,8 +1659,8 @@
       "title": "Dropdown",
       "description": "Dropdown menu with proximity hover, animated selection indicator, inline panel or triggered popup with collision-aware positioning, typeahead, and close-on-select. Includes MenuItem. Base UI flavor.",
       "dependencies": [
-        "@base-ui/react@1.4.1",
-        "motion@12.42.2",
+        "@base-ui/react@^1.4.1",
+        "motion@^12.42.2",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -1659,8 +1702,8 @@
       "title": "Checkbox (Base UI)",
       "description": "Compact animated checkbox with checked, indeterminate, disabled, validation, and form states. Base UI flavor.",
       "dependencies": [
-        "@base-ui/react@1.4.1",
-        "motion@12.42.2",
+        "@base-ui/react@^1.4.1",
+        "motion@^12.42.2",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -1689,7 +1732,7 @@
       "title": "Checkbox Group (Base UI)",
       "description": "Animated checkbox group with proximity hover, contiguous selection merging, and spring-animated check marks. Base UI flavor.",
       "dependencies": [
-        "motion@12.42.2",
+        "motion@^12.42.2",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -1723,8 +1766,8 @@
       "title": "Popover (Base UI)",
       "description": "Accessible collision-aware popover with click or hover triggers, semantic floating surfaces, and an optional liquid anchor-to-panel transition.",
       "dependencies": [
-        "@base-ui/react@1.4.1",
-        "motion@12.42.2",
+        "@base-ui/react@^1.4.1",
+        "motion@^12.42.2",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -1757,8 +1800,8 @@
       "title": "Dialog (Base UI)",
       "description": "Animated modal dialog with spring-based scale and opacity transitions. Base UI flavor.",
       "dependencies": [
-        "motion@12.42.2",
-        "@base-ui/react@1.4.1",
+        "motion@^12.42.2",
+        "@base-ui/react@^1.4.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -1793,8 +1836,8 @@
       "title": "Mobile Drawer",
       "description": "Slide-in navigation drawer with scrim, focus trap, and scroll lock. Base UI flavor.",
       "dependencies": [
-        "@base-ui/react@1.4.1",
-        "motion@12.42.2",
+        "@base-ui/react@^1.4.1",
+        "motion@^12.42.2",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -1827,7 +1870,7 @@
       "title": "Field",
       "description": "Accessible field and fieldset composition for labels, descriptions, errors, controls, and grouped options.",
       "dependencies": [
-        "@base-ui/react@1.4.1",
+        "@base-ui/react@^1.4.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -1856,8 +1899,8 @@
       "title": "Input",
       "description": "Text input with outline, secondary, and ghost variants, five sizes, and accessible focus, validation, disabled, and file states.",
       "dependencies": [
-        "@base-ui/react@1.4.1",
-        "class-variance-authority@0.7.1",
+        "@base-ui/react@^1.4.1",
+        "class-variance-authority@^0.7.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -1887,8 +1930,8 @@
       "title": "Textarea",
       "description": "Field-aware multiline text input with semantic variants, accessible validation, and resizable sizing.",
       "dependencies": [
-        "@base-ui/react@1.4.1",
-        "class-variance-authority@0.7.1",
+        "@base-ui/react@^1.4.1",
+        "class-variance-authority@^0.7.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -1945,7 +1988,7 @@
       "title": "Input Copy",
       "description": "Read-only input with a copy-to-clipboard button and animated check feedback. Supports optional label and shape context.",
       "dependencies": [
-        "motion@12.42.2",
+        "motion@^12.42.2",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -1977,8 +2020,8 @@
       "title": "Input Group",
       "description": "Composable input surface with inline or stacked addons, compact actions, text inputs, textareas, and validation states. Includes the legacy InputFieldGroup for multi-field forms.",
       "dependencies": [
-        "@base-ui/react@1.4.1",
-        "class-variance-authority@0.7.1",
+        "@base-ui/react@^1.4.1",
+        "class-variance-authority@^0.7.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -2024,7 +2067,7 @@
         }
       ],
       "dependencies": [
-        "@base-ui/react@1.4.1",
+        "@base-ui/react@^1.4.1",
         "tw-animate-css@^1.4.0"
       ],
       "meta": {
@@ -2127,9 +2170,9 @@
       "name": "input-message",
       "type": "registry:ui",
       "title": "Input Message",
-      "description": "Chat-style message composer with auto-resizing textarea, drag-and-drop file attachments (PNG / JPEG / PDF), flexible left/right action slots, and a built-in send button on a Surface-2 substrate.",
+      "description": "Chat-style message composer with an auto-resizing editor, optional voice dictation, drag-and-drop attachments, and configurable action slots.",
       "dependencies": [
-        "motion@12.42.2",
+        "motion@^12.42.2",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -2149,6 +2192,16 @@
           "path": "packages/ui/src/components/input-message.tsx",
           "type": "registry:ui",
           "target": "components/ui/input-message.tsx"
+        },
+        {
+          "path": "packages/ui/src/components/input-message/voice.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input-message/voice.tsx"
+        },
+        {
+          "path": "packages/ui/src/components/input-message/voice-effects.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input-message/voice-effects.tsx"
         }
       ],
       "meta": {
@@ -2166,7 +2219,7 @@
       "title": "File Type",
       "description": "Folded file icons for 99 extensions in 11 families, with outline, solid, light, and mono styles, six sizes, and file-name detection.",
       "dependencies": [
-        "class-variance-authority@0.7.1",
+        "class-variance-authority@^0.7.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -2196,7 +2249,7 @@
       "title": "File Thumbnail",
       "description": "Read-only square preview of a File. Images render via object-cover; PDFs render their first page via pdfjs; a spinner shows while either resolves. Adapts its corner radius to the global shape setting.",
       "dependencies": [
-        "pdfjs-dist@5.7.284",
+        "pdfjs-dist@^5.7.284",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -2226,7 +2279,7 @@
       "title": "Chat Message",
       "description": "Composable chat messages with local and persisted attachments, accessible actions, clipboard feedback, asynchronous editing and controlled version selection.",
       "dependencies": [
-        "motion@12.42.2",
+        "motion@^12.42.2",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -2293,8 +2346,8 @@
       "title": "Switch (Base UI)",
       "description": "Animated toggle switch with spring-based thumb animation. Base UI flavor.",
       "dependencies": [
-        "motion@12.42.2",
-        "@base-ui/react@1.4.1",
+        "motion@^12.42.2",
+        "@base-ui/react@^1.4.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -2324,7 +2377,7 @@
       "title": "Table",
       "description": "Animated semantic table primitives with proximity row hover and a composable Skeleton loading body.",
       "dependencies": [
-        "motion@12.42.2",
+        "motion@^12.42.2",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -2356,7 +2409,7 @@
       "title": "Card",
       "description": "shadcn's compositional card (Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter) with the Zeron Design layer: transparent substrate, weight-animated title, media/logo/feature/image slots, and a CardGroup that owns stacked, inline, and grid layouts plus 2-D proximity-hover highlighting.",
       "dependencies": [
-        "motion@12.42.2",
+        "motion@^12.42.2",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -2388,9 +2441,9 @@
       "title": "SortableCollection",
       "description": "Controlled reorderable list with drag preview, keyboard sorting, optional inline editing, removal, and catalog-based adding.",
       "dependencies": [
-        "@hugeicons/core-free-icons@4.3.5",
-        "@hugeicons/react@1.1.6",
-        "motion@12.42.2",
+        "@hugeicons/core-free-icons@^4.1.1",
+        "@hugeicons/react@^1.1.6",
+        "motion@^12.42.2",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -2422,8 +2475,8 @@
       "title": "Tabs (Base UI)",
       "description": "Pill, segment, and underline tab navigation with animated selection indicators, proximity hover, and spring animations. Base UI flavor.",
       "dependencies": [
-        "motion@12.42.2",
-        "@base-ui/react@1.4.1",
+        "motion@^12.42.2",
+        "@base-ui/react@^1.4.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -2458,7 +2511,7 @@
       "title": "Thinking Indicator",
       "description": "Animated loading indicator with morphing SVG path (circle to infinity loop) and shimmer text rotation. Cycles through customizable status words.",
       "dependencies": [
-        "motion@12.42.2",
+        "motion@^12.42.2",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -2506,7 +2559,7 @@
       "title": "Scroll Area (Base UI)",
       "description": "Scroll container with a restyled overlay scrollbar that stays discoverable on hover and follows the shape system. Falls back to native overflow scrolling on touch-primary devices. Base UI flavor; adapted from Lina (https://lina.sameer.sh).",
       "dependencies": [
-        "@base-ui/react@1.4.1",
+        "@base-ui/react@^1.4.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -2565,7 +2618,7 @@
       "title": "Separator (Base UI)",
       "description": "Accessible horizontal or vertical separator with an 8px layout gutter and semantic border color. Base UI flavor.",
       "dependencies": [
-        "@base-ui/react@1.4.1",
+        "@base-ui/react@^1.4.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -2622,9 +2675,9 @@
       "title": "Select",
       "description": "Animated select menu with collision-aware positioning, typeahead, proximity hover, spring-animated popover, and animated checkmark. Base UI flavor.",
       "dependencies": [
-        "@base-ui/react@1.4.1",
-        "motion@12.42.2",
-        "class-variance-authority@0.7.1",
+        "@base-ui/react@^1.4.1",
+        "motion@^12.42.2",
+        "class-variance-authority@^0.7.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -2662,7 +2715,7 @@
       "title": "Toast",
       "description": "Animated notification stack with semantic statuses, automatic dismissal, actions, drag-to-dismiss gestures, and an imperative toast API.",
       "dependencies": [
-        "motion@12.42.2",
+        "motion@^12.42.2",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -2697,8 +2750,8 @@
       "title": "Tooltip (Base UI)",
       "description": "Floating tooltip with spring-based animations, configurable placement, and rich content support. Base UI flavor.",
       "dependencies": [
-        "motion@12.42.2",
-        "@base-ui/react@1.4.1",
+        "motion@^12.42.2",
+        "@base-ui/react@^1.4.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -2734,8 +2787,8 @@
       "title": "Thinking Steps",
       "description": "Collapsible AI reasoning steps with animated expand/collapse, per-step icons, sources, and nested details. Base UI flavor.",
       "dependencies": [
-        "@base-ui/react@1.4.1",
-        "motion@12.42.2",
+        "@base-ui/react@^1.4.1",
+        "motion@^12.42.2",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -2808,12 +2861,41 @@
       }
     },
     {
+      "name": "auth-layout",
+      "type": "registry:ui",
+      "title": "Auth Layout",
+      "description": "Composable full-height layout for centered authentication flows.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "tw-animate-css@^1.4.0"
+      ],
+      "registryDependencies": [
+        "http://127.0.0.1:3051/surfaces.json",
+        "http://127.0.0.1:3051/utils.json"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/auth-layout.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/auth-layout.tsx"
+        }
+      ],
+      "meta": {
+        "zeron": {
+          "framework": "react",
+          "react": "^19.0.0",
+          "tailwind": "^4.0.0",
+          "kind": "ui"
+        }
+      }
+    },
+    {
       "name": "page-layout",
       "type": "registry:ui",
       "title": "Page Layout",
       "description": "Responsive page header, body, action, and primary-with-aside composition.",
       "dependencies": [
-        "class-variance-authority@0.7.1",
+        "class-variance-authority@^0.7.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -2903,7 +2985,7 @@
       "title": "Nav Menu",
       "description": "Router-agnostic navigation menu with active, hover, focus, and keyboard behavior.",
       "dependencies": [
-        "motion@12.42.2",
+        "motion@^12.42.2",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -2934,7 +3016,7 @@
       "title": "Nav Item",
       "description": "Composable navigation item that supports router links, labels, badges, actions, and sub-navigation.",
       "dependencies": [
-        "@base-ui/react@1.4.1",
+        "@base-ui/react@^1.4.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -2967,8 +3049,8 @@
       "title": "Sidebar",
       "description": "Responsive sidebar with desktop collapse modes, persistence, shortcut support, and mobile drawer behavior.",
       "dependencies": [
-        "@base-ui/react@1.4.1",
-        "motion@12.42.2",
+        "@base-ui/react@^1.4.1",
+        "motion@^12.42.2",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -3005,7 +3087,7 @@
       "title": "Sidebar Account Menu",
       "description": "Account switcher and action menu for the sidebar footer.",
       "dependencies": [
-        "@base-ui/react@1.4.1",
+        "@base-ui/react@^1.4.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -3133,7 +3215,7 @@
       "description": "Accessible hierarchical display with controlled expansion, single or multiple selection, cascade checkboxes, search filtering, and keyboard navigation.",
       "dependencies": [
         "tw-animate-css@^1.4.0",
-        "motion@12.42.2"
+        "motion@^12.42.2"
       ],
       "registryDependencies": [
         "http://127.0.0.1:3051/surfaces.json",
@@ -3213,7 +3295,7 @@
       "title": "Top Nav",
       "description": "Composable top navigation surface for brand, primary links, and actions.",
       "dependencies": [
-        "class-variance-authority@0.7.1",
+        "class-variance-authority@^0.7.1",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -3276,7 +3358,7 @@
       "title": "Chart Motion",
       "description": "Shared entrance timing for standalone charts.",
       "dependencies": [
-        "motion@12.42.2",
+        "motion@^12.42.2",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -3324,7 +3406,7 @@
       "title": "Chart Core",
       "description": "Time-series shell, axes, tooltip, legends and SVG patterns.",
       "dependencies": [
-        "@base-ui/react@1.4.1",
+        "@base-ui/react@^1.4.1",
         "@visx/scale@4.0.0",
         "@visx/event@4.0.0",
         "@visx/grid@4.0.0",
@@ -5527,7 +5609,7 @@
         "monitoring"
       ],
       "dependencies": [
-        "@lobehub/icons@5.16.0"
+        "@lobehub/icons@^5.16.0"
       ],
       "registryDependencies": [
         "http://127.0.0.1:3051/context-window.json"
@@ -5755,7 +5837,7 @@
         "agent"
       ],
       "dependencies": [
-        "@lobehub/icons@5.16.0"
+        "@lobehub/icons@^5.16.0"
       ],
       "registryDependencies": [
         "http://127.0.0.1:3051/model-selector.json"
@@ -5924,6 +6006,62 @@
       }
     },
     {
+      "name": "file-manager-01",
+      "type": "registry:block",
+      "title": "File Manager",
+      "description": "A token-native, storage-agnostic file-management workspace with icon, list, and Finder-style column views.",
+      "categories": [
+        "application",
+        "storage",
+        "files"
+      ],
+      "dependencies": [
+        "@tanstack/react-virtual@^3.14.9",
+        "tw-animate-css@^1.4.0"
+      ],
+      "registryDependencies": [
+        "http://127.0.0.1:3051/button.json",
+        "http://127.0.0.1:3051/dialog.json",
+        "http://127.0.0.1:3051/field.json",
+        "http://127.0.0.1:3051/file-type.json",
+        "http://127.0.0.1:3051/icon-context.json",
+        "http://127.0.0.1:3051/input.json",
+        "http://127.0.0.1:3051/select.json",
+        "http://127.0.0.1:3051/tabs.json",
+        "http://127.0.0.1:3051/utils.json",
+        "http://127.0.0.1:3051/badge.json",
+        "http://127.0.0.1:3051/skeleton.json",
+        "http://127.0.0.1:3051/empty.json",
+        "http://127.0.0.1:3051/alert.json",
+        "http://127.0.0.1:3051/inline-notice.json"
+      ],
+      "files": [
+        {
+          "path": "packages/blocks/src/application/file-manager-01/file-manager.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/file-manager-01/file-manager.tsx"
+        },
+        {
+          "path": "packages/blocks/src/application/file-manager-01/file-manager-types.ts",
+          "type": "registry:component",
+          "target": "components/blocks/file-manager-01/file-manager-types.ts"
+        },
+        {
+          "path": "packages/blocks/src/application/file-manager-01/index.ts",
+          "type": "registry:component",
+          "target": "components/blocks/file-manager-01/index.ts"
+        }
+      ],
+      "meta": {
+        "zeron": {
+          "framework": "react",
+          "react": "^19.0.0",
+          "tailwind": "^4.0.0",
+          "kind": "data-block"
+        }
+      }
+    },
+    {
       "name": "ai-gateway-session-list-01",
       "type": "registry:block",
       "title": "AI Gateway Session List",
@@ -5934,9 +6072,9 @@
         "observability"
       ],
       "dependencies": [
-        "@tanstack/react-table@8.21.3",
+        "@tanstack/react-table@^8.21.3",
         "tw-animate-css@^1.4.0",
-        "@lobehub/icons@5.16.0"
+        "@lobehub/icons@^5.16.0"
       ],
       "registryDependencies": [
         "http://127.0.0.1:3051/badge.json",
@@ -6007,10 +6145,10 @@
         "observability"
       ],
       "dependencies": [
-        "@tanstack/react-virtual@3.14.9",
-        "@hugeicons/core-free-icons@4.3.5",
-        "@hugeicons/react@1.1.6",
-        "motion@12.42.2",
+        "@tanstack/react-virtual@^3.14.9",
+        "@hugeicons/core-free-icons@^4.1.1",
+        "@hugeicons/react@^1.1.6",
+        "motion@^12.42.2",
         "tw-animate-css@^1.4.0"
       ],
       "registryDependencies": [
@@ -6108,10 +6246,10 @@
       ],
       "dependencies": [
         "tw-animate-css@^1.4.0",
-        "react-markdown@10.1.0",
-        "remark-breaks@4.0.0",
-        "remark-gfm@4.0.1",
-        "@lobehub/icons@5.16.0"
+        "react-markdown@^10.1.0",
+        "remark-breaks@^4.0.0",
+        "remark-gfm@^4.0.1",
+        "@lobehub/icons@^5.16.0"
       ],
       "registryDependencies": [
         "http://127.0.0.1:3051/badge.json",
@@ -6331,9 +6469,9 @@
       ],
       "dependencies": [
         "tw-animate-css@^1.4.0",
-        "@lobehub/icons@5.16.0",
-        "@tanstack/react-table@8.21.3",
-        "@thesvg/icons@3.3.1"
+        "@lobehub/icons@^5.16.0",
+        "@tanstack/react-table@^8.21.3",
+        "@thesvg/icons@^3.2.15"
       ],
       "registryDependencies": [
         "http://127.0.0.1:3051/user-account-01.json",
@@ -6412,7 +6550,7 @@
       ],
       "dependencies": [
         "tw-animate-css@^1.4.0",
-        "@lobehub/icons@5.16.0"
+        "@lobehub/icons@^5.16.0"
       ],
       "registryDependencies": [
         "http://127.0.0.1:3051/personal-settings-01.json"
@@ -6449,8 +6587,8 @@
       ],
       "dependencies": [
         "tw-animate-css@^1.4.0",
-        "@lobehub/icons@5.16.0",
-        "@thesvg/icons@3.3.1"
+        "@lobehub/icons@^5.16.0",
+        "@thesvg/icons@^3.2.15"
       ],
       "registryDependencies": [
         "http://127.0.0.1:3051/app-shell.json",
@@ -6505,7 +6643,7 @@
       ],
       "dependencies": [
         "tw-animate-css@^1.4.0",
-        "@lobehub/icons@5.16.0",
+        "@lobehub/icons@^5.16.0",
         "@visx/curve@4.0.0"
       ],
       "registryDependencies": [
@@ -6548,11 +6686,6 @@
           "target": "components/blocks/model-detail-02/model-detail-02-data.ts"
         },
         {
-          "path": "packages/blocks/src/application/model-detail-02/model-detail-02-context.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/model-detail-02/model-detail-02-context.tsx"
-        },
-        {
           "path": "packages/blocks/src/application/model-detail-02/model-detail-02.tsx",
           "type": "registry:component",
           "target": "components/blocks/model-detail-02/model-detail-02.tsx"
@@ -6583,8 +6716,8 @@
       ],
       "dependencies": [
         "tw-animate-css@^1.4.0",
-        "@tanstack/react-table@8.21.3",
-        "@thesvg/icons@3.3.1"
+        "@tanstack/react-table@^8.21.3",
+        "@thesvg/icons@^3.2.15"
       ],
       "registryDependencies": [
         "http://127.0.0.1:3051/badge.json",
@@ -6676,9 +6809,9 @@
       ],
       "dependencies": [
         "tw-animate-css@^1.4.0",
-        "react-markdown@10.1.0",
-        "remark-breaks@4.0.0",
-        "remark-gfm@4.0.1"
+        "react-markdown@^10.1.0",
+        "remark-breaks@^4.0.0",
+        "remark-gfm@^4.0.1"
       ],
       "registryDependencies": [
         "http://127.0.0.1:3051/badge.json",
@@ -6747,7 +6880,7 @@
       ],
       "dependencies": [
         "tw-animate-css@^1.4.0",
-        "@tanstack/react-table@8.21.3"
+        "@tanstack/react-table@^8.21.3"
       ],
       "registryDependencies": [
         "http://127.0.0.1:3051/avatar.json",
@@ -6793,91 +6926,6 @@
           "path": "packages/blocks/src/application/member-department-01/index.ts",
           "type": "registry:component",
           "target": "components/blocks/member-department-01/index.ts"
-        }
-      ],
-      "meta": {
-        "zeron": {
-          "framework": "react",
-          "react": "^19.0.0",
-          "tailwind": "^4.0.0",
-          "kind": "data-block"
-        }
-      }
-    },
-    {
-      "name": "auth-layout",
-      "type": "registry:ui",
-      "title": "Auth Layout",
-      "description": "Composable full-height layout for centered authentication flows.",
-      "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "tw-animate-css@^1.4.0"
-      ],
-      "registryDependencies": [
-        "http://127.0.0.1:3051/surfaces.json",
-        "http://127.0.0.1:3051/utils.json"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/components/auth-layout.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/auth-layout.tsx"
-        }
-      ],
-      "meta": {
-        "zeron": {
-          "framework": "react",
-          "react": "^19.0.0",
-          "tailwind": "^4.0.0",
-          "kind": "ui"
-        }
-      }
-    },
-    {
-      "name": "file-manager-01",
-      "type": "registry:block",
-      "title": "File Manager",
-      "description": "A token-native, storage-agnostic file-management workspace with icon, list, and Finder-style column views.",
-      "categories": [
-        "application",
-        "storage",
-        "files"
-      ],
-      "dependencies": [
-        "@tanstack/react-virtual@^3.14.9",
-        "tw-animate-css@^1.4.0"
-      ],
-      "registryDependencies": [
-        "http://127.0.0.1:3051/button.json",
-        "http://127.0.0.1:3051/dialog.json",
-        "http://127.0.0.1:3051/field.json",
-        "http://127.0.0.1:3051/file-type.json",
-        "http://127.0.0.1:3051/icon-context.json",
-        "http://127.0.0.1:3051/input.json",
-        "http://127.0.0.1:3051/select.json",
-        "http://127.0.0.1:3051/tabs.json",
-        "http://127.0.0.1:3051/utils.json",
-        "http://127.0.0.1:3051/badge.json",
-        "http://127.0.0.1:3051/skeleton.json",
-        "http://127.0.0.1:3051/empty.json",
-        "http://127.0.0.1:3051/alert.json",
-        "http://127.0.0.1:3051/inline-notice.json"
-      ],
-      "files": [
-        {
-          "path": "packages/blocks/src/application/file-manager-01/file-manager.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/file-manager-01/file-manager.tsx"
-        },
-        {
-          "path": "packages/blocks/src/application/file-manager-01/file-manager-types.ts",
-          "type": "registry:component",
-          "target": "components/blocks/file-manager-01/file-manager-types.ts"
-        },
-        {
-          "path": "packages/blocks/src/application/file-manager-01/index.ts",
-          "type": "registry:component",
-          "target": "components/blocks/file-manager-01/index.ts"
         }
       ],
       "meta": {

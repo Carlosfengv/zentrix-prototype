@@ -9,7 +9,7 @@ import { useIcon } from "@/lib/icon-context";
 import { usePortalContainer } from "@/lib/portal-container-context";
 import { resolveSurface, SurfaceProvider, useSurface, } from "@/lib/surface-context";
 import { surfaceClasses } from "@/lib/surface-classes";
-type ToastStatus = "neutral" | "info" | "loading" | "success" | "error";
+type ToastStatus = "neutral" | "info" | "loading" | "success" | "warning" | "danger" | "error";
 type ToastPosition = "top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right";
 type ToastPlacement = "static" | "fixed" | "absolute";
 type ToastId = string | number;
@@ -118,6 +118,8 @@ const STATUS_STYLE: Record<ToastStatus, string> = {
     info: "bg-info-surface text-fg-info",
     loading: "bg-info-surface text-fg-info",
     success: "bg-success-surface text-fg-success",
+    warning: "bg-warning-surface text-fg-warning",
+    danger: "bg-danger-surface text-fg-danger",
     error: "bg-danger-surface text-fg-danger",
 };
 let toastSeed = 0;
@@ -213,6 +215,7 @@ const Toast = memo(function Toast({ toast: item, position = "bottom-right", onDi
     const InfoIcon = useIcon("info");
     const LoadingIcon = useIcon("loader");
     const SuccessIcon = useIcon("check");
+    const WarningIcon = useIcon("shield");
     const ErrorIcon = useIcon("circle-x");
     const CloseIcon = useIcon("x");
     const status = item.status ?? "neutral";
@@ -221,6 +224,8 @@ const Toast = memo(function Toast({ toast: item, position = "bottom-right", onDi
         info: InfoIcon,
         loading: LoadingIcon,
         success: SuccessIcon,
+        warning: WarningIcon,
+        danger: ErrorIcon,
         error: ErrorIcon,
     };
     const StatusIcon = statusIcons[status];
@@ -240,7 +245,7 @@ const Toast = memo(function Toast({ toast: item, position = "bottom-right", onDi
             return offset > 72 || velocity > 520;
         return Math.abs(offset) > 72 || Math.abs(velocity) > 520;
     };
-    return (<motion.li layout="position" role={status === "error" ? "alert" : "status"} aria-atomic="true" initial={reduceMotion
+    return (<motion.li layout="position" role={status === "error" || status === "danger" ? "alert" : "status"} aria-atomic="true" initial={reduceMotion
             ? { opacity: 0 }
             : { opacity: 0, y: enterY, scale: 0.97 }} animate={{ opacity: 1, x: 0, y: 0, scale: 1 }} exit={{
             opacity: 0,
@@ -257,7 +262,7 @@ const Toast = memo(function Toast({ toast: item, position = "bottom-right", onDi
       <SurfaceProvider role={surface}>
         <div className={cn(surfaceClasses(surface), "relative overflow-hidden rounded-xl border-hairline border-border p-3", classNames?.surface)}>
           {renderToast ? (renderToast(item)) : (<div className={cn("flex gap-3", isSingleLine ? "items-center" : "items-start")}>
-              <motion.span layout="position" className={cn("inline-flex h-control-sm w-7 shrink-0 items-center justify-center rounded-lg", !isSingleLine && "mt-0.5", STATUS_STYLE[status], classNames?.icon)}>
+              <motion.span layout="position" className={cn("inline-flex h-control-sm w-7 shrink-0 items-center justify-center rounded-md", !isSingleLine && "mt-0.5", STATUS_STYLE[status], classNames?.icon)}>
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span key={status} aria-hidden="true" className="inline-flex" initial={reduceMotion
                 ? { opacity: 0 }

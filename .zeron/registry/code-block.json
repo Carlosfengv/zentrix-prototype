@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "code-block",
+  "type": "registry:ui",
   "title": "Code Block",
   "description": "Code display, diff, patch, conflict, streaming, Worker, SSR, and editing components.",
   "dependencies": [
@@ -119,6 +120,5 @@
       "tailwind": "^4.0.0",
       "kind": "ui"
     }
-  },
-  "type": "registry:ui"
+  }
 }

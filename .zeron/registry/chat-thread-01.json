@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "chat-thread-01",
+  "type": "registry:block",
   "title": "Chat Thread",
   "description": "Composable streaming conversations with message versions and checkpoint restoration.",
   "dependencies": [],
@@ -81,6 +82,5 @@
     "application",
     "ai",
     "agent"
-  ],
-  "type": "registry:block"
+  ]
 }

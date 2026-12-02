@@ -102,11 +102,11 @@ function Tooltip({ content, children, side = "top", sideOffset = 8, delayDuratio
             left undefined, the trigger inherits it from the provider. */}
       <TooltipPrimitive.Trigger id={triggerId} aria-describedby={[childProps["aria-describedby"], open ? contentId : undefined].filter(Boolean).join(" ") || undefined} render={children} delay={delayDuration}/>
       <TooltipPrimitive.Portal container={portalContainer ?? fullscreenPortal ?? undefined}>
-        <TooltipPrimitive.Positioner side={side} sideOffset={sideOffset} className="z-popover">
+        <TooltipPrimitive.Positioner side={side} sideOffset={sideOffset} className="z-tooltip">
           <TooltipPrimitive.Popup role="tooltip" id={contentId} render={(props, state) => {
             const popupProps = {
                 ...props,
-                className: cn("bg-inverse-background text-fg-on-inverse text-label px-2 py-1", "rounded-lg font-medium", className),
+                className: cn("bg-inverse-background text-fg-on-inverse dark:bg-surface-top dark:text-fg-default dark:border dark:border-border shadow-floating max-w-xs text-label px-2 py-1", "rounded-md font-medium", className),
             };
             return (<Suspense fallback={<div {...popupProps}/>}>
                   <TooltipMotionPopup {...popupProps} slideOffset={slideOffset} starting={state.transitionStatus === "starting"} exiting={state.transitionStatus === "ending"}/>

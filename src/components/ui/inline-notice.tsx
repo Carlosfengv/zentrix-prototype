@@ -1,4 +1,5 @@
-import { forwardRef, type ComponentPropsWithoutRef } from "react";
+import { Children, Fragment, forwardRef, isValidElement, type ComponentPropsWithoutRef, type ReactNode, } from "react";
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 /** Visual intent for an inline notice. This does not assign an ARIA live-region role. */
 export type InlineNoticeTone = "neutral" | "info" | "success" | "warning" | "danger";
@@ -10,7 +11,28 @@ const toneClasses: Record<InlineNoticeTone, string> = {
     warning: "bg-warning-surface text-fg-warning",
     danger: "bg-danger-surface text-fg-danger",
 };
-type InlineNoticeBaseProps = ComponentPropsWithoutRef<"span">;
+function isBadgeElement(node: ReactNode): boolean {
+    return isValidElement<{
+        "data-slot"?: string;
+    }>(node) &&
+        (node.type === Badge || node.props["data-slot"] === "badge");
+}
+function hasBadgeChild(children: ReactNode): boolean {
+    return Children.toArray(children).some((child) => isBadgeElement(child) ||
+        (isValidElement<{
+            children?: ReactNode;
+        }>(child) &&
+            child.type === Fragment &&
+            hasBadgeChild(child.props.children)));
+}
+type InlineNoticeBaseProps = ComponentPropsWithoutRef<"span"> & {
+    /**
+     * Optional localized status label or custom `<Badge>` element.
+     * A Badge child takes precedence. When neither is provided, the notice
+     * renders a decorative status dot. Pass null to omit it.
+     */
+    badge?: ReactNode;
+};
 /**
  * Subtle notices use a quiet raised surface and let their children communicate
  * category or status. Emphasized notices require a semantic tone for the whole
@@ -26,15 +48,26 @@ export type InlineNoticeProps = InlineNoticeBaseProps & ({
 /**
  * A compact, composable notice that sits inside prose, rows, and other tight layouts.
  *
- * The default subtle variant is a neutral raised surface designed to compose
- * with Badge or other phrasing content. The component is intentionally silent
- * to assistive technology; consumers opt into live-region semantics.
+ * Pass a Badge child or the badge prop to supply a custom status label.
+ * The default badge shows a decorative dot using the notice tone.
+ * Intentionally silent to assistive technology; consumers opt into live-region semantics.
  */
-const InlineNotice = forwardRef<HTMLSpanElement, InlineNoticeProps>(({ variant = "subtle", tone, className, ...props }, ref) => {
+const InlineNotice = forwardRef<HTMLSpanElement, InlineNoticeProps>(({ variant = "subtle", tone, badge, children, className, ...props }, ref) => {
     const isEmphasized = variant === "emphasized";
-    return (<span ref={ref} data-slot="inline-notice" data-variant={variant} data-tone={tone} className={cn("inline-flex max-w-full items-start gap-1.5 rounded-xl py-1 pr-2 pl-1 align-middle text-body", isEmphasized && tone
+    const resolvedStatus: InlineNoticeTone = tone ?? "neutral";
+    const automaticBadge = badge === undefined;
+    const badgeVariant = isEmphasized ? "strong" : "solid";
+    const leadingBadge = hasBadgeChild(children) || badge === null || typeof badge === "boolean"
+        ? null
+        : isBadgeElement(badge) ? badge : (<Badge aria-hidden={automaticBadge || undefined} size="sm" variant={automaticBadge ? "dot" : badgeVariant} status={resolvedStatus} className="shrink-0">
+            {badge}
+          </Badge>);
+    return (<span ref={ref} data-slot="inline-notice" data-variant={variant} data-tone={tone} className={cn("concentric-lg inline-flex max-w-full items-start gap-1.5 rounded-lg border-hairline border-border-subtle py-1 pr-2.5 pl-1 align-middle text-body [&>[data-slot=badge]]:rounded-concentric", isEmphasized && tone
             ? toneClasses[tone]
-            : "bg-surface-raised text-fg-default", className)} {...props}/>);
+            : "bg-surface-raised text-fg-default", className)} {...props}>
+        {leadingBadge}
+        {children}
+      </span>);
 });
 InlineNotice.displayName = "InlineNotice";
 export type InlineNoticeContentProps = ComponentPropsWithoutRef<"span">;

@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "rule-flow-editor-01",
+  "type": "registry:block",
   "title": "Rule Flow Editor",
   "description": "A controlled rule canvas for arranging triggers, conditions, and actions with editable condition clauses.",
   "dependencies": [
@@ -48,6 +49,5 @@
     "application",
     "forms",
     "workflow"
-  ],
-  "type": "registry:block"
+  ]
 }

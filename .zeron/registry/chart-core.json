@@ -1,10 +1,11 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "chart-core",
+  "type": "registry:ui",
   "title": "Chart Core",
   "description": "Time-series shell, axes, tooltip, legends and SVG patterns.",
   "dependencies": [
-    "@base-ui/react@1.4.1",
+    "@base-ui/react@^1.4.1",
     "@visx/scale@4.0.0",
     "@visx/event@4.0.0",
     "@visx/grid@4.0.0",
@@ -519,6 +520,5 @@
       "tailwind": "^4.0.0",
       "kind": "ui"
     }
-  },
-  "type": "registry:ui"
+  }
 }

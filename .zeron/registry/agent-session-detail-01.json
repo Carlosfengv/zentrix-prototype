@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "agent-session-detail-01",
+  "type": "registry:block",
   "title": "Agent Session Detail",
   "description": "A session detail workspace with agent navigation, switchable sessions, and an embedded execution trace.",
   "dependencies": [
@@ -54,6 +55,5 @@
     "application",
     "agent",
     "details"
-  ],
-  "type": "registry:block"
+  ]
 }

@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "user-account-01",
+  "type": "registry:block",
   "title": "User Account",
   "description": "Controlled account actions and preferences.",
   "dependencies": [],
@@ -35,6 +36,5 @@
   "categories": [
     "application",
     "account"
-  ],
-  "type": "registry:block"
+  ]
 }

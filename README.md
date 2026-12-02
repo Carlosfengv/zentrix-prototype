@@ -59,7 +59,7 @@ pnpm mock:reset
 - `src/server/services`：权限校验、产品开通规则、业务操作、流式回复。
 - `src/server/repositories`：SQLite 数据访问。
 - `src/server/mock/seed.json`：当前原型的初始数据。
-- `.zeron/registry`：从迁移时工作区生成的组件快照。
+- `.zeron/registry`：本地冻结的 Zeron Registry 快照。
 - `.zeron/source-manifest.json`：业务文件来源及迁移前哈希。
 
 源码和运行时均不依赖旧 `zeron-ui` 目录、文档站、相对 `file:../` 包或源仓库符号链接。
@@ -110,13 +110,13 @@ MCP 列表、详情和发布是业务适配示例。[`src/lib/api/mcp.ts`](src/l
 
 ## 组件维护
 
-组件来自迁移时的本地源码快照，包含源工作区当时尚未提交的变更，不是对公开发布版本的声明。通过组件 API/业务适配调整页面，避免直接修改安装清单内的基础组件。
+组件和主题来自 Zeron UI GitHub 的固定提交。冻结快照保留了原型依赖的部分嵌入、列表导航和本地化接口。提交与保留项见 [来源清单](.zeron/source-manifest.json)。通过组件 API 和业务适配调整页面。
 
 ```sh
 pnpm ui:doctor
 ```
 
-该命令临时启动本项目内的冻结 Registry，使用项目内打包的 CLI 校验安装文件，然后关闭 Registry。需要组件升级时，先用 `pnpm ui:registry` 启动快照服务，再执行 CLI 的 `--dry-run`，审阅差异后更新。业务运行只需要端口 3050，不需要 Registry 服务。
+该命令临时启动本项目内的冻结 Registry，使用项目内打包的 CLI 校验安装文件，然后关闭 Registry。升级时，先从目标提交更新冻结快照，再用 `pnpm ui:registry` 启动快照服务，并通过 CLI 的 `--dry-run` 审阅安装计划。业务服务使用端口 3050。
 
 应用代码执行 ESLint；安装清单内的第三方组件通过来源/文件校验、类型检查、构建和浏览器检查验证。
 

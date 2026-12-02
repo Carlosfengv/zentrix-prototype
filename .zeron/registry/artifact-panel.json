@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "artifact-panel",
+  "type": "registry:ui",
   "title": "ArtifactPanel",
   "description": "Multi-resource content previews with tabs, version-scoped review and host-owned actions.",
   "dependencies": [
@@ -71,6 +72,5 @@
       "tailwind": "^4.0.0",
       "kind": "ui"
     }
-  },
-  "type": "registry:ui"
+  }
 }

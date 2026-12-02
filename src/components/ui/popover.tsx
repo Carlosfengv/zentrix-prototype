@@ -120,7 +120,7 @@ export interface PopoverContentProps extends Omit<PopoverPrimitive.Popup.Props, 
     side?: PopoverSide;
     sideOffset?: number;
 }
-const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(({ align = "center", alignOffset = 0, children, className, surfaceClassName, surfaceShadow = "floating", collisionPadding = 12, container, anchor, liquid, side = "bottom", sideOffset = 10, ...props }, ref) => {
+const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(({ align = "center", alignOffset = 0, children, className, surfaceClassName, surfaceShadow = "floating", collisionPadding = 12, container, anchor, liquid, side = "bottom", sideOffset = 6, ...props }, ref) => {
     const visual = useContext(PopoverVisualContext);
     const ambientPortal = useContext(PopoverPortalContainerContext);
     const fullscreenPortal = usePortalContainer();

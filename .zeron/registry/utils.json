@@ -1,11 +1,12 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "utils",
+  "type": "registry:lib",
   "title": "Utilities",
   "description": "Utility function for merging Tailwind CSS classes with clsx and tailwind-merge.",
   "dependencies": [
-    "clsx@2.1.1",
-    "tailwind-merge@3.4.0"
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.4.0"
   ],
   "registryDependencies": [
     "http://127.0.0.1:3051/tailwind-merge-tokens.json"
@@ -25,6 +26,5 @@
       "tailwind": "^4.0.0",
       "kind": "ui"
     }
-  },
-  "type": "registry:lib"
+  }
 }

@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "resource-workspace-shell-01",
+  "type": "registry:component",
   "title": "Resource Workspace Shell 1",
   "description": "Shared Sidebar Basic workspace shell for resource list and detail pages.",
   "dependencies": [
@@ -44,6 +45,5 @@
     "application",
     "resources",
     "navigation"
-  ],
-  "type": "registry:component"
+  ]
 }

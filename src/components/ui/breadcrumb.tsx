@@ -24,7 +24,7 @@ function BreadcrumbLink({ className, render, ...props }: BreadcrumbLinkProps) {
     return useRender({
         defaultTagName: "a",
         props: mergeProps<"a">({
-            className: cn("rounded-lg outline-none transition-colors duration-fast hover:text-fg-default focus-visible:text-fg-default focus-visible:ring-1 focus-visible:ring-focus-ring", className),
+            className: cn("rounded-sm outline-none transition-colors duration-fast hover:text-fg-default focus-visible:text-fg-default focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base", className),
         }, props),
         render,
         state: { slot: "breadcrumb-link" },

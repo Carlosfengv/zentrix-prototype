@@ -11,11 +11,11 @@ import { usePortalContainer } from "@/lib/portal-container-context";
 // Built on Base UI Dialog rather than Base UI Drawer: Drawer's
 // swipe-to-dismiss writes inline `transform` + `--drawer-swipe-movement-*`
 // CSS vars onto its Popup and expects CSS-transition choreography (plus a
-// mandatory <Drawer.Viewport>), which fights Motion's transform
+// mandatory <Drawer.Viewport>), which fights framer-motion's transform
 // management on the same element. Dialog provides everything we actually
 // need — scroll lock (scrollbar-gap safe, blocks iOS touch scrolling),
 // focus trap, focus restore timed after close, Esc + outside-click
-// dismissal — while leaving the slide animation to Motion.
+// dismissal — while leaving the slide animation to framer-motion.
 export interface MobileDrawerProps {
     open: boolean;
     onClose: () => void;
@@ -29,7 +29,7 @@ export interface MobileDrawerProps {
     panelClassName?: string;
     panelStyle?: CSSProperties;
 }
-// Props Motion redefines with incompatible signatures; they must not
+// Props framer-motion redefines with incompatible signatures; they must not
 // be forwarded from Base UI's render-prop payload onto a motion.div.
 type MotionSafeDivProps = Omit<React.HTMLAttributes<HTMLDivElement>, "onDrag" | "onDragStart" | "onDragEnd" | "onAnimationStart" | "onAnimationEnd" | "onAnimationIteration">;
 export function MobileDrawer({ open, onClose, children, triggerRef, ariaLabel = "Navigation", dir: dirProp, side = "start", panelClassName, panelStyle, }: MobileDrawerProps) {
@@ -42,7 +42,7 @@ export function MobileDrawer({ open, onClose, children, triggerRef, ariaLabel = 
     const portalContainer = usePortalContainer();
     // With `actionsRef` set, Base UI defers unmounting the portal on close
     // until `actionsRef.current.unmount()` is called, letting the
-    // Motion exit tween below play out first.
+    // framer-motion exit tween below play out first.
     const actionsRef = useRef<DialogPrimitive.Root.Actions | null>(null);
     // Fallback release for the deferred unmount: onAnimationComplete on the
     // panel is the primary signal, but rAF-driven animation callbacks can

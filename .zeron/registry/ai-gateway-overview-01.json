@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ai-gateway-overview-01",
+  "type": "registry:block",
   "title": "AI Gateway Overview",
   "description": "A complete AI gateway analytics workspace with responsive navigation, traffic, spend, tokens, latency, reliability, providers, and operations.",
   "dependencies": [
@@ -94,6 +95,5 @@
     "application",
     "analytics",
     "observability"
-  ],
-  "type": "registry:block"
+  ]
 }

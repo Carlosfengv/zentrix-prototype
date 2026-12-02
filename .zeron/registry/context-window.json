@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "context-window",
+  "type": "registry:ui",
   "title": "ContextWindow",
   "description": "Shared context capacity, detailed and compact token breakdowns, and a decorative usage indicator.",
   "dependencies": [
@@ -64,6 +65,5 @@
       "tailwind": "^4.0.0",
       "kind": "ui"
     }
-  },
-  "type": "registry:ui"
+  }
 }

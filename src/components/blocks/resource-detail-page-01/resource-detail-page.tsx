@@ -1,6 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- Registry Blocks stay framework-agnostic. */
-import { type ReactNode, useEffect, useId, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkBreaks from "remark-breaks";
 import remarkGfm from "remark-gfm";
@@ -27,10 +27,6 @@ function assetUrl(asset: string | {
 export interface ResourceDetailPageProps extends Omit<ResourceWorkspaceShellProps, "children"> {
     /** Required business data. Use defaultResourceDetailPageData explicitly for demos. */
     data: ResourceDetailPageData;
-    /** Reuses an existing application shell and content surface. */
-    embedded?: boolean;
-    /** Combined host breadcrumb and record-navigation row. */
-    contentHeader?: ReactNode;
     labels?: ResourceDetailPageLabelOverrides;
     activeSection?: ResourceDetailPageSection;
     defaultSection?: ResourceDetailPageSection;
@@ -103,7 +99,7 @@ function DetailSwitch({ checked, label, onCheckedChange, }: {
     label: string;
     onCheckedChange: (checked: boolean) => void;
 }) {
-    return (<Switch checked={checked} className="p-0" label={label} labelVisibility="sr-only" onCheckedChange={onCheckedChange}/>);
+    return (<Switch checked={checked} className="p-0 [&>span:last-child]:sr-only" label={label} onCheckedChange={onCheckedChange}/>);
 }
 function ResourceMetadataPanel({ categories, data, onCategoriesChange, onProtectionChange, onPublishedChange, onSecurityLevelChange, protection, published, securityLevel, sourceIcon, labels, }: {
     categories: readonly string[];
@@ -119,7 +115,6 @@ function ResourceMetadataPanel({ categories, data, onCategoriesChange, onProtect
     labels: typeof defaultResourceDetailPageLabels;
 }) {
     const ChevronDown = useIcon("chevron-down");
-    const prefix = useId();
     const toggleCategory = (category: string) => {
         const next = categories.includes(category)
             ? categories.filter((item) => item !== category)
@@ -127,8 +122,8 @@ function ResourceMetadataPanel({ categories, data, onCategoriesChange, onProtect
         onCategoriesChange(next);
     };
     return (<DetailList className="rounded-xl p-3">
-      <DetailListSection aria-labelledby={`${prefix}-resource-basic-properties`}>
-        <DetailListSectionLabel id={`${prefix}-resource-basic-properties`}>
+      <DetailListSection aria-labelledby="resource-basic-properties">
+        <DetailListSectionLabel id="resource-basic-properties">
           {labels.basicProperties}
         </DetailListSectionLabel>
         <DetailListItem>
@@ -173,8 +168,8 @@ function ResourceMetadataPanel({ categories, data, onCategoriesChange, onProtect
 
       <DetailListSeparator />
 
-      <DetailListSection aria-labelledby={`${prefix}-resource-authentication`}>
-        <DetailListSectionLabel id={`${prefix}-resource-authentication`}>
+      <DetailListSection aria-labelledby="resource-authentication">
+        <DetailListSectionLabel id="resource-authentication">
           {labels.authentication}
         </DetailListSectionLabel>
         <DetailListItem className="items-start">
@@ -199,8 +194,8 @@ function ResourceMetadataPanel({ categories, data, onCategoriesChange, onProtect
 
       <DetailListSeparator />
 
-      <DetailListSection aria-labelledby={`${prefix}-resource-security`}>
-        <DetailListSectionLabel id={`${prefix}-resource-security`}>
+      <DetailListSection aria-labelledby="resource-security">
+        <DetailListSectionLabel id="resource-security">
           {labels.securityLevel}
         </DetailListSectionLabel>
         <Select onValueChange={onSecurityLevelChange} size="md" value={securityLevel}>
@@ -218,8 +213,8 @@ function ResourceMetadataPanel({ categories, data, onCategoriesChange, onProtect
 
       <DetailListSeparator />
 
-      <DetailListSection aria-labelledby={`${prefix}-resource-protection`}>
-        <DetailListSectionLabel id={`${prefix}-resource-protection`}>
+      <DetailListSection aria-labelledby="resource-protection">
+        <DetailListSectionLabel id="resource-protection">
           {labels.protection}
         </DetailListSectionLabel>
         <DetailListItem>
@@ -275,7 +270,7 @@ function EmptySection({ description, label, }: {
       <p className="mt-1 text-body text-fg-muted">{description}</p>
     </section>);
 }
-export function ResourceDetailPage({ activeSection, contentHeader, data, embedded = false, defaultSection = "overview", detailActions, detailNavigation, detailStatus, labels, onCategoriesChange, onClose, onEdit, onNext, onPrevious, onProtectionChange, onPublishedChange, onResourceChange, onSectionChange, onSecurityLevelChange, overviewAside, recordNavigation, resourceIcon, sectionContent, sourceIcon, ...shellProps }: ResourceDetailPageProps) {
+export function ResourceDetailPage({ activeSection, data, defaultSection = "overview", detailActions, detailNavigation, detailStatus, labels, onCategoriesChange, onClose, onEdit, onNext, onPrevious, onProtectionChange, onPublishedChange, onResourceChange, onSectionChange, onSecurityLevelChange, overviewAside, recordNavigation, resourceIcon, sectionContent, sourceIcon, ...shellProps }: ResourceDetailPageProps) {
     const [uncontrolledSection, setUncontrolledSection] = useState<ResourceDetailPageSection>(defaultSection);
     const [categories, setCategories] = useState<readonly string[]>(data.categories);
     const [published, setPublished] = useState(data.published);
@@ -339,10 +334,11 @@ export function ResourceDetailPage({ activeSection, contentHeader, data, embedde
         securityLevel,
     };
     const resolvedOverviewAside = overviewAside === undefined ? (<ResourceMetadataPanel categories={categories} data={data} labels={resolvedLabels} onCategoriesChange={changeCategories} onProtectionChange={changeProtection} onPublishedChange={changePublished} onSecurityLevelChange={changeSecurityLevel} protection={protection} published={published} securityLevel={securityLevel} sourceIcon={resolvedSourceIcon}/>) : typeof overviewAside === "function" ? (overviewAside(overviewContext)) : (overviewAside);
-    const content = (<Tabs className={cn("h-full min-h-0 min-w-0 flex-1", embedded && shellProps.className)} onValueChange={changeSection} value={section} variant="pill">
-        <ResourceDetailLayout embedded={embedded} contentHeader={contentHeader} actions={detailActions === undefined ? (<Button disabled={!onEdit} onClick={onEdit} size="md" type="button" variant="tertiary">
+    return (<ResourceWorkspaceShell {...shellProps}>
+      <Tabs className="h-full min-w-0 flex-1" onValueChange={changeSection} value={section} variant="pill">
+        <ResourceDetailLayout actions={detailActions === undefined ? (<Button disabled={!onEdit} onClick={onEdit} size="md" type="button" variant="tertiary">
                 {resolvedLabels.editAction}
-              </Button>) : detailActions} aside={section === "overview" ? resolvedOverviewAside : undefined} asideLabel={resolvedLabels.aside} asideSide="left" asideWidth="25rem" className="h-full" description={data.description} leading={resolvedResourceIcon} navigation={embedded && contentHeader ? null : detailNavigation === undefined ? (<nav aria-label={resolvedLabels.navigationLabel} className="flex min-w-0 items-center gap-2 text-label text-fg-muted">
+              </Button>) : detailActions} aside={section === "overview" ? resolvedOverviewAside : undefined} asideLabel={resolvedLabels.aside} asideSide="left" asideWidth="25rem" className="h-full" description={data.description} leading={resolvedResourceIcon} navigation={detailNavigation === undefined ? (<nav aria-label={resolvedLabels.navigationLabel} className="flex min-w-0 items-center gap-2 text-label text-fg-muted">
                 {resolvedSourceIcon}
                 <span>{resolvedLabels.rootPath}</span>
                 <ChevronRight aria-hidden size={14} strokeWidth={1.5}/>
@@ -350,7 +346,7 @@ export function ResourceDetailPage({ activeSection, contentHeader, data, embedde
                   {resolvedResourceIcon}
                 </span>
                 <span className="truncate text-fg-default">{data.name}</span>
-              </nav>) : detailNavigation} recordNavigation={embedded && contentHeader ? null : recordNavigation === undefined ? (<div className="flex min-h-control-lg w-full items-center gap-3 px-3 py-2">
+              </nav>) : detailNavigation} recordNavigation={recordNavigation === undefined ? (<div className="flex min-h-control-lg w-full items-center gap-3 px-3 py-2">
                 <div className="flex items-center gap-2">
                   <Button aria-label={resolvedLabels.closeAction} disabled={!onClose} iconOnly onClick={onClose} size="md" type="button" variant="tertiary">
                     <Close aria-hidden size={18} strokeWidth={1.5}/>
@@ -367,7 +363,7 @@ export function ResourceDetailPage({ activeSection, contentHeader, data, embedde
                 </p>
               </div>) : recordNavigation} scrollMode={section === "overview" ? "columns" : "body"} status={detailStatus === undefined ? (<Badge status={published ? "info" : "neutral"} size="sm" variant="strong">
                 {published ? data.status : resolvedLabels.unpublishedStatus}
-              </Badge>) : detailStatus} tabs={<TabsList aria-label={resolvedLabels.tabs} className="my-0 w-max">
+              </Badge>) : detailStatus} tabs={<TabsList aria-label={resolvedLabels.tabs} className="my-0">
               <TabItem label={resolvedLabels.sections.overview} value="overview"/>
               <TabItem badge={data.toolCount} label={resolvedLabels.sections.tools} value="tools"/>
               <TabItem label={resolvedLabels.sections.scope} value="scope"/>
@@ -383,6 +379,6 @@ export function ResourceDetailPage({ activeSection, contentHeader, data, embedde
                 {sectionContent?.[item] ?? (<EmptySection description={resolvedLabels.emptySectionDescription} label={resolvedLabels.sections[item]}/>)}
               </TabPanel>))}
         </ResourceDetailLayout>
-      </Tabs>);
-    return embedded ? content : <ResourceWorkspaceShell {...shellProps}>{content}</ResourceWorkspaceShell>;
+      </Tabs>
+    </ResourceWorkspaceShell>);
 }

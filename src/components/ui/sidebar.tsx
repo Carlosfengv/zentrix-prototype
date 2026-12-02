@@ -214,9 +214,7 @@ SidebarProvider.displayName = "SidebarProvider";
 export interface SidebarProps extends ComponentPropsWithoutRef<"div"> {
     variant?: SidebarVariant;
     collapsible?: SidebarCollapsible;
-    /** Supports intrinsic CSS widths such as max-content for content-sized rails. */
     width?: string;
-    /** Supports max-content to let collapsed icon buttons determine the rail width. */
     collapsedWidth?: string;
     mobileWidth?: string;
     /** Accessible name shared by the desktop aside and compact drawer. */
@@ -239,7 +237,6 @@ const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(({ variant = "sidebar",
         ? collapsedWidth
         : width;
     const offcanvas = visualState === "collapsed" && collapsible === "offcanvas";
-    const intrinsicWidth = !offcanvas && (panelWidth === "max-content" || panelWidth === "fit-content");
     const physicalLeft = (side === "start") === (dir !== "rtl");
     const offcanvasX = physicalLeft ? "-100%" : "100%";
     const sidebarTransition = reduceMotion
@@ -261,13 +258,13 @@ const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(({ variant = "sidebar",
           </div>
         </MobileDrawer>);
     }
-    return (<div ref={forwardedRef} data-slot="sidebar" data-state={visualState} data-collapsible={collapsible} data-variant={variant} data-side={side} data-breakpoint-behavior={breakpointBehavior} data-mobile="false" className={cn("group/sidebar sticky top-0 h-svh shrink-0", intrinsicWidth && "w-max", className, breakpointBehavior === "drawer"
+    return (<div ref={forwardedRef} data-slot="sidebar" data-state={visualState} data-collapsible={collapsible} data-variant={variant} data-side={side} data-breakpoint-behavior={breakpointBehavior} data-mobile="false" className={cn("group/sidebar sticky top-0 h-svh shrink-0", className, breakpointBehavior === "drawer"
             ? "hidden xl:block"
             : isMobile
                 ? "block"
                 : "block max-xl:hidden")} style={rootStyle} dir={dir} {...props}>
-        <motion.div aria-hidden="true" data-slot="sidebar-gap" className={intrinsicWidth ? "hidden" : "h-full"} initial={false} animate={{ width: offcanvas ? 0 : panelWidth }} transition={sidebarTransition}/>
-        <motion.div data-slot="sidebar-panel-wrapper" className={cn("overflow-hidden", intrinsicWidth ? "relative h-full" : "absolute inset-y-0", !intrinsicWidth && (physicalLeft ? "left-0" : "right-0"))} initial={false} animate={{
+        <motion.div aria-hidden="true" data-slot="sidebar-gap" className="h-full" initial={false} animate={{ width: offcanvas ? 0 : panelWidth }} transition={sidebarTransition}/>
+        <motion.div data-slot="sidebar-panel-wrapper" className={cn("absolute inset-y-0 overflow-hidden", physicalLeft ? "left-0" : "right-0")} initial={false} animate={{
             width: panelWidth,
             x: offcanvas ? offcanvasX : 0,
             opacity: offcanvas ? 0 : 1,

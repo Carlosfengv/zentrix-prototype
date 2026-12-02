@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "member-tree",
+  "type": "registry:ui",
   "title": "Member Tree",
   "description": "Organization-focused Tree with department and member rendering, typed selection, and member-only cascade selection.",
   "dependencies": [
@@ -26,6 +27,5 @@
       "tailwind": "^4.0.0",
       "kind": "ui"
     }
-  },
-  "type": "registry:ui"
+  }
 }

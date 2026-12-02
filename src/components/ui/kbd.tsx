@@ -3,7 +3,7 @@ import { forwardRef, type ComponentPropsWithoutRef, type HTMLAttributes, } from 
 import { cn } from "@/lib/utils";
 type KbdProps = ComponentPropsWithoutRef<"kbd">;
 const Kbd = forwardRef<HTMLElement, KbdProps>(({ className, style, ...props }, ref) => {
-    return (<kbd ref={ref} className={cn("pointer-events-none inline-flex h-5 min-w-5 select-none items-center justify-center gap-1 border border-border-subtle bg-muted px-1 font-mono text-label text-fg-muted shadow-control", "rounded-lg", "font-medium", className)} data-slot="kbd" style={style} {...props}/>);
+    return (<kbd ref={ref} className={cn("pointer-events-none inline-flex h-5 min-w-5 select-none items-center justify-center gap-1 rounded-sm border border-border bg-surface-raised px-1 font-mono text-micro font-medium text-fg-muted shadow-control", className)} data-slot="kbd" style={style} {...props}/>);
 });
 Kbd.displayName = "Kbd";
 type KbdGroupProps = HTMLAttributes<HTMLDivElement>;

@@ -183,5 +183,42 @@
       "target": "src/features/works/components/session-actions.tsx",
       "sourceSha256": "69325d0dd065d655974aff07eb81e77fd4b9808ce027e3c3ae2271dd623966f1"
     }
-  ]
+  ],
+  "registrySnapshot": {
+    "repository": "https://github.com/Carlosfengv/zeron-ui",
+    "commit": "20e36277605b2e6c653d47d142df02268626ed1d",
+    "source": "public/r",
+    "retainedConsumerExtensions": {
+      "ai-gateway-overview-01": [
+        "components/blocks/ai-gateway-overview-01/ai-gateway-overview-types.ts",
+        "components/blocks/ai-gateway-overview-01/ai-gateway-overview.tsx"
+      ],
+      "ai-gateway-session-list-01": [
+        "components/blocks/ai-gateway-session-list-01/ai-gateway-session-list-types.ts",
+        "components/blocks/ai-gateway-session-list-01/ai-gateway-session-list.tsx"
+      ],
+      "chat-workspace-01": [
+        "components/blocks/chat-workspace-01/chat-workspace-types.ts",
+        "components/blocks/chat-workspace-01/chat-workspace.tsx"
+      ],
+      "input-copy": [
+        "components/ui/input-copy.tsx"
+      ],
+      "member-department-01": [
+        "components/blocks/member-department-01/member-department-types.ts",
+        "components/blocks/member-department-01/department-directory.tsx",
+        "components/blocks/member-department-01/member-department.tsx"
+      ],
+      "personal-settings-01": [
+        "components/blocks/personal-settings-01/personal-settings.tsx"
+      ],
+      "resource-detail-layout": [
+        "components/ui/resource-detail-layout.tsx"
+      ],
+      "resource-list-table-01": [
+        "components/blocks/resource-list-table-01/resource-list-table.tsx",
+        "components/blocks/resource-list-table-01/index.ts"
+      ]
+    }
+  }
 }

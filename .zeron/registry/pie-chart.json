@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "pie-chart",
+  "type": "registry:ui",
   "title": "PieChart",
   "description": "Radii and hoverOffset use pixels; angles use radians. Input order is preserved; finite non-negative values determine the total. Invalid slices retain their index without visible geometry. Default hover is translate by 10px, innerRadius=0, padAngle=0 and cornerRadius=0. Geometry scrubbing skips Motion path morphing. Explicitly assign colors when items can reorder. DonutSummary retains its separate total/unassigned semantics.",
   "dependencies": [
@@ -59,6 +60,5 @@
       "tailwind": "^4.0.0",
       "kind": "ui"
     }
-  },
-  "type": "registry:ui"
+  }
 }

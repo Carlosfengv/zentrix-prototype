@@ -86,6 +86,7 @@ import LayoutThreeColumnIcon from "@hugeicons/core-free-icons/LayoutThreeColumnI
 import GridTableIcon from "@hugeicons/core-free-icons/GridTableIcon";
 import LayoutTable02Icon from "@hugeicons/core-free-icons/LayoutTable02Icon";
 import InformationCircleIcon from "@hugeicons/core-free-icons/InformationCircleIcon";
+import InputTextIcon from "@hugeicons/core-free-icons/InputTextIcon";
 import WorkflowCircle01Icon from "@hugeicons/core-free-icons/WorkflowCircle01Icon";
 export interface IconComponentProps {
     size?: number;
@@ -96,7 +97,7 @@ export interface IconComponentProps {
     disableSecondaryOpacity?: boolean;
 }
 export type IconComponent = HugeIconComponent;
-export type SemanticIconName = "browser" | "grid" | "table" | "info" | "layout-columns" | "chip" | "workflow" | "layers" | "layout-align-left" | "layout-align-right" | "chevron-left" | "chevron-right" | "chevron-down" | "chevron-up" | "chevrons-left" | "chevrons-right" | "chevrons-up-down" | "circle-plus" | "circle-x" | "eye-off" | "ellipsis" | "x" | "copy" | "menu" | "dot" | "monitor" | "sun" | "moon" | "rectangle-horizontal" | "circle" | "square-library" | "clock" | "star" | "settings" | "plus" | "arrow-left" | "arrow-right" | "arrow-up" | "arrow-down" | "search" | "loader" | "users" | "lock" | "mail" | "bell" | "shield" | "palette" | "lightbulb" | "rocket" | "heart" | "paintbrush" | "brain" | "globe" | "user" | "image" | "link" | "check" | "rotate-ccw" | "play" | "pause" | "pipette" | "home" | "message-circle" | "inbox" | "pencil" | "skip-forward" | "corner-down-right" | "calendar" | "check-square" | "trash" | "eraser" | "scissors" | "upload" | "pin" | "pin-off" | "file" | "file-archive" | "file-audio" | "file-image" | "file-spreadsheet" | "file-text" | "file-video" | "hash" | "list-checks" | "list" | "presentation" | "type" | "baseline" | "folder" | "mic";
+export type SemanticIconName = "browser" | "grid" | "table" | "info" | "layout-columns" | "chip" | "workflow" | "layers" | "layout-align-left" | "layout-align-right" | "chevron-left" | "chevron-right" | "chevron-down" | "chevron-up" | "chevrons-left" | "chevrons-right" | "chevrons-up-down" | "circle-plus" | "circle-x" | "eye-off" | "ellipsis" | "x" | "copy" | "menu" | "dot" | "monitor" | "sun" | "moon" | "rectangle-horizontal" | "circle" | "square-library" | "clock" | "star" | "settings" | "plus" | "arrow-left" | "arrow-right" | "arrow-up" | "arrow-down" | "search" | "loader" | "users" | "lock" | "mail" | "bell" | "shield" | "palette" | "lightbulb" | "rocket" | "heart" | "paintbrush" | "brain" | "globe" | "user" | "image" | "link" | "check" | "rotate-ccw" | "play" | "pause" | "pipette" | "home" | "message-circle" | "inbox" | "pencil" | "skip-forward" | "corner-down-right" | "calendar" | "check-square" | "trash" | "eraser" | "scissors" | "upload" | "pin" | "pin-off" | "file" | "file-archive" | "file-audio" | "file-image" | "file-spreadsheet" | "file-text" | "text-input" | "file-video" | "hash" | "list-checks" | "list" | "presentation" | "type" | "baseline" | "folder" | "mic";
 export type IconName = SemanticIconName | keyof typeof iconAliases;
 export type IconVariant = "stroke-rounded" | "stroke-standard" | "bulk-rounded" | "duotone-rounded";
 const iconVariantStorageKey = "zeron-design.icon-variant";
@@ -115,6 +116,7 @@ export const defaultIcons = createIconMap({
     GridTableIcon,
     LayoutTable02Icon,
     InformationCircleIcon,
+    InputTextIcon,
     WorkflowCircle01Icon,
     ArrowDown01Icon,
     ArrowLeft01Icon,

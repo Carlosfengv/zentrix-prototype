@@ -1,10 +1,11 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "model-selector-01",
+  "type": "registry:block",
   "title": "Model Selector",
   "description": "Controlled model selection with relative ratings, thinking and search settings.",
   "dependencies": [
-    "@lobehub/icons@5.16.0"
+    "@lobehub/icons@^5.16.0"
   ],
   "registryDependencies": [
     "http://127.0.0.1:3051/model-selector.json"
@@ -53,6 +54,5 @@
     "application",
     "ai",
     "agent"
-  ],
-  "type": "registry:block"
+  ]
 }

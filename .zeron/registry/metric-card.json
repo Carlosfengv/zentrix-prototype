@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "metric-card",
+  "type": "registry:ui",
   "title": "Metric Card",
   "description": "Self-sizing single-metric card with optional breakdown, accessible trend visualization, data states, and whole-card interaction.",
   "dependencies": [
@@ -26,6 +27,5 @@
       "tailwind": "^4.0.0",
       "kind": "ui"
     }
-  },
-  "type": "registry:ui"
+  }
 }

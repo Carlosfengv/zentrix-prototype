@@ -41,9 +41,9 @@ export type TabsVariant = "pill" | "segment" | "underline";
 export type TabsColor = "brand" | "neutral" | "default";
 export type TabLabelVisibility = "all" | "active";
 const selectedSurfaceClasses: Record<TabsColor, string> = {
-    brand: "bg-brand",
-    neutral: "bg-inverse-background",
-    default: "border-hairline border-border bg-surface-floating",
+    brand: "bg-primary-action shadow-control",
+    neutral: "bg-inverse-background shadow-control",
+    default: "border-hairline border-border bg-surface-floating shadow-control",
 };
 const underlineIndicatorClasses: Record<TabsColor, string> = {
     brand: "bg-brand",
@@ -80,7 +80,7 @@ interface TabsProps extends Omit<ComponentPropsWithoutRef<typeof TabsPrimitive.R
     /** Visual treatment for the selected tab. Defaults to the current brand color. */
     color?: TabsColor;
 }
-const Tabs = forwardRef<HTMLDivElement, TabsProps>(({ value, onValueChange, selectedIndex, onSelect, defaultValue, variant = "pill", color = "brand", children, ...props }, ref) => {
+const Tabs = forwardRef<HTMLDivElement, TabsProps>(({ value, onValueChange, selectedIndex, onSelect, defaultValue, variant = "pill", color = "default", children, ...props }, ref) => {
     const [valueOrder, setValueOrder] = useState<readonly string[]>(emptyTabOrder);
     const [uncontrolledValue, setUncontrolledValue] = useState<string | undefined>(defaultValue);
     const updateValueOrder = useCallback((order: string[]) => {
@@ -301,18 +301,18 @@ const TabsList = forwardRef<HTMLDivElement, TabsListProps>(({ children, classNam
                 return;
             setHoveredIndex(null);
         }} className={cn(variant === "pill" && [
-            "relative inline-flex items-center gap-0.5 p-1 select-none bg-muted",
+            "concentric-xl relative inline-flex items-center gap-0.5 p-1 select-none bg-muted",
             "rounded-xl",
         ], variant === "segment" &&
             "relative flex items-center gap-0.5 select-none overflow-x-auto max-w-[calc(100%_+_8px)] scrollbar-hide -mx-1 px-1 -my-1 py-1", variant === "underline" &&
             "relative flex items-center gap-0.5 select-none overflow-x-auto max-w-[calc(100%_+_8px)] scrollbar-hide -mx-1 px-1 -my-1 border-b border-border", className)} {...props}>
           {/* Active indicator */}
-          {selectedRect && (<motion.div data-slot="tabs-selection-indicator" className={cn("absolute pointer-events-none", variant === "underline"
+          {selectedRect && (<motion.div data-slot="tabs-selection-indicator" className={cn("pointer-events-none absolute left-0 top-0", variant === "underline"
                 ? underlineIndicatorClasses[color]
-                : selectedSurfaceClasses[color], variant !== "underline" && "rounded-lg")} initial={false} animate={{
-                left: selectedRect.left,
+                : selectedSurfaceClasses[color], variant !== "underline" && "rounded-concentric")} initial={false} animate={{
+                x: selectedRect.left,
                 width: selectedRect.width,
-                top: variant === "underline"
+                y: variant === "underline"
                     ? selectedRect.top + selectedRect.height - 2
                     : selectedRect.top,
                 height: variant === "underline" ? 2 : selectedRect.height,
@@ -324,23 +324,23 @@ const TabsList = forwardRef<HTMLDivElement, TabsListProps>(({ children, classNam
 
           {/* Hover indicator */}
           <AnimatePresence>
-            {variant !== "underline" && hoverRect && !isHoveringSelected && selectedRect && (<motion.div data-slot="tabs-hover-indicator" className={cn("absolute pointer-events-none", variant === "pill" ? "bg-hover" : "bg-active", "rounded-lg")} initial={{
-                left: selectedRect.left,
+            {variant !== "underline" && hoverRect && !isHoveringSelected && selectedRect && (<motion.div data-slot="tabs-hover-indicator" className={cn("pointer-events-none absolute left-0 top-0", variant === "pill" ? "bg-hover" : "bg-active", "rounded-concentric")} initial={{
+                x: selectedRect.left,
                 width: selectedRect.width,
-                top: selectedRect.top,
+                y: selectedRect.top,
                 height: selectedRect.height,
                 opacity: 0,
             }} animate={{
-                left: hoverRect.left,
+                x: hoverRect.left,
                 width: hoverRect.width,
-                top: hoverRect.top,
+                y: hoverRect.top,
                 height: hoverRect.height,
                 opacity: 0.4,
             }} exit={!isMouseInside.current && selectedRect
                 ? {
-                    left: selectedRect.left,
+                    x: selectedRect.left,
                     width: selectedRect.width,
-                    top: selectedRect.top,
+                    y: selectedRect.top,
                     height: selectedRect.height,
                     opacity: 0,
                     transition: {
@@ -356,9 +356,9 @@ const TabsList = forwardRef<HTMLDivElement, TabsListProps>(({ children, classNam
 
           {/* Focus ring */}
           <AnimatePresence>
-            {focusRect && (<motion.div data-slot="tabs-focus-indicator" className={cn("absolute pointer-events-none z-raised outline outline-1 outline-focus-ring outline-offset-2", "rounded-lg")} initial={false} animate={{
-                left: focusRect.left,
-                top: focusRect.top,
+            {focusRect && (<motion.div data-slot="tabs-focus-indicator" className={cn("pointer-events-none absolute left-0 top-0 z-raised outline outline-2 outline-focus-ring outline-offset-2", "rounded-concentric")} initial={false} animate={{
+                x: focusRect.left,
+                y: focusRect.top,
                 width: focusRect.width,
                 height: focusRect.height,
             }} exit={{ opacity: 0, transition: spring.fast.exit }} transition={{
@@ -405,11 +405,22 @@ const TabItem = forwardRef<HTMLButtonElement, TabItemProps>(({ value, icon: Icon
     const isActive = hoveredIndex === index || isSelected;
     const collapseLabel = labelVisibility === "active" && !!Icon && leading == null;
     const showLabel = !collapseLabel || isSelected;
+    const countBadgeClass = isSelected && variant !== "underline"
+        ? color === "brand"
+            ? "bg-fg-on-primary-action/20 text-fg-on-primary-action"
+            : color === "neutral"
+                ? "bg-fg-on-inverse/15 text-fg-on-inverse"
+                : "bg-fg-default/8 text-fg-default"
+        : isActive
+            ? "bg-fg-default/8 text-fg-default"
+            : "bg-fg-default/8 text-fg-muted";
     const badgeContent = badge == null
         ? null
         : isTabBadgeProps(badge)
             ? <Badge size="sm" {...badge}/>
-            : <Badge size="sm">{badge}</Badge>;
+            : (<Badge size="sm" className={cn("tabular-nums transition-colors duration-fast", countBadgeClass)} style={{ backgroundColor: undefined, color: undefined }}>
+              {badge}
+            </Badge>);
     // The pseudo-element reserves the semibold width without creating a
     // second DOM text node. A hidden DOM copy makes getByText(label)
     // ambiguous even when it is aria-hidden.

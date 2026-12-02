@@ -21,11 +21,8 @@ import { controlFieldPaddingClasses, controlSizeClasses, controlSizeRecipe, type
 // proximity-hover overlays, the spring open/close animation (via actionsRef
 // deferred unmount), and the animated checkmark.
 // ---------------------------------------------------------------------------
-// How long a selection holds the popup open before closing, so the
-// acknowledgment — the checkmark drawing in and the selected background
-// springing to the picked row — is visible instead of being cut off by the
-// ~60ms close fade. Escape and outside presses still close immediately.
-const selectionAckMs = 300;
+// Close immediately on selection to preserve crisp productivity responsiveness.
+const selectionAckMs = 0;
 interface SelectContextValue {
     value: string;
     open: boolean;
@@ -176,22 +173,22 @@ Select.displayName = "Select";
 // ---------------------------------------------------------------------------
 const triggerVariants = cva([
     "group inline-flex min-w-[160px] items-center justify-between outline-none cursor-pointer",
-    "transition-all duration-fast",
+    "transition-[background-color,border-color,box-shadow,color] duration-fast",
     "disabled:opacity-50 disabled:pointer-events-none",
-    "focus-visible:ring-1 focus-visible:ring-focus-ring",
+    "focus-visible:border-focus-ring focus-visible:ring-2 focus-visible:ring-focus-ring/25",
 ], {
     variants: {
         variant: {
-            bordered: "border border-input bg-transparent text-fg-default shadow-control hover:border-input-hover hover:bg-hover",
+            bordered: "border border-input bg-surface-floating text-fg-default shadow-control hover:border-input-hover",
             borderless: "border border-transparent bg-transparent text-fg-default hover:bg-hover",
             inspector: "min-w-0 w-full border border-border bg-surface-base text-fg-default hover:border-input-hover hover:bg-hover",
         },
         size: {
-            xs: cn(controlSizeClasses.xs, controlFieldPaddingClasses.xs, "gap-1 text-label"),
-            sm: cn(controlSizeClasses.sm, controlFieldPaddingClasses.sm, "gap-1 text-label"),
-            md: cn(controlSizeClasses.md, controlFieldPaddingClasses.md, "gap-1.5 text-body"),
-            lg: cn(controlSizeClasses.lg, controlFieldPaddingClasses.lg, "gap-1.5 text-body"),
-            xl: cn(controlSizeClasses.xl, controlFieldPaddingClasses.xl, "gap-2 text-body"),
+            xs: cn(controlSizeClasses.xs, controlFieldPaddingClasses.xs, "rounded-md gap-1 text-label"),
+            sm: cn(controlSizeClasses.sm, controlFieldPaddingClasses.sm, "rounded-md gap-1 text-label"),
+            md: cn(controlSizeClasses.md, controlFieldPaddingClasses.md, "rounded-lg gap-1.5 text-body"),
+            lg: cn(controlSizeClasses.lg, controlFieldPaddingClasses.lg, "rounded-lg gap-1.5 text-body"),
+            xl: cn(controlSizeClasses.xl, controlFieldPaddingClasses.xl, "rounded-lg gap-2 text-body"),
         },
     },
     defaultVariants: {
@@ -212,9 +209,9 @@ const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(({ class
     const { size } = useSelectContext();
     const iconSize = controlSizeRecipe[size].icon;
     return (<div className={cn("flex flex-col gap-1", wrapperClassName)}>
-        <SelectPrimitive.Trigger ref={ref} aria-invalid={!!error || undefined} data-size={size} data-slot="select-trigger" data-variant={variant ?? "bordered"} className={cn(triggerVariants({ variant, size }), "rounded-lg", contentSized && "h-auto min-h-0 px-1.5 py-1", error && "border-danger-border hover:border-danger-border", className)} {...props}>
+        <SelectPrimitive.Trigger ref={ref} aria-invalid={!!error || undefined} data-size={size} data-slot="select-trigger" data-variant={variant ?? "bordered"} className={cn(triggerVariants({ variant, size }), contentSized && "h-auto min-h-0 px-1.5 py-1", error && "border-danger-border hover:border-danger-border", className)} {...props}>
           <span data-slot="select-trigger-content" className="flex min-w-0 flex-1 items-center gap-[inherit]">
-            {Icon && (<Icon data-slot="select-leading-icon" size={iconSize} strokeWidth={1.5} className="shrink-0 text-fg-subtle transition-[color,stroke-width] duration-fast group-hover:text-fg-default group-hover:stroke-[2]"/>)}
+            {Icon && (<Icon data-slot="select-leading-icon" size={iconSize} strokeWidth={1.75} className="shrink-0 text-fg-subtle transition-colors duration-fast group-hover:text-fg-default"/>)}
             {prefix && <span data-slot="select-prefix" className="flex shrink-0 items-center gap-1.5 text-label text-fg-muted">{prefix}</span>}
             <SelectPrimitive.Value data-slot="select-value" placeholder={placeholder} className="min-w-0 flex-1 text-left truncate data-[placeholder]:text-fg-subtle"/>
           </span>
@@ -223,7 +220,7 @@ const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(({ class
             <path d="M6 9l6 6 6-6"/>
           </svg>
         </SelectPrimitive.Trigger>
-        {error && (<span className="text-label text-fg-danger pl-3">{error}</span>)}
+        {error && (<span className="text-label text-fg-danger pl-0">{error}</span>)}
       </div>);
 });
 SelectTrigger.displayName = "SelectTrigger";
@@ -371,7 +368,7 @@ const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(({ classNam
         }} className={cn(
         // min-w tracks the trigger via the Positioner's --anchor-width
         // var, matching the pre-migration minWidth: triggerRect.width.
-        `relative flex flex-col gap-0.5 min-w-[var(--anchor-width)] max-h-[min(300px,var(--available-height))] overflow-y-auto rounded-xl p-1 select-none outline-none`, className)}>
+        `concentric-xl relative flex flex-col gap-0.5 min-w-[var(--anchor-width)] max-h-[min(300px,var(--available-height))] overflow-y-auto rounded-xl p-1 select-none outline-none`, className)}>
                 {/* The three overlays are torn down as the close begins rather
             than exit-animated, because an overlay still mounted when the
             popup reopens is one AnimatePresence re-adopts under its old
@@ -380,7 +377,7 @@ const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(({ classNam
             popup's own fade covers their disappearance. */}
                 {/* Selected background */}
                 {open && (<AnimatePresence>
-                    {checkedRect && (<motion.div data-slot="select-selection-indicator" className={`absolute rounded-lg bg-selection pointer-events-none`} 
+                    {checkedRect && (<motion.div data-slot="select-selection-indicator" className={`pointer-events-none absolute left-0 top-0 rounded-concentric bg-selection`} 
             // Position lives in `animate` so an in-session value
             // change springs the marker to the picked row (the
             // selection acknowledgment). Safe against the reopen
@@ -388,8 +385,8 @@ const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(({ classNam
             // survives a close, and a fresh mount with
             // initial={false} renders snapped at these values.
             initial={false} animate={{
-                    top: checkedRect.top,
-                    left: checkedRect.left,
+                    x: checkedRect.left,
+                    y: checkedRect.top,
                     width: checkedRect.width,
                     height: checkedRect.height,
                     opacity: 1,
@@ -401,16 +398,16 @@ const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(({ classNam
 
                 {/* Hover background */}
                 {open && (<AnimatePresence>
-                    {activeRect && (<motion.div data-slot="select-hover-indicator" key={sessionRef.current} className={`absolute rounded-lg bg-hover pointer-events-none`} initial={{
+                    {activeRect && (<motion.div data-slot="select-hover-indicator" key={sessionRef.current} className={`pointer-events-none absolute left-0 top-0 rounded-concentric bg-hover`} initial={{
                     opacity: 0,
-                    top: activeRect.top,
-                    left: activeRect.left,
+                    x: activeRect.left,
+                    y: activeRect.top,
                     width: activeRect.width,
                     height: activeRect.height,
                 }} animate={{
                     opacity: 1,
-                    top: activeRect.top,
-                    left: activeRect.left,
+                    x: activeRect.left,
+                    y: activeRect.top,
                     width: activeRect.width,
                     height: activeRect.height,
                 }} exit={{ opacity: 0, transition: spring.fast.exit }} transition={{
