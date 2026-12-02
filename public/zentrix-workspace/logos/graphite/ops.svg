@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-labelledby="graphite-zentrix-ops-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="graphite-zentrix-ops-title">Zentrix Ops</title>
+  <defs>
+    <linearGradient id="graphite-ops-body" gradientUnits="userSpaceOnUse" x1="78" y1="28" x2="438" y2="490">
+      <stop offset="0" stop-color="#535866" />
+      <stop offset="0.35" stop-color="#292c36" />
+      <stop offset="0.74" stop-color="#171921" />
+      <stop offset="1" stop-color="#242733" />
+    </linearGradient>
+    <radialGradient id="graphite-ops-window" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(66 62) scale(205 165)">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.23" />
+      <stop offset="0.42" stop-color="#ffffff" stop-opacity="0.065" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="graphite-ops-perimeter" gradientUnits="userSpaceOnUse" x1="55" y1="38" x2="387" y2="420">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.75" />
+      <stop offset="0.35" stop-color="#bfc1d7" stop-opacity="0.14" />
+      <stop offset="1" stop-color="#908fa7" stop-opacity="0.28" />
+    </linearGradient>
+    <linearGradient id="graphite-ops-rack" gradientUnits="userSpaceOnUse" x1="112" y1="112" x2="400" y2="400">
+      <stop offset="0" stop-color="#e9ecf5" />
+      <stop offset="0.45" stop-color="#a7b0c6" />
+      <stop offset="1" stop-color="#6b748b" />
+    </linearGradient>
+    <linearGradient id="graphite-ops-slot" gradientUnits="userSpaceOnUse" x1="130" y1="130" x2="380" y2="380">
+      <stop offset="0" stop-color="#282f42" />
+      <stop offset="1" stop-color="#141824" />
+    </linearGradient>
+    <linearGradient id="graphite-ops-accent" gradientUnits="userSpaceOnUse" x1="160" y1="150" x2="350" y2="350">
+      <stop offset="0" stop-color="#7ee8c4" />
+      <stop offset="0.55" stop-color="#38bdf8" />
+      <stop offset="1" stop-color="#6366f1" />
+    </linearGradient>
+  </defs>
+  <g id="graphite-ops-enclosure">
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-ops-body)" />
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#graphite-ops-window)" />
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="url(#graphite-ops-perimeter)" stroke-width="2" />
+  </g>
+  <g id="graphite-ops-cluster">
+    <rect x="108" y="116" width="296" height="82" rx="20" fill="url(#graphite-ops-rack)" stroke="#cbd2e6" stroke-width="1.5" />
+    <rect x="122" y="130" width="268" height="54" rx="12" fill="url(#graphite-ops-slot)" />
+    <circle cx="154" cy="157" r="10" fill="#34d399" />
+    <rect x="184" y="149" width="126" height="16" rx="8" fill="url(#graphite-ops-accent)" opacity="0.92" />
+    <circle cx="356" cy="157" r="7" fill="#94a3b8" />
+
+    <rect x="108" y="216" width="296" height="82" rx="20" fill="url(#graphite-ops-rack)" stroke="#cbd2e6" stroke-width="1.5" />
+    <rect x="122" y="230" width="268" height="54" rx="12" fill="url(#graphite-ops-slot)" />
+    <circle cx="154" cy="257" r="10" fill="#38bdf8" />
+    <rect x="184" y="249" width="154" height="16" rx="8" fill="#64748b" />
+    <rect x="184" y="249" width="96" height="16" rx="8" fill="#38bdf8" />
+    <circle cx="356" cy="257" r="7" fill="#94a3b8" />
+
+    <rect x="108" y="316" width="296" height="82" rx="20" fill="url(#graphite-ops-rack)" stroke="#cbd2e6" stroke-width="1.5" />
+    <rect x="122" y="330" width="268" height="54" rx="12" fill="url(#graphite-ops-slot)" />
+    <circle cx="154" cy="357" r="10" fill="#fbbf24" />
+    <path d="M188 362 L218 362 L232 343 L249 371 L266 352 L282 362 L336 362" fill="none" stroke="#7ee8c4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="356" cy="357" r="7" fill="#94a3b8" />
+  </g>
+</svg>

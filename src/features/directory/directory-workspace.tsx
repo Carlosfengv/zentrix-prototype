@@ -1,163 +1,207 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useMockCollection, useMockMutation } from "@/lib/api/hooks";
-import type { WorkspaceScope } from "../workspace/workspace-scope";
+import { useMockCollection, useMockMutation, useMockRecord, useMockScope } from "@/lib/api/hooks";
 import {
-  defaultMemberDepartmentTree,
   MemberDepartment,
   type MemberDepartmentDepartment,
   type MemberDepartmentMember,
   type MemberDepartmentView,
 } from "@/components/blocks/member-department-01";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import type { OrganizationNode } from "@/components/ui/member-tree";
-import { PageDescription } from "@/components/ui/page-layout";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
-import { WorkspaceRecordDetail, WorkspaceSurface } from "../workspace/zentrix-workspace-views";
+import { WorkspaceLoadState, WorkspaceRecordDetail, WorkspaceSurface } from "../workspace/zentrix-workspace-views";
+import { directoryMembersPage } from "../workspace/workspace-products";
 
-const [organization] = defaultMemberDepartmentTree;
+const directoryScope = { workspaceId: "" };
+const rootValue = "tenant-root";
+type DepartmentOption = { id: string; path: readonly string[] };
 
-function departmentOptions(departments: readonly MemberDepartmentDepartment[], parents: readonly string[] = []): { id: string; path: readonly string[] }[] {
+function departmentOptions(departments: readonly MemberDepartmentDepartment[], parents: readonly string[] = []): DepartmentOption[] {
   return departments.flatMap(({ id, name, children }) => {
     const path = [...parents, name];
     return [{ id, path }, ...departmentOptions(children ?? [], path)];
   });
 }
 
-export function useDirectoryDemo(enabled = true, scope?: WorkspaceScope) {
-  const membersQuery = useMockCollection<MemberDepartmentMember>("directory/members", { enabled, scope });
-  const departmentsQuery = useMockCollection<MemberDepartmentDepartment>("directory/departments", { enabled, scope });
-  const memberMutation = useMockMutation<MemberDepartmentMember>("directory/members", { scope });
-  const departmentMutation = useMockMutation<MemberDepartmentDepartment>("directory/departments", { scope });
-  const members = membersQuery.data ?? [];
-  const departments = useMemo(() => departmentsQuery.data ?? [], [departmentsQuery.data]);
-  const tree = useMemo<readonly OrganizationNode[]>(() => {
-    const toNode = (department: MemberDepartmentDepartment): OrganizationNode => ({
-      key: department.id, label: department.name, type: "department", departmentId: department.id,
-      children: department.children?.map(toNode),
-    });
-    return [{ ...organization, children: departments.map(toNode) }];
-  }, [departments]);
-  return { members, departments, tree,
-    addDepartment: (department: MemberDepartmentDepartment) => departmentMutation.mutateAsync({ data: department }),
-    addMember: (member: MemberDepartmentMember) => memberMutation.mutateAsync({ data: member }),
-    loading: membersQuery.isPending || departmentsQuery.isPending,
-    error: membersQuery.error ?? departmentsQuery.error,
+function departmentNode(department: MemberDepartmentDepartment): OrganizationNode {
+  return {
+    key: department.id, label: department.name, type: "department", departmentId: department.id,
+    children: department.children?.map(departmentNode),
   };
 }
 
-export type DirectoryDemo = ReturnType<typeof useDirectoryDemo>;
-
-export function DirectoryOrganization({ title, view, directory, onMemberOpen }: {
-  title: string; view: MemberDepartmentView; directory: DirectoryDemo; onMemberOpen: (member: MemberDepartmentMember) => void;
+function DepartmentField({ label, value, onChange, options, allowRoot = false }: {
+  label: string; value: string; onChange: (value: string) => void; options: readonly DepartmentOption[]; allowRoot?: boolean;
 }) {
-  const { members, departments, tree, addDepartment, addMember } = directory;
-  const [dialog, setDialog] = useState<"member" | "department" | null>(null);
+  return <div className="grid gap-1.5 text-body">
+    <span>{label}</span>
+    <Select value={value} onValueChange={onChange}>
+      <SelectTrigger aria-label={label} className="w-full" />
+      <SelectContent>
+        {allowRoot && <SelectItem value={rootValue}>租户根节点</SelectItem>}
+        {options.map(({ id, path }) => <SelectItem key={id} value={id}>{path.join(" / ")}</SelectItem>)}
+      </SelectContent>
+    </Select>
+  </div>;
+}
+
+export function DirectoryOrganization({ title, view, tenantLabel, onMemberOpen }: {
+  title: string; view: MemberDepartmentView; tenantLabel: string; onMemberOpen: (member: MemberDepartmentMember) => void;
+}) {
+  const members = useMockCollection<MemberDepartmentMember>("directory/members", { scope: directoryScope });
+  const departments = useMockCollection<MemberDepartmentDepartment>("directory/departments", { scope: directoryScope });
+  const memberMutation = useMockMutation<MemberDepartmentMember>("directory/members", { scope: directoryScope });
+  const departmentMutation = useMockMutation<MemberDepartmentDepartment>("directory/departments", { scope: directoryScope });
+  const [dialog, setDialog] = useState<"member" | "department" | "rename" | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [departmentId, setDepartmentId] = useState("platform");
-  const [memberDepartment, setMemberDepartment] = useState<string | null>(null);
-  const [openDepartment, setOpenDepartment] = useState<string | null>(departments[0]?.id ?? null);
+  const [selectedDepartment, setSelectedDepartment] = useState<string>();
+  const [departmentId, setDepartmentId] = useState("");
   const [error, setError] = useState("");
-  const options = useMemo(() => departmentOptions(departments), [departments]);
+  const options = useMemo(() => departmentOptions(departments.data ?? []), [departments.data]);
+  const rows = useMemo(() => (members.data ?? []).map((member) => member.avatarUrl?.startsWith("/figma/")
+    ? { ...member, avatarUrl: undefined }
+    : member), [members.data]);
+  const selected = options.find(({ id }) => id === selectedDepartment) ?? options[0];
+  const tree = useMemo<readonly OrganizationNode[]>(() => [
+    { key: rootValue, label: tenantLabel, type: "department", departmentId: rootValue, children: (departments.data ?? []).map(departmentNode) },
+  ], [departments.data, tenantLabel]);
+  const pending = memberMutation.isPending || departmentMutation.isPending;
 
-  function openDialog(kind: "member" | "department") {
-    setName("");
+  function openDialog(kind: "member" | "department" | "rename") {
+    setName(kind === "rename" ? selected?.path.at(-1) ?? "" : "");
     setEmail("");
-    const selectedDepartment = view === "members" ? memberDepartment : openDepartment;
-    setDepartmentId(options.find(({ id }) => id === selectedDepartment)?.id ?? "platform");
+    setDepartmentId(kind === "department" ? rootValue : selected?.id ?? "");
     setError("");
     setDialog(kind);
   }
 
   async function save() {
+    setError("");
     try {
-    const displayName = name.trim();
-    if (!displayName) return;
-    if (dialog === "department") {
-      if (displayName === organization.label || options.some((item) => item.path.at(-1) === displayName)) {
-        setError("已存在同名部门。");
-        return;
-      }
-      await addDepartment({ id: crypto.randomUUID(), name: displayName, status: "active" });
-    } else {
-      const address = email.trim().toLowerCase();
-      const department = options.find((item) => item.id === departmentId);
-      if (!department || !address) return;
-      if (members.some((member) => member.email.toLowerCase() === address)) {
-        setError("该邮箱已在成员列表中。");
-        return;
-      }
-      const member: MemberDepartmentMember = {
-        id: crypto.randomUUID(), name: displayName, email: address, departmentId,
-        departmentPath: department.path, functionGroup: "—", status: "invited",
-      };
-      await addMember(member);
+      if (dialog === "member") await memberMutation.mutateAsync({ data: { name, email, departmentId } });
+      if (dialog === "department") await departmentMutation.mutateAsync({ data: { name, parentId: departmentId === rootValue ? undefined : departmentId } });
+      if (dialog === "rename") await departmentMutation.mutateAsync({ method: "PATCH", id: departmentId, data: { name } });
+      setDialog(null);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "保存失败，请重试。");
     }
-    setDialog(null);
-    } catch (cause) { setError(cause instanceof Error ? cause.message : "保存失败，请重试。"); }
   }
 
-  return (
-    <WorkspaceSurface title={title}>
-      <div className="flex h-full min-h-0 flex-col gap-3">
-        <PageDescription className="mt-0 shrink-0">查看部门层级和成员状态，维护本次预览的组织目录。</PageDescription>
-        <div className="min-h-0 flex-1">
-          <MemberDepartment
-            members={members}
-            departments={tree}
-            departmentDirectory={departments}
-            view={view}
-            showViewNavigation={false}
-            labels={{ departmentTab: "组织架构" }}
-            onMemberOpen={onMemberOpen}
-            onDepartmentSelect={setMemberDepartment}
-            onDepartmentOpen={({ id }) => setOpenDepartment(id)}
-            onCreateMember={() => openDialog("member")}
-            onCreateDepartment={() => openDialog("department")}
-          />
-        </div>
-      </div>
-      <Dialog open={dialog !== null} onOpenChange={(open) => { if (!open) setDialog(null); }}>
-        <DialogContent closeButtonLabel="关闭" size="sm">
-          <DialogHeader>
-            <DialogTitle>{dialog === "department" ? "新建部门" : "新增成员"}</DialogTitle>
-            <DialogDescription>记录仅保存在本次 Web 预览中。</DialogDescription>
-          </DialogHeader>
-          <form onSubmit={(event) => { event.preventDefault(); save(); }}>
-            <div className="grid gap-3 px-4">
-              <label className="grid gap-1 text-body">{dialog === "department" ? "部门名称" : "姓名"}<Input required maxLength={80} value={name} onChange={(event) => setName(event.target.value)} /></label>
-              {dialog === "member" && <>
-                <label className="grid gap-1 text-body">邮箱<Input required type="email" value={email} onChange={(event) => setEmail(event.target.value)} /></label>
-                <div className="grid gap-1 text-body">
-                  <span>所属部门</span>
-                  <Select value={departmentId} onValueChange={setDepartmentId}>
-                    <SelectTrigger aria-label="所属部门" />
-                    <SelectContent>{options.map(({ id, path }) => <SelectItem key={id} value={id}>{path.join(" / ")}</SelectItem>)}</SelectContent>
-                  </Select>
-                </div>
-              </>}
-              {error && <p role="alert" className="text-body text-fg-danger">{error}</p>}
-            </div>
-            <DialogFooter>
-              <Button type="button" variant="tertiary" onClick={() => setDialog(null)}>取消</Button>
-              <Button type="submit">保存</Button>
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
-    </WorkspaceSurface>
-  );
+  const loadError = members.error ?? departments.error;
+  const loading = members.isPending || departments.isPending;
+  return <WorkspaceSurface title={title} actions={view === "departments" && !loadError && !loading && <>
+    <Button variant="tertiary" size="sm" onClick={() => openDialog("department")}>新建部门</Button>
+    {selected && <Button variant="tertiary" size="sm" onClick={() => openDialog("rename")}>重命名部门</Button>}
+  </>}>
+    {loadError || (view === "departments" && loading) ? <WorkspaceLoadState error={loadError} onRetry={() => { void members.refetch(); void departments.refetch(); }} /> :
+      <MemberDepartment members={rows} departments={tree} departmentDirectory={departments.data ?? []}
+        isLoading={loading} view={view} showViewNavigation={false} labels={{ departmentTab: "组织架构" }}
+        onMemberOpen={onMemberOpen} onDepartmentSelect={(id) => setSelectedDepartment(id ?? undefined)}
+        onDepartmentOpen={({ id }) => setSelectedDepartment(id)}
+        onCreateMember={!loading && options.length ? () => openDialog("member") : undefined}
+        onCreateDepartment={!loading ? () => openDialog("department") : undefined} />}
+    <Dialog open={dialog !== null} onOpenChange={(open) => { if (!open && !pending) setDialog(null); }}>
+      <DialogContent closeButtonLabel="关闭" size="sm">
+        <DialogHeader><DialogTitle>{dialog === "member" ? "新增成员" : dialog === "rename" ? "重命名部门" : "新建部门"}</DialogTitle></DialogHeader>
+        <form onSubmit={(event) => { event.preventDefault(); void save(); }}>
+          <div className="grid gap-3 px-4">
+            <label className="grid gap-1.5 text-body">{dialog === "member" ? "姓名" : "部门名称"}
+              <Input required maxLength={80} value={name} onChange={(event) => setName(event.target.value)} />
+            </label>
+            {dialog === "member" && <>
+              <label className="grid gap-1.5 text-body">邮箱<Input required type="email" value={email} onChange={(event) => setEmail(event.target.value)} /></label>
+              <DepartmentField label="所属部门" value={departmentId} onChange={setDepartmentId} options={options} />
+            </>}
+            {dialog === "department" && <DepartmentField label="上级部门" value={departmentId} onChange={setDepartmentId} options={options} allowRoot />}
+            {error && <p role="alert" className="text-body text-fg-danger">{error}</p>}
+          </div>
+          <DialogFooter>
+            <Button type="button" variant="tertiary" disabled={pending} onClick={() => setDialog(null)}>取消</Button>
+            <Button type="submit" loading={pending}>保存</Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  </WorkspaceSurface>;
 }
 
 const memberStatuses: Record<MemberDepartmentMember["status"], string> = { active: "正常", invited: "待激活", suspended: "已停用", departed: "已离职" };
 
-export function DirectoryMemberDetail({ member, onReturn }: { member: MemberDepartmentMember; onReturn?: () => void }) {
-  return <WorkspaceRecordDetail title={member.name} description="成员详情 · 示例" sourceLabel="组织与成员" onReturn={onReturn} fields={[
+export function DirectoryMemberDetail({ id, name, onBack }: { id: string; name: string; onBack: () => void }) {
+  const record = useMockRecord<MemberDepartmentMember>(`directory/members/${encodeURIComponent(id)}`, directoryScope);
+  const departments = useMockCollection<MemberDepartmentDepartment>("directory/departments", { scope: directoryScope });
+  const mutation = useMockMutation<MemberDepartmentMember>("directory/members", { scope: directoryScope });
+  const { accountId } = useMockScope();
+  const [dialog, setDialog] = useState<"edit" | "move" | "status" | null>(null);
+  const [draft, setDraft] = useState({ name: "", email: "", functionGroup: "", phone: "", departmentId: "" });
+  const [error, setError] = useState("");
+  const options = useMemo(() => departmentOptions(departments.data ?? []), [departments.data]);
+  const member = record.data;
+  const breadcrumb = { label: directoryMembersPage.label, onBack };
+  if (!member || record.error) return <WorkspaceSurface title={name} breadcrumb={breadcrumb}>
+    <WorkspaceLoadState error={record.error} onRetry={() => void record.refetch()} loadingLabel="正在加载成员…" />
+  </WorkspaceSurface>;
+
+  const nextStatus = member.status === "suspended" ? "active" : "suspended";
+  const statusAction = nextStatus === "active" ? "恢复成员" : "停用成员";
+  const canChangeStatus = id !== `account-${accountId}` && (member.status === "active" || member.status === "suspended");
+
+  function open(next: typeof dialog) {
+    if (!member) return;
+    setDraft({ name: member.name, email: member.email, departmentId: member.departmentId, functionGroup: member.functionGroup, phone: member.phone ?? "" });
+    setError("");
+    setDialog(next);
+  }
+
+  async function save() {
+    const { name, email, functionGroup, phone, departmentId } = draft;
+    const data = dialog === "edit" ? { name, email, functionGroup, phone } : dialog === "move" ? { departmentId } : { status: nextStatus };
+    setError("");
+    try {
+      await mutation.mutateAsync({ method: "PATCH", id, data });
+      setDialog(null);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "保存失败，请重试。");
+    }
+  }
+
+  return <WorkspaceRecordDetail title={member.name} description="成员详情" breadcrumb={breadcrumb} fields={[
     ["邮箱", member.email], ["所属部门", member.departmentPath.join(" / ")], ["职能组", member.functionGroup],
-    ["手机号", member.phone ?? "—"], ["账号状态", memberStatuses[member.status]],
-  ]} />;
+    ["手机号", member.phone || "—"], ["账号状态", memberStatuses[member.status]],
+  ]}>
+    <div className="mt-4 flex flex-wrap gap-2">
+      <Button variant="tertiary" onClick={() => open("edit")}>编辑信息</Button>
+      <Button variant="tertiary" onClick={() => open("move")}>调整部门</Button>
+      {canChangeStatus && <Button variant="tertiary" onClick={() => open("status")}>{statusAction}</Button>}
+    </div>
+    <Dialog open={dialog !== null} onOpenChange={(opened) => { if (!opened && !mutation.isPending) setDialog(null); }}>
+      <DialogContent closeButtonLabel="关闭" size="sm">
+        <DialogHeader><DialogTitle>{dialog === "edit" ? "编辑信息" : dialog === "move" ? "调整部门" : statusAction}</DialogTitle></DialogHeader>
+        <form onSubmit={(event) => { event.preventDefault(); void save(); }}>
+          <div className="grid gap-3 px-4">
+            {dialog === "edit" && ([
+              ["name", "姓名"], ["email", "邮箱"], ["functionGroup", "职能组"], ["phone", "手机号"],
+            ] as const).map(([field, label]) => <label key={field} className="grid gap-1.5 text-body">{label}
+              <Input type={field === "email" ? "email" : field === "phone" ? "tel" : "text"} required={field === "name" || field === "email"}
+                value={draft[field]} onChange={(event) => setDraft((current) => ({ ...current, [field]: event.target.value }))} />
+            </label>)}
+            {dialog === "move" && (departments.isPending || departments.error ?
+              <WorkspaceLoadState error={departments.error} onRetry={() => void departments.refetch()} /> :
+              <DepartmentField label="所属部门" value={draft.departmentId} options={options} onChange={(departmentId) => setDraft((current) => ({ ...current, departmentId }))} />)}
+            {dialog === "status" && <p className="text-body text-fg-muted">{nextStatus === "active" ? "恢复该成员在本租户的访问。" : "停用后，该成员将失去本租户的访问权限。"}</p>}
+            {error && <p role="alert" className="text-body text-fg-danger">{error}</p>}
+          </div>
+          <DialogFooter>
+            <Button type="button" variant="tertiary" disabled={mutation.isPending} onClick={() => setDialog(null)}>取消</Button>
+            <Button type="submit" loading={mutation.isPending} disabled={dialog === "move" && !departments.isSuccess}>{dialog === "status" ? statusAction : "保存"}</Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  </WorkspaceRecordDetail>;
 }

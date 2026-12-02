@@ -5,10 +5,10 @@ import { useMutation, useMutationState, useQuery, useQueryClient } from "@tansta
 import { toast } from "@/components/ui/toast";
 import { mockRequest } from "@/lib/api/client";
 import { mockKey, useMockScope } from "@/lib/api/hooks";
+import type { MockBootstrap } from "@/lib/api/session";
 import type { WorkspaceProduct } from "./workspace-products";
 import type { ExtensionId, ExtensionOverrides } from "./workspace-slots";
 
-type Bootstrap = { trials: WorkspaceProduct[] };
 type ExtensionChange = { id: ExtensionId; enabled: boolean };
 
 export function useProductRuntime() {
@@ -20,22 +20,24 @@ export function useProductRuntime() {
   const extensionMutationKey = ["extension-setting", scope.deployment] as const;
   const bootstrap = useQuery({
     queryKey: bootstrapKey,
-    queryFn: ({ signal }) => mockRequest<Bootstrap>("bootstrap", { scope, signal }),
+    queryFn: ({ signal }) => mockRequest<MockBootstrap>("bootstrap", { scope, signal }),
+    refetchOnWindowFocus: true,
   });
+  const controlScope = { ...scope, sessionId: bootstrap.data?.sessionId };
   const extensions = useQuery({
     queryKey: extensionsKey,
-    queryFn: ({ signal }) => mockRequest<ExtensionOverrides>("extensions", { scope, signal }),
+    queryFn: ({ signal }) => mockRequest<ExtensionOverrides>("extensions", { scope: controlScope, signal }),
+    enabled: bootstrap.isSuccess,
   });
   const { mutate: startTrial } = useMutation({
     mutationKey: trialMutationKey,
     mutationFn: (product: WorkspaceProduct) => mockRequest<WorkspaceProduct[]>("products/trials", {
-      scope, method: "PATCH", body: { product },
+      scope: controlScope, method: "PATCH", body: { product },
     }),
     onSuccess: async (confirmed, product) => {
       await client.cancelQueries({ queryKey: bootstrapKey, exact: true });
-      client.setQueryData<Bootstrap>(bootstrapKey, (current) => ({
-        ...current,
-        trials: [...new Set([...(current?.trials ?? []), ...confirmed.filter(id => id === product)])],
+      client.setQueryData<MockBootstrap>(bootstrapKey, (current) => current && ({
+        ...current, trials: [...new Set([...current.trials, ...confirmed.filter(id => id === product)])],
       }));
     },
     onError: (error) => toast.error(error.message),
@@ -49,7 +51,7 @@ export function useProductRuntime() {
     mutationKey: extensionMutationKey,
     scope: { id: `extensions:${scope.deployment}` },
     mutationFn: (change: ExtensionChange) => mockRequest<ExtensionOverrides>("extensions", {
-      scope, method: "PATCH", body: change,
+      scope: controlScope, method: "PATCH", body: change,
     }),
     onSuccess: async (confirmed, { id }) => {
       await client.cancelQueries({ queryKey: extensionsKey, exact: true });
@@ -81,5 +83,5 @@ export function useProductRuntime() {
     [extensions.data, pendingExtensions],
   );
 
-  return { trials, startTrial, extensionOverrides, setExtension };
+  return { bootstrap, trials, startTrial, extensionOverrides, setExtension };
 }

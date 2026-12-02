@@ -11,7 +11,11 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-打开 [工作台](http://localhost:3050/workspace)。原入口 `/zentrix-workspace` 会跳转到 `/workspace`。
+使用邮箱和密码登录工作台。预置邮箱为 `carlos@zentrix.dev`、`admin@stellar.example`、`admin@polaris.example` 和 `member@stellar.example`。本地首次打开登录页会生成这些账号共用的演示密码，保存在 `.data/prototype.sqlite.login-password`。自定义数据库时，密码文件位于数据库路径旁，后缀为 `.login-password`。[工作台登录](http://localhost:3050/login)
+
+用 `MOCK_LOGIN_PREFILL=1 pnpm dev` 或 `MOCK_LOGIN_PREFILL=1 pnpm start` 启动本地服务后，可从登录页右下角的「Mock」选择预置账号，填入邮箱和本地演示密码，再点击「登录」。服务绑定 `127.0.0.1`。表单下方的 OAuth、钉钉和 GitHub 为暂未接入的登录选项。
+
+登录后可从左下角账号菜单或右下角「Mock」切换账号。SaaS 演示中，超级管理员可从「Mock」开启全产品试用，然后进入 Directory。原入口 `/zentrix-workspace` 会跳转到 `/workspace`。
 
 - SaaS：[http://localhost:3050/workspace](http://localhost:3050/workspace)
 - 私有化：[http://localhost:3050/workspace?deployment=private](http://localhost:3050/workspace?deployment=private)
@@ -35,6 +39,8 @@ pnpm verify:independence
 本地默认数据库为项目根目录的 `.data/prototype.sqlite`。`MOCK_DATABASE_PATH` 可指定其他文件。开发和 `pnpm start` 使用同一路径，重启服务不会重新覆盖已有数据。
 
 Vercel 部署默认使用 `/tmp/zentrix-prototype.sqlite` 运行演示。相对的 `MOCK_DATABASE_PATH` 从临时目录解析，绝对路径直接使用。每个函数实例独立初始化示例数据，实例回收后演示改动会重置。
+
+本地会话签名密钥由 SQLite 初始化。Vercel 预览通过 `MOCK_LOGIN_PASSWORD` 配置演示密码，多实例可配置同一份私有的 `MOCK_SESSION_SECRET`。设置 `MOCK_AUTH_ENABLED=0` 可关闭 Mock 登录和 API。
 
 运行服务后，恢复初始演示数据：
 
@@ -62,11 +68,14 @@ pnpm mock:reset
 
 普通接口返回 `{ data, requestId }`；失败返回 `{ error: { code, message }, requestId }`。会话回复使用 NDJSON 流。
 
-请求携带 `tenantId`、`workspaceId`、`deployment` 查询参数。默认值为 `stellar`、`platform`、`saas`。接口会按原型账号的空间权限和产品开通规则验证访问。Directory 数据按租户归属；UI 数据缓存包含产品部署、租户与 Workspace。
+除登录和退出外，接口要求有效会话 Cookie。业务请求按 `tenantId`、`workspaceId` 和 `deployment` 校验数据范围和产品开通状态。省略范围时使用登录账号的默认范围，部署模式默认是 `saas`。Directory 按租户存取，个人资料和偏好按账号存取。
 
 | 接口 | 方法 | 用途 |
 | --- | --- | --- |
-| `/api/v1/bootstrap` | GET | 当前账号、默认空间、开通和试用状态 |
+| `/api/v1/auth/login`、`/auth/logout` | POST | 从预置账号建立会话，或退出当前会话 |
+| `/api/v1/auth/mock-credentials` | POST | 启用本地 Mock 填表后，为同源请求返回选中账号的演示凭据 |
+| `/api/v1/auth/switch` | POST | 已登录后，通过 Mock 调试功能更换演示账号 |
+| `/api/v1/bootstrap` | GET | 当前账号、授权范围、开通和试用状态 |
 | `/api/v1/products/trials` | PATCH | SaaS 产品试用状态 |
 | `/api/v1/extensions` | GET / PATCH | 插件开关 |
 | `/api/v1/connect/models` | GET | 模型列表与详情 |
@@ -78,10 +87,10 @@ pnpm mock:reset
 | `/api/v1/works/sessions/:id/runs` | POST | 模拟流式回复；取消保留部分回复 |
 | `/api/v1/connect/requests`、`/eval/requests` | GET | 请求日志 |
 | `/api/v1/connect/traces/:id`、`/eval/traces/:id` | GET | Trace 详情 |
-| `/api/v1/shield/policies`、`/shield/audits` | GET / POST / PATCH / DELETE | 护栏与审计 |
+| `/api/v1/shield/policies`、`/shield/audits` | GET / POST / PATCH / DELETE（审计只读） | 护栏与审计 |
 | `/api/v1/directory/members`、`/directory/departments` | GET / POST / PATCH / DELETE | 成员与组织 |
 | `/api/v1/account/preferences` | GET / PATCH | 个人偏好 |
-| `/api/v1/mock/reset` | POST | 恢复初始数据 |
+| `/api/v1/mock/reset` | POST | 超级管理员恢复当前数据库的初始数据 |
 
 集合路径追加 `/:id` 可读取或修改单条记录。支持 `q`、`provider`、`category`、`status` 筛选。模型接口可用 `scenario=empty`、`scenario=error`、`scenario=slow` 验证数据状态；写接口可用 `scenario=readonly` 验证权限失败。
 

@@ -1,64 +1,25 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode, type Ref } from "react";
 import dynamic from "next/dynamic";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DropdownContent, DropdownMenu, DropdownTrigger } from "@/components/ui/dropdown";
 import { MenuItem } from "@/components/ui/menu-item";
-import { NavItem, NavItemContent, NavItemLabel, NavItemLeading, NavItemTrigger } from "@/components/ui/nav-item";
-import { NavMenu } from "@/components/ui/nav-menu";
+import type { WorksPromptModel } from "@/lib/api/works-models";
 import { useIcons } from "@/lib/icon-context";
 import { TabItem, TabPanel, Tabs, TabsList } from "@/components/ui/tabs";
 import { toast } from "@/components/ui/toast";
-import type { OpenTrace } from "../eval/workspace-diagnostics";
-import { workspaceIcons } from "../workspace/workspace-icons";
+import { SessionMessageTrace } from "../eval/workspace-diagnostics";
 import { WorkspaceTitleBar } from "../workspace/workspace-title-bar";
 import type { WorkspaceSlots } from "../workspace/workspace-slots";
-import { traceForReply } from "../eval/workspace-trace-data";
-import { useWorksSession, type StoredSession, type WorksSessionSummary } from "./use-works-session";
+import { traceForReply, type WorkspaceTrace } from "../eval/workspace-trace-data";
+import { useWorksSession, type StoredSession } from "./use-works-session";
 import { WorkspaceSurface } from "../workspace/zentrix-workspace-views";
-
-export function renderWorksSidebarSessions({ sessions, activeSessionId, query, onSessionOpen, onNavigate }: {
-  sessions: readonly WorksSessionSummary[];
-  activeSessionId?: string;
-  query: string;
-  onSessionOpen: (session: WorksSessionSummary) => void;
-  onNavigate: () => void;
-}) {
-  const SessionIcon = workspaceIcons.chat;
-  const term = query.trim().toLowerCase();
-  const filtered = sessions.filter(({ title }) => title.toLowerCase().includes(term));
-  if (filtered.length === 0) return { hasItems: false, node: null };
-
-  return {
-    hasItems: true,
-    node: (
-      <section>
-        <p className="px-3 pb-1 text-label text-fg-subtle">会话</p>
-        <NavMenu activeValue={activeSessionId} aria-label="Works 会话" keyboardNavigation="roving">
-          {filtered.map((session) => (
-            <NavItem key={session.id} value={session.id}>
-              <NavItemTrigger
-                className="h-8 gap-1.5 px-2"
-                onClick={() => {
-                  onSessionOpen(session);
-                  onNavigate();
-                }}
-                render={<button type="button" title={session.title} />}
-              >
-                <NavItemLeading><SessionIcon aria-hidden size={16} /></NavItemLeading>
-                <NavItemContent><NavItemLabel>{session.title}</NavItemLabel></NavItemContent>
-              </NavItemTrigger>
-            </NavItem>
-          ))}
-        </NavMenu>
-      </section>
-    ),
-  };
-}
+import { worksAgentsPage } from "../workspace/workspace-products";
 
 const Conversation = dynamic(() => import("@/features/works/components/conversation").then(({ WorkspaceConversation }) => WorkspaceConversation));
+const ResourceFiles = dynamic(() => import("../workspace/resource-files").then((module) => module.ResourceFiles));
 
 const detailTabs = [
   { id: "info", label: "信息" },
@@ -66,22 +27,34 @@ const detailTabs = [
   { id: "agent-mcp", label: "应用与 MCP" },
   { id: "agent-skills", label: "技能" },
   { id: "agent-eval", label: "评测" },
+  { id: "trace", label: "Trace" },
 ] as const;
 
-export function WorksAgentDetail({ sessionId, extensions, onTraceOpen, onEvalOpen, onReturn }: {
+export function WorksAgentDetail({ sessionId, sessionTitle, initialModel, extensions, onTraceDetailOpen, showShieldScore, onEvalOpen, onBack, onReturn }: {
   sessionId: string;
+  sessionTitle: string;
+  initialModel?: WorksPromptModel;
   extensions: WorkspaceSlots["zenova.agent.detail_tabs"];
-  onTraceOpen?: OpenTrace;
-  onEvalOpen: () => void;
+  onTraceDetailOpen?: (trace: WorkspaceTrace) => void;
+  showShieldScore: boolean;
+  onEvalOpen?: () => void;
+  onBack: () => void;
   onReturn?: () => void;
 }) {
   const { "info": InfoIcon, ellipsis: MoreIcon, "arrow-left": ReturnIcon, copy: CopyIcon } = useIcons();
   const [selected, setSelected] = useState("info");
+  const [selectedTrace, setSelectedTrace] = useState<WorkspaceTrace>();
+  const traceTab = useRef<HTMLButtonElement>(null);
   const conversation = useWorksSession(sessionId);
   const sessionQuery = conversation.session;
   const session = sessionQuery.data;
+  const breadcrumb = { label: worksAgentsPage.label, onBack };
   const showFiles = extensions.includes("agent-files");
-  const tabs = detailTabs.filter(({ id }) => id === "info" || extensions.includes(id));
+  const tabs = detailTabs.filter(({ id }) => {
+    if (id === "info") return true;
+    if (id === "trace") return Boolean(onTraceDetailOpen);
+    return extensions.includes(id);
+  });
   const active = tabs.some(({ id }) => id === selected) ? selected : "info";
   if (active !== selected) setSelected(active);
 
@@ -94,19 +67,25 @@ export function WorksAgentDetail({ sessionId, extensions, onTraceOpen, onEvalOpe
     }
   }
 
-  if (!session || sessionQuery.error) return <WorkspaceSurface title="会话">
+  if (!session || sessionQuery.error) return <WorkspaceSurface title={sessionTitle} breadcrumb={breadcrumb}>
     <p role={sessionQuery.error ? "alert" : "status"} className="text-body text-fg-muted">{sessionQuery.error?.message ?? "正在加载会话…"}</p>
     {sessionQuery.error && <Button variant="tertiary" onClick={() => void sessionQuery.refetch()}>重试</Button>}
   </WorkspaceSurface>;
 
   const demoArtifacts = session.id === "works-theme";
+  const lastModel = session.messages?.findLast(message => message.role === "assistant" && (message.modelId || message.model));
   return (
     <Conversation
       key={conversation.identity}
       conversation={conversation}
       demoArtifacts={demoArtifacts}
+      defaultModelId={session.agentModelId}
+      initialModel={lastModel ?? (initialModel && { modelId: initialModel.id, model: initialModel.name, provider: initialModel.provider })}
       title={session.title}
-      renderHeader={({ title, actions }) => <WorkspaceTitleBar title={title} actions={actions} />}
+      renderHeader={({ title, actions }) => <>
+        <WorkspaceTitleBar title={title} actions={actions} breadcrumb={breadcrumb} />
+        <h1 className="sr-only">{title}</h1>
+      </>}
       defaultPanelOpen={false}
       showFiles={showFiles}
       panelToggleIcon={InfoIcon}
@@ -118,10 +97,11 @@ export function WorksAgentDetail({ sessionId, extensions, onTraceOpen, onEvalOpe
           {onReturn && <MenuItem index={1} icon={ReturnIcon} label="返回来源" onSelect={onReturn} />}
         </DropdownContent>
       </DropdownMenu>}
-      onReplyTraceOpen={onTraceOpen ? (message, trigger) => onTraceOpen(
-        (!message.attemptId && session.traces?.[message.id]) || traceForReply(message),
-        trigger,
-      ) : undefined}
+      onReplyTraceOpen={onTraceDetailOpen ? (message) => {
+        setSelectedTrace((!message.attemptId && session.traces?.[message.id]) || traceForReply(message));
+        setSelected("trace");
+        requestAnimationFrame(() => traceTab.current?.focus());
+      } : undefined}
       onArtifactOpen={() => {
         if (showFiles) setSelected("agent-files");
       }}
@@ -133,19 +113,27 @@ export function WorksAgentDetail({ sessionId, extensions, onTraceOpen, onEvalOpe
         onSelect={setSelected}
         onEvalOpen={onEvalOpen}
         files={files}
+        traceTabRef={traceTab}
+        trace={selectedTrace}
+        onTraceDetailOpen={onTraceDetailOpen}
+        showShieldScore={showShieldScore}
       />}
     />
   );
 }
 
-function WorksSessionPanel({ session, demoArtifacts, tabs, active, onSelect, onEvalOpen, files }: {
+function WorksSessionPanel({ session, demoArtifacts, tabs, active, onSelect, onEvalOpen, files, traceTabRef, trace, onTraceDetailOpen, showShieldScore }: {
   session: StoredSession;
   demoArtifacts: boolean;
   tabs: readonly (typeof detailTabs)[number][];
   active: string;
   onSelect: (id: string) => void;
-  onEvalOpen: () => void;
+  onEvalOpen?: () => void;
   files: ReactNode;
+  traceTabRef: Ref<HTMLButtonElement>;
+  trace?: WorkspaceTrace;
+  onTraceDetailOpen?: (trace: WorkspaceTrace) => void;
+  showShieldScore: boolean;
 }) {
   const fields = [
     ["会话 ID", session.id],
@@ -155,8 +143,8 @@ function WorksSessionPanel({ session, demoArtifacts, tabs, active, onSelect, onE
 
   return (
     <Tabs value={active} onValueChange={onSelect} variant="underline" color="default" className="flex h-full min-h-0 flex-col">
-      <TabsList aria-label="会话详情页签" className="mx-0 mb-0 mt-1 shrink-0 self-stretch px-2">
-        {tabs.map(({ id, label }) => <TabItem key={id} value={id} label={label} className="shrink-0 px-2 sm:px-3" />)}
+      <TabsList aria-label="会话详情页签" className="mx-0 mb-0 mt-1 max-w-full shrink-0 self-stretch px-2">
+        {tabs.map(({ id, label }) => <TabItem key={id} ref={id === "trace" ? traceTabRef : undefined} value={id} label={label} className="shrink-0 px-2 sm:px-3" />)}
       </TabsList>
       <TabPanel value="info" className="min-h-0 flex-1 overflow-y-auto p-4">
         <dl className="space-y-4 text-body">
@@ -176,13 +164,15 @@ function WorksSessionPanel({ session, demoArtifacts, tabs, active, onSelect, onE
       </TabPanel>
       {tabs.some(({ id }) => id === "agent-files") && (
         <TabPanel value="agent-files" keepMounted className="min-h-0 flex-1 overflow-hidden">
-          {demoArtifacts ? files : <p className="p-4 text-body text-fg-muted">此会话暂无文件。</p>}
+          {demoArtifacts ? files : session.files?.length
+            ? <div className="h-full overflow-y-auto p-4"><ResourceFiles files={session.files} directoryLabel="会话文件" emptyLabel="此会话暂无文件。" /></div>
+            : <p className="p-4 text-body text-fg-muted">此会话暂无文件。</p>}
         </TabPanel>
       )}
       {tabs.some(({ id }) => id === "agent-mcp") && (
         <TabPanel value="agent-mcp" className="min-h-0 flex-1 overflow-y-auto p-4">
           <h3 className="text-body font-semibold">会话工具调用</h3>
-          {session.tools.length ? <ul className="mt-2 divide-y divide-border-subtle">
+          {session.tools?.length ? <ul className="mt-2 divide-y divide-border-subtle">
             {session.tools.map((tool) => (
               <li key={tool.id} className="space-y-1 py-3">
                 <div className="flex flex-wrap items-center gap-2">
@@ -197,13 +187,25 @@ function WorksSessionPanel({ session, demoArtifacts, tabs, active, onSelect, onE
       )}
       {tabs.some(({ id }) => id === "agent-skills") && (
         <TabPanel value="agent-skills" className="min-h-0 flex-1 overflow-y-auto p-4">
-          <p className="text-body text-fg-muted">此智能体暂无已配置的技能。</p>
+          {session.skillUses?.length ? <ul className="divide-y divide-border-subtle text-body">
+            {session.skillUses.map((skill) => <li key={skill.id} className="py-3">
+              <div className="font-medium">{skill.name}</div>
+              <code className="text-label text-fg-muted">{skill.id}</code>
+            </li>)}
+          </ul> : <p className="text-body text-fg-muted">此会话暂无技能调用。</p>}
         </TabPanel>
       )}
       {tabs.some(({ id }) => id === "agent-eval") && (
         <TabPanel value="agent-eval" className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">
           <p className="text-body text-fg-muted">此会话暂无评测结果。</p>
-          <Button variant="tertiary" size="sm" onClick={onEvalOpen}>打开 Eval</Button>
+          {onEvalOpen && <Button variant="tertiary" size="sm" onClick={onEvalOpen}>打开 Eval</Button>}
+        </TabPanel>
+      )}
+      {onTraceDetailOpen && (
+        <TabPanel value="trace" className="flex min-h-0 flex-1 flex-col overflow-hidden">
+          {trace
+            ? <SessionMessageTrace trace={trace} showShieldScore={showShieldScore} onOpenInEval={() => onTraceDetailOpen(trace)} />
+            : <p className="p-4 text-body text-fg-muted">在对话回复下方点击「查看 Trace」，即可查看对应的调用链。</p>}
         </TabPanel>
       )}
     </Tabs>

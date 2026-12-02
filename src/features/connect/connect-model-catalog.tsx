@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { Menu } from "@base-ui/react/menu";
-import { modelCatalogItems, type ResourceCatalogItem } from "@/components/blocks/resource-catalog-01";
+import { modelCatalogItems } from "@/components/blocks/resource-catalog-01";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardGroup, CardHeader, CardTitle } from "@/components/ui/card";
 import { Empty, EmptyActions, EmptyDescription, EmptyHeader, EmptyIllustration, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
@@ -13,33 +13,23 @@ import { Elevated } from "@/lib/elevated";
 import { usePortalContainer } from "@/lib/portal-container-context";
 import { toast } from "@/components/ui/toast";
 import { modelProviderIcons, modelTypeIcons } from "./connect-model-icons";
-import { connectModelDescription } from "./connect-model-labels";
+import { connectModelDescription, connectModelSummary, connectModelTypeLabels } from "./connect-model-labels";
 import { CopyTabIcon, RefreshTabIcon as ReloadIcon } from "../workspace/workspace-tab-icons";
 import { useMockCollection } from "@/lib/api/hooks";
-
-
-
-const typeLabels: Record<string, string> = {
-  Chat: "对话",
-  Vision: "视觉理解",
-  Image: "图像生成",
-  Embedding: "嵌入",
-  Rerank: "重排序",
-  Speech: "语音",
-  Video: "视频",
-};
-const emptyModels: readonly ResourceCatalogItem[] = [];
+import { connectModelsEndpoint, type ConnectModelCatalogItem } from "@/lib/api/connect-models";
+const emptyModels: readonly ConnectModelCatalogItem[] = [];
 const modelTypes = [...new Set(modelCatalogItems.map((item) => item.typeLabel))];
-const typeOptions = [{ value: "all", label: "全部类型" }, ...modelTypes.map((value) => ({ value, label: typeLabels[value] ?? value }))];
+const typeOptions = [{ value: "all", label: "全部类型" }, ...modelTypes.map((value) => ({ value, label: connectModelTypeLabels[value] ?? value }))];
 const providers = [...new Set(modelCatalogItems.map((item) => item.provider))].toSorted((a, b) => a.localeCompare(b));
 
-type ModelAction = (item: ResourceCatalogItem, records: readonly ResourceCatalogItem[]) => void;
-type ModelMenuAction = (item: ResourceCatalogItem, x: number, y: number, trigger: HTMLElement | null) => void;
+type ModelAction = (item: ConnectModelCatalogItem, records: readonly ConnectModelCatalogItem[]) => void;
+type ModelMenuAction = (item: ConnectModelCatalogItem, x: number, y: number, trigger: HTMLElement | null) => void;
 
 function ModelCard({ item, index, onOpen, onOpenNewTab, onMenu }: {
-  item: ResourceCatalogItem; index?: number; onOpen: (item: ResourceCatalogItem) => void; onOpenNewTab: (item: ResourceCatalogItem) => void; onMenu: ModelMenuAction;
+  item: ConnectModelCatalogItem; index?: number; onOpen: (item: ConnectModelCatalogItem) => void; onOpenNewTab: (item: ConnectModelCatalogItem) => void; onMenu: ModelMenuAction;
 }) {
   const ProviderIcon = modelProviderIcons[item.provider as keyof typeof modelProviderIcons];
+  const description = connectModelSummary(connectModelDescription(item));
   return (
     <Card index={index} role="listitem" aria-label={item.name} label={`查看 ${item.name} 详情`} onClick={() => onOpen(item)}
       onClickCapture={(event) => {
@@ -61,16 +51,16 @@ function ModelCard({ item, index, onOpen, onOpenNewTab, onMenu }: {
         </span>
         <CardHeader className="flex min-w-0 flex-1 flex-col gap-0 p-0">
           <CardTitle className="truncate" title={item.name}>{item.name}</CardTitle>
-          <p className="mt-1 text-label text-fg-muted">{item.provider} · {typeLabels[item.typeLabel] ?? item.typeLabel}</p>
-          <CardDescription title={connectModelDescription(item.id)} className="mt-1 line-clamp-3 text-label text-fg-subtle">
-            {connectModelDescription(item.id)}
+          <p className="mt-1 text-label text-fg-muted">{item.vendor || item.provider} · {connectModelTypeLabels[item.typeLabel] ?? item.typeLabel}</p>
+          <CardDescription title={description} className="mt-1 line-clamp-3 text-label text-fg-subtle">
+            {description}
           </CardDescription>
         </CardHeader>
       </CardContent>
       <div aria-hidden className="mx-4 mt-3 border-t border-border-subtle" />
       <CardFooter className="mt-auto flex-wrap justify-between gap-2 px-4 py-3 text-label text-fg-muted tabular-nums">
-        <span>上下文：{item.context}</span>
-        <span>最大输出：{item.maxOutput}</span>
+        <span>上下文：{item.context ?? "—"}</span>
+        <span>{item.typeLabel === "Embedding" ? "向量维度" : "最大输出"}：{item.maxOutput ?? "—"}</span>
       </CardFooter>
     </Card>
   );
@@ -79,12 +69,12 @@ function ModelCard({ item, index, onOpen, onOpenNewTab, onMenu }: {
 /** Model catalog content adapted from resource-catalog-01 for the existing workspace surface. */
 export function ConnectModelCatalog({ onOpen, onOpenNewTab }: { onOpen: ModelAction; onOpenNewTab: ModelAction }) {
   const SearchIcon = useIcon("search");
-  const modelQuery = useMockCollection<ResourceCatalogItem>("connect/models");
+  const modelQuery = useMockCollection<ConnectModelCatalogItem>(connectModelsEndpoint);
   const models = modelQuery.data ?? emptyModels;
   const [query, setQuery] = useState("");
   const [modelType, setModelType] = useState("all");
   const [provider, setProvider] = useState("all");
-  const [menu, setMenu] = useState<{ item: ResourceCatalogItem; x: number; y: number } | null>(null);
+  const [menu, setMenu] = useState<{ item: ConnectModelCatalogItem; x: number; y: number } | null>(null);
   const menuTrigger = useRef<HTMLElement | null>(null);
   const menuActionChosen = useRef(false);
   const portal = usePortalContainer();
@@ -94,7 +84,7 @@ export function ConnectModelCatalog({ onOpen, onOpenNewTab }: { onOpen: ModelAct
   const visibleModels = useMemo(() => models.filter((item) => (
     (modelType === "all" || item.typeLabel === modelType)
     && (provider === "all" || item.provider === provider)
-    && (!normalizedQuery || `${item.name} ${item.modelId} ${item.provider} ${item.description} ${connectModelDescription(item.id)} ${typeLabels[item.typeLabel]}`.toLocaleLowerCase().includes(normalizedQuery))
+    && (!normalizedQuery || `${item.name} ${item.modelId} ${item.provider} ${item.vendor ?? ""} ${item.description} ${connectModelDescription(item)} ${connectModelTypeLabels[item.typeLabel]}`.toLocaleLowerCase().includes(normalizedQuery))
   )), [models, modelType, provider, normalizedQuery]);
 
   function resetConditions() {

@@ -3,6 +3,7 @@ import type { AgentMessageTraceData, AgentMessageTraceStatus } from "@/component
 export type WorkspaceTrace = {
   title: string;
   requestId: string;
+  workspaceId?: string;
   shieldScore?: number;
   data: AgentMessageTraceData;
 };
@@ -13,9 +14,11 @@ export type GatewayRequest = {
   method: "POST";
   path: string;
   model: string;
+  modelId?: string;
   provider: string;
   status: number;
   durationMs: number;
+  workspaceId?: string;
 };
 
 type ReplyTraceInput = {
@@ -24,6 +27,7 @@ type ReplyTraceInput = {
   startedAt?: string;
   text: string;
   model?: string;
+  modelId?: string;
   provider?: string;
   metrics?: { durationMs?: number; inputTokens?: number; outputTokens?: number };
   stopped?: boolean;
@@ -63,6 +67,7 @@ function buildTrace(request: GatewayRequest, reply?: ReplyTraceInput): Workspace
   const durationMs = Math.max(1, request.durationMs);
   const routingMs = Math.min(45, Math.round(durationMs * 0.12));
   const model = reply?.model ?? request.model;
+  const modelId = reply?.modelId ?? request.modelId;
   const provider = reply?.provider ?? request.provider;
   return {
     title: request.id === sampleRequest.id ? "设置页主题调整" : reply ? "Works 聊天回复" : `${request.method} ${request.path}`,
@@ -103,7 +108,7 @@ function buildTrace(request: GatewayRequest, reply?: ReplyTraceInput): Workspace
           startOffsetMs: 0,
           durationMs: routingMs,
           status: "success",
-          output: { model, provider },
+          output: { model, provider, ...(modelId ? { modelId } : {}) },
         },
         {
           id: `${id}:model`,
@@ -116,6 +121,7 @@ function buildTrace(request: GatewayRequest, reply?: ReplyTraceInput): Workspace
           status,
           model,
           provider,
+          ...(modelId ? { attributes: { "model.id": modelId } } : {}),
           usage: reply?.metrics ? { inputTokens: reply.metrics.inputTokens, outputTokens: reply.metrics.outputTokens } : undefined,
           error: status === "error" ? { code: "UPSTREAM_TIMEOUT", message: "示例请求等待上游模型响应超时。" } : undefined,
         },

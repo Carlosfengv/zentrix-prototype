@@ -1,78 +1,177 @@
 "use client";
 
-import { useCallback, useMemo } from "react";
-import { ModelDetail02, defaultModelAnalyticsDetail, type ModelAnalyticsDetailData } from "@/components/blocks/model-detail-02";
-import { modelCatalogItems, type ResourceCatalogItem } from "@/components/blocks/resource-catalog-01";
+import { useState, type ReactNode } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { DetailList, DetailListItem, DetailListLabel, DetailListSection, DetailListSectionLabel, DetailListSeparator, DetailListValue } from "@/components/ui/detail-list";
+import { InlineNotice } from "@/components/ui/inline-notice";
+import { PageBody } from "@/components/ui/page-layout";
+import { ResourceDetailLayout } from "@/components/ui/resource-detail-layout";
+import { TabItem, TabPanel, Tabs, TabsList } from "@/components/ui/tabs";
 import { toast } from "@/components/ui/toast";
-import { modelProviderIcons } from "./connect-model-icons";
-import { connectModelDescription, connectModelDetailLabels } from "./connect-model-labels";
+import { MockApiError } from "@/lib/api/client";
+import { connectModelsEndpoint, type ConnectModelCatalogItem, type ConnectModelChange, type ConnectModelRecord } from "@/lib/api/connect-models";
+import { useMockMutation, useMockRecord, useMockScope } from "@/lib/api/hooks";
 import { WorkspaceRecordHeader } from "../workspace/workspace-record-header";
+import { connectModelsPage } from "../workspace/workspace-products";
+import { ConnectModelApi } from "./connect-model-api";
+import { modelProviderIcons } from "./connect-model-icons";
+import { connectModelCapabilities, connectModelDescription, connectModelSummary, formatConnectModelModalities, formatConnectModelPrice } from "./connect-model-labels";
+import { ConnectModelEditAction, ConnectModelManagementPanels, ConnectModelManagementTabItems } from "./connect-model-management";
+import { ConnectModelOverview } from "./connect-model-overview";
 
-function mockModelDetail(model: ResourceCatalogItem): ModelAnalyticsDetailData {
-  const base = defaultModelAnalyticsDetail;
-  const localizedPoints = (points: ModelAnalyticsDetailData["activity"] | ModelAnalyticsDetailData["pricing"]["effectiveInput"]) => points.map((point) => ({ ...point, date: point.date.replace(/^Sep (\d+)/, "9月$1日") }));
-  const names: Record<string, string> = {
-    openai: model.provider,
-    "openai-flex": `${model.provider}（弹性）`,
-    "openai-fast": `${model.provider}（高速）`,
-    azure: `${model.provider}（亚太）`,
-    "azure-us": `${model.provider}（美国）`,
-  };
-  return {
-    ...base,
-    model: {
-      name: model.name,
-      provider: model.provider,
-      slug: `${model.provider.toLowerCase().replace(/[^a-z0-9]+/g, "-")}/${model.modelId ?? model.id}`,
-      description: connectModelDescription(model.id),
-      facts: [
-        { label: "模型类型", value: connectModelDetailLabels[model.typeLabel] ?? model.typeLabel },
-        { label: "输入 / 输出价格", value: "$10 / $50", unit: "每百万 Token" },
-        { label: "上下文窗口", value: model.context ?? "—", detail: `最大输出：${model.maxOutput ?? "—"}` },
-        { label: "上架日期", value: model.createdAt },
-      ],
-    },
-    providers: base.providers.map((provider) => ({ ...provider, name: names[provider.id] ?? provider.name })),
-    pricing: { ...base.pricing,
-      effectiveInput: localizedPoints(base.pricing.effectiveInput), effectiveOutput: localizedPoints(base.pricing.effectiveOutput),
-      listedInput: localizedPoints(base.pricing.listedInput), listedOutput: localizedPoints(base.pricing.listedOutput),
-      providers: base.pricing.providers.map((provider) => ({ ...provider, name: names[provider.id] ?? provider.name })) },
-    performance: { ...base.performance, charts: base.performance.charts.map((chart) => ({ ...chart, title: connectModelDetailLabels[chart.title] ?? chart.title, unit: chart.unit === "s" ? "秒" : chart.unit === "tok/s" ? "Token/秒" : chart.unit, data: chart.data.map((point) => ({ ...point, date: point.date.replace(/^Sep (\d+)/, "9月$1日") })), series: chart.series.map((series) => ({ ...series, label: names[series.key] ?? series.label, average: series.average.replace("tok/s", "Token/秒").replace(/ s$/, " 秒") })) })) },
-    uptime: { ...base.uptime, rangeLabel: "9月5日 09:00 — 9月8日 09:00" },
-    benchmarkIndexes: base.benchmarkIndexes.map((item) => ({ ...item, label: connectModelDetailLabels[item.label] ?? item.label })),
-    benchmarkGroups: base.benchmarkGroups.map((group) => ({ ...group, label: connectModelDetailLabels[group.label] ?? group.label, metrics: group.metrics.map((metric) => ({ ...metric, label: connectModelDetailLabels[metric.label] ?? metric.label, description: "参考该项标准评测任务的表现，用于比较模型能力。" })) })),
-    apps: base.apps.map((app) => ({ ...app, description: ({ "hermes-agent": "支持持续记忆、工具调用和定时任务的开源智能体。", codex: "协助完成代码编写、审查和交付的编程智能体。", cursor: "集成 AI 能力的代码编辑器。", omp: "支持工具调用与工作流编排的智能体应用。", pi: "可定制的个人编程智能体。" } as Record<string, string>)[app.id] ?? "通过网关调用模型的应用。" })),
-    appActivity: base.appActivity.map((point) => ({ ...point, date: point.date.replace(/^Sep (\d+)/, "9月$1日") })),
-    activity: base.activity.map((point) => ({ ...point, date: point.date.replace(/^Sep (\d+)/, "9月$1日") })),
-    faqs: [
-      { id: "what-is", question: `${model.name} 是什么模型？`, answer: connectModelDescription(model.id) },
-      { id: "cost", question: `${model.name} 如何计费？`, answer: "当前展示的价格为每百万输入 Token 10 美元、每百万输出 Token 50 美元。价格分析中可查看不同供应商、缓存命中和路由方式对应的成本。" },
-      { id: "context", question: `${model.name} 的上下文和最大输出是多少？`, answer: `目录中展示的上下文窗口为 ${model.context ?? "—"}，最大输出为 ${model.maxOutput ?? "—"}。` },
-      { id: "tools", question: "如何使用工具调用和结构化输出？", answer: "在调用参数中配置 tools、tool_choice 或 response_format。可用参数取决于所选模型类型及供应商接口。" },
-      { id: "modalities", question: "支持哪些输入和输出？", answer: `该模型的目录类型为「${connectModelDetailLabels[model.typeLabel] ?? model.typeLabel}」，可在接入配置中查看相应的输入、输出与调用参数。` },
-      { id: "providers", question: `${model.name} 有哪些供应商路由？`, answer: `当前包含 ${model.provider} 的标准、弹性、高速及区域路由，可根据价格、延迟、吞吐量和可用性比较选择。` },
-      { id: "released", question: "模型何时上架？", answer: `目录中记录的上架日期为 ${model.createdAt}。` },
-    ],
-  };
-}
+const availabilityLabels = {
+  available: "可调用",
+  unpublished: "已停用",
+  not_distributed: "未授权",
+  forbidden: "需调用权限",
+};
 
-export function ConnectModelDetail({ model, records = modelCatalogItems, onBack, onClose, onNavigate, onApiKeyOpen }: {
-  model: ResourceCatalogItem;
-  records?: readonly ResourceCatalogItem[];
+export function ConnectModelDetail({ model, records = [model], workspaces, canManage, onBack, onClose, onNavigate, onApiKeyOpen }: {
+  model: ConnectModelCatalogItem;
+  records?: readonly ConnectModelCatalogItem[];
+  workspaces: readonly { id: string; label: string }[];
+  canManage: boolean;
   onBack: () => void;
   onClose?: () => void;
-  onNavigate: (model: ResourceCatalogItem) => void;
-  onApiKeyOpen: () => void;
+  onNavigate: (model: ConnectModelCatalogItem) => void;
+  onApiKeyOpen?: () => void;
 }) {
-  const data = useMemo(() => mockModelDetail(model), [model]);
-  const renderProviderIcon = useCallback((_name: string, size: number) => {
-    const Icon = modelProviderIcons[model.provider as keyof typeof modelProviderIcons];
-    return Icon ? <Icon aria-hidden size={size} /> : null;
-  }, [model.provider]);
+  const [tab, setTab] = useState("basic");
+  const scope = useMockScope();
+  const detail = useMockRecord<ConnectModelRecord>(`${connectModelsEndpoint}/${encodeURIComponent(model.id)}`);
+  const update = useMockMutation<ConnectModelRecord>(connectModelsEndpoint);
+  const record = detail.data;
+  const management = canManage ? record?.management : undefined;
+  const header = <WorkspaceRecordHeader record={record ?? model} records={records}
+    listLabel={connectModelsPage.label} recordLabel="模型" onBack={onBack} onClose={onClose} onNavigate={onNavigate} />;
 
-  return <ModelDetail02 embedded data={data} labels={connectModelDetailLabels} locale="zh-CN" renderProviderIcon={renderProviderIcon}
-    renderContentHeader={() => <WorkspaceRecordHeader record={model} records={records} listLabel="模型" onBack={onBack} onClose={onClose} onNavigate={onNavigate} />}
-    onOpenPlayground={() => toast.info("模型调试功能尚未接入 Web 预览。")}
-    onRequestApiKey={onApiKeyOpen}
-    onProviderSelect={(id) => toast.info(`${data.providers.find((provider) => provider.id === id)?.name ?? "供应商"} 路由详情尚未接入 Web 预览。`)} />;
+  async function save(change: ConnectModelChange) {
+    if (!management || scope.scenario === "readonly" || update.isPending) return false;
+    try {
+      await update.mutateAsync({ method: "PATCH", id: model.id, data: change });
+      toast.success("模型设置已保存");
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  if (!record || detail.isError) {
+    const message = detail.error instanceof MockApiError && detail.error.status === 404
+      ? "当前租户中没有这个模型。"
+      : detail.error?.message ?? "无法加载模型详情。";
+    return <div className="flex h-full min-h-0 flex-col">
+      {header}
+      <PageBody className="max-w-none p-4">
+        {detail.isError ? <div className="flex flex-wrap items-center gap-2">
+          <InlineNotice role="alert" variant="emphasized" tone="danger">{message}</InlineNotice>
+          <Button size="sm" variant="tertiary" onClick={() => void detail.refetch()}>重试</Button>
+        </div> : <p role="status" className="text-body text-fg-muted">正在加载模型详情…</p>}
+      </PageBody>
+    </div>;
+  }
+
+  const ProviderIcon = modelProviderIcons[record.provider as keyof typeof modelProviderIcons];
+  const description = connectModelDescription(record);
+  const summary = connectModelSummary(description);
+  const status = management ? (management.published ? "已启用" : "已停用") : availabilityLabels[record.availability];
+  const statusTone = (management?.published ?? (record.availability === "available")) ? "success" : "neutral";
+  const readOnly = scope.scenario === "readonly";
+  const activeTab = management || tab === "api" ? tab : "basic";
+  const overview = activeTab === "basic";
+
+  return <Tabs value={activeTab} onValueChange={setTab} variant="pill" className="h-full min-h-0 min-w-0 flex-1">
+    <ResourceDetailLayout
+      embedded
+      data-model-view={management ? "management" : "catalog"}
+      contentHeader={header}
+      title={record.name}
+      description={summary && <span title={summary}>{summary}</span>}
+      leading={ProviderIcon && <ProviderIcon size={28} aria-hidden />}
+      status={<Badge size="sm" variant="strong" status={statusTone}>{status}</Badge>}
+      actions={(management || record.availability === "available") && <>
+        {record.availability === "available" && <Button size="sm" variant="tertiary"
+          onClick={() => toast.info("模型调试功能尚未接入 Web 预览。")}>打开模型调试</Button>}
+        {management && <ConnectModelEditAction key={scope.tenantId} model={record} saving={update.isPending}
+          readOnly={readOnly} onSave={save} />}
+      </>}
+      tabs={<TabsList aria-label={management ? "模型管理详情" : "模型详情"} className="my-0 w-max max-w-none">
+        <TabItem value="basic" label="基本信息" />
+        {management && <ConnectModelManagementTabItems groupCount={management.groups.length} />}
+        <TabItem value="api" label="API 调用" />
+      </TabsList>}
+      aside={overview && <ModelProperties model={record} summary={summary} published={management?.published} />}
+      asideLabel="模型属性"
+      asideSide="left"
+      asideWidth="25rem"
+      scrollMode={overview ? "columns" : "body"}
+    >
+      <TabPanel value="basic">
+        <ConnectModelOverview key={record.id} model={record} description={description} />
+      </TabPanel>
+      {management && <ConnectModelManagementPanels model={record} management={management}
+        workspaces={workspaces} onSave={save} saving={update.isPending} readOnly={readOnly} />}
+      <TabPanel value="api"><ConnectModelApi model={record} onApiKeyOpen={onApiKeyOpen} /></TabPanel>
+    </ResourceDetailLayout>
+  </Tabs>;
+}
+
+function ModelProperties({ model, summary, published }: { model: ConnectModelRecord; summary: string; published?: boolean }) {
+  const capabilities = connectModelCapabilities(model);
+  const reference = model.openRouter;
+  const price = formatConnectModelPrice(reference?.textPricePerMillion);
+  const embedding = model.typeLabel === "Embedding";
+  const managed = published !== undefined;
+  return <DetailList aria-label="模型规格与属性">
+    <DetailListSection aria-label="基本属性">
+      <DetailListSectionLabel>基本属性</DetailListSectionLabel>
+      <ModelProperty label="模型 ID"><code className="break-all text-label">{model.modelId ?? model.id}</code></ModelProperty>
+      {!managed && <ModelProperty label="厂商">{model.vendor || model.provider}</ModelProperty>}
+      <ModelProperty label={reference ? "OpenRouter 收录" : "上架日期"}>{reference?.listedOn ?? model.createdAt}</ModelProperty>
+      {managed && <ModelProperty label="发布状态">
+        <Badge size="sm" status={published ? "success" : "neutral"}>{published ? "已启用" : "已停用"}</Badge>
+      </ModelProperty>}
+    </DetailListSection>
+    {managed && <>
+      <DetailListSeparator />
+      <DetailListSection aria-label="对外展示">
+        <DetailListSectionLabel>对外展示</DetailListSectionLabel>
+        <ModelProperty label="显示名">{model.name}</ModelProperty>
+        <ModelProperty label="厂商">{(model.vendor ?? model.provider) || "—"}</ModelProperty>
+        <ModelProperty label="说明" className="items-start">
+          <p className="line-clamp-3 wrap-anywhere">{summary || "—"}</p>
+        </ModelProperty>
+      </DetailListSection>
+    </>}
+    <DetailListSeparator />
+    <DetailListSection aria-label="模型能力">
+      <DetailListSectionLabel>模型能力</DetailListSectionLabel>
+      <ul className="flex flex-wrap gap-1.5 py-1" aria-label="能力标签">
+        {capabilities.map(capability => <li key={capability}><Badge size="sm" color="blue">{capability}</Badge></li>)}
+      </ul>
+    </DetailListSection>
+    <DetailListSeparator />
+    <DetailListSection aria-label="模型规格">
+      <DetailListSectionLabel>模型规格</DetailListSectionLabel>
+      <ModelProperty label="上下文窗口">{model.context ?? "—"}</ModelProperty>
+      <ModelProperty label={embedding ? "向量维度" : "最大输出"}>{model.maxOutput ?? "—"}</ModelProperty>
+      {reference && <ModelProperty label="输入 / 输出">
+        {formatConnectModelModalities(reference.inputModalities)} → {formatConnectModelModalities(reference.outputModalities)}
+      </ModelProperty>}
+      <ModelProperty label="参考价（USD）" className="items-start">
+        {price ? <>
+          <div className="tabular-nums">{price}</div>
+          <div className="text-label text-fg-subtle">每百万文本 Token</div>
+        </> : "暂无参考报价"}
+      </ModelProperty>
+    </DetailListSection>
+  </DetailList>;
+}
+
+function ModelProperty({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
+  return <DetailListItem className={className}>
+    <DetailListLabel>{label}</DetailListLabel>
+    <DetailListValue>{children}</DetailListValue>
+  </DetailListItem>;
 }

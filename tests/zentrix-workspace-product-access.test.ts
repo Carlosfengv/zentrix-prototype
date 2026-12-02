@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { accessibleProductPages, marketProductsPage, productAccess, productPages } from "../src/features/workspace/workspace-products";
-import { accessibleTenants, productScopeMode, resolveWorkspaceScope } from "../src/features/workspace/workspace-scope";
+import { accessibleProductPages, accessibleProductSections, marketProductsPage, productAccess, productPages } from "../src/features/workspace/workspace-products";
+import { accessibleTenants, canAccessOps, canImpersonateTenant, productScopeMode, resolveWorkspaceScope } from "../src/features/workspace/workspace-scope";
 import { resolveWorkspaceSlots } from "../src/features/workspace/workspace-slots";
+import { accountAccess, mockAccountById } from "../src/server/mock/accounts";
+
+const superAdmin = accountAccess(mockAccountById("carlos")!);
+const platformOps = accountAccess(mockAccountById("platform-ops")!);
+const stellar = accountAccess(mockAccountById("stellar-admin")!);
+const polaris = accountAccess(mockAccountById("polaris-admin")!);
+const member = accountAccess(mockAccountById("stellar-user")!);
 
 describe("workspace product access", () => {
   it("offers unactivated SaaS products and moves trial products into the workspace", () => {
@@ -25,52 +32,98 @@ describe("workspace product access", () => {
   it("offers product management in the application center", () => {
     expect(productPages("market")).toContain(marketProductsPage);
   });
+
+  it("shows separate agent and Persona catalogs and restricts enterprise channels to admins", () => {
+    const adminPages = accessibleProductPages(stellar, "works", stellar.defaultScope).map(({ label }) => label);
+    const memberPages = accessibleProductPages(member, "works", member.defaultScope).map(({ label }) => label);
+
+    expect(adminPages).toEqual(expect.arrayContaining(["智能体", "定时任务", "Persona 模板", "企业频道"]));
+    expect(adminPages).not.toContain("智能体运营");
+    const adminSections = accessibleProductSections(stellar, "works", stellar.defaultScope);
+    expect(adminSections.find(({ label }) => label === "装配与任务")?.pages.map(({ label }) => label))
+      .toEqual(["应用与技能", "定时任务", "Persona 模板", "企业频道"]);
+    expect(adminSections.some(({ label }) => label === "管理")).toBe(false);
+    expect(memberPages).toEqual(expect.arrayContaining(["智能体", "定时任务", "Persona 模板"]));
+    expect(memberPages).not.toContain("企业频道");
+  });
 });
 
 describe("workspace scope", () => {
-  it("carries the selected tenant and workspace between products that allow them", () => {
-    const selected = { tenantId: "stellar", workspaceId: "design" };
-    expect(resolveWorkspaceScope(accessibleTenants("works"), selected)).toBe(selected);
-    expect(resolveWorkspaceScope(accessibleTenants("connect"), selected)).toBe(selected);
+  it("enforces four-level scope modes across business and system apps", () => {
+    expect(productScopeMode("works")).toBe("workspace");
+    expect(productScopeMode("connect")).toBe("tenant");
+    expect(productScopeMode("eval")).toBe("tenant");
+    expect(productScopeMode("shield")).toBe("tenant");
+    expect(productScopeMode("directory")).toBe("tenant");
+    expect(productScopeMode("ops")).toBe("platform");
+    expect(productScopeMode("market")).toBe("none");
   });
 
-  it("uses another allowed workspace in the same tenant before falling back to another tenant", () => {
-    expect(resolveWorkspaceScope(accessibleTenants("eval"), { tenantId: "stellar", workspaceId: "design" }))
+  it("carries the selected tenant and workspace between products that allow them", () => {
+    const selected = { tenantId: "stellar", workspaceId: "design" };
+    expect(resolveWorkspaceScope(accessibleTenants(stellar, "works"), selected)).toBe(selected);
+    expect(resolveWorkspaceScope(accessibleTenants(stellar, "connect"), selected)).toBe(selected);
+  });
+
+  it("falls back to an allowed workspace in Works and to an authorized tenant in tenant-scoped products", () => {
+    expect(resolveWorkspaceScope(accessibleTenants(stellar, "works"), { tenantId: "stellar", workspaceId: "quality" }))
       .toEqual({ tenantId: "stellar", workspaceId: "platform" });
-    const connect = accessibleTenants("connect");
+    const connect = accessibleTenants(stellar, "connect");
     expect(connect.map(({ id }) => id)).toEqual(["stellar"]);
     expect(resolveWorkspaceScope(connect, { tenantId: "polaris", workspaceId: "research" }))
       .toEqual({ tenantId: "stellar", workspaceId: "platform" });
     expect(resolveWorkspaceScope([], { tenantId: "polaris", workspaceId: "research" })).toBeUndefined();
   });
 
-  it("hides tenant/workspace scope switcher for global control-plane products like IAM directory and market", () => {
-    expect(productScopeMode("directory")).toBe("none");
-    expect(productScopeMode("market")).toBe("none");
-    expect(accessibleTenants("directory")).toEqual([]);
-    expect(accessibleTenants("market")).toEqual([]);
-    expect(accessibleTenants("eval", "tenant").map(({ id }) => id)).toEqual(["stellar", "polaris"]);
+  it("authorizes Directory by tenant independently of Workspace and keeps market/ops global", () => {
+    expect(accessibleTenants(member, "directory")).toEqual([]);
+    expect(accessibleTenants(superAdmin, "market")).toEqual([]);
+    expect(accessibleTenants(superAdmin, "ops")).toEqual([]);
+    expect(accessibleTenants(superAdmin, "directory").map(({ id }) => id)).toEqual(["stellar", "polaris"]);
+    expect(accessibleProductPages(stellar, "directory", { tenantId: "stellar", workspaceId: "quality" }).map(({ id }) => id))
+      .toEqual(["directory-overview", "organization", "teams", "identity-providers", "roles", "approvals", "tenant-settings"]);
+    expect(accessibleProductPages(stellar, "directory", polaris.defaultScope)).toEqual([]);
   });
 
-  it("filters product navigation pages by workspace RBAC role and tenant subscription plan", () => {
-    const adminPages = accessibleProductPages("connect", { tenantId: "stellar", workspaceId: "platform" }).map(({ id }) => id);
-    const memberPages = accessibleProductPages("connect", { tenantId: "stellar", workspaceId: "design" }).map(({ id }) => id);
+  it("gates Zentrix Ops pages and tenant impersonation by platform permission domains", () => {
+    expect(canAccessOps(superAdmin)).toBe(true);
+    expect(canAccessOps(platformOps)).toBe(true);
+    expect(canAccessOps(stellar)).toBe(false);
+    expect(canAccessOps(member)).toBe(false);
+
+    expect(canImpersonateTenant(superAdmin)).toBe(true);
+    expect(canImpersonateTenant(platformOps)).toBe(false);
+    expect(canImpersonateTenant(stellar)).toBe(false);
+
+    const superOpsPages = accessibleProductPages(superAdmin, "ops").map(({ id }) => id);
+    const opsOnlyPages = accessibleProductPages(platformOps, "ops").map(({ id }) => id);
+    expect(superOpsPages).toEqual(expect.arrayContaining(["ops-overview", "ops-tenants", "ops-gateway", "ops-security", "ops-accounts"]));
+    expect(opsOnlyPages).toEqual(expect.arrayContaining(["ops-overview", "ops-gateway", "ops-security"]));
+    expect(opsOnlyPages).not.toContain("ops-tenants");
+    expect(opsOnlyPages).not.toContain("ops-accounts");
+  });
+
+  it("uses tenant permissions for Connect/Eval navigation across accounts and tenants", () => {
+    const adminPages = accessibleProductPages(stellar, "connect", stellar.defaultScope).map(({ id }) => id);
+    const memberPages = accessibleProductPages(member, "connect", stellar.defaultScope).map(({ id }) => id);
     expect(adminPages).toContain("connect-keys");
     expect(adminPages).toContain("routing");
-    expect(adminPages).toContain("rule-templates");
+    expect(adminPages).toContain("connect-requests");
     expect(memberPages).toContain("connect-models");
+    expect(memberPages).toContain("connect-assets");
     expect(memberPages).not.toContain("connect-keys");
     expect(memberPages).not.toContain("routing");
+    expect(memberPages).not.toContain("connect-requests");
 
-    const enterpriseEval = accessibleProductPages("eval", { tenantId: "stellar", workspaceId: "platform" }).map(({ id }) => id);
-    const auditorEval = accessibleProductPages("eval", { tenantId: "stellar", workspaceId: "quality" }).map(({ id }) => id);
-    const starterEval = accessibleProductPages("eval", { tenantId: "polaris", workspaceId: "research" }).map(({ id }) => id);
-    expect(enterpriseEval).toContain("eval-mcp");
-    expect(enterpriseEval).toContain("collector");
-    expect(auditorEval).toContain("eval-mcp");
-    expect(auditorEval).not.toContain("collector");
-    expect(starterEval).toContain("collector");
-    expect(starterEval).not.toContain("eval-mcp");
+    const stellarEval = accessibleProductPages(stellar, "eval", stellar.defaultScope).map(({ id }) => id);
+    const polarisEval = accessibleProductPages(polaris, "eval", polaris.defaultScope).map(({ id }) => id);
+    const memberEval = accessibleProductPages(member, "eval", stellar.defaultScope).map(({ id }) => id);
+    expect(stellarEval).toContain("sessions");
+    expect(stellarEval).toContain("gateway-requests");
+    expect(stellarEval).toContain("collector");
+    expect(memberEval).toEqual([]);
+    expect(stellarEval).toEqual(polarisEval);
+    expect(adminPages).toEqual(accessibleProductPages(polaris, "connect", polaris.defaultScope).map(({ id }) => id));
   });
 });
 
@@ -87,12 +140,18 @@ describe("workspace extension slots", () => {
     expect(resolveWorkspaceSlots(products, {})).toEqual({
       "global.context.slide_drawer": true,
       "flow.canvas.action_nodes": ["shield-guardrail"],
+      "flow.policy.condition_dimensions": [],
       "zenova.agent.detail_tabs": ["agent-files", "agent-mcp", "agent-skills", "agent-eval"],
+      "workspace.detail.tabs": ["workspace-agents"],
+      "skill.candidate.draft_source": true,
     });
     expect(resolveWorkspaceSlots(products, { trace: false, "shield-guardrail": false, "agent-mcp": false })).toEqual({
       "global.context.slide_drawer": false,
       "flow.canvas.action_nodes": [],
+      "flow.policy.condition_dimensions": [],
       "zenova.agent.detail_tabs": ["agent-files", "agent-skills", "agent-eval"],
+      "workspace.detail.tabs": ["workspace-agents"],
+      "skill.candidate.draft_source": true,
     });
   });
 });

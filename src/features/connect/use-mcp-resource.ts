@@ -5,11 +5,13 @@ import { queryOptions, useMutation, useMutationState, useQuery, useQueryClient, 
 import { toast } from "@/components/ui/toast";
 import { MockApiError, type MockScope } from "@/lib/api/client";
 import { mockKey, useMockScope } from "@/lib/api/hooks";
+import { worksApplicationPath, worksApplicationsPath } from "@/lib/api/works-applications";
+import { isWorksAgentInformationPath } from "@/lib/api/works-agent-information";
 import {
   fetchMcpResource, fetchMcpResources, mcpResourcePath, mcpResourcesPath, patchMcpResource, type McpChange, type McpResource,
 } from "@/lib/api/mcp";
 
-export type McpRecordTarget = { id: string; scope: MockScope; recordIds: readonly string[] };
+export type McpRecordTarget = { id: string; name: string; scope: MockScope; recordIds: readonly string[] };
 
 function listOptions(scope: MockScope) {
   return queryOptions({
@@ -58,6 +60,11 @@ export function useMcpResource(target: McpRecordTarget) {
       ]);
       client.setQueryData(detailKey, resource);
       client.setQueryData(listKey, current => current?.map(item => item.id === id ? resource : item));
+      // Works reads the same tenant catalog with workspace-specific query keys.
+      void client.invalidateQueries({
+        queryKey: listKey.slice(0, -3),
+        predicate: ({ queryKey }) => queryKey.at(-1) === worksApplicationsPath || queryKey.at(-1) === worksApplicationPath(id) || isWorksAgentInformationPath(queryKey.at(-1)),
+      });
       toast.success("设置已保存");
     },
     onError: (error, { scope, id }) => {
@@ -82,17 +89,23 @@ export function useMcpResource(target: McpRecordTarget) {
   const records = useMemo(() => {
     const current = list.isError ? [] : (list.data ?? []);
     const sameScope = scope.deployment === target.scope.deployment
-      && scope.tenantId === target.scope.tenantId && scope.workspaceId === target.scope.workspaceId;
+      && scope.tenantId === target.scope.tenantId;
     if (!sameScope) return current;
     const byId = new Map(current.map(resource => [resource.id, resource]));
     return target.recordIds.flatMap(id => { const record = byId.get(id); return record ? [record] : []; });
   }, [list.data, list.isError, scope, target]);
+  const categoryOptions = useMemo(() => [...new Map((list.data ?? []).flatMap(({ categoryId, category }) => {
+    if (!category) return [];
+    const id = categoryId ?? category;
+    return [[id, { id, label: category }] as const];
+  })).values()], [list.data]);
 
   return {
     scope,
     detail,
     resource,
     records,
+    categoryOptions,
     isSaving,
     save: (change: McpChange) => mutate({ scope, id: target.id, change }),
   };

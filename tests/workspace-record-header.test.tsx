@@ -25,8 +25,11 @@ describe("workspace resource navigation", () => {
   it("keeps breadcrumb back separate from closing an independent resource tab", () => {
     const onBack = vi.fn();
     const onClose = vi.fn();
-    render(<WorkspaceRecordHeader record={records[0]} records={[records[0]]} listLabel="模型" onBack={onBack} onClose={onClose} onNavigate={vi.fn()} />);
-    fireEvent.click(screen.getByRole("link", { name: "模型" }));
+    render(<WorkspaceRecordHeader record={records[0]} records={[records[0]]} listLabel="模型中心" recordLabel="模型" onBack={onBack} onClose={onClose} onNavigate={vi.fn()} />);
+    const breadcrumb = screen.getByRole("navigation", { name: "模型中心面包屑" });
+    expect(breadcrumb.textContent).toBe("模型中心/Alpha");
+    expect(breadcrumb.querySelector('[aria-current="page"]')?.textContent).toBe("Alpha");
+    fireEvent.click(screen.getByRole("link", { name: "模型中心" }));
     expect(onBack).toHaveBeenCalledOnce();
     expect(onClose).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "关闭详情" }));

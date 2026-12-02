@@ -19,7 +19,8 @@ export type WorksMessage = WorksModel & {
   metrics?: WorksMetrics;
 };
 
-export type WorksRunInput = WorksModel & {
+export type WorksRunInput = {
+  modelId: string;
   id: string;
   parentId: string;
   prompt: string;
@@ -33,10 +34,12 @@ type WorksRunEvent = WorksRunDelta | { type: "done"; message: WorksMessage };
 export async function streamWorksReply(
   scope: MockScope, sessionId: string, input: WorksRunInput, signal: AbortSignal,
   onDelta: (delta: WorksRunDelta) => void,
+  onAccepted: () => void,
 ): Promise<WorksMessage> {
   const response = await mockResponse(`${worksSessionPath(sessionId)}/runs`, { scope, method: "POST", body: input, signal });
   const reader = response.body?.pipeThrough(new TextDecoderStream()).getReader();
   if (!reader) throw new Error("回复数据不可用。");
+  onAccepted();
   let buffer = "";
   let message: WorksMessage | undefined;
   function consume(line: string) {

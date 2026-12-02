@@ -1,62 +1,35 @@
-export const connectModelDetailLabels: Readonly<Record<string, string>> = {
-  "Files, images, and text input to text output": "输入文件、图像与文本，输出文本",
-  "Files input": "文件输入", "Images input": "图像输入", "Text input": "文本输入", "Text output": "文本输出",
-  "Model page sections": "模型详情目录",
-  Providers: "供应商路由", Pricing: "价格分析", Performance: "性能表现", Uptime: "可用性",
-  Benchmarks: "基准测试", Apps: "应用用量", Activity: "调用活动", FAQ: "常见问题",
-  Provider: "供应商", "Input /M": "输入 / 百万 Token", "Output /M": "输出 / 百万 Token", "Cache read /M": "缓存读取 / 百万 Token",
-  Logs: "记录日志", Private: "隐私模式", Latency: "延迟", Throughput: "吞吐量", s: "秒", "tok/s": "Token/秒",
-  "OpenRouter routes requests across providers based on your preferences and provider health.": "根据路由偏好和供应商健康状态，为模型请求选择合适的供应商。",
-  "Routing mode": "路由模式", "Standard routing": "标准路由", "Nitro: fastest first": "吞吐量优先", "Exacto: lowest latency first": "低延迟优先",
-  "Sort providers": "供应商排序", "Default order": "默认排序", "Lowest input price": "输入价格最低", "Highest uptime": "可用性最高",
-  "No providers are available.": "暂无可用供应商。",
-  "Historical prices paid through OpenRouter, including cache effects and each provider's token share.": "查看历史调用价格，了解缓存命中及不同供应商用量占比对实际成本的影响。",
-  "Weighted input price": "加权输入价格", "Weighted output price": "加权输出价格", "Per 1M tokens": "每百万 Token",
-  "Price history": "价格趋势", "Price history ($ / 1M tokens)": "价格趋势（美元 / 百万 Token）",
-  "Compare effective or listed prices by token direction.": "按输入和输出对比实际价格与标价。",
-  Effective: "实际价格", Listed: "标价", Input: "输入", Output: "输出",
-  "No pricing history is available.": "暂无历史价格数据。", "Price series": "价格曲线",
-  "Effective input": "实际输入价格", "Effective output": "实际输出价格", "Listed input": "输入标价", "Listed output": "输出标价",
-  "Cache hit": "缓存命中率", "1d token share": "近 1 天 Token 占比", "Provider pricing": "供应商价格", "No provider pricing is available.": "暂无供应商价格数据。",
-  "No performance history is available.": "暂无历史性能数据。",
-  "Provider performance measured from real traffic on OpenRouter.": "对比不同供应商在请求处理中的延迟、吞吐量及错误率。",
-  "Performance location": "性能统计区域", "All locations": "全部区域", "United States": "美国",
-  "Performance percentile": "性能分位数", "Performance period": "性能统计时段", "3 days": "近 3 天", "1 week": "近 1 周",
-  "P50 best across providers": "供应商最佳 P50 吞吐量", "P50 best provider": "供应商最佳 P50 延迟",
-  "Independent model evaluations from Artificial Analysis.": "参考 Artificial Analysis 的独立评测结果，了解模型在推理、编码和知识任务中的表现。",
-  "Better than {percentile}% of models": "优于 {percentile}% 的模型",
-  "Apps using GPT-6 Astra through OpenRouter, ranked by captured token volume.": "按 Token 使用量排序，查看使用该模型的应用及调用趋势。",
-  "App activity": "应用调用趋势", "Daily token volume, billions": "每日 Token 用量（十亿）", "App token activity": "应用 Token 用量",
-  "App token activity (billions of tokens)": "应用 Token 用量（十亿）",
-  "Daily prompt, completion, and reasoning tokens processed through OpenRouter.": "查看每日输入、输出及推理 Token 的处理情况。",
-  "Activity metric": "活动指标", Tokens: "Token 用量", Prompt: "输入", Completion: "输出", Reasoning: "推理",
-  "Latest captured day": "最近统计日", "Token activity": "Token 用量趋势", "Daily token activity": "每日 Token 用量",
-  "Daily token activity (Tokens)": "每日 Token 用量", "No activity data is available.": "暂无调用活动数据。",
-  "Frequently asked questions": "常见问题", "No frequently asked questions are available.": "暂无常见问题。",
-  "Open in Playground": "打开模型调试", "Get API key": "获取 API 密钥", "Back to top": "返回顶部",
-  "View data": "查看数据", "Rows per page": "每页行数", "Go to first page": "第一页", "Go to last page": "最后一页", "Go to next page": "下一页", "Go to previous page": "上一页",
-  "Page {page} of {total}": "第 {page} 页，共 {total} 页", "{selected} of {total} row(s) selected.": "已选择 {selected} 行，共 {total} 行",
-  Date: "日期", Time: "时间", "Prompt (Tokens)": "输入 Token", "Completion (Tokens)": "输出 Token", "Reasoning (Tokens)": "推理 Token",
-  "Other apps": "其他应用", "Hermes Agent (B Tokens)": "Hermes Agent（十亿 Token）", "Codex (B Tokens)": "Codex（十亿 Token）", "Other apps (B Tokens)": "其他应用（十亿 Token）",
-  "3D": "3 天", "1W": "1 周", "1M": "1 个月", "3M": "3 个月", "1Y": "1 年", ALL: "全部",
-  "Uptime & Availability": "稳定性与可用性", Availability: "可用性", "Availability over the last 3 days": "近 3 天可用性", "Availability over the last 24 hours": "近 24 小时可用性",
-  "Availability timeline for the last 72 hours": "近 72 小时可用性时间线", "No availability data": "暂无可用性数据",
-  "OpenRouter Availability": "网关路由可用性", "Without Routing": "供应商直连可用性", "Chart series": "图表曲线",
-  "Uptime (3d)": "近 3 天稳定性", "Availability (3d)": "近 3 天可用性",
-  "When an error occurs in an upstream provider, we can recover by routing to another healthy provider, if your request filters allow it. You can access per-provider uptime data programmatically through the": "上游供应商发生错误时，网关可以在路由规则允许的范围内切换至其他健康供应商。",
-  "Endpoints API": "端点 API", "Learn more": "了解更多", "about our load balancing and customization options.": "了解负载均衡与路由配置选项。",
-  Sat: "周六", Sun: "周日", Mon: "周一", Now: "现在", available: "正常", degraded: "降级", unavailable: "不可用",
-  "Model type": "模型类型", "In / out price": "输入 / 输出价格", Context: "上下文窗口", Released: "上架日期", "Demo pricing": "演示价格",
-  "Model provider": "模型提供商", "E2E Latency": "端到端延迟", "AutoExacto Benchmarks": "自动路由基准测试", "Tool Call Error Rate": "工具调用错误率", "Structured Output Error Rate": "结构化输出错误率",
-  Chat: "对话", Vision: "视觉理解", Image: "图像生成", Embedding: "嵌入", Rerank: "重排序", Speech: "语音", Video: "视频",
-  "Intelligence Index": "综合智能指数", "Coding Index": "编码能力指数", "Math Index": "数学能力指数",
-  "Artificial Analysis Intelligence Index": "综合智能指数", "Artificial Analysis Coding Index": "编码能力指数", "Artificial Analysis Agentic Index": "智能体能力指数",
-  "AA-Omniscience Accuracy": "AA-Omniscience 准确率", "AA-Omniscience Non-Hallucination Rate": "AA-Omniscience 非幻觉率",
-  "Requests can fail over to a healthy provider when the routing rules allow it.": "上游供应商发生错误时，网关可以在路由规则允许的范围内切换至其他健康供应商。",
-  "Uptime is the percentage of the past 3 days that at least one provider was responding to requests. Availability is the percentage of time that inference was successfully served. OpenRouter continuously monitors and uses the next-best provider when one returns an error.": "稳定性表示近 3 天至少有一家供应商正常响应的时间占比；可用性表示成功完成推理的时间占比。网关会持续监测供应商状态，并在出现错误时尝试切换路由。",
-  "End-to-end Latency": "端到端延迟", "Error Rate": "错误率", "Cache Hit Rate": "缓存命中率", "GPQA Benchmark": "GPQA 基准测试",
-  Coding: "编码", Knowledge: "知识", "End-to-end latency": "端到端延迟", "Error rate": "错误率",
+import type { ConnectModelCatalogItem, OpenRouterModelReference } from "@/lib/api/connect-models";
+
+export const connectModelTypeLabels: Readonly<Record<string, string>> = {
+  Chat: "对话",
+  Vision: "视觉理解",
+  Image: "图像生成",
+  Embedding: "嵌入",
+  Rerank: "重排序",
+  Speech: "语音",
+  Video: "视频",
 };
+
+const modalityLabels: Readonly<Record<string, string>> = {
+  text: "文本",
+  image: "图片",
+  file: "文件",
+  audio: "音频",
+  video: "视频",
+  embeddings: "向量",
+};
+
+export const connectModelUsd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 6 });
+
+export function formatConnectModelModalities(modalities: readonly string[]) {
+  return modalities.map(modality => modalityLabels[modality] ?? modality).join("、");
+}
+
+export function formatConnectModelPrice(price: OpenRouterModelReference["textPricePerMillion"]) {
+  if (!price) return undefined;
+  const input = `输入 ${connectModelUsd.format(price.input)}`;
+  return price.output === undefined ? input : `${input} / 输出 ${connectModelUsd.format(price.output)}`;
+}
 
 const modelDescriptions: Readonly<Record<string, string>> = {
   "glm-5.2": "面向智能体工程的长上下文推理模型，适用于工具调用与多步骤任务。",
@@ -93,6 +66,37 @@ const modelDescriptions: Readonly<Record<string, string>> = {
   "deepseek-ocr": "识别文档文字和版面结构，将扫描资料转换为结构化内容。",
 };
 
-export function connectModelDescription(id: string): string {
-  return modelDescriptions[id] ?? "通过 Zentrix Connect 统一接入和调用模型服务。";
+// Extra capabilities declared by the prototype's model catalog descriptions.
+const additionalCapabilities: Readonly<Record<string, readonly string[]>> = {
+  "glm-5.2": ["推理", "工具调用"],
+  "qwen-max": ["结构化输出"],
+  "qwen-plus": ["结构化输出"],
+  "gpt-4o": ["多模态"],
+  "gemini-2.5-pro": ["多模态"],
+  "gemini-2.5-flash": ["多模态"],
+  "kimi-thinking": ["推理"],
+  "deepseek-r1": ["推理"],
+  "flux-kontext-pro": ["图像编辑"],
+  "qwen-audio": ["语音理解", "语音转写"],
+  "gpt-4o-mini-tts": ["语音合成"],
+  "qwen-omni": ["语音理解", "文本理解"],
+  "deepseek-ocr": ["文字识别"],
+};
+
+export function connectModelCapabilities({ id, typeLabel, openRouter }: Pick<ConnectModelCatalogItem, "id" | "typeLabel" | "openRouter">): readonly string[] {
+  const capabilities = openRouter?.capabilities ?? additionalCapabilities[id] ?? [];
+  return [...new Set([connectModelTypeLabels[typeLabel] ?? typeLabel, ...capabilities])];
+}
+
+export function connectModelDescription({ id, displayDescription, openRouter }: Pick<ConnectModelCatalogItem, "id" | "displayDescription" | "openRouter">): string {
+  return displayDescription ?? openRouter?.markdown ?? modelDescriptions[id] ?? "通过 Zentrix Connect 统一接入和调用模型服务。";
+}
+
+export function connectModelSummary(markdown: string): string {
+  const firstLine = markdown.split(/\r?\n/)
+    .find(line => /\S/.test(line) && !/^(?:\t| {4}| {0,3}(?:#{1,6}(?:\s|$)|```|~~~))/.test(line))
+    ?.trim() ?? "";
+  return firstLine.replace(/^(?:[-+*>]|\d+\.)\s+/, "")
+    .replace(/!?\[([^\]]*)\]\([^)]+\)/g, "$1")
+    .replace(/(\*\*|__|~~|`)(.+?)\1/g, "$2").trim();
 }

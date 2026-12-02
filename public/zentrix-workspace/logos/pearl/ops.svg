@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-labelledby="pearl-zentrix-ops-title">
+  <title id="pearl-zentrix-ops-title">Zentrix Ops</title>
+  <defs>
+    <linearGradient id="pearl-ops-body" gradientUnits="userSpaceOnUse" x1="78" y1="28" x2="438" y2="490">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.35" stop-color="#fafcfe" />
+      <stop offset="0.74" stop-color="#f4f8fc" />
+      <stop offset="1" stop-color="#e8eff6" />
+    </linearGradient>
+    <linearGradient id="pearl-ops-rack" gradientUnits="userSpaceOnUse" x1="112" y1="112" x2="400" y2="400">
+      <stop offset="0" stop-color="#586375" />
+      <stop offset="0.5" stop-color="#3a4454" />
+      <stop offset="1" stop-color="#252d3a" />
+    </linearGradient>
+    <linearGradient id="pearl-ops-slot" gradientUnits="userSpaceOnUse" x1="130" y1="130" x2="380" y2="380">
+      <stop offset="0" stop-color="#eef4fb" />
+      <stop offset="1" stop-color="#dce6f2" />
+    </linearGradient>
+    <linearGradient id="pearl-ops-accent" gradientUnits="userSpaceOnUse" x1="160" y1="150" x2="350" y2="350">
+      <stop offset="0" stop-color="#0ea5e9" />
+      <stop offset="0.6" stop-color="#2563eb" />
+      <stop offset="1" stop-color="#4f46e5" />
+    </linearGradient>
+  </defs>
+  <g id="pearl-ops-enclosure">
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="url(#pearl-ops-body)" />
+    <path d="M166 26 C116 26 88 33 65 56 C38 83 28 112 28 170 L28 343 C28 397 38 428 63 454 C86 477 116 486 166 486 L345 486 C396 486 425 478 450 454 C475 429 484 397 484 345 L484 169 C484 113 474 82 448 56 C425 34 395 26 345 26 Z" fill="none" stroke="#7894ad" stroke-width="2" stroke-opacity="0.4" />
+  </g>
+  <g id="pearl-ops-cluster">
+    <rect x="108" y="116" width="296" height="82" rx="20" fill="url(#pearl-ops-rack)" />
+    <rect x="122" y="130" width="268" height="54" rx="12" fill="url(#pearl-ops-slot)" />
+    <circle cx="154" cy="157" r="10" fill="#10b981" />
+    <rect x="184" y="149" width="126" height="16" rx="8" fill="url(#pearl-ops-accent)" />
+    <circle cx="356" cy="157" r="7" fill="#64748b" />
+
+    <rect x="108" y="216" width="296" height="82" rx="20" fill="url(#pearl-ops-rack)" />
+    <rect x="122" y="230" width="268" height="54" rx="12" fill="url(#pearl-ops-slot)" />
+    <circle cx="154" cy="257" r="10" fill="#0284c7" />
+    <rect x="184" y="249" width="154" height="16" rx="8" fill="#94a3b8" />
+    <rect x="184" y="249" width="96" height="16" rx="8" fill="#0284c7" />
+    <circle cx="356" cy="257" r="7" fill="#64748b" />
+
+    <rect x="108" y="316" width="296" height="82" rx="20" fill="url(#pearl-ops-rack)" />
+    <rect x="122" y="330" width="268" height="54" rx="12" fill="url(#pearl-ops-slot)" />
+    <circle cx="154" cy="357" r="10" fill="#f59e0b" />
+    <path d="M188 362 L218 362 L232 343 L249 371 L266 352 L282 362 L336 362" fill="none" stroke="#0d9488" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="356" cy="357" r="7" fill="#64748b" />
+  </g>
+</svg>

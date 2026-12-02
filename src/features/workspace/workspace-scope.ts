@@ -1,18 +1,50 @@
 import type { WorkspaceArea, WorkspaceProduct } from "./workspace-products";
 
-export type WorkspaceScopeMode = "workspace" | "tenant" | "none";
-export type TenantPlan = "enterprise" | "starter";
+export type WorkspaceScopeMode = "workspace" | "tenant" | "platform" | "none";
+export type AccountRole = "super_admin" | "platform_ops" | "tenant_admin" | "member";
+export type PlatformDomain = "operations" | "config" | "audit" | "governance";
 export type WorkspaceRole = "admin" | "member" | "auditor";
 export type WorkspacePermission =
   | "read"
   | "write"
+  | "manage_mcp"
+  | "manage_skills"
+  | "invoke_models"
+  | "manage_models"
   | "manage_keys"
   | "manage_routing"
   | "manage_policies"
-  | "manage_collector";
+  | "manage_collector"
+  | "manage_agents"
+  | "manage_directory";
+
+export const accountRoleLabels: Record<AccountRole, string> = {
+  super_admin: "超级管理员",
+  platform_ops: "平台运维员",
+  tenant_admin: "租户管理员",
+  member: "普通用户",
+};
+
+export const platformDomainLabels: Record<PlatformDomain, string> = {
+  operations: "平台运维",
+  config: "平台配置",
+  audit: "平台审计",
+  governance: "平台治理",
+};
+
+export type MockAccount = {
+  id: string;
+  displayName: string;
+  email: string;
+  avatarLabel: string;
+  role: AccountRole;
+  tenantLabel?: string;
+  platformDomains?: readonly PlatformDomain[];
+};
+
+export type MockLoginAccount = MockAccount & { available: boolean };
 
 type ScopeOption = { id: string; label: string; monogram: string };
-
 export type WorkspaceGrant = ScopeOption & {
   role: WorkspaceRole;
   roleLabel: string;
@@ -21,119 +53,26 @@ export type WorkspaceGrant = ScopeOption & {
 };
 
 export type TenantGrant = ScopeOption & {
-  plan: TenantPlan;
-  planLabel: string;
+  directory: boolean;
+  tenantProducts: readonly WorkspaceProduct[];
+  tenantPermissions: readonly WorkspacePermission[];
   workspaces: readonly WorkspaceGrant[];
 };
 
-export type AccessibleWorkspace = ScopeOption & {
-  role: WorkspaceRole;
-  roleLabel: string;
-  permissions: readonly WorkspacePermission[];
-};
-
-export type AccessibleTenant = ScopeOption & {
-  plan: TenantPlan;
-  planLabel: string;
-  workspaces: readonly AccessibleWorkspace[];
-};
-
 export type WorkspaceScope = { tenantId: string; workspaceId: string };
-
-export type ResolvedScopeGrant = {
-  tenantId: string;
-  tenantLabel: string;
-  plan: TenantPlan;
-  planLabel: string;
-  workspaceId: string;
-  workspaceLabel: string;
-  role: WorkspaceRole;
-  roleLabel: string;
-  permissions: readonly WorkspacePermission[];
+export type WorkspaceAccess = {
+  account: MockAccount;
+  tenants: readonly TenantGrant[];
+  defaultScope: WorkspaceScope;
 };
-
-const fullPermissions: readonly WorkspacePermission[] = [
-  "read",
-  "write",
-  "manage_keys",
-  "manage_routing",
-  "manage_policies",
-  "manage_collector",
-];
-
-// Memberships of the preview account. Product licensing is handled separately.
-const accountGrants: readonly TenantGrant[] = [
-  {
-    id: "stellar",
-    label: "恒星科技",
-    monogram: "恒",
-    plan: "enterprise",
-    planLabel: "旗舰版",
-    workspaces: [
-      {
-        id: "platform",
-        label: "平台工程",
-        monogram: "平",
-        role: "admin",
-        roleLabel: "管理员",
-        permissions: fullPermissions,
-        products: ["works", "connect", "eval", "shield", "directory"],
-      },
-      {
-        id: "design",
-        label: "设计协作",
-        monogram: "设",
-        role: "member",
-        roleLabel: "开发者",
-        permissions: ["read", "write"],
-        products: ["works", "connect"],
-      },
-      {
-        id: "quality",
-        label: "质量实验室",
-        monogram: "质",
-        role: "auditor",
-        roleLabel: "质量审计",
-        permissions: ["read"],
-        products: ["eval", "shield"],
-      },
-    ],
-  },
-  {
-    id: "polaris",
-    label: "北辰实验室",
-    monogram: "北",
-    plan: "starter",
-    planLabel: "基础版",
-    workspaces: [
-      {
-        id: "research",
-        label: "研发沙盒",
-        monogram: "研",
-        role: "admin",
-        roleLabel: "空间负责人",
-        permissions: ["read", "write", "manage_keys", "manage_routing", "manage_collector"],
-        products: ["works", "eval"],
-      },
-      {
-        id: "experiments",
-        label: "评测实验",
-        monogram: "评",
-        role: "member",
-        roleLabel: "评测成员",
-        permissions: ["read", "write"],
-        products: ["eval"],
-      },
-    ],
-  },
-];
 
 const areaScopeModes: Record<WorkspaceArea, WorkspaceScopeMode> = {
   works: "workspace",
-  connect: "workspace",
-  eval: "workspace",
-  shield: "workspace",
-  directory: "none",
+  connect: "tenant",
+  eval: "tenant",
+  shield: "tenant",
+  directory: "tenant",
+  ops: "platform",
   market: "none",
 };
 
@@ -141,54 +80,74 @@ export function productScopeMode(product: WorkspaceArea | null): WorkspaceScopeM
   return product ? areaScopeModes[product] : "none";
 }
 
-export function defaultWorkspaceScope(): WorkspaceScope {
-  const firstTenant = accountGrants[0];
-  return { tenantId: firstTenant.id, workspaceId: firstTenant.workspaces[0].id };
+export function hasPlatformDomain(account: MockAccount, domain?: PlatformDomain): boolean {
+  const domains = account.platformDomains ?? [];
+  if (domains.length === 0) return false;
+  return domain ? domains.includes(domain) : true;
 }
 
-function accessibleWorkspace({ id, label, monogram, role, roleLabel, permissions }: WorkspaceGrant): AccessibleWorkspace {
-  return { id, label, monogram, role, roleLabel, permissions };
+export function canAccessOps(access: WorkspaceAccess): boolean {
+  return hasPlatformDomain(access.account);
 }
 
-export function accessibleTenants(product: WorkspaceArea | null, modeOverride?: WorkspaceScopeMode): AccessibleTenant[] {
-  const mode = modeOverride ?? productScopeMode(product);
-  if (mode === "none" || product === null) return [];
-  return accountGrants.flatMap(({ workspaces, ...tenant }) => {
-    if (mode === "tenant") {
-      const tenantAllowed = product === "market" || workspaces.some(({ products }) => products.includes(product));
-      return tenantAllowed ? [{ ...tenant, workspaces: workspaces.map(accessibleWorkspace) }] : [];
-    }
-    const allowed = workspaces
-      .filter(({ products }) => product === "market" || products.includes(product))
-      .map(accessibleWorkspace);
-    return allowed.length ? [{ ...tenant, workspaces: allowed }] : [];
+export function canImpersonateTenant(access: WorkspaceAccess): boolean {
+  return hasPlatformDomain(access.account, "governance");
+}
+
+export function accessibleTenants(access: WorkspaceAccess, product: WorkspaceArea | null): TenantGrant[] {
+  if (!product || product === "market" || product === "ops") return [];
+  if (product === "directory") return access.tenants.filter(({ directory }) => directory);
+  if (productScopeMode(product) === "tenant") {
+    return access.tenants.filter((tenant) =>
+      tenant.tenantProducts.includes(product as WorkspaceProduct) && tenant.tenantPermissions.includes("read"),
+    );
+  }
+  return access.tenants.flatMap((tenant) => {
+    const workspaces = tenant.workspaces.filter((workspace) =>
+      workspace.products.includes(product as WorkspaceProduct) && workspace.permissions.includes("read"),
+    );
+    return workspaces.length ? [{ ...tenant, workspaces }] : [];
   });
 }
 
-export function resolveWorkspaceScope(tenants: readonly AccessibleTenant[], current?: WorkspaceScope): WorkspaceScope | undefined {
-  const tenant = tenants.find(({ id }) => id === current?.tenantId);
-  if (tenant && current && tenant.workspaces.some(({ id }) => id === current.workspaceId)) return current;
-  const fallback = tenant ?? tenants[0];
-  const workspace = fallback?.workspaces[0];
-  return workspace ? { tenantId: fallback.id, workspaceId: workspace.id } : undefined;
+export function resolveWorkspaceScope(tenants: readonly TenantGrant[], current?: WorkspaceScope): WorkspaceScope | undefined {
+  const tenant = tenants.find(({ id }) => id === current?.tenantId) ?? tenants[0];
+  if (!tenant) return undefined;
+  if (current?.tenantId === tenant.id && tenant.workspaces.some(({ id }) => id === current.workspaceId)) return current;
+  return { tenantId: tenant.id, workspaceId: tenant.workspaces[0]?.id ?? "" };
 }
 
-export function resolveScopeGrant(product: WorkspaceArea | null, current?: WorkspaceScope, modeOverride?: WorkspaceScopeMode): ResolvedScopeGrant | undefined {
-  const tenants = accessibleTenants(product, modeOverride);
-  const resolved = resolveWorkspaceScope(tenants, current);
-  if (!resolved) return undefined;
-  const tenant = tenants.find(({ id }) => id === resolved.tenantId);
-  const workspace = tenant?.workspaces.find(({ id }) => id === resolved.workspaceId);
-  if (!tenant || !workspace) return undefined;
-  return {
-    tenantId: tenant.id,
-    tenantLabel: tenant.label,
-    plan: tenant.plan,
-    planLabel: tenant.planLabel,
-    workspaceId: workspace.id,
-    workspaceLabel: workspace.label,
-    role: workspace.role,
-    roleLabel: workspace.roleLabel,
-    permissions: workspace.permissions,
-  };
+export function resolveProductScope(access: WorkspaceAccess, product: WorkspaceArea | null, current?: WorkspaceScope) {
+  return resolveWorkspaceScope(accessibleTenants(access, product), current);
+}
+
+export function hasWorkspacePermission(
+  access: WorkspaceAccess,
+  product: WorkspaceProduct,
+  scope: WorkspaceScope | undefined,
+  permission: WorkspacePermission = "read",
+) {
+  const tenant = access.tenants.find(({ id }) => id === scope?.tenantId);
+  if (!tenant) return false;
+  if (product === "directory") {
+    return tenant.directory && tenant.tenantPermissions.includes("read") && tenant.tenantPermissions.includes(permission);
+  }
+  if (productScopeMode(product) === "tenant") {
+    return tenant.tenantProducts.includes(product) && tenant.tenantPermissions.includes("read") && tenant.tenantPermissions.includes(permission);
+  }
+  const workspace = tenant.workspaces.find(({ id }) => id === scope?.workspaceId);
+  return Boolean(workspace?.products.includes(product) && workspace.permissions.includes("read") && workspace.permissions.includes(permission));
+}
+
+export function canReadDiagnostics(
+  access: WorkspaceAccess,
+  scope: WorkspaceScope | undefined,
+  enabled: readonly WorkspaceProduct[],
+) {
+  return enabled.includes("eval") && hasWorkspacePermission(access, "eval", scope, "read");
+}
+
+export function canManageTenantAgents(access: WorkspaceAccess, tenantId?: string) {
+  return access.tenants.some((tenant) => tenant.id === tenantId && tenant.tenantProducts.includes("works") &&
+    tenant.tenantPermissions.includes("read") && tenant.tenantPermissions.includes("manage_agents"));
 }

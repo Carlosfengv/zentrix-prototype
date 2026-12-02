@@ -6,22 +6,24 @@ import { ChatAssistantMessage, ChatDivider, ChatUserMessage, chatThreadZhLabels 
 import { createChatThreadDemoData } from "@/components/blocks/chat-thread-01";
 import { ArtifactPanel, getPendingReviewResources, type ArtifactResource, type ArtifactReviewDecision } from "@/components/ui/artifact-panel";
 import { ArtifactCard, ChatWorkspace, createChatWorkspaceDemoResources, type ChatWorkspaceProps } from "@/components/blocks/chat-workspace-01";
-import { createModelSelectorDemoModels, modelSelectorDemoValue } from "@/components/blocks/model-selector-01";
 import { Button } from "@/components/ui/button";
 import { ChatMessageAttachments } from "@/components/ui/chat-message";
 import { DropdownContent, DropdownMenu, DropdownTrigger } from "@/components/ui/dropdown";
 import { FileType } from "@/components/ui/file-type";
-import { InputMessage } from "@/components/ui/input-message";
 import { MenuItem } from "@/components/ui/menu-item";
+import { toast } from "@/components/ui/toast";
 import { ConversationTraceIcon } from "./conversation-icons";
 import { useIcon } from "@/lib/icon-context";
-import type { WorksMessage } from "@/lib/api/works";
+import type { WorksMessage, WorksModel } from "@/lib/api/works";
+import type { WorksAgentModelId } from "@/lib/api/works-agents";
+import { getModelProviderIcon } from "../../connect/connect-model-icons";
+import { useWorksModelSelection } from "../use-works-model-selection";
 import type { useWorksSession } from "../use-works-session";
-import { ChatDemoContextControl, ChatDemoModelControls, ChatDemoResponseContent } from "./conversation-parts";
+import { ChatDemoResponseContent, WorksPromptInput } from "./conversation-parts";
 import { ChatWorkspaceSessionMenu } from "./session-actions";
 
 export type WorkspaceMessage = WorksMessage & {
-  localFiles?: File[];
+  localFiles?: readonly File[];
   resources?: ArtifactResource[];
   artifactIds?: string[];
 };
@@ -73,9 +75,11 @@ function useDemoArtifacts(locale: string, seed = true) {
 }
 
 type WorkspaceDemoProps = {
-  conversation: Pick<ReturnType<typeof useWorksSession>, "messages" | "activeReplyId" | "thinking" | "send" | "retry" | "stop">;
+  conversation: Pick<ReturnType<typeof useWorksSession>, "messages" | "messageFiles" | "activeReplyId" | "thinking" | "send" | "retry" | "stop">;
   demoArtifacts: boolean;
-  onReplyTraceOpen?: (message: WorkspaceMessage, trigger: HTMLButtonElement) => void;
+  defaultModelId?: WorksAgentModelId;
+  initialModel?: WorksModel;
+  onReplyTraceOpen?: (message: WorkspaceMessage) => void;
   showFiles?: boolean;
   onArtifactOpen?: () => void;
   renderArtifacts?: (files: React.ReactNode) => React.ReactNode;
@@ -87,7 +91,7 @@ export function WorkspaceConversation(props: WorkspaceDemoProps) {
 }
 
 function WorkspaceDemo({
-  locale, conversation, demoArtifacts, onReplyTraceOpen, showFiles = true, onArtifactOpen, renderArtifacts,
+  locale, conversation, demoArtifacts, defaultModelId, initialModel, onReplyTraceOpen, showFiles = true, onArtifactOpen, renderArtifacts,
   title, headerActions, renderHeader, panelToggleIcon, defaultPanelOpen = true, workspaceLabels,
 }: WorkspaceDemoProps & { locale: string }) {
   const zh = locale === "zh-CN";
@@ -100,34 +104,55 @@ function WorkspaceDemo({
   const [draft, setDraft] = useState("");
   const [sessionTitle, setSessionTitle] = useState("session title");
   const [files, setFiles] = useState<File[]>([]);
-  const models = useMemo(() => createModelSelectorDemoModels(locale), [locale]);
-  const [model, setModel] = useState(modelSelectorDemoValue);
+  const modelSelection = useWorksModelSelection(defaultModelId, initialModel);
   const [panelOpen, setPanelOpen] = useState(defaultPanelOpen);
   const [pane, setPane] = useState<"chat" | "artifacts">("chat");
   const [references, setReferences] = useState<ArtifactResource[]>([]);
-  const [messageDetails, setMessageDetails] = useState<Record<string, Pick<WorkspaceMessage, "resources" | "localFiles" | "feedback">>>({});
-  const { messages: savedMessages, activeReplyId, thinking, send, retry, stop } = conversation;
+  const [messageDetails, setMessageDetails] = useState<Record<string, Pick<WorkspaceMessage, "resources" | "feedback">>>({});
+  const { messages: savedMessages, messageFiles, activeReplyId, thinking, send, retry, stop } = conversation;
   const messages = useMemo(() => {
     const samples = demoArtifacts ? createWorkspaceMessages(locale, artifacts.resources) : [];
     const byId = new Map(samples.map(message => [message.id, message]));
     for (const message of savedMessages) byId.set(message.id, { ...byId.get(message.id), ...message });
-    return [...byId.values()].map(message => ({ ...message, ...messageDetails[message.id] }));
-  }, [demoArtifacts, locale, artifacts.resources, savedMessages, messageDetails]);
+    return [...byId.values()].map(message => ({ ...message, ...messageDetails[message.id], localFiles: messageFiles?.[message.id] ?? message.localFiles }));
+  }, [demoArtifacts, locale, artifacts.resources, savedMessages, messageDetails, messageFiles]);
   const editor = useRef<HTMLTextAreaElement>(null);
-  // Like ChatThreadDemo, Auto records the model that actually produced the reply.
-  const responseModel = models.find((item) => item.id === (model.modelId === "auto" ? "sonnet-5.5" : model.modelId));
-  const responseIdentity = { model: responseModel?.name, modelId: responseModel?.id, provider: responseModel ? "Anthropic" : undefined };
-  const retryReply = (message: WorkspaceMessage) => {
+
+  function modelLogo(message: WorksMessage) {
+    const model = modelSelection.models.find(item => item.id === message.modelId);
+    const Logo = getModelProviderIcon(model?.vendor ?? message.provider);
+    return Logo && <Logo size={16} aria-hidden />;
+  }
+  async function retryReply(message: WorkspaceMessage) {
+    const model = modelSelection.selected;
+    if (!model || !modelSelection.canSend) {
+      toast.info("请先选择一个可用的模型。");
+      return;
+    }
     const user = messages.find((item) => item.id === message.parentId);
-    if (user && retry(user, message.id, responseIdentity)) {
+    if (user && await retry(user, message.id, model)) {
       setMessageDetails(current => ({ ...current, [message.id]: { feedback: null } }));
     }
+  }
+
+  async function sendDraft(text: string, attached: File[]) {
+    const model = modelSelection.selected;
+    if (!model || !modelSelection.canSend) return;
+    const id = await send(text, model, attached);
+    if (!id) return;
+    if (references.length) setMessageDetails(current => ({ ...current, [id]: { resources: references } }));
+    setReferences(current => current.filter(resource => !references.includes(resource)));
+    setDraft(current => current === draft ? "" : current);
+    setFiles(current => current.filter(file => !attached.includes(file)));
+  }
+  const openDetails = () => {
+    setPanelOpen(true);
+    setPane("artifacts");
   };
   const open = (resource: ArtifactResource) => {
     artifacts.open(resource);
     onArtifactOpen?.();
-    setPanelOpen(true);
-    setPane("artifacts");
+    openDetails();
   };
   const openFirstPending = () => {
     if (!firstPending) return;
@@ -151,35 +176,25 @@ function WorkspaceDemo({
   };
   const composer = <>
         {references.length > 0 && <div className="mb-2 flex flex-wrap items-center gap-1" aria-label={zh ? "草稿引用" : "Draft references"}>{references.map((resource) => <Button key={`${resource.id}:${resource.version}`} size="xs" variant="secondary" aria-label={`${zh ? "移除引用" : "Remove reference"}: ${resource.name}`} onClick={() => setReferences((current) => current.filter((item) => item !== resource))}>{resource.name} ×</Button>)}</div>}
-        <InputMessage layout="compact" value={draft} onValueChange={setDraft} textareaRef={editor} status={activeReplyId ? "streaming" : "idle"}
-          files={files} onFilesChange={setFiles} accept="image/*,application/pdf,application/json,.txt" minRows={1} maxRows={6}
+        <WorksPromptInput locale={locale} modelSelection={modelSelection}
+          value={draft} onValueChange={setDraft} textareaRef={editor} status={activeReplyId ? "streaming" : "idle"}
+          files={files} onFilesChange={setFiles}
           history={messages.filter((message) => message.role === "user").map((message) => message.text)}
-          leftSlot={({ openFilePicker }) => <ChatDemoModelControls models={models} value={model} onValueChange={setModel} locale={locale} onAttach={() => openFilePicker()} />}
-          rightSlot={<ChatDemoContextControl locale={locale} />}
           header={firstPending && <>
             <span role="status" className="flex min-h-control-md min-w-0 flex-1 items-center text-body text-fg-muted">{zh ? `还有 ${pending.length} 项待审阅确认的内容` : `${pending.length} ${pending.length === 1 ? "item needs" : "items need"} review confirmation`}</span>
             <Button type="button" variant="ghost" iconOnly aria-label={zh ? `查看第一项待审阅内容：${firstPending.name}` : `Review first pending item: ${firstPending.name}`} onClick={openFirstPending}><ArrowRight aria-hidden /></Button>
           </>}
-          placeholder={zh ? (title ? "继续对话…" : "针对这些内容继续提问…") : (title ? "Continue the conversation…" : "Ask about these changes…")} sendLabel={zh ? "发送" : "Send"}
+          placeholder={zh ? (title ? "继续对话…" : "针对这些内容继续提问…") : (title ? "Continue the conversation…" : "Ask about these changes…")}
           onStop={stop}
-          onSend={(text, attached) => {
-            const id = send(text, responseIdentity);
-            if (!id) return;
-            if (references.length || attached.length) {
-              setMessageDetails(current => ({ ...current, [id]: { resources: references, localFiles: attached } }));
-            }
-            setReferences([]);
-            setDraft("");
-            setFiles([]);
-          }} disclaimer={zh ? "产品原型 · 回复由 Mock 服务生成" : "Local demo · Replies and review actions are simulated"} />
+          onSend={(text, attached) => void sendDraft(text, attached)} />
       </>;
   const thread = <>
       {demoArtifacts && <ChatDivider>{zh ? "今天" : "Today"}</ChatDivider>}
       {messages.map((message, index) => message.role === "user" ? <ChatUserMessage key={message.id} id={message.id} text={message.text} pin={index === messages.length - 2} time={message.startedAt ? new Date(message.startedAt) : demoArtifacts ? new Date("2026-10-20T01:38:00Z") : undefined}
         attachments={message.localFiles?.length || (showFiles && message.resources?.length) ? <>{!!message.localFiles?.length && <ChatMessageAttachments files={message.localFiles} label={zh ? "附件" : "Attachments"} />}{showFiles && !!message.resources?.length && <ArtifactCard locale={locale} resources={message.resources} onOpen={open} />}</> : undefined} /> :
         <ChatAssistantMessage key={message.id} id={message.id} text={message.text} streaming={activeReplyId === message.id} last={index === messages.length - 1}
-          model={message.model} modelLogo={models.find((item) => item.id === message.modelId)?.icon} provider={message.provider} metrics={message.metrics} stopped={message.stopped}
-          feedback={message.feedback} onFeedback={(feedback) => setMessageDetails(current => ({ ...current, [message.id]: { feedback } }))} onRetry={() => retryReply(message)}>
+          model={message.model} modelLogo={modelLogo(message)} provider={message.provider} metrics={message.metrics} stopped={message.stopped}
+          feedback={message.feedback} onFeedback={(feedback) => setMessageDetails(current => ({ ...current, [message.id]: { feedback } }))} onRetry={() => void retryReply(message)}>
           <ChatDemoResponseContent locale={locale} text={message.text} streaming={activeReplyId === message.id} thinking={activeReplyId === message.id && thinking}
             reasoning={message.reasoning ? (message.id === "result" && demoArtifacts ? { description: message.reasoning, label: zh ? "检查主题与预览" : "Checked theme and previews", summary: zh ? "读取两个文件" : "Read two files", files: ["src/lib/theme.ts", "docs/README.md"] } : { description: message.reasoning, label: zh ? "查看推理" : "View reasoning" }) : undefined}>
             {showFiles && message.artifactIds && <div className="mt-4"><ArtifactCard locale={locale} title={zh ? "本次产出 · 5 项内容" : "Created in this turn · 5 items"} resources={artifacts.resources.filter((resource) => message.artifactIds?.includes(resource.id))} onOpen={open} /></div>}
@@ -188,7 +203,10 @@ function WorkspaceDemo({
             <Button
               className="mt-2"
               leadingIcon={TraceIcon}
-              onClick={(event) => onReplyTraceOpen(message, event.currentTarget)}
+              onClick={() => {
+                onReplyTraceOpen(message);
+                openDetails();
+              }}
               size="sm"
               type="button"
               variant="ghost"

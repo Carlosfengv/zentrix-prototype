@@ -14,6 +14,7 @@ export function McpCatalog({ onOpen }: { onOpen: (target: McpRecordTarget) => vo
   return <ResourceListTable
     className="mt-4"
     preset="mcp"
+    labels={{ ariaLabel: "MCP 服务列表", searchPlaceholder: "搜索 MCP 服务", enabled: "已发布", draft: "未发布", statusFilter: "发布状态" }}
     resources={list.isError ? [] : resources}
     isLoading={list.isPending}
     loadingMessage="正在加载 MCP…"
@@ -23,7 +24,7 @@ export function McpCatalog({ onOpen }: { onOpen: (target: McpRecordTarget) => vo
         <Button size="sm" variant="tertiary" onClick={() => void list.refetch()}>重试</Button>
       </div>
     ) : undefined}
-    onRowActivate={(resource, records) => onOpen({ id: resource.id, scope, recordIds: records.map(({ id }) => id) })}
+    onRowActivate={({ id, name }, records) => onOpen({ id, name, scope, recordIds: records.map((record) => record.id) })}
     showCreateAction={false}
     showRefreshAction={false}
     surface="plain"

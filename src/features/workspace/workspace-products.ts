@@ -1,5 +1,13 @@
 import type { WorkspaceIconName } from "./workspace-icons";
-import { productScopeMode, resolveScopeGrant, type TenantPlan, type WorkspacePermission, type WorkspaceScope, type WorkspaceScopeMode } from "./workspace-scope";
+import {
+  hasPlatformDomain,
+  hasWorkspacePermission,
+  type PlatformDomain,
+  type WorkspaceAccess,
+  type WorkspacePermission,
+  type WorkspaceScope,
+  type WorkspaceScopeMode,
+} from "./workspace-scope";
 import type { ZentrixLogoName } from "./zentrix-logo";
 
 export type WorkspacePageConfig = {
@@ -7,7 +15,7 @@ export type WorkspacePageConfig = {
   label: string;
   icon: WorkspaceIconName;
   requiredPermission?: WorkspacePermission;
-  requiredPlan?: TenantPlan;
+  requiredPlatformDomain?: PlatformDomain;
 };
 
 export type WorkspaceProductSection = {
@@ -22,12 +30,18 @@ type WorkspaceProductConfig = {
   description: string;
   logo: ZentrixLogoName;
   scopeMode: WorkspaceScopeMode;
+  system?: boolean;
   showOverviewInNav?: boolean;
   overview: WorkspacePageConfig;
   sections: readonly WorkspaceProductSection[];
 };
 
-export const marketProductsPage = { id: "market-products", label: "产品管理", icon: "overview" } as const;
+export const marketProductsPage = { id: "market-products", label: "产品与应用管理", icon: "overview" } as const;
+export const worksConversationPage = { id: "conversation", label: "新会话", icon: "new-chat", requiredPermission: "write" } as const;
+export const worksAgentsPage = { id: "works-agents", label: "智能体", icon: "capability" } as const;
+export const worksScheduledTasksPage = { id: "agent-tasks", label: "定时任务", icon: "tasks" } as const;
+export const worksCapabilitiesPage = { id: "works-capabilities", label: "应用与技能", icon: "mcp" } as const;
+export const worksPersonaTemplatesPage = { id: "works-persona-templates", label: "Persona 模板", icon: "element" } as const;
 
 export const workspaceProducts = {
   works: {
@@ -40,10 +54,15 @@ export const workspaceProducts = {
     overview: { id: "works-overview", label: "概览", icon: "overview" },
     sections: [
       { label: "", pages: [
-        { id: "conversation", label: "新会话", icon: "new-chat" },
-        { id: "files", label: "资料", icon: "files" },
-        { id: "works-capabilities", label: "AI 能力", icon: "capability" },
-        { id: "agent-tasks", label: "定时任务", icon: "tasks", requiredPermission: "write" },
+        worksConversationPage,
+        worksAgentsPage,
+        { id: "files", label: "文件空间", icon: "files" },
+      ] },
+      { label: "装配与任务", pages: [
+        worksCapabilitiesPage,
+        worksScheduledTasksPage,
+        worksPersonaTemplatesPage,
+        { id: "works-enterprise-channels", label: "企业频道", icon: "chat", requiredPermission: "manage_agents" },
       ] },
     ],
   },
@@ -52,24 +71,25 @@ export const workspaceProducts = {
     railLabel: "Connect",
     description: "智能流量网关与 MCP 资产中心",
     logo: "connect",
-    scopeMode: "workspace",
-    overview: { id: "connect-overview", label: "概览", icon: "overview" },
+    scopeMode: "tenant",
+    overview: { id: "connect-overview", label: "网关概览", icon: "overview", requiredPermission: "manage_keys" },
     sections: [
-      { label: "模型", pages: [
-        { id: "connect-models", label: "模型", icon: "model" },
+      { label: "", pages: [
+        { id: "connect-requests", label: "请求日志", icon: "trace", requiredPermission: "manage_keys" },
+      ] },
+      { label: "模型与凭据", pages: [
+        { id: "connect-models", label: "模型中心", icon: "model" },
         { id: "model-providers", label: "模型供应商", icon: "provider", requiredPermission: "manage_keys" },
-        { id: "model-services", label: "模型服务", icon: "service", requiredPermission: "manage_keys" },
-        { id: "connect-keys", label: "API 密钥", icon: "key", requiredPermission: "manage_keys" },
+        { id: "connect-keys", label: "密钥与凭据", icon: "key", requiredPermission: "manage_keys" },
       ] },
-      { label: "AI 能力", pages: [
-        { id: "mcp", label: "MCP", icon: "mcp" },
-        { id: "skills", label: "Skill", icon: "element" },
-        { id: "a2a", label: "A2A", icon: "element" },
-        { id: "prompts", label: "Prompt", icon: "element" },
+      { label: "AI 能力与转化", pages: [
+        { id: "mcp", label: "MCP 与 API", icon: "mcp" },
+        { id: "connect-assets", label: "AI 资产库", icon: "element" },
       ] },
-      { label: "路由策略", plugin: true, pages: [
-        { id: "routing", label: "配置策略", icon: "model", requiredPermission: "manage_routing" },
-        { id: "rule-templates", label: "规则模板", icon: "model", requiredPermission: "manage_routing", requiredPlan: "enterprise" },
+      { label: "流量编排与 FinOps", plugin: true, pages: [
+        { id: "routing", label: "路由策略", icon: "service", requiredPermission: "manage_routing" },
+        { id: "traffic-limits", label: "限额、标签与结算", icon: "tasks", requiredPermission: "manage_routing" },
+        { id: "gateway-extensions", label: "网关扩展与域名", icon: "capability", requiredPermission: "manage_routing" },
       ] },
     ],
   },
@@ -78,18 +98,24 @@ export const workspaceProducts = {
     railLabel: "Eval",
     description: "OTLP 可观测与 Agent 质量实验室",
     logo: "eval",
-    scopeMode: "workspace",
-    overview: { id: "eval-overview", label: "概览", icon: "overview" },
+    scopeMode: "tenant",
+    overview: { id: "eval-overview", label: "可观测概览", icon: "overview" },
     sections: [
-      { label: "AI 能力观测", pages: [
-        { id: "eval-models", label: "模型", icon: "model" },
-        { id: "agent-trace", label: "Trace", icon: "trace" },
-        { id: "sessions", label: "会话观测", icon: "chat" },
-        { id: "eval-mcp", label: "MCP", icon: "mcp", requiredPlan: "enterprise" },
-        { id: "gateway-requests", label: "日志", icon: "key" },
+      { label: "运行观测", pages: [
+        { id: "sessions", label: "会话与工作流", icon: "chat" },
+        { id: "gateway-requests", label: "全链路追踪", icon: "trace" },
+        { id: "eval-clients", label: "客户端遥测", icon: "service" },
       ] },
-      { label: "采集器配置", pages: [
-        { id: "collector", label: "配置", icon: "database", requiredPermission: "manage_collector" },
+      { label: "智能体诊断", plugin: true, pages: [
+        { id: "eval-diagnosis", label: "会话诊断", icon: "capability" },
+      ] },
+      { label: "质量实验室", plugin: true, pages: [
+        { id: "eval-datasets", label: "数据集与实验", icon: "model" },
+        { id: "eval-review", label: "人工评审与评分", icon: "tasks" },
+      ] },
+      { label: "告警与数据管线", pages: [
+        { id: "eval-alerts", label: "告警中心", icon: "key", requiredPermission: "manage_collector" },
+        { id: "collector", label: "采集与导出", icon: "database", requiredPermission: "manage_collector" },
       ] },
     ],
   },
@@ -98,89 +124,110 @@ export const workspaceProducts = {
     railLabel: "Shield",
     description: "AI 安全护栏与三员合规审计中心",
     logo: "shield",
-    scopeMode: "workspace",
-    overview: { id: "shield-overview", label: "概览", icon: "overview" },
+    scopeMode: "tenant",
+    overview: { id: "shield-overview", label: "安全态势概览", icon: "overview" },
     sections: [
-      { label: "护栏与策略", pages: [
-        { id: "shield-policies", label: "策略中心", icon: "model", requiredPermission: "manage_policies" },
-        { id: "shield-input", label: "输入防护规则", icon: "trace", requiredPermission: "manage_policies" },
-        { id: "shield-interaction", label: "交互与行为约束", icon: "chat", requiredPermission: "manage_policies" },
-        { id: "shield-output", label: "输出校验与治理", icon: "mcp", requiredPermission: "manage_policies" },
+      { label: "护栏与风控", pages: [
+        { id: "shield-policies", label: "护栏策略中心", icon: "model", requiredPermission: "manage_policies" },
+        { id: "shield-arsenal", label: "护栏弹药库", icon: "database", requiredPermission: "manage_policies" },
+        { id: "shield-plugins", label: "第三方风控插件", icon: "capability", requiredPermission: "manage_policies" },
       ] },
-      { label: "数据资产与知识库", pages: [
-        { id: "shield-keywords", label: "敏感词与特征库", icon: "database" },
-        { id: "shield-models", label: "安全小模型管理", icon: "database", requiredPermission: "manage_policies" },
-        { id: "shield-samples", label: "误报与样本沉淀", icon: "database" },
-      ] },
-      { label: "审计、分析与对抗", pages: [
-        { id: "shield-audit", label: "全链路日志与审计", icon: "database" },
-        { id: "shield-red-blue", label: "AI 红蓝对抗", icon: "database", requiredPermission: "manage_policies", requiredPlan: "enterprise" },
-        { id: "shield-risk", label: "风控数据分析", icon: "database" },
+      { label: "合规审计与三员", pages: [
+        { id: "shield-audit", label: "防篡改操作审计", icon: "trace" },
+        { id: "shield-sod", label: "风控拦截与三员内控", icon: "key" },
       ] },
     ],
   },
   directory: {
     label: "Zentrix Directory™",
     railLabel: "Directory",
-    description: "企业多租户、组织与 IAM 协同中枢",
+    description: "企业组织、权限与 IAM 协同中枢",
     logo: "directory",
-    scopeMode: "none",
-    overview: { id: "directory-overview", label: "概览", icon: "overview" },
+    scopeMode: "tenant",
+    overview: { id: "directory-overview", label: "组织与身份概览", icon: "overview" },
     sections: [
-      { label: "多租户管理", plugin: true, pages: [
-        { id: "tenants", label: "租户列表", icon: "model" },
-        { id: "tenant-plans", label: "租户配额与套餐", icon: "trace" },
-        { id: "tenant-isolation", label: "租户隔离策略", icon: "chat" },
+      { label: "组织与空间", pages: [
+        { id: "organization", label: "组织与成员", icon: "database" },
+        { id: "teams", label: "职能组与工作空间", icon: "capability" },
       ] },
-      { label: "组织与人员", pages: [
-        { id: "organization", label: "组织架构", icon: "database" },
-        { id: "members", label: "成员管理", icon: "database" },
-        { id: "teams", label: "用户组与团队", icon: "database" },
+      { label: "身份源与同步", pages: [
+        { id: "identity-providers", label: "身份源与目录同步", icon: "provider" },
       ] },
-      { label: "身份认证与连接器", pages: [
-        { id: "identity-providers", label: "身份提供商", icon: "database" },
-        { id: "authentication-policies", label: "认证策略", icon: "database" },
-        { id: "application-access", label: "应用接入", icon: "database" },
+      { label: "权限与治理", pages: [
+        { id: "roles", label: "角色与分级委派", icon: "key" },
+        { id: "approvals", label: "审批中心", icon: "tasks" },
       ] },
-      { label: "访问控制与权限", pages: [
-        { id: "roles", label: "角色管理", icon: "database" },
-        { id: "data-permissions", label: "数据权限策略", icon: "database" },
+      { label: "安全与租户设置", pages: [
+        { id: "tenant-settings", label: "认证与租户设置", icon: "service" },
       ] },
-      { label: "安全、审计与合规", pages: [
-        { id: "login-logs", label: "登录日志", icon: "database" },
-        { id: "operation-audit", label: "操作审计日志", icon: "database" },
+    ],
+  },
+  ops: {
+    label: "Zentrix Ops",
+    railLabel: "Ops",
+    description: "平台基础设施与多租户运维中心",
+    logo: "ops",
+    scopeMode: "platform",
+    system: true,
+    overview: { id: "ops-overview", label: "平台运行总览", icon: "overview", requiredPlatformDomain: "operations" },
+    sections: [
+      { label: "多租户与运营", pages: [
+        { id: "ops-tenants", label: "多租户与公告", icon: "database", requiredPlatformDomain: "governance" },
+      ] },
+      { label: "基础设施", pages: [
+        { id: "ops-gateway", label: "网关集群与节点", icon: "provider", requiredPlatformDomain: "operations" },
+        { id: "ops-sandbox", label: "沙箱宿主管理", icon: "service", requiredPlatformDomain: "operations" },
+        { id: "ops-runtime", label: "运行监控与诊断", icon: "trace", requiredPlatformDomain: "operations" },
+      ] },
+      { label: "维护与平台安全", pages: [
+        { id: "ops-maintenance", label: "系统维护与升级", icon: "tasks", requiredPlatformDomain: "operations" },
+        { id: "ops-security", label: "平台安全与审计", icon: "key", requiredPlatformDomain: "config" },
+      ] },
+      { label: "平台账号与外发", pages: [
+        { id: "ops-accounts", label: "平台账号与外发", icon: "element", requiredPlatformDomain: "governance" },
       ] },
     ],
   },
   market: {
     label: "应用中心",
     railLabel: "APP",
-    description: "浏览应用、插件、模板和策略。",
+    description: "按需装配套件、扩展插件与行业场景配方。",
     logo: "appstore",
     scopeMode: "none",
+    system: true,
     overview: { id: "market-overview", label: "概览", icon: "overview" },
     sections: [
-      { label: "", pages: [marketProductsPage] },
-      { label: "分类", pages: [
-        { id: "market-apps", label: "应用", icon: "model" },
-        { id: "market-plugins", label: "插件", icon: "provider" },
-        { id: "market-templates", label: "模板", icon: "service" },
-        { id: "market-policies", label: "策略", icon: "key" },
+      { label: "套件管理", pages: [marketProductsPage] },
+      { label: "生态与配方", pages: [
+        { id: "market-plugins", label: "插槽与扩展", icon: "provider" },
+        { id: "market-apps", label: "AI 能力精选广场", icon: "model" },
+        { id: "market-templates", label: "场景配方与模板", icon: "service" },
       ] },
     ],
   },
 } as const satisfies Record<string, WorkspaceProductConfig>;
 
 export type WorkspaceArea = keyof typeof workspaceProducts;
-export const connectModelsPage = workspaceProducts.connect.sections[0].pages[0];
-export const connectApiKeysPage = workspaceProducts.connect.sections[0].pages[3];
-export const connectMcpPage = workspaceProducts.connect.sections[1].pages[0];
-export type WorkspaceProduct = Exclude<WorkspaceArea, "market">;
+export type WorkspaceProduct = Exclude<WorkspaceArea, "market" | "ops">;
 type AreaConfig = (typeof workspaceProducts)[WorkspaceArea];
-export type WorkspacePage = AreaConfig["overview"] | AreaConfig["sections"][number]["pages"][number] | typeof connectRequestLog;
+export type WorkspacePage = AreaConfig["overview"] | AreaConfig["sections"][number]["pages"][number];
+
 export const productIds = ["works", "connect", "eval", "shield", "directory"] as const satisfies readonly WorkspaceProduct[];
-export const workspaceAreaIds = [...productIds, "market"] as const;
-export const connectRequestLog = { id: "connect-requests", label: "请求日志", icon: "key" } as const;
+export const systemAreaIds = ["market", "ops"] as const satisfies readonly WorkspaceArea[];
+export const workspaceAreaIds = [...productIds, ...systemAreaIds] as const;
+
+export const connectRequestLog = workspaceProducts.connect.sections[0].pages[0];
+export const connectModelsPage = workspaceProducts.connect.sections[1].pages[0];
+export const connectApiKeysPage = workspaceProducts.connect.sections[1].pages[2];
+export const connectMcpPage = workspaceProducts.connect.sections[2].pages[0];
+export const connectAssetsPage = workspaceProducts.connect.sections[2].pages[1];
+export const connectRoutingPage = workspaceProducts.connect.sections[3].pages[0];
+export const evalSessionsPage = workspaceProducts.eval.sections[0].pages[0];
+export const evalTracePage = workspaceProducts.eval.sections[0].pages[1];
+export const shieldPoliciesPage = workspaceProducts.shield.sections[0].pages[0];
+export const shieldAuditPage = workspaceProducts.shield.sections[1].pages[0];
+export const directoryMembersPage = workspaceProducts.directory.sections[0].pages[0];
+export const opsTenantsPage = workspaceProducts.ops.sections[0].pages[0];
 
 export type WorkspaceDeployment = "saas" | "private";
 
@@ -198,14 +245,12 @@ export function productAccess(deployment: WorkspaceDeployment, trials: readonly 
   };
 }
 
-export function canAccessWorkspacePage(product: WorkspaceArea, page: WorkspacePageConfig, scope?: WorkspaceScope): boolean {
-  const mode = productScopeMode(product);
-  if (mode === "none") return true;
-  const grant = resolveScopeGrant(product, scope, mode);
-  if (!grant) return true;
-  if (page.requiredPlan === "enterprise" && grant.plan !== "enterprise") return false;
-  if (mode === "workspace" && page.requiredPermission && !grant.permissions.includes(page.requiredPermission)) return false;
-  return true;
+export function canAccessWorkspacePage(access: WorkspaceAccess, product: WorkspaceArea, page: WorkspacePageConfig, scope?: WorkspaceScope): boolean {
+  if (product === "market") return true;
+  if (product === "ops") {
+    return hasPlatformDomain(access.account, page.requiredPlatformDomain);
+  }
+  return hasWorkspacePermission(access, product, scope, page.requiredPermission);
 }
 
 export type AccessibleProductSection = {
@@ -214,7 +259,7 @@ export type AccessibleProductSection = {
   pages: readonly WorkspacePage[];
 };
 
-export function accessibleProductSections(product: WorkspaceArea, scope?: WorkspaceScope): AccessibleProductSection[] {
+export function accessibleProductSections(access: WorkspaceAccess, product: WorkspaceArea, scope?: WorkspaceScope): AccessibleProductSection[] {
   const config: WorkspaceProductConfig = workspaceProducts[product];
   const { overview } = workspaceProducts[product];
   const sections: readonly AccessibleProductSection[] = workspaceProducts[product].sections;
@@ -229,7 +274,7 @@ export function accessibleProductSections(product: WorkspaceArea, scope?: Worksp
   return rawGroups
     .map((section) => ({
       ...section,
-      pages: section.pages.filter((page) => canAccessWorkspacePage(product, page, scope)),
+      pages: section.pages.filter((page) => canAccessWorkspacePage(access, product, page, scope)),
     }))
     .filter((section) => section.pages.length > 0);
 }
@@ -243,6 +288,6 @@ export function productPages(product: WorkspaceArea): WorkspacePage[] {
   ];
 }
 
-export function accessibleProductPages(product: WorkspaceArea, scope?: WorkspaceScope): WorkspacePage[] {
-  return productPages(product).filter((page) => canAccessWorkspacePage(product, page, scope));
+export function accessibleProductPages(access: WorkspaceAccess, product: WorkspaceArea, scope?: WorkspaceScope): WorkspacePage[] {
+  return productPages(product).filter((page) => canAccessWorkspacePage(access, product, page, scope));
 }

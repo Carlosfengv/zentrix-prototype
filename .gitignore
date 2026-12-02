@@ -3,6 +3,8 @@ node_modules/
 .next-dev/
 next-env.d.ts
 .data/
+*.login-password
+*.login-password.*.tmp
 .env*
 !.env.example
 output/

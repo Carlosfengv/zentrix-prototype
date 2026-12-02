@@ -41,3 +41,7 @@ export const modelProviderIcons = {
   "Black Forest Labs": FluxMono,
   BAAI: BAAIMono,
 };
+
+export function getModelProviderIcon(provider?: string) {
+  return provider && Object.hasOwn(modelProviderIcons, provider) ? modelProviderIcons[provider as keyof typeof modelProviderIcons] : undefined;
+}

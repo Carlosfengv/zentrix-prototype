@@ -1,9 +1,10 @@
 "use client";
 
-import { Fragment, memo, useCallback, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from "react";
+import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import type { AiGatewaySessionItem } from "@/components/blocks/ai-gateway-session-list-01";
 import { AppShell, AppShellHeader, AppShellMain } from "@/components/ui/app-shell";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DropdownContent, DropdownLabel, DropdownMenu, DropdownSeparator, DropdownTrigger } from "@/components/ui/dropdown";
 import { MenuItem } from "@/components/ui/menu-item";
@@ -15,16 +16,53 @@ import { TopNav, TopNavNavigation } from "@/components/ui/top-nav";
 import { useIcons } from "@/lib/icon-context";
 import { PortalContainerProvider } from "@/lib/portal-container-context";
 import { cn } from "@/lib/utils";
-import { useDirectoryDemo } from "../directory/directory-workspace";
 import { ProductFeatureSidebar, ProductNavigation, type ProductSidebarSlotRenderer } from "./product-navigation";
 import { ProductScopeSwitcher, type ProductScopeSwitcherProps } from "./product-scope-switcher";
-import { useShieldDemo } from "../shield/shield-workspace";
 import { TraceDrawer } from "../eval/workspace-diagnostics";
 import { WorkspaceExtensionSettings } from "./workspace-extension-settings";
 import { WorkspaceFeaturePage, type OpenWorkspaceRecord, type WorkspaceRecord, type WorkspaceView } from "./workspace-feature-pages";
 import { workspaceIcons } from "./workspace-icons";
-import { accessibleProductPages, canAccessWorkspacePage, connectMcpPage, connectModelsPage, marketProductsPage, productAccess, workspaceAreaIds, workspaceProducts, type WorkspaceArea, type WorkspaceDeployment, type WorkspacePage, type WorkspaceProduct } from "./workspace-products";
-import { accessibleTenants, defaultWorkspaceScope, productScopeMode, resolveWorkspaceScope, type WorkspaceScope } from "./workspace-scope";
+import {
+  accessibleProductPages,
+  canAccessWorkspacePage,
+  connectAssetsPage,
+  connectMcpPage,
+  connectModelsPage,
+  directoryMembersPage,
+  evalSessionsPage,
+  evalTracePage,
+  marketProductsPage,
+  opsTenantsPage,
+  productAccess,
+  shieldAuditPage,
+  shieldPoliciesPage,
+  worksAgentsPage,
+  worksCapabilitiesPage,
+  worksConversationPage,
+  worksPersonaTemplatesPage,
+  worksScheduledTasksPage,
+  workspaceAreaIds,
+  workspaceProducts,
+  type WorkspaceArea,
+  type WorkspaceDeployment,
+  type WorkspacePage,
+  type WorkspaceProduct,
+} from "./workspace-products";
+import {
+  accessibleTenants,
+  canAccessOps,
+  canImpersonateTenant,
+  canManageTenantAgents,
+  canReadDiagnostics,
+  hasPlatformDomain,
+  hasWorkspacePermission,
+  productScopeMode,
+  resolveProductScope,
+  resolveWorkspaceScope,
+  type MockLoginAccount,
+  type WorkspaceAccess,
+  type WorkspaceScope,
+} from "./workspace-scope";
 import { resolveWorkspaceSlots, type ExtensionId } from "./workspace-slots";
 import { WorkspaceTabActions, type WorkspaceTabAction } from "./workspace-tab-actions";
 import { PinTabIcon } from "./workspace-tab-icons";
@@ -32,18 +70,38 @@ import { formatWorkspaceTabLabels, layoutWorkspaceTabs, preferredTabWidth, reord
 import { WorkspaceTabSearch } from "./workspace-tab-search";
 import { WorkspaceActivePanelProvider, WorkspaceTitleLeadingProvider } from "./workspace-title-bar";
 import { useWorkspaceTabDrag } from "./use-workspace-tab-drag";
-import { renderWorksSidebarSessions } from "../works/works-agent-detail";
-import { useWorksSessions, type WorksSessionSummary } from "../works/use-works-session";
+import { WorksAgentSidebar } from "../works/works-agent-sidebar";
+import { abortWorksRuns, useWorksSessions, type WorksFirstTurn, type WorksSessionSummary } from "../works/use-works-session";
 import { ZentrixLogo } from "./zentrix-logo";
 import { WorkspaceHome, WorkspaceProductManagement } from "./zentrix-workspace-views";
 import styles from "./zentrix-workspace.module.css";
 import type { WorkspaceTrace } from "../eval/workspace-trace-data";
 import { MockScopeProvider, useMockScope } from "@/lib/api/hooks";
-import { useProductRuntime } from "./use-product-runtime";
+import { mockRequest, type MockScenarioSelection } from "@/lib/api/client";
+import type { WorksAgentSummary } from "@/lib/api/works-agents";
+import { mockPagePath } from "@/lib/api/session";
+import type { useProductRuntime } from "./use-product-runtime";
+import { WorkspaceMockToolbar } from "./workspace-mock-toolbar";
+import { WorksScheduledTaskSimulation } from "../works/works-scheduled-task-simulation";
 
-type ConnectDetailPage = { id: string; label: string; icon: "model" | "mcp"; record: Extract<WorkspaceRecord, { kind: "model" | "mcp" }> };
-type ProductPage = WorkspacePage | ConnectDetailPage;
+const catalogRecordKinds = ["model", "mcp", "works-application", "works-skill", "connect-skill", "scheduled-task", "scheduled-task-run"] as const satisfies readonly WorkspaceRecord["kind"][];
+type CatalogRecord = Extract<WorkspaceRecord, { kind: (typeof catalogRecordKinds)[number] }>;
+
+function isCatalogRecord(record: WorkspaceRecord): record is CatalogRecord {
+  return catalogRecordKinds.some((kind) => kind === record.kind);
+}
+
+type CatalogDetailPage = {
+  id: string;
+  label: string;
+  icon: WorkspacePage["icon"];
+  originScope?: WorkspaceScope;
+  record: CatalogRecord;
+};
+type ProductPage = WorkspacePage | CatalogDetailPage;
 type WorkspaceLocation = { tabId: string; page?: ProductPage };
+type WorksAgentSelection = { scope: WorkspaceScope; agentId: string; impersonationId?: string };
+type WorksChatSelection = WorksAgentSelection & { files?: File[] };
 
 type ProductTab = {
   id: string;
@@ -52,7 +110,7 @@ type ProductTab = {
   visited: ProductPage[];
 };
 
-type StandaloneTab = WorkspaceView & { source?: WorkspaceLocation; viewId?: string };
+type StandaloneTab = WorkspaceView & { source?: WorkspaceLocation; viewId?: string; originScope?: WorkspaceScope };
 type WorkspaceTab = (ProductTab | StandaloneTab) & { pinned?: boolean; revision?: number };
 
 type WorkspaceState = {
@@ -60,21 +118,56 @@ type WorkspaceState = {
   activeId: string;
   tabWindowStart?: number;
 };
+
+type ImpersonationState = {
+  impersonationId: string;
+  tenantId: string;
+  tenantLabel: string;
+  savedWorkspace: WorkspaceState;
+  savedScope: WorkspaceScope;
+};
+
 type FeaturePageProps = Omit<ComponentProps<typeof WorkspaceFeaturePage>, "tab" | "product" | "scope" | "sourceLabel" | "onReturn">;
 
 const homeId = "home";
 const personalSettings: StandaloneTab = { id: "personal-settings", label: "个人设置", icon: "database", product: null };
 const personalUsage: StandaloneTab = { id: "personal-usage", label: "个人用量", icon: "tasks", product: null };
 
-const recordPage = { policy: "shield-policies", audit: "shield-audit", member: "members", model: "connect-models", mcp: "mcp" } as const;
+const recordRoutes = {
+  policy: { product: "shield", page: shieldPoliciesPage, icon: "database" },
+  audit: { product: "shield", page: shieldAuditPage, icon: "database" },
+  member: { product: "directory", page: directoryMembersPage, icon: "database" },
+  model: { product: "connect", page: connectModelsPage, icon: "model" },
+  mcp: { product: "connect", page: connectMcpPage, icon: "mcp" },
+  agent: { product: "works", page: worksAgentsPage, icon: "capability" },
+  "scheduled-task": { product: "works", page: worksScheduledTasksPage, icon: worksScheduledTasksPage.icon },
+  "scheduled-task-run": { product: "works", page: worksScheduledTasksPage, icon: worksScheduledTasksPage.icon },
+  "persona-template": { product: "works", page: worksPersonaTemplatesPage, icon: "element" },
+  "works-application": { product: "works", page: worksCapabilitiesPage, icon: worksCapabilitiesPage.icon },
+  "works-skill": { product: "works", page: worksCapabilitiesPage, icon: worksCapabilitiesPage.icon },
+  "connect-skill": { product: "connect", page: connectAssetsPage, icon: connectAssetsPage.icon },
+} as const satisfies Record<WorkspaceRecord["kind"], { product: WorkspaceArea; page: WorkspacePage; icon: WorkspacePage["icon"] }>;
 
-function defaultProductPage(product: WorkspaceArea): WorkspacePage {
-  return product === "market" ? marketProductsPage : workspaceProducts[product].overview;
+function defaultProductPage(product: WorkspaceArea, access: WorkspaceAccess, scope?: WorkspaceScope): WorkspacePage {
+  if (product === "market") return marketProductsPage;
+  if (product === "ops") {
+    return accessibleProductPages(access, "ops", scope)[0] ?? opsTenantsPage;
+  }
+  if (product === "connect" && !canAccessWorkspacePage(access, product, workspaceProducts.connect.overview, scope)) return connectModelsPage;
+  return accessibleProductPages(access, product, scope)[0] ?? workspaceProducts[product].overview;
+}
+
+function matchesScope(product: WorkspaceArea, left: WorkspaceScope, right?: WorkspaceScope) {
+  const mode = productScopeMode(product);
+  if (mode === "platform" || mode === "none") return true;
+  if (mode === "tenant" || (product === "works" && left.workspaceId === "")) return left.tenantId === right?.tenantId;
+  return left.tenantId === right?.tenantId && left.workspaceId === right?.workspaceId;
 }
 
 function baseTabLabel(tab: WorkspaceTab) {
   const view = "page" in tab ? tab.page : tab;
-  return view.label === "概览" && tab.product ? workspaceProducts[tab.product].label : view.label;
+  if (tab.product && view.id === workspaceProducts[tab.product].overview.id) return workspaceProducts[tab.product].label;
+  return view.label;
 }
 
 function tabIcon(tab: WorkspaceTab, active: boolean) {
@@ -111,15 +204,16 @@ function navigatePage(state: WorkspaceState, id: string, product: WorkspaceArea,
   if (!existing) {
     return activateTab(state, { id, product, page, visited: [page] });
   }
-  if (!("page" in existing) || existing.page.id === page.id) {
+  if (!("page" in existing)) {
     return activateTab(state, existing);
   }
+  if (existing.page.id === page.id) return activateTab(state, existing);
   // Keep lists mounted, while replacing previously visited inline resource details.
   const visited = existing.visited.filter((view) => !("record" in view) || view.id === page.id);
   const updated: WorkspaceTab = {
     ...existing,
     page,
-    visited: visited.some((view) => view.id === page.id) ? visited : [...visited, page],
+    visited: visited.some((view) => view.id === page.id) ? visited.map((view) => view.id === page.id ? page : view) : [...visited, page],
   };
   return {
     activeId: id,
@@ -130,7 +224,7 @@ function navigatePage(state: WorkspaceState, id: string, product: WorkspaceArea,
 function CollapsedSidebarTitleLeading({ product, detail, scopeSwitcher, children }: {
   product: WorkspaceArea | null;
   detail: boolean;
-  scopeSwitcher?: ProductScopeSwitcherProps;
+  scopeSwitcher?: ProductScopeSwitcherProps & { lockedTenant?: boolean };
   children: ReactNode;
 }) {
   const { open, isMobile, setOpen } = useSidebar();
@@ -154,36 +248,52 @@ function CollapsedSidebarTitleLeading({ product, detail, scopeSwitcher, children
   return <WorkspaceTitleLeadingProvider value={leading}>{children}</WorkspaceTitleLeadingProvider>;
 }
 
-const WorkspaceTabContents = memo(function WorkspaceTabContents({ tab, scope, sourceTab, pageProps, exitingPageId, onReturn }: {
+function isScheduledTaskSource(location: WorkspaceLocation | undefined, sourceTab: WorkspaceTab, taskId: string) {
+  const view = location?.page ?? sourceTab;
+  return "record" in view && view.record?.kind === "scheduled-task" && view.record.value.id === taskId;
+}
+
+const WorkspaceTabContents = memo(function WorkspaceTabContents({ tab, scope, impersonationId, scenario, sourceTab, pageProps, exitingPageId, canOpenPage, onReturn }: {
   tab: WorkspaceTab;
   scope?: WorkspaceScope;
+  impersonationId?: string;
+  scenario?: MockScenarioSelection;
   sourceTab?: WorkspaceTab;
   pageProps: FeaturePageProps;
   exitingPageId?: string;
+  canOpenPage: (page: ProductPage, product: WorkspaceArea, scope?: WorkspaceScope) => boolean;
   onReturn: (source: WorkspaceLocation, tab: WorkspaceTab) => void;
 }) {
+  const providerValue = { ...scope, impersonationId, ...scenario };
   if ("page" in tab) {
-    return tab.visited.map((page) => (
+    return tab.visited.filter((page) => canOpenPage(page, tab.product, scope)).map((page) => (
       <div key={page.id} className={cn("h-full min-h-0", styles.featurePage)} hidden={tab.page.id !== page.id && page.id !== exitingPageId}
         inert={tab.page.id !== page.id} data-exiting={page.id === exitingPageId ? "" : undefined}>
-        <MockScopeProvider value={scope}><WorkspaceFeaturePage {...pageProps} tab={page} product={tab.product} scope={scope} /></MockScopeProvider>
+        <MockScopeProvider value={providerValue}><WorkspaceFeaturePage {...pageProps} tab={page} product={tab.product} scope={scope} /></MockScopeProvider>
       </div>
     ));
   }
 
+  if (tab.product && tab.originScope && !matchesScope(tab.product, tab.originScope, scope)) return null;
   const source = tab.source;
-  const sourceLabel = sourceTab && (source?.page?.label ?? ("page" in sourceTab ? sourceTab.page.label : sourceTab.label));
-  return <MockScopeProvider value={scope}><WorkspaceFeaturePage
+  const canReturn = source && sourceTab && (tab.record?.kind !== "scheduled-task-run" || isScheduledTaskSource(source, sourceTab, tab.record.value.taskId));
+  const sourceLabel = canReturn ? (source.page?.label ?? ("page" in sourceTab ? sourceTab.page.label : sourceTab.label)) : undefined;
+  return <MockScopeProvider value={providerValue}><WorkspaceFeaturePage
     {...pageProps}
     tab={tab.viewId ? { ...tab, id: tab.viewId } : tab}
     product={tab.product}
     scope={scope}
     sourceLabel={sourceLabel}
-    onReturn={source && sourceTab ? () => onReturn(source, sourceTab) : undefined}
+    onReturn={canReturn ? () => onReturn(source, sourceTab) : undefined}
   /></MockScopeProvider>;
 });
 
-export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: WorkspaceDeployment }) {
+export function ZentrixWorkspace({ deployment, runtime, access, accounts }: {
+  deployment: WorkspaceDeployment;
+  runtime: ReturnType<typeof useProductRuntime>;
+  access: WorkspaceAccess;
+  accounts: readonly MockLoginAccount[];
+}) {
   const { check: CheckIcon } = useIcons();
   const queryClient = useQueryClient();
   const mockScope = useMockScope();
@@ -193,68 +303,131 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
     tabs: [],
     activeId: homeId,
   });
+  const [impersonation, setImpersonation] = useState<ImpersonationState | null>(null);
   const [diagnostic, setDiagnostic] = useState<{ trace: WorkspaceTrace; source: WorkspaceLocation; open: boolean } | null>(null);
-  const { trials, startTrial: activateTrial, extensionOverrides, setExtension } = useProductRuntime();
-  const [selectedScope, setSelectedScope] = useState<WorkspaceScope>(defaultWorkspaceScope);
-  const { enabled, available } = useMemo(() => productAccess(deployment, trials), [deployment, trials]);
-  const areas = useMemo(() => [...enabled, "market"] as const, [enabled]);
+  const [toolbarOpen, setToolbarOpen] = useState(false);
+  const [sessionPending, setSessionPending] = useState(false);
+  const changingSession = useRef(false);
+  const [scenarios, setScenarios] = useState<Record<string, MockScenarioSelection>>({});
+  const { trials, startTrial: activateTrial, extensionOverrides, setExtension } = runtime;
+  const [selectedScope, setSelectedScope] = useState(access.defaultScope);
+  const [worksAgentSelection, setWorksAgentSelection] = useState<WorksAgentSelection>();
+  const [worksChatSelection, setWorksChatSelection] = useState<WorksChatSelection>();
+  const { enabled: licensed, available } = useMemo(() => productAccess(deployment, trials), [deployment, trials]);
+  const effectiveAccess = useMemo<WorkspaceAccess>(() => {
+    if (!impersonation) return access;
+    const scopedTenants = access.tenants.filter((tenant) => tenant.id === impersonation.tenantId);
+    const tenant = scopedTenants[0];
+    return {
+      ...access,
+      tenants: scopedTenants,
+      defaultScope: tenant ? { tenantId: tenant.id, workspaceId: tenant.workspaces[0]?.id ?? "" } : access.defaultScope,
+    };
+  }, [access, impersonation]);
+  const enabled = useMemo(
+    () => licensed.filter((item) => accessibleTenants(effectiveAccess, item).length > 0),
+    [effectiveAccess, licensed],
+  );
+  const canManagePlatformGovernance = hasPlatformDomain(access.account, "governance");
+  const opsEnabled = canAccessOps(access) && !impersonation;
+  const areas = useMemo<readonly WorkspaceArea[]>(
+    () => [...enabled, "market", ...(opsEnabled ? (["ops"] as const) : [])],
+    [enabled, opsEnabled],
+  );
   const slots = useMemo(() => resolveWorkspaceSlots(enabled, extensionOverrides), [enabled, extensionOverrides]);
-  const shield = useShieldDemo(enabled.includes("shield"), selectedScope);
-  const directory = useDirectoryDemo(enabled.includes("directory"), selectedScope);
-  const { sessions: worksSessions, createSession: createWorksSession } = useWorksSessions(selectedScope);
   const traceEnabled = slots["global.context.slide_drawer"];
-  const canOpenEval = enabled.includes("eval");
   const { activeId, tabs } = workspace;
   const activeTab = tabs.find((tab) => tab.id === activeId);
+  const activeScenario = scenarios[activeId];
   const locationRef = useRef<WorkspaceLocation>({ tabId: homeId });
   const activeProductPage = activeTab && "page" in activeTab ? activeTab.page : undefined;
   useLayoutEffect(() => {
+    // Scope, scenario or draft target changes invalidate pending navigation from this location.
     locationRef.current = { tabId: activeId, page: activeProductPage };
-  }, [activeId, activeProductPage]);
+  }, [activeId, activeProductPage, selectedScope, activeScenario, impersonation?.impersonationId, worksChatSelection]);
   const activeView = activeTab && ("page" in activeTab ? activeTab.page : activeTab);
   const detail = Boolean(activeView && (
     ("record" in activeView && activeView.record) || ("trace" in activeView && activeView.trace)
     || ("session" in activeView && activeView.session) || ("worksSession" in activeView && activeView.worksSession)
   ));
   const viewId = activeView?.id;
-  const activeWorksSession = activeView && "worksSession" in activeView ? activeView.worksSession?.id : undefined;
+  const activeRecord = activeView && "record" in activeView ? activeView.record : undefined;
+  const activeWorksSession = activeView && "worksSession" in activeView ? activeView.worksSession : undefined;
   const product = activeId === homeId ? null : activeTab?.product ?? null;
   const scopeMode = productScopeMode(product);
-  const tenants = useMemo(() => accessibleTenants(product), [product]);
+  const tenants = useMemo(() => accessibleTenants(effectiveAccess, product), [effectiveAccess, product]);
   const scope = useMemo(() => resolveWorkspaceScope(tenants, selectedScope), [tenants, selectedScope]);
-  if (scope && (scope.tenantId !== selectedScope.tenantId || scope.workspaceId !== selectedScope.workspaceId)) {
-    setSelectedScope(scope);
-  }
+  const worksScope = useMemo(() => resolveProductScope(effectiveAccess, "works", selectedScope), [effectiveAccess, selectedScope]);
+  const worksDataScope = useMockScope({ ...worksScope, impersonationId: impersonation?.impersonationId, ...(product === "works" ? activeScenario : undefined) });
+  const canWriteWorks = hasWorkspacePermission(effectiveAccess, "works", worksScope, "write") && worksDataScope.scenario !== "readonly";
+  const canManageWorksAgents = canManageTenantAgents(effectiveAccess, worksScope?.tenantId);
+  const selectedWorksAgentId = worksAgentSelection && worksAgentSelection.impersonationId === impersonation?.impersonationId
+    && matchesScope("works", worksAgentSelection.scope, worksScope) ? worksAgentSelection.agentId : undefined;
+  const activeWorksChat = worksChatSelection && worksChatSelection.impersonationId === impersonation?.impersonationId
+    && matchesScope("works", worksChatSelection.scope, worksScope) ? worksChatSelection : undefined;
+  const worksChatAgentId = activeWorksChat?.agentId;
+  const worksChatFiles = activeWorksChat?.files;
+  const openedWorksAgentId = activeRecord?.kind === "agent" && activeRecord.value.workspaceId === worksScope?.workspaceId
+    ? activeRecord.value.id : activeWorksSession?.agentId;
+  const activeWorksAgentId = openedWorksAgentId ?? (activeView?.id === worksConversationPage.id ? worksChatAgentId
+    : activeView?.id === worksAgentsPage.id ? selectedWorksAgentId : undefined);
+  useEffect(() => {
+    if (worksScope && openedWorksAgentId) {
+      setWorksAgentSelection({ scope: worksScope, agentId: openedWorksAgentId, impersonationId: impersonation?.impersonationId });
+    }
+  }, [worksScope, openedWorksAgentId, impersonation?.impersonationId]);
+  const { sessions: worksSessions, createSession: createWorksSession } = useWorksSessions(
+    enabled.includes("works") && Boolean(worksScope), worksDataScope,
+  );
+  const canOpenEval = canReadDiagnostics(effectiveAccess, scope, licensed);
+
+  const canOpenPage = useCallback((page: ProductPage, owner: WorkspaceArea, targetScope?: WorkspaceScope) => {
+    if (!areas.includes(owner) || !canAccessWorkspacePage(effectiveAccess, owner, page, targetScope)) return false;
+    return !("originScope" in page) || !page.originScope || matchesScope(owner, page.originScope, targetScope);
+  }, [effectiveAccess, areas]);
 
   const handleScopeChange = useCallback((nextScope: WorkspaceScope) => {
     setSelectedScope(nextScope);
-    const active = tabs.find((tab) => tab.id === activeId);
-    if (active && active.product && "page" in active && !active.pinned && !canAccessWorkspacePage(active.product, active.page, nextScope)) {
-      const fallback = defaultProductPage(active.product);
-      toast.info(`当前空间无「${active.page.label}」访问权限，已返回${fallback.label}。`);
-      setWorkspace((current) => navigatePage(current, active.id, active.product, fallback));
-    }
-  }, [activeId, tabs]);
+    setDiagnostic(null);
+    setWorkspace((current) => {
+      const nextTabs = current.tabs.flatMap((tab): WorkspaceTab[] => {
+        if (!tab.product) return [tab];
+        const owner = tab.product;
+        const targetScope = resolveProductScope(effectiveAccess, owner, nextScope);
+        if (!("page" in tab)) return tab.originScope && !matchesScope(owner, tab.originScope, targetScope) ? [] : [tab];
+        const visited = tab.visited.filter((page) => canOpenPage(page, owner, targetScope));
+        if (canOpenPage(tab.page, owner, targetScope)) return [{ ...tab, visited }];
+        const page = "record" in tab.page ? recordRoutes[tab.page.record.kind].page : defaultProductPage(owner, effectiveAccess, targetScope);
+        if (!canOpenPage(page, owner, targetScope)) return [];
+        return [{ ...tab, page, visited: visited.some((item) => item.id === page.id) ? visited : [...visited, page] }];
+      });
+      if (current.activeId === homeId || nextTabs.some(({ id }) => id === current.activeId)) return { ...current, tabs: nextTabs };
+      return { tabs: nextTabs, activeId: homeId };
+    });
+  }, [effectiveAccess, canOpenPage]);
 
-  const scopeSwitcher = useMemo<ProductScopeSwitcherProps | undefined>(
-    () => (scopeMode !== "none" && scope && tenants.length > 0
-      ? { tenants, scope, mode: scopeMode, onScopeChange: handleScopeChange }
-      : undefined),
-    [scopeMode, tenants, scope, handleScopeChange],
-  );
+  const scopeSwitcher = useMemo<(ProductScopeSwitcherProps & { lockedTenant?: boolean }) | undefined>(() => {
+    if (scopeMode === "platform") {
+      return { tenants: [], scope: selectedScope, mode: "platform", onScopeChange: handleScopeChange };
+    }
+    if (scopeMode !== "none" && scope && tenants.length > 0) {
+      return { tenants, scope, mode: scopeMode, lockedTenant: Boolean(impersonation), onScopeChange: handleScopeChange };
+    }
+    return undefined;
+  }, [scopeMode, tenants, scope, selectedScope, impersonation, handleScopeChange]);
 
   const pageGroups = useMemo(() => {
     let index = 0;
     return workspaceAreaIds
       .filter((area) => areas.includes(area))
       .map((owner) => {
-        const ownerScope = resolveWorkspaceScope(accessibleTenants(owner), selectedScope);
+        const ownerScope = resolveProductScope(effectiveAccess, owner, selectedScope);
         return {
           product: owner,
-          pages: accessibleProductPages(owner, ownerScope).map((page) => ({ page, index: index++ })),
+          pages: accessibleProductPages(effectiveAccess, owner, ownerScope).map((page) => ({ page, index: index++ })),
         };
       });
-  }, [areas, selectedScope]);
+  }, [effectiveAccess, areas, selectedScope]);
 
   const displayLabels = useMemo(
     () => formatWorkspaceTabLabels(tabs, baseTabLabel, (owner) => workspaceProducts[owner as WorkspaceArea]?.railLabel),
@@ -268,7 +441,6 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
     phase: "enter" | "reenter" | null;
   }>(() => ({ tabId: activeId, viewId, phase: null }));
   if (contentTransition.tabId !== activeId || contentTransition.viewId !== viewId) {
-    // Alternate animation names so the next fade can start on the same mounted content.
     setContentTransition({
       tabId: activeId,
       viewId,
@@ -276,16 +448,17 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
       phase: contentTransition.phase === "enter" ? "reenter" : "enter",
     });
   }
-  const activePage = activeView && "trace" in activeView && activeView.trace ? "agent-trace"
-    : activeView && "session" in activeView && activeView.session ? "sessions"
-    : activeView && "record" in activeView && activeView.record ? recordPage[activeView.record.kind]
-    : activeTab && "record" in activeTab && activeTab.record ? activeTab.source?.page?.id ?? recordPage[activeTab.record.kind]
+  const activePage = activeView && "trace" in activeView && activeView.trace ? evalTracePage.id
+    : activeView && "session" in activeView && activeView.session ? evalSessionsPage.id
+    : activeView && "record" in activeView && activeView.record ? recordRoutes[activeView.record.kind].page.id
+    : activeTab && "record" in activeTab && activeTab.record ? activeTab.source?.page?.id ?? recordRoutes[activeTab.record.kind].page.id
     : activeView?.id ?? marketProductsPage.id;
   const tabList = useRef<HTMLDivElement>(null);
   const homeTab = useRef<HTMLButtonElement>(null);
   const tabBar = useRef<HTMLDivElement>(null);
   const tabBarControls = useRef<HTMLDivElement>(null);
   const tabSearchControl = useRef<HTMLDivElement>(null);
+  const mockDockBounds = useRef<HTMLDivElement>(null);
   const [stripWidth, setStripWidth] = useState<number | null>(null);
   const [closeWidth, setCloseWidth] = useState<number | null>(null);
   const [tabOrderAnnouncement, setTabOrderAnnouncement] = useState("");
@@ -329,10 +502,7 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
       if (!bar || !controls || !search) return;
       const homeWidth = homeTab.current ? Math.ceil(homeTab.current.getBoundingClientRect().width) + tabGap : 0;
       const available = Math.max(0, Math.floor(bar.getBoundingClientRect().width - controls.getBoundingClientRect().width - search.getBoundingClientRect().width - homeWidth - 2 * tabGap - 8));
-      setStripWidth((current) => {
-        if (current === available) return current;
-        return available;
-      });
+      setStripWidth((current) => (current === available ? current : available));
     }
     const observer = new ResizeObserver(measure);
     observer.observe(bar);
@@ -343,9 +513,7 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
     return () => observer.disconnect();
   }, []);
 
-  useLayoutEffect(() => {
-    setCloseWidth(null);
-  }, [stripWidth]);
+  useLayoutEffect(() => { setCloseWidth(null); }, [stripWidth]);
 
   useLayoutEffect(() => {
     if (focusAfterChange.current) {
@@ -358,20 +526,21 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
   const changeProduct = useCallback((next: WorkspaceArea, moveFocus = false) => {
     if (!areas.includes(next)) return;
     setCloseWidth(null);
-    const nextScope = resolveWorkspaceScope(accessibleTenants(next), selectedScope);
+    const nextScope = resolveProductScope(effectiveAccess, next, selectedScope);
+    const fallback = defaultProductPage(next, effectiveAccess, nextScope);
     setWorkspace((current) => {
       const existing = [...current.tabs].reverse().find((tab) => tab.product === next);
       if (existing) {
         focusAfterChange.current = moveFocus && locationRef.current.tabId !== existing.id;
-        if ("page" in existing && !existing.pinned && !canAccessWorkspacePage(next, existing.page, nextScope)) {
-          return navigatePage(current, existing.id, next, defaultProductPage(next));
+        if ("page" in existing && !canOpenPage(existing.page, next, nextScope)) {
+          return navigatePage(current, existing.id, next, fallback);
         }
         return activateTab(current, existing);
       }
       focusAfterChange.current = moveFocus && locationRef.current.tabId !== `product:${next}`;
-      return navigatePage(current, `product:${next}`, next, defaultProductPage(next));
+      return navigatePage(current, `product:${next}`, next, fallback);
     });
-  }, [areas, selectedScope]);
+  }, [effectiveAccess, areas, canOpenPage, selectedScope]);
 
   const openTab = useCallback((tab: WorkspaceTab, moveFocus = false) => {
     if (locationRef.current.tabId === tab.id) {
@@ -381,15 +550,15 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
     setCloseWidth(null);
     focusAfterChange.current = moveFocus;
     setWorkspace((current) => {
-      if (tab.product && "page" in tab && !tab.pinned) {
-        const resolved = resolveWorkspaceScope(accessibleTenants(tab.product), selectedScope);
-        if (!canAccessWorkspacePage(tab.product, tab.page, resolved)) {
-          return navigatePage(current, tab.id, tab.product, defaultProductPage(tab.product));
+      if (tab.product && "page" in tab) {
+        const resolved = resolveProductScope(effectiveAccess, tab.product, selectedScope);
+        if (!canOpenPage(tab.page, tab.product, resolved)) {
+          return navigatePage(current, tab.id, tab.product, defaultProductPage(tab.product, effectiveAccess, resolved));
         }
       }
       return activateTab(current, tab);
     });
-  }, [getSelectedTrigger, selectedScope]);
+  }, [effectiveAccess, canOpenPage, getSelectedTrigger, selectedScope]);
 
   const openHome = useCallback((moveFocus = false) => {
     setCloseWidth(null);
@@ -401,9 +570,69 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
   const openUsage = useCallback(() => openTab(personalUsage, true), [openTab]);
   const openInstalledProduct = useCallback((id: WorkspaceProduct) => changeProduct(id, true), [changeProduct]);
   const openMarket = useCallback(() => changeProduct("market", true), [changeProduct]);
+  const openOps = useCallback(() => changeProduct("ops", true), [changeProduct]);
   const startTrial = useCallback((id: WorkspaceProduct) => {
     if (available.includes(id)) activateTrial(id);
   }, [available, activateTrial]);
+
+  const handleStartImpersonation = useCallback(async (tenantId: string) => {
+    if (!canImpersonateTenant(access)) {
+      toast.error("当前账号缺少平台治理域权限，无法发起租户代登。");
+      return;
+    }
+    try {
+      const result = await mockRequest<{ impersonationId: string; tenantId: string; tenantLabel: string }>("ops/impersonation/start", {
+        method: "POST",
+        scope: mockScope,
+        body: { tenantId },
+      });
+      const targetTenant = access.tenants.find((item) => item.id === result.tenantId);
+      const targetScope: WorkspaceScope = {
+        tenantId: result.tenantId,
+        workspaceId: targetTenant?.workspaces[0]?.id ?? "",
+      };
+      const initialProduct: WorkspaceArea = licensed.includes("directory") ? "directory" : "connect";
+      const initialPage = initialProduct === "directory" ? directoryMembersPage : connectModelsPage;
+      setImpersonation({
+        impersonationId: result.impersonationId,
+        tenantId: result.tenantId,
+        tenantLabel: result.tenantLabel,
+        savedWorkspace: workspace,
+        savedScope: selectedScope,
+      });
+      setSelectedScope(targetScope);
+      setDiagnostic(null);
+      setWorkspace({
+        tabs: [{ id: `impersonate:${initialProduct}`, product: initialProduct, page: initialPage, visited: [initialPage] }],
+        activeId: `impersonate:${initialProduct}`,
+      });
+      toast.success(`已进入代登上下文：${result.tenantLabel}`);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "发起租户代登失败。");
+    }
+  }, [access, licensed, mockScope, selectedScope, workspace]);
+
+  const handleExitImpersonation = useCallback(async () => {
+    if (!impersonation) return;
+    const current = impersonation;
+    try {
+      await mockRequest("ops/impersonation/exit", {
+        method: "POST",
+        scope: mockScope,
+        body: { tenantId: current.tenantId },
+      });
+    } catch {
+      // Even if audit exit call fails in offline demo, always restore platform context.
+    }
+    queryClient.removeQueries({
+      predicate: ({ queryKey }) => queryKey[0] === "mock" && queryKey[3] === current.impersonationId,
+    });
+    setImpersonation(null);
+    setDiagnostic(null);
+    setSelectedScope(current.savedScope);
+    setWorkspace(current.savedWorkspace);
+    toast.success("已退出租户代登，原 Ops 页签已恢复。");
+  }, [impersonation, mockScope, queryClient]);
 
   const productManagement = useMemo(() => <WorkspaceProductManagement
     deployment={deployment}
@@ -411,15 +640,17 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
     available={available}
     trials={trials}
     onProductOpen={openInstalledProduct}
-    onTrialStart={startTrial}
-  />, [deployment, enabled, available, trials, openInstalledProduct, startTrial]);
+    onTrialStart={canManagePlatformGovernance && deployment === "saas" ? startTrial : undefined}
+  />, [deployment, enabled, available, trials, openInstalledProduct, startTrial, canManagePlatformGovernance]);
 
   const workspaceHome = useMemo(() => <WorkspaceHome
     enabled={enabled}
     availableCount={available.length}
+    showOps={opsEnabled}
     onProductOpen={openInstalledProduct}
+    onOpsOpen={opsEnabled ? openOps : undefined}
     onMarketOpen={openMarket}
-  />, [enabled, available.length, openInstalledProduct, openMarket]);
+  />, [enabled, available.length, opsEnabled, openInstalledProduct, openOps, openMarket]);
 
   function closeTab(tab: WorkspaceTab, pointer = false, restoreFocus = !pointer) {
     const index = tabs.findIndex(({ id }) => id === tab.id);
@@ -433,14 +664,14 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
     }
     focusAfterChange.current = restoreFocus;
     setWorkspace((current) => {
-      const index = current.tabs.findIndex(({ id }) => id === tab.id);
-      if (index === -1) return current;
+      const currentIndex = current.tabs.findIndex(({ id }) => id === tab.id);
+      if (currentIndex === -1) return current;
       const next = {
         ...current,
         tabs: current.tabs.filter(({ id }) => id !== tab.id),
       };
       if (current.activeId !== tab.id) return next;
-      const neighbor = current.tabs[index + 1] ?? current.tabs[index - 1];
+      const neighbor = current.tabs[currentIndex + 1] ?? current.tabs[currentIndex - 1];
       return neighbor ? activateTab(next, neighbor) : { ...next, activeId: homeId };
     });
   }
@@ -454,7 +685,6 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
   }
 
   function getTabMenuFocus() {
-    // The tab list activates tabs on focus. Restore focus without selecting a background tab.
     return getSelectedTrigger() ?? tabSearchControl.current?.querySelector<HTMLButtonElement>("[data-workspace-tab-search]") ?? false;
   }
 
@@ -472,10 +702,10 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
       const view = "page" in tab ? tab.page : tab;
       const record = "record" in view ? view.record : undefined;
       if (view.id === connectMcpPage.id || record?.kind === "mcp") {
-        const scope = { ...mockScope, ...resolveWorkspaceScope(accessibleTenants("connect"), selectedScope) };
+        const reloadScope = { ...mockScope, ...resolveProductScope(effectiveAccess, "connect", selectedScope), impersonationId: impersonation?.impersonationId, ...scenarios[tab.id] };
         const id = record?.kind === "mcp" ? record.target.id : undefined;
         void import("../connect/use-mcp-resource")
-          .then(({ refreshMcpTab }) => refreshMcpTab(queryClient, scope, id))
+          .then(({ refreshMcpTab }) => refreshMcpTab(queryClient, reloadScope, id))
           .catch(() => toast.error("刷新 MCP 失败，请重试。"));
         return;
       }
@@ -513,29 +743,41 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
   const openSession = useCallback((session: AiGatewaySessionItem) => {
     if (!canOpenEval) return;
     setCloseWidth(null);
-    const tab: StandaloneTab = { id: `eval-session:${session.id}`, product: "eval", label: session.traceName ?? session.id, icon: "chat", session, source: locationRef.current };
+    const tab: StandaloneTab = { id: `eval-session:${session.id}`, product: "eval", label: session.traceName ?? session.id, icon: "chat", session, source: locationRef.current, originScope: scope };
     focusAfterChange.current = true;
     setWorkspace((current) => openResourceTab(current, tab));
-  }, [canOpenEval]);
+  }, [canOpenEval, scope]);
 
   const openRecord = useCallback<OpenWorkspaceRecord>((record, target = "new-tab") => {
-    const owner = record.kind === "model" || record.kind === "mcp" ? "connect" : record.kind === "member" ? "directory" : "shield";
-    if (!enabled.includes(owner)) return;
+    const { product: owner, page, icon } = recordRoutes[record.kind];
+    const pageScope = resolveProductScope(effectiveAccess, owner, selectedScope);
+    if (!canOpenPage(page, owner, pageScope)) return;
+    let originScope = pageScope;
+    if (record.kind === "agent" && pageScope) {
+      const agentScope = { tenantId: pageScope.tenantId, workspaceId: record.value.workspaceId };
+      if (hasWorkspacePermission(effectiveAccess, "works", agentScope, "read")) {
+        originScope = agentScope;
+        if (agentScope.workspaceId !== pageScope.workspaceId) handleScopeChange(agentScope);
+      } else if (canManageTenantAgents(effectiveAccess, pageScope.tenantId)) {
+        originScope = { tenantId: pageScope.tenantId, workspaceId: "" };
+      }
+    }
     const recordId = record.kind === "mcp" ? record.target.id : record.value.id;
     const label = record.kind === "mcp" ? "MCP" : record.kind === "audit" ? record.value.summary : record.value.name;
     setCloseWidth(null);
-    if ((record.kind === "model" || record.kind === "mcp") && target === "current-tab") {
+    if (isCatalogRecord(record) && target === "current-tab") {
+      const viewId = `${owner}-${record.kind}:${recordId}`;
       setWorkspace((current) => {
         const active = current.tabs.find((item) => item.id === current.activeId);
         if (active && "record" in active && active.record?.kind === record.kind) {
           return { ...current, tabs: current.tabs.map((item) => item.id === active.id ? {
-            ...active, record, label, viewId: `connect-${record.kind}:${recordId}`,
+            ...active, record, label, viewId,
           } : item) };
         }
-        const host = active?.product === "connect" && "page" in active ? active
-          : current.tabs.find((item) => item.product === "connect" && "page" in item && !item.pinned);
-        return navigatePage(current, host?.id ?? "product:connect", "connect", {
-          id: `connect-${record.kind}:${recordId}`, label: record.kind === "model" ? "模型" : "MCP", icon: record.kind, record,
+        const host = active?.product === owner && "page" in active ? active
+          : current.tabs.find((item) => item.product === owner && "page" in item && !item.pinned);
+        return navigatePage(current, host?.id ?? `product:${owner}`, owner, {
+          id: viewId, label: record.kind === "model" ? "模型" : label, icon, record, originScope,
         });
       });
       return;
@@ -543,10 +785,11 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
     const tab: StandaloneTab = {
       id: `${owner}:${record.kind}:${recordId}`,
       label,
-      icon: record.kind === "model" ? "model" : record.kind === "mcp" ? "mcp" : "database",
+      icon,
       product: owner,
       record,
       source: locationRef.current,
+      originScope,
     };
     focusAfterChange.current = true;
     setWorkspace((current) => {
@@ -556,7 +799,7 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
       });
       return openResourceTab(current, existing ? { ...tab, id: existing.id } : tab);
     });
-  }, [enabled]);
+  }, [effectiveAccess, canOpenPage, selectedScope, handleScopeChange]);
 
   const closeRecordDetail = useCallback(() => {
     focusAfterChange.current = true;
@@ -564,42 +807,82 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
     setWorkspace((current) => {
       const active = current.tabs.find((tab) => tab.id === current.activeId);
       const view = active && ("page" in active ? active.page : active);
-      if (!view || !("record" in view) || !view.record || (view.record.kind !== "model" && view.record.kind !== "mcp")) return current;
-      const page = view.record.kind === "model" ? connectModelsPage : connectMcpPage;
-      if (active && "page" in active) return navigatePage(current, active.id, "connect", page);
+      if (!view || !("record" in view) || !view.record || !isCatalogRecord(view.record)) return current;
+      const { product: owner, page } = recordRoutes[view.record.kind];
+      if (active && "page" in active) return navigatePage(current, active.id, owner, page);
       const next = { ...current, tabs: current.tabs.filter((tab) => tab.id !== active?.id) };
-      const sourceId = active && "source" in active ? active.source?.tabId : undefined;
-      const source = next.tabs.find((tab) => tab.id === sourceId && "page" in tab && tab.product === "connect")
-        ?? next.tabs.find((tab) => "page" in tab && tab.product === "connect");
-      return navigatePage(next, source?.id ?? "product:connect", "connect", page);
+      const location = active && "source" in active ? active.source : undefined;
+      const sourceTab = next.tabs.find((tab) => tab.id === location?.tabId && tab.product === owner);
+      if (sourceTab && (view.record.kind === "scheduled-task" || (view.record.kind === "scheduled-task-run"
+        && isScheduledTaskSource(location, sourceTab, view.record.value.taskId)))) {
+        return location?.page && "page" in sourceTab && !sourceTab.pinned
+          ? navigatePage(next, sourceTab.id, owner, location.page)
+          : activateTab(next, sourceTab);
+      }
+      const source = (sourceTab && "page" in sourceTab ? sourceTab : undefined)
+        ?? next.tabs.find((tab) => "page" in tab && tab.product === owner);
+      return navigatePage(next, source?.id ?? `product:${owner}`, owner, page);
     });
   }, []);
 
-  const openWorksSession = useCallback(({ id: sessionId, title }: WorksSessionSummary) => {
+  const openWorksSession = useCallback((session: WorksSessionSummary, originScope = worksScope, firstTurn?: WorksFirstTurn) => {
     if (!enabled.includes("works")) return;
-    const id = `works-session:${sessionId}`;
+    const id = `works-session:${session.id}`;
     if (locationRef.current.tabId === id) return;
     setCloseWidth(null);
-    const tab: StandaloneTab = { id, product: "works", label: title, icon: "chat", worksSession: { id: sessionId, title }, source: locationRef.current };
+    const tab: StandaloneTab = {
+      id, product: "works", label: session.title, icon: "chat",
+      worksSession: { id: session.id, title: session.title, agentId: session.agentId },
+      worksSessionModel: firstTurn?.model,
+      source: locationRef.current, originScope,
+    };
+    if (firstTurn && activeScenario) setScenarios((current) => ({ ...current, [id]: activeScenario }));
     focusAfterChange.current = true;
     setWorkspace((current) => activateTab(current, tab));
-  }, [enabled]);
+  }, [enabled, worksScope, activeScenario]);
 
-  const createAndOpenWorksSession = useCallback(async () => {
-    const session = await createWorksSession();
-    if (session) openWorksSession(session);
-  }, [createWorksSession, openWorksSession]);
+  const sendFirstWorksMessage = useCallback(async (agentId: string, firstTurn: WorksFirstTurn) => {
+    if (!worksScope || !canWriteWorks) return false;
+    const source = locationRef.current;
+    const session = await createWorksSession(agentId, firstTurn);
+    if (!session) return false;
+    if (source === locationRef.current) openWorksSession(session, worksScope, firstTurn);
+    return true;
+  }, [worksScope, canWriteWorks, createWorksSession, openWorksSession]);
 
-  const worksSidebarSlot = useCallback<ProductSidebarSlotRenderer>(
-    ({ query, onNavigate }) => renderWorksSidebarSessions({
-      sessions: worksSessions,
-      activeSessionId: activeWorksSession,
-      query,
-      onSessionOpen: openWorksSession,
-      onNavigate,
-    }),
-    [worksSessions, activeWorksSession, openWorksSession],
-  );
+  const selectWorksChatAgent = useCallback((agentId?: string) => {
+    if (worksScope) {
+      setWorksChatSelection(agentId ? { scope: worksScope, agentId, impersonationId: impersonation?.impersonationId } : undefined);
+    }
+  }, [worksScope, impersonation?.impersonationId]);
+
+  const clearWorksChatFiles = useCallback((files: File[]) => {
+    setWorksChatSelection((selection) => selection?.files === files ? { ...selection, files: undefined } : selection);
+  }, []);
+
+  const openSidebarAgent = useCallback((value: WorksAgentSummary) => openRecord({ kind: "agent", value }), [openRecord]);
+  const updateAgentRecord = useCallback((value: WorksAgentSummary) => {
+    setWorkspace((current) => ({ ...current, tabs: current.tabs.map((tab) => "record" in tab && tab.record?.kind === "agent" && tab.record.value.id === value.id && tab.label !== value.name
+      ? { ...tab, label: value.name, record: { kind: "agent", value: { ...tab.record.value, name: value.name } } } : tab) }));
+  }, []);
+  const renameWorksSession = useCallback((id: string, title: string) => {
+    setWorkspace((current) => ({ ...current, tabs: current.tabs.map((tab) => "worksSession" in tab && tab.worksSession?.id === id
+      ? { ...tab, label: title, worksSession: { ...tab.worksSession, title } } : tab) }));
+  }, []);
+  const deleteWorksSession = useCallback((id: string) => {
+    setCloseWidth(null);
+    const tabId = `works-session:${id}`;
+    setWorkspace((current) => {
+      const index = current.tabs.findIndex((tab) => tab.id === tabId);
+      if (index < 0) return current;
+      const removed = current.tabs[index];
+      const next = { ...current, tabs: current.tabs.filter((tab) => tab.id !== tabId) };
+      if (current.activeId !== tabId) return next;
+      const source = "source" in removed ? removed.source?.tabId : undefined;
+      const fallback = next.tabs.find((tab) => tab.id === source) ?? next.tabs[index] ?? next.tabs[index - 1];
+      return fallback ? activateTab(next, fallback) : { ...next, activeId: homeId };
+    });
+  }, []);
 
   const changeExtension = useCallback((id: ExtensionId, checked: boolean) => {
     setExtension({ id, enabled: checked });
@@ -609,18 +892,13 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
     }
   }, [setExtension]);
 
-  const openWorkspacePage = useCallback((page: WorkspacePage, owner: WorkspaceArea, dedicated = false) => {
-    if (!areas.includes(owner)) return;
+  const openWorkspacePage = useCallback((page: WorkspacePage, owner: WorkspaceArea, dedicated = false, destination = selectedScope) => {
+    if (!canOpenPage(page, owner, resolveProductScope(effectiveAccess, owner, destination))) return;
     setCloseWidth(null);
-    if (page.id === "conversation") {
-      void createAndOpenWorksSession();
-      return;
-    }
     setWorkspace((current) => {
-      // Focus existing tab if this exact product page is already open, preventing duplicate tabs.
       const exactMatch = current.tabs.find((tab) => tab.product === owner && "page" in tab && tab.page.id === page.id);
       if (exactMatch) {
-        return activateTab(current, exactMatch);
+        return navigatePage(current, exactMatch.id, owner, page);
       }
       if (dedicated) {
         return navigatePage(current, `page:${owner}:${page.id}`, owner, page);
@@ -641,37 +919,90 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
         : `product:${owner}`;
       return navigatePage(current, primaryId, owner, page);
     });
-  }, [areas, createAndOpenWorksSession]);
+  }, [effectiveAccess, canOpenPage, selectedScope]);
+
+  const openWorksAgentChat = useCallback(async (agentId: string, workspaceId = worksScope?.workspaceId, files?: File[]) => {
+    if (!worksScope || !workspaceId) {
+      if (files?.length) throw new Error("当前工作空间无法新建会话。");
+      return;
+    }
+    const targetScope = { tenantId: worksScope.tenantId, workspaceId };
+    if (!canOpenPage(worksConversationPage, "works", targetScope)) {
+      if (files?.length) throw new Error("当前工作空间无法新建会话。");
+      return;
+    }
+    if (workspaceId !== worksScope.workspaceId) handleScopeChange(targetScope);
+    setWorksChatSelection({ scope: targetScope, agentId, files, impersonationId: impersonation?.impersonationId });
+    openWorkspacePage(worksConversationPage, "works", false, targetScope);
+  }, [worksScope, canOpenPage, handleScopeChange, impersonation?.impersonationId, openWorkspacePage]);
+
+  const worksSidebarSlot = useCallback<ProductSidebarSlotRenderer>(({ onNavigate }) => (
+    <WorksAgentSidebar
+      key={`${worksDataScope.tenantId}/${worksDataScope.workspaceId}/${worksDataScope.impersonationId ?? "direct"}`}
+      scope={worksDataScope}
+      tenantWide={canManageWorksAgents}
+      canWrite={canWriteWorks}
+      sessions={worksSessions}
+      activeAgentId={activeWorksAgentId}
+      activeSessionId={activeWorksSession?.id}
+      onAgentOpen={openSidebarAgent}
+      onSessionOpen={openWorksSession}
+      onStartConversation={openWorksAgentChat}
+      onSessionRename={renameWorksSession}
+      onSessionDelete={deleteWorksSession}
+      onNavigate={onNavigate}
+    />
+  ), [worksDataScope, canManageWorksAgents, canWriteWorks, worksSessions, activeWorksAgentId, activeWorksSession?.id, openSidebarAgent, openWorksSession, openWorksAgentChat, renameWorksSession, deleteWorksSession]);
 
   const returnToSource = useCallback((source: WorkspaceLocation, tab: WorkspaceTab) => {
-    if (source.page && "page" in tab && !tab.pinned) {
+    if (source.page && "page" in tab && !tab.pinned && canOpenPage(source.page, tab.product, resolveProductScope(effectiveAccess, tab.product, selectedScope))) {
       focusAfterChange.current = true;
       const page = source.page;
       setWorkspace((current) => navigatePage(current, tab.id, tab.product, page));
       return;
     }
     openTab(tab, true);
-  }, [openTab]);
+  }, [effectiveAccess, canOpenPage, openTab, selectedScope]);
 
   const openTrace = useCallback((trace: WorkspaceTrace, trigger: HTMLButtonElement) => {
-    if (!traceEnabled) return;
+    if (!traceEnabled || !canOpenEval || !trigger.isConnected || trigger.closest("[inert]")) return;
     traceTrigger.current = trigger;
     setDiagnostic({ trace, source: locationRef.current, open: true });
-  }, [traceEnabled]);
+  }, [traceEnabled, canOpenEval]);
 
-  // Mounted pages keep local state. Stable props let them skip navigation-only renders.
+  const openTraceDetail = useCallback((trace: WorkspaceTrace, source = locationRef.current) => {
+    if (!traceEnabled || !canOpenEval) return;
+    setCloseWidth(null);
+    const id = `eval-trace:${trace.data.id}`;
+    const tab: StandaloneTab = { id, label: `Trace · ${trace.title}`, icon: "trace", product: "eval", trace, source, originScope: scope };
+    setWorkspace((current) => openResourceTab(current, tab));
+  }, [traceEnabled, canOpenEval, scope]);
+
   const pageProps = useMemo<FeaturePageProps>(() => ({
-    directory,
-    shield,
+    access: effectiveAccess,
+    licensed,
     slots,
-    extensionSettings: <WorkspaceExtensionSettings products={enabled} overrides={extensionOverrides} onChange={changeExtension} />,
+    impersonatingTenantId: impersonation?.tenantId,
+    extensionSettings: canManagePlatformGovernance ? <WorkspaceExtensionSettings products={licensed} overrides={extensionOverrides} onChange={changeExtension} /> : null,
     productManagement,
     onRecordOpen: openRecord,
     onDetailClose: closeRecordDetail,
     onPageOpen: openWorkspacePage,
     onSessionOpen: openSession,
+    onWorksAgentChat: openWorksAgentChat,
+    onWorksChatAgentSelect: selectWorksChatAgent,
+    onWorksChatFilesApplied: clearWorksChatFiles,
+    onWorksFirstMessage: sendFirstWorksMessage,
+    onWorksAgentUpdated: updateAgentRecord,
+    onWorksSessionOpen: openWorksSession,
+    onOpenMock: () => setToolbarOpen(true),
+    selectedWorksAgentId,
+    worksChatAgentId,
+    worksChatFiles,
     onTraceOpen: traceEnabled ? openTrace : undefined,
-  }), [directory, shield, slots, enabled, extensionOverrides, changeExtension, productManagement, openRecord, closeRecordDetail, openWorkspacePage, openSession, traceEnabled, openTrace]);
+    onTraceDetailOpen: traceEnabled ? openTraceDetail : undefined,
+    onImpersonateTenant: handleStartImpersonation,
+  }), [effectiveAccess, licensed, slots, impersonation?.tenantId, canManagePlatformGovernance, extensionOverrides, changeExtension, productManagement, openRecord, closeRecordDetail, openWorkspacePage, openSession, openWorksAgentChat, selectWorksChatAgent, clearWorksChatFiles, sendFirstWorksMessage, updateAgentRecord, openWorksSession, selectedWorksAgentId, worksChatAgentId, worksChatFiles, traceEnabled, openTrace, openTraceDetail, handleStartImpersonation]);
 
   function closeTrace() {
     setDiagnostic((current) => current && { ...current, open: false });
@@ -679,14 +1010,10 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
 
   function openTraceInEval() {
     if (!diagnostic || !traceEnabled || !canOpenEval) return;
-    setCloseWidth(null);
     const { trace, source } = diagnostic;
-    const id = `eval-trace:${trace.data.id}`;
-    const tab: StandaloneTab = { id, label: `Trace · ${trace.title}`, icon: "trace", product: "eval", trace, source };
-    // Let the drawer restore focus to the destination after its exit animation.
     traceTrigger.current = null;
     closeTrace();
-    setWorkspace((current) => openResourceTab(current, tab));
+    openTraceDetail(trace, source);
   }
 
   useLayoutEffect(() => {
@@ -694,6 +1021,22 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
       traceTrigger.current = getSelectedTrigger();
     }
   }, [activeTab, diagnostic, getSelectedTrigger]);
+
+  async function updateSession(action: "auth/switch" | "auth/logout" | "mock/reset", accountId?: string) {
+    if (changingSession.current) return;
+    changingSession.current = true;
+    setSessionPending(true);
+    try {
+      abortWorksRuns(queryClient);
+      await queryClient.cancelQueries();
+      await mockRequest(action, { method: "POST", scope: mockScope, body: accountId ? { accountId } : undefined });
+      window.location.replace(mockPagePath(action === "auth/logout" ? "login" : "workspace", deployment));
+    } catch (error) {
+      changingSession.current = false;
+      setSessionPending(false);
+      throw error;
+    }
+  }
 
   return (
     <PortalContainerProvider value={portalContainer}>
@@ -712,14 +1055,17 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
         variant="segment"
       >
         <SidebarProvider breakpointBehavior="collapse">
-          <AppShell layout="sidebar" className="h-full min-h-0 overflow-hidden">
+          <AppShell layout="sidebar" className="h-full min-h-0 overflow-hidden" inert={sessionPending}>
             <ProductNavigation
+              account={access.account}
               activeProduct={product}
               products={areas}
               onHomeOpen={() => openHome(true)}
               onProductChange={changeProduct}
               onSettingsOpen={openSettings}
               onUsageOpen={openUsage}
+              onSwitchAccount={() => setToolbarOpen(true)}
+              onSignOut={() => updateSession("auth/logout")}
             />
             <AppShellHeader className="shrink-0 bg-surface-base">
               <TopNav navigationAlign="left" className="grid-cols-[minmax(0,1fr)_auto] gap-2 sm:gap-3">
@@ -878,47 +1224,82 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
               getFinalFocus={getTabMenuFocus}
             />
 
-            <AppShellMain className="flex overflow-hidden">
-              <CollapsedSidebarTitleLeading product={product} detail={detail} scopeSwitcher={scopeSwitcher}>
-                <PageLayout className="pt-0">
-                  <PageContent className="flex-row">
-                    {product && (
-                      <ProductFeatureSidebar
-                        key={product}
-                        product={product}
-                        activePage={activePage}
-                        scopeSwitcher={scopeSwitcher}
-                        renderSidebarSlot={product === "works" ? worksSidebarSlot : undefined}
-                        onPageOpen={(page, owner) => openWorkspacePage(page, owner, false)}
-                      />
-                    )}
-                    <div className={cn("relative isolate min-h-0 min-w-0 flex-1", styles.tabContent)} data-content-transition={contentTransition.phase ?? undefined}>
-                      <TabPanel value={homeId} keepMounted className={cn("h-full min-h-0 min-w-0 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-focus-ring", styles.tabPanel)}>
-                        <WorkspaceActivePanelProvider value={activeId === homeId}>
-                          {workspaceHome}
-                        </WorkspaceActivePanelProvider>
-                      </TabPanel>
-                      {tabs.map((tab) => {
-                        const source = "source" in tab ? tab.source : undefined;
-                        const sourceTab = source && tabs.find((item) => item.id === source.tabId);
-                        const tabScope = tab.product ? resolveWorkspaceScope(accessibleTenants(tab.product), selectedScope) : undefined;
-                        return (
-                          <TabPanel key={tab.id} value={tab.id} keepMounted className={cn("h-full min-h-0 min-w-0 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-focus-ring", styles.tabPanel)}>
-                            <WorkspaceActivePanelProvider value={tab.id === activeId}>
-                              <WorkspaceTabContents key={tab.revision ?? 0} tab={tab} scope={tabScope} sourceTab={sourceTab} pageProps={pageProps}
-                                exitingPageId={tab.id === activeId ? contentTransition.exitingPageId : undefined} onReturn={returnToSource} />
-                            </WorkspaceActivePanelProvider>
-                          </TabPanel>
-                        );
-                      })}
-                    </div>
-                  </PageContent>
-                </PageLayout>
-              </CollapsedSidebarTitleLeading>
+            <AppShellMain className="flex flex-col overflow-hidden">
+              {impersonation && (
+                <div
+                  role="status"
+                  className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b-hairline border-border bg-surface-subtle px-4 py-2 text-label"
+                >
+                  <div className="flex items-center gap-2">
+                    <Badge size="sm" status="warning" variant="dot">平台代登中</Badge>
+                    <span className="text-fg-default">
+                      当前正在以授权代登身份查看 <strong>{impersonation.tenantLabel}</strong>（临时页签与缓存已隔离，退出后自动恢复原 Ops 页签）
+                    </span>
+                  </div>
+                  <Button size="sm" variant="tertiary" onClick={() => void handleExitImpersonation()}>
+                    退出代登并返回 Ops
+                  </Button>
+                </div>
+              )}
+              <div className="flex min-h-0 flex-1 overflow-hidden">
+                <CollapsedSidebarTitleLeading product={product} detail={detail} scopeSwitcher={scopeSwitcher}>
+                  <PageLayout className="pt-0">
+                    <PageContent className="flex-row">
+                      {product && (
+                        <ProductFeatureSidebar
+                          key={product}
+                          access={effectiveAccess}
+                          product={product}
+                          activePage={activePage}
+                          scopeSwitcher={scopeSwitcher}
+                          renderSidebarSlot={product === "works" ? worksSidebarSlot : undefined}
+                          onPageOpen={(page, owner) => openWorkspacePage(page, owner, false)}
+                        />
+                      )}
+                      <div ref={mockDockBounds} className={cn("relative isolate min-h-0 min-w-0 flex-1", styles.tabContent)} data-content-transition={contentTransition.phase ?? undefined}>
+                        <TabPanel value={homeId} keepMounted className={cn("h-full min-h-0 min-w-0 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-focus-ring", styles.tabPanel)}>
+                          <WorkspaceActivePanelProvider value={activeId === homeId}>
+                            {workspaceHome}
+                          </WorkspaceActivePanelProvider>
+                        </TabPanel>
+                        {tabs.map((tab) => {
+                          const source = "source" in tab ? tab.source : undefined;
+                          const sourceTab = source && tabs.find((item) => item.id === source.tabId);
+                          const tabScope = tab.product ? resolveProductScope(effectiveAccess, tab.product, selectedScope) : selectedScope;
+                          const tabMode = productScopeMode(tab.product);
+                          const scopeKey = tabMode === "platform" || tabMode === "none"
+                            ? "global"
+                            : tabMode === "tenant"
+                              ? tabScope?.tenantId
+                              : `${tabScope?.tenantId}/${tabScope?.workspaceId}`;
+                          return (
+                            <TabPanel key={tab.id} value={tab.id} keepMounted className={cn("h-full min-h-0 min-w-0 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-focus-ring", styles.tabPanel)}>
+                              <WorkspaceActivePanelProvider value={tab.id === activeId}>
+                                <WorkspaceTabContents
+                                  key={`${impersonation?.impersonationId ?? "direct"}:${scopeKey}:${tab.revision ?? 0}`}
+                                  tab={tab}
+                                  scope={tabScope}
+                                  impersonationId={impersonation?.impersonationId}
+                                  scenario={scenarios[tab.id]}
+                                  sourceTab={sourceTab}
+                                  pageProps={pageProps}
+                                  canOpenPage={canOpenPage}
+                                  exitingPageId={tab.id === activeId ? contentTransition.exitingPageId : undefined}
+                                  onReturn={returnToSource}
+                                />
+                              </WorkspaceActivePanelProvider>
+                            </TabPanel>
+                          );
+                        })}
+                      </div>
+                    </PageContent>
+                  </PageLayout>
+                </CollapsedSidebarTitleLeading>
+              </div>
             </AppShellMain>
           </AppShell>
         </SidebarProvider>
-        {traceEnabled && <TraceDrawer
+        {traceEnabled && canOpenEval && <TraceDrawer
           open={diagnostic?.open ?? false}
           trace={diagnostic?.trace ?? null}
           onClose={closeTrace}
@@ -926,6 +1307,19 @@ export function ZentrixWorkspace({ deployment = "saas" }: { deployment?: Workspa
           showShieldScore={slots["flow.canvas.action_nodes"].includes("shield-guardrail")}
           triggerRef={traceTrigger}
         />}
+        <WorkspaceMockToolbar account={access.account} accounts={accounts} scope={scope ?? selectedScope}
+          tenants={tenants.length ? tenants : effectiveAccess.tenants} directory={scopeMode === "tenant"} aboveComposer={Boolean(activeWorksSession)}
+          boundsRef={mockDockBounds} viewKey={`${activeId}:${viewId ?? ""}`}
+          scenario={activeScenario?.scenario ?? "normal"} open={toolbarOpen} pending={sessionPending} onOpenChange={setToolbarOpen}
+          onScopeChange={handleScopeChange} onScenarioChange={(scenario) => {
+            const selection = { scenario, scenarioKey: crypto.randomUUID() };
+            setScenarios((current) => ({ ...current, [activeId]: selection }));
+          }}
+          onSwitch={(accountId) => updateSession("auth/switch", accountId)}
+          taskControls={toolbarOpen && activeRecord?.kind === "scheduled-task" && worksScope
+            ? <WorksScheduledTaskSimulation key={activeRecord.value.id} id={activeRecord.value.id} scope={worksDataScope} /> : undefined}
+          onEnableProducts={canManagePlatformGovernance && deployment === "saas" && available.length ? () => available.forEach(startTrial) : undefined}
+          onReset={canManagePlatformGovernance ? () => updateSession("mock/reset") : undefined} />
         <div ref={setPortalContainer} />
       </Tabs>
     </PortalContainerProvider>

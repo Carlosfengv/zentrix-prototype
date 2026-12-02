@@ -1,0 +1,325 @@
+{
+  "capturedOn": "2026-12-01",
+  "models": {
+    "glm-5.2": {
+      "modelId": "z-ai/glm-5.2",
+      "listedOn": "2026-06-16",
+      "contextTokens": 1048576,
+      "maxOutputTokens": 943718,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "capabilities": [
+        "推理",
+        "工具调用",
+        "结构化输出"
+      ],
+      "textPricePerMillion": {
+        "input": 0.007,
+        "output": 5.8
+      },
+      "markdown": "Z.ai 的文本推理模型，适合跨文档分析、多文件工程和连续的智能体任务。\n\n### 典型用法\n\n- 在长上下文中同时提供需求、代码与日志，再让模型生成修改方案。\n- 为多步骤工作流配置工具，逐步执行并汇总工具返回的结果。"
+    },
+    "kimi-k2": {
+      "modelId": "moonshotai/kimi-k2",
+      "listedOn": "2025-07-11",
+      "archived": true,
+      "contextTokens": 131072,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "capabilities": [
+        "工具调用"
+      ],
+      "markdown": "Kimi K2 Instruct 的 0711 版本，是面向代码与智能体任务的文本混合专家模型。\n\n### 典型用法\n\n- 根据仓库说明理解改动范围，再生成代码或测试。\n- 用工具调用拆解分阶段的任务。公开资料记录了约 1 万亿总参数和 320 亿激活参数。"
+    },
+    "deepseek-v3": {
+      "modelId": "deepseek/deepseek-chat",
+      "listedOn": "2024-12-26",
+      "contextTokens": 163840,
+      "maxOutputTokens": 16000,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "capabilities": [
+        "工具调用",
+        "结构化输出"
+      ],
+      "textPricePerMillion": {
+        "input": 0.2574,
+        "output": 1.0287
+      },
+      "markdown": "DeepSeek V3 是支持文本输入和输出的混合专家模型，适用于指令遵循、代码生成和长文档分析。\n\n### 典型用法\n\n- **长文档归纳**　从需求文档和会议纪要中提取待办事项、责任人和截止时间。\n- **结构化提取**　按给定的 JSON 结构抽取业务字段，供后续流程读取。\n- **工具调用**　在知识库问答中选择检索工具，再根据返回的资料生成回答。"
+    },
+    "qwen-max": {
+      "modelId": "qwen/qwen-max",
+      "listedOn": "2025-02-01",
+      "archived": true,
+      "contextTokens": 32768,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "capabilities": [],
+      "markdown": "这是基于 Qwen2.5 的 Qwen-Max 历史条目，面向复杂文本推理和多步骤任务。\n\n### 典型用法\n\n- 对较复杂的指令做分步骤分析。\n- 围绕已有业务文档生成问答、归纳和任务计划。"
+    },
+    "gpt-4o": {
+      "modelId": "openai/gpt-4o",
+      "listedOn": "2024-05-13",
+      "contextTokens": 128000,
+      "maxOutputTokens": 16384,
+      "inputModalities": [
+        "text",
+        "image",
+        "file"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "capabilities": [
+        "视觉理解",
+        "文件输入",
+        "工具调用",
+        "结构化输出"
+      ],
+      "textPricePerMillion": {
+        "input": 2.5,
+        "output": 10
+      },
+      "markdown": "GPT‑4o 在同一请求中接收文字、图像或文件，并生成文本回答。\n\n### 典型用法\n\n- 读取截图、图表或文档，再按问题给出带依据的解释。\n- 结合工具调用和结构化输出，把图文信息交给后续应用。"
+    },
+    "claude-3-7-sonnet": {
+      "modelId": "anthropic/claude-3.7-sonnet",
+      "listedOn": "2025-02-24",
+      "archived": true,
+      "contextTokens": 200000,
+      "inputModalities": [
+        "text",
+        "image",
+        "file"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "capabilities": [
+        "视觉理解",
+        "文件输入",
+        "推理"
+      ],
+      "markdown": "Claude 3.7 Sonnet 是支持标准回答与扩展思考的混合推理模型，可处理文本、图片和文件。\n\n### 典型用法\n\n- 用标准模式回答常规问题，将多步骤代码与推理题交给扩展思考。\n- 提供界面截图或 PDF 作为上下文，生成可读的分析。"
+    },
+    "gemini-2.5-pro": {
+      "modelId": "google/gemini-2.5-pro",
+      "listedOn": "2025-06-17",
+      "contextTokens": 1048576,
+      "maxOutputTokens": 65536,
+      "inputModalities": [
+        "text",
+        "image",
+        "file",
+        "audio",
+        "video"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "capabilities": [
+        "视觉理解",
+        "文件输入",
+        "音频输入",
+        "视频输入",
+        "推理",
+        "工具调用",
+        "结构化输出"
+      ],
+      "textPricePerMillion": {
+        "input": 1.25,
+        "output": 10,
+        "tiers": [
+          { "minInputTokens": 200000, "input": 2.5, "output": 15 }
+        ]
+      },
+      "markdown": "Gemini 2.5 Pro 面向复杂推理与长上下文分析，支持文本、图片、文件、音频和视频输入。\n\n### 典型用法\n\n- 跨多份材料综合推理，或围绕较大的代码项目分析实现方案。\n- 结合截图、录音和视频片段解释同一问题，输出文本结论。"
+    },
+    "text-embedding-3-large": {
+      "modelId": "openai/text-embedding-3-large",
+      "listedOn": "2025-10-30",
+      "contextTokens": 8192,
+      "embeddingDimensions": 3072,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "embeddings"
+      ],
+      "capabilities": [],
+      "textPricePerMillion": {
+        "input": 0.13
+      },
+      "markdown": "OpenAI 的文本嵌入模型，将输入文本编码为向量，可用于多语言的语义相关性计算。\n\n### 典型用法\n\n- 将知识库文档与查询编码后做相似度检索。\n- 对大量文本进行语义聚类、推荐或分类。"
+    },
+    "glm-4.6": {
+      "modelId": "z-ai/glm-4.6",
+      "listedOn": "2025-09-30",
+      "contextTokens": 202752,
+      "maxOutputTokens": 131072,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "capabilities": [
+        "推理",
+        "工具调用",
+        "结构化输出"
+      ],
+      "textPricePerMillion": {
+        "input": 0.5,
+        "output": 2
+      },
+      "markdown": "GLM 4.6 是 Z.ai 的文本模型，面向长文档、代码和有工具参与的推理任务。\n\n### 典型用法\n\n- 在同一请求中分析较长的规范、日志或代码。\n- 把结果以结构化格式交给后续步骤，或按需调用工具。"
+    },
+    "qwen-plus": {
+      "modelId": "qwen/qwen-plus",
+      "listedOn": "2025-02-01",
+      "contextTokens": 1000000,
+      "maxOutputTokens": 32768,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "capabilities": [
+        "工具调用",
+        "结构化输出"
+      ],
+      "textPricePerMillion": {
+        "input": 0.26,
+        "output": 0.78,
+        "tiers": [
+          { "minInputTokens": 256000, "input": 0.78, "output": 2.34 }
+        ]
+      },
+      "markdown": "Qwen-Plus 面向常用文本任务，可在同一接口中处理对话、内容归纳和结构化输出。\n\n### 典型用法\n\n- 批量归纳业务内容并抽取结构化字段。\n- 用工具调用把文本处理步骤接入企业工作流。"
+    },
+    "gpt-4-1": {
+      "modelId": "openai/gpt-4.1",
+      "listedOn": "2025-04-14",
+      "contextTokens": 1047576,
+      "maxOutputTokens": 32768,
+      "inputModalities": [
+        "image",
+        "text",
+        "file"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "capabilities": [
+        "视觉理解",
+        "文件输入",
+        "工具调用",
+        "结构化输出"
+      ],
+      "textPricePerMillion": {
+        "input": 2,
+        "output": 8
+      },
+      "markdown": "GPT‑4.1 面向指令遵循、软件工程与长上下文文本生成，支持图像和文件作为输入。\n\n### 典型用法\n\n- 结合需求和现有代码定位修改点，并生成可验证的实现。\n- 按 JSON 结构输出分析结果，供脚本或工具处理。"
+    },
+    "gemini-2-5-flash": {
+      "modelId": "google/gemini-2.5-flash",
+      "listedOn": "2025-06-17",
+      "contextTokens": 1048576,
+      "maxOutputTokens": 65535,
+      "inputModalities": [
+        "file",
+        "image",
+        "text",
+        "audio",
+        "video"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "capabilities": [
+        "视觉理解",
+        "文件输入",
+        "音频输入",
+        "视频输入",
+        "推理",
+        "工具调用",
+        "结构化输出"
+      ],
+      "textPricePerMillion": {
+        "input": 0.3,
+        "output": 2.5
+      },
+      "markdown": "Gemini 2.5 Flash 将多模态输入与推理结合，适合需要较快反馈的交互式分析。\n\n### 典型用法\n\n- 从截图、音频或视频中提取用户关心的信息。\n- 在文档问答或工具工作流中生成文本与结构化结果。"
+    },
+    "text-embedding-3-small": {
+      "modelId": "openai/text-embedding-3-small",
+      "listedOn": "2025-10-30",
+      "contextTokens": 8192,
+      "embeddingDimensions": 1536,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "embeddings"
+      ],
+      "capabilities": [],
+      "textPricePerMillion": {
+        "input": 0.02
+      },
+      "markdown": "OpenAI 的轻量文本嵌入模型，适合规模较大的语义索引和相似度比较。\n\n### 典型用法\n\n- 为知识库或产品目录批量生成检索向量。\n- 对文本做相似项推荐、聚类或分类。"
+    },
+    "bge-m3": {
+      "modelId": "baai/bge-m3",
+      "listedOn": "2025-11-18",
+      "contextTokens": 8194,
+      "embeddingDimensions": 1024,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "embeddings"
+      ],
+      "capabilities": [],
+      "textPricePerMillion": {
+        "input": 0.01
+      },
+      "markdown": "BGE‑M3 将文本编码为 1,024 维稠密向量，适合多语言语义检索。\n\n### 典型用法\n\n- 为句子、段落或文档建立同一个向量索引。\n- 将不同语言的查询和资料放到同一语义空间内比较。"
+    },
+    "gemini-embedding-001": {
+      "modelId": "google/gemini-embedding-001",
+      "listedOn": "2025-10-31",
+      "contextTokens": 20000,
+      "embeddingDimensions": 3072,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "embeddings"
+      ],
+      "capabilities": [],
+      "textPricePerMillion": {
+        "input": 0.15
+      },
+      "markdown": "Gemini Embedding 001 将文本转换成向量，可用于多个专业领域的语义检索。\n\n### 典型用法\n\n- 为研究资料、代码说明和业务文档建立向量索引。\n- 用向量相关性做候选召回、文档聚类与内容推荐。"
+    }
+  }
+}

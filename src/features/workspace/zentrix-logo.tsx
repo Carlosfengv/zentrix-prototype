@@ -12,6 +12,7 @@ export type ZentrixLogoName =
   | "eval"
   | "shield"
   | "directory"
+  | "ops"
   | "appstore";
 
 export interface ZentrixLogoProps {

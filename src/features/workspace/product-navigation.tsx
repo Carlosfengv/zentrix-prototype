@@ -2,7 +2,6 @@
 
 import { memo, type ReactNode } from "react";
 import Image from "next/image";
-import { personalSettingsDemoData } from "@/components/blocks/personal-settings-01";
 import { UserAccount } from "@/components/blocks/user-account-01";
 import { AppShellSidebar } from "@/components/ui/app-shell";
 import { Badge } from "@/components/ui/badge";
@@ -17,28 +16,24 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ProductScopeSwitcher, type ProductScopeSwitcherProps } from "./product-scope-switcher";
 import { workspaceIcons } from "./workspace-icons";
 import { accessibleProductSections, workspaceProducts, type WorkspaceArea, type WorkspacePage } from "./workspace-products";
+import type { MockAccount, WorkspaceAccess } from "./workspace-scope";
 import { ZentrixLogo } from "./zentrix-logo";
 import styles from "./zentrix-workspace.module.css";
 
-const { displayName, email } = personalSettingsDemoData.profile;
-const workspaceUser = {
-  name: displayName,
-  email,
-  avatar: <SidebarIdentityAvatar className="overflow-hidden rounded-lg"><Image alt="" height={32} src="/zentrix-workspace/avatar.png" width={32} /></SidebarIdentityAvatar>,
-};
-
 export type ProductSidebarSlotRenderer = (context: {
-  query: string;
   onNavigate: () => void;
-}) => { hasItems: boolean; node: ReactNode };
+}) => ReactNode;
 
-export const ProductNavigation = memo(function ProductNavigation({ activeProduct, products, onHomeOpen, onProductChange, onSettingsOpen, onUsageOpen }: {
+export const ProductNavigation = memo(function ProductNavigation({ account, activeProduct, products, onHomeOpen, onProductChange, onSettingsOpen, onUsageOpen, onSwitchAccount, onSignOut }: {
+  account: MockAccount;
   activeProduct: WorkspaceArea | null;
   products: readonly WorkspaceArea[];
   onHomeOpen: () => void;
   onProductChange: (product: WorkspaceArea) => void;
   onSettingsOpen: () => void;
   onUsageOpen: () => void;
+  onSwitchAccount: () => void;
+  onSignOut: () => Promise<void>;
 }) {
   const icons = useIcons();
   const { theme, setTheme } = useThemeContext();
@@ -61,23 +56,28 @@ export const ProductNavigation = memo(function ProductNavigation({ activeProduct
           <TooltipProvider>
             <SidebarContent className="w-max" contentClassName="w-max">
               <NavMenu activeValue={activeProduct} aria-label="产品切换" keyboardNavigation="roving">
-                {products.map((product) => {
-                  const label = workspaceProducts[product].label;
-                  const railLabel = workspaceProducts[product].railLabel;
+                {products.map((product, index) => {
+                  const config = workspaceProducts[product];
+                  const label = config.label;
+                  const railLabel = config.railLabel;
+                  const isSystem = "system" in config && Boolean(config.system);
+                  const prevConfig = index > 0 ? workspaceProducts[products[index - 1]] : undefined;
+                  const prevIsSystem = Boolean(prevConfig && "system" in prevConfig && prevConfig.system);
+                  const isFirstSystem = isSystem && (index === 0 || !prevIsSystem);
                   return (
                     <NavItem key={product} value={product} className={cn(
                       "group-data-[collapsible=icon]/sidebar:h-auto group-data-[collapsible=icon]/sidebar:w-16 group-data-[collapsible=icon]/sidebar:min-w-16 max-xl:group-data-[collapsible=icon]/sidebar:mx-auto max-xl:group-data-[collapsible=icon]/sidebar:size-10 max-xl:group-data-[collapsible=icon]/sidebar:min-w-10",
-                      product === "market" && "mt-2 before:absolute before:-top-1 before:inset-x-1 before:border-t-hairline before:border-border",
+                      isFirstSystem && "mt-2 before:absolute before:-top-1 before:inset-x-1 before:border-t-hairline before:border-border",
                     )}>
                       <NavItemTrigger
-                        aria-label={product === "market" ? `${railLabel}（${label}）` : label}
+                        aria-label={isSystem ? `${railLabel}（${label}）` : label}
                         onClick={() => onProductChange(product)}
                         render={<button type="button" />}
                         tooltip={label}
                         tooltipSide="right"
                         className="flex-col text-center group-data-[collapsible=icon]/sidebar:h-auto group-data-[collapsible=icon]/sidebar:justify-center group-data-[collapsible=icon]/sidebar:px-0 group-data-[collapsible=icon]/sidebar:py-2 group-data-[state=collapsed]/sidebar:gap-1 max-xl:group-data-[collapsible=icon]/sidebar:size-10 max-xl:group-data-[collapsible=icon]/sidebar:p-0"
                       >
-                        <ZentrixLogo name={workspaceProducts[product].logo} active={activeProduct === product} size={40} className={cn("relative shrink-0 rounded-lg", styles.productRailLogo)} />
+                        <ZentrixLogo name={config.logo} active={activeProduct === product} size={40} className={cn("relative shrink-0 rounded-lg", styles.productRailLogo)} />
                         <NavItemLabel className="text-label text-inherit max-xl:hidden">{railLabel}</NavItemLabel>
                       </NavItemTrigger>
                     </NavItem>
@@ -88,11 +88,16 @@ export const ProductNavigation = memo(function ProductNavigation({ activeProduct
             <SidebarFooter className="flex items-center justify-center px-0">
               <UserAccount
                 compact
-                user={workspaceUser}
+                user={{ name: account.displayName, email: account.email,
+                  avatar: <SidebarIdentityAvatar tone="brand" className="rounded-lg">{account.avatarLabel}</SidebarIdentityAvatar> }}
                 theme={theme}
                 onThemeChange={setTheme}
                 onOpenSettings={onSettingsOpen}
-                extraSections={[{ items: [{ id: "usage", label: "个人用量", icon: icons.clock, onSelect: onUsageOpen }] }]}
+                onSignOut={onSignOut}
+                extraSections={[{ items: [
+                  { id: "usage", label: "个人用量", icon: icons.clock, onSelect: onUsageOpen },
+                  { id: "switch-account", label: "切换账号", onSelect: onSwitchAccount },
+                ] }]}
               />
             </SidebarFooter>
           </TooltipProvider>
@@ -102,7 +107,8 @@ export const ProductNavigation = memo(function ProductNavigation({ activeProduct
   );
 });
 
-export const ProductFeatureSidebar = memo(function ProductFeatureSidebar({ product, activePage, scopeSwitcher, renderSidebarSlot, onPageOpen }: {
+export const ProductFeatureSidebar = memo(function ProductFeatureSidebar({ access, product, activePage, scopeSwitcher, renderSidebarSlot, onPageOpen }: {
+  access: WorkspaceAccess;
   product: WorkspaceArea;
   activePage: string;
   scopeSwitcher?: ProductScopeSwitcherProps;
@@ -111,11 +117,11 @@ export const ProductFeatureSidebar = memo(function ProductFeatureSidebar({ produ
 }) {
   const { label, logo } = workspaceProducts[product];
   const { setOpen, isMobile } = useSidebar();
-  const groups = accessibleProductSections(product, scopeSwitcher?.scope);
+  const groups = accessibleProductSections(access, product, scopeSwitcher?.scope);
   const handleNavigate = () => {
     if (isMobile) setOpen(false);
   };
-  const customSlot = renderSidebarSlot?.({ query: "", onNavigate: handleNavigate });
+  const customSlot = renderSidebarSlot?.({ onNavigate: handleNavigate });
 
   return (
     <Sidebar ariaLabel={`${label} 功能侧栏`} className="relative h-full" collapsible="offcanvas" width="15rem">
@@ -150,7 +156,7 @@ export const ProductFeatureSidebar = memo(function ProductFeatureSidebar({ produ
             </NavMenu>
           </section>
         ))}
-        {customSlot?.node}
+        {customSlot}
       </SidebarContent>
     </Sidebar>
   );

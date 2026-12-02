@@ -1,5 +1,6 @@
 import { ZodError } from "zod";
-import { ApiError, handleMockRequest } from "@/server/services/mock-service";
+import { ApiError } from "@/server/services/api-error";
+import { handleMockRequest } from "@/server/services/mock-service";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -7,7 +8,7 @@ async function handle(request: Request, context: { params: Promise<{ path: strin
   const requestId = crypto.randomUUID();
   try {
     const { path } = await context.params;
-    const result = await handleMockRequest(request, path);
+    const result = await handleMockRequest(request, path, requestId);
     if (result instanceof Response) return result;
     return Response.json({ data: result, requestId }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
