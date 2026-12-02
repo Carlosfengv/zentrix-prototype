@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/u
 import { useIcons } from "@/lib/icon-context";
 import type { ColumnDef } from "@tanstack/react-table";
 import { traceForRequest, type GatewayRequest, type WorkspaceTrace } from "./workspace-trace-data";
+import { useSessionTraceSpanIcon } from "./workspace-trace-icons";
 import { WorkspaceLoadState, WorkspaceSurface } from "../workspace/zentrix-workspace-views";
 import { evalTracePage } from "../workspace/workspace-products";
 import { useMockCollection, useMockScope } from "@/lib/api/hooks";
@@ -178,6 +179,7 @@ export function SessionMessageTrace({ trace, onOpenInEval, showShieldScore }: {
   showShieldScore: boolean;
 }) {
   const { "arrow-right": ArrowIcon } = useIcons();
+  const renderSpanIcon = useSessionTraceSpanIcon(trace.data.spans);
   return <div className="flex min-h-0 flex-1 flex-col gap-3 p-3">
     <header className="flex shrink-0 flex-wrap items-start gap-2">
       <div className="min-w-48 flex-1 space-y-2">
@@ -198,6 +200,7 @@ export function SessionMessageTrace({ trace, onOpenInEval, showShieldScore }: {
         defaultExpandedDepth={3}
         labels={sessionTraceLabels}
         liveLabels={liveTraceLabels}
+        renderSpanIcon={renderSpanIcon}
         locale="zh-CN"
         className="h-full"
       />
