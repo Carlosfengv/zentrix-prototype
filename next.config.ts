@@ -2,8 +2,9 @@ import type { NextConfig } from "next";
 import { resolveIconAliases } from "./scripts/resolve-icon-aliases.mjs";
 
 const iconAliases = resolveIconAliases();
+const devPort = process.env.PORT ?? "3050";
 const config: NextConfig = {
-  distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
+  distDir: process.env.NODE_ENV === "development" ? `.next-dev/${devPort}` : ".next",
   output: "standalone",
   outputFileTracingRoot: process.cwd(),
   turbopack: { root: process.cwd(), resolveAlias: iconAliases },

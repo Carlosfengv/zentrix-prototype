@@ -34,7 +34,7 @@ pnpm start
 pnpm verify:independence
 ```
 
-`pnpm build` 生成带静态素材的 `.next/standalone`。`pnpm start` 默认使用端口 3050；例如 `PORT=3060 pnpm start` 可更换端口。开发构建使用 `.next-dev`，生产构建使用 `.next`，两者可以同时验证。
+`pnpm build` 生成带静态素材的 `.next/standalone`。`pnpm start` 默认使用端口 3050；例如 `PORT=3060 pnpm start` 可更换端口。开发构建按端口写入 `.next-dev/<端口>`，生产构建使用 `.next`。
 
 本地默认数据库为项目根目录的 `.data/prototype.sqlite`。`MOCK_DATABASE_PATH` 可指定其他文件。开发和 `pnpm start` 使用同一路径，重启服务不会重新覆盖已有数据。
 
