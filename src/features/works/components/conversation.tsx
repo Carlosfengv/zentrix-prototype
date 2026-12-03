@@ -1,13 +1,14 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { ChatAssistantMessage, ChatDivider, ChatUserMessage, chatThreadZhLabels } from "@/components/ui/chat-thread";
 import { createChatThreadDemoData } from "@/components/blocks/chat-thread-01";
 import { ArtifactPanel, getPendingReviewResources, type ArtifactResource, type ArtifactReviewDecision } from "@/components/ui/artifact-panel";
 import { ArtifactCard, ChatWorkspace, createChatWorkspaceDemoResources, type ChatWorkspaceProps } from "@/components/blocks/chat-workspace-01";
 import { Button } from "@/components/ui/button";
-import { ChatMessageAttachments } from "@/components/ui/chat-message";
+import { ChatMessageAction, ChatMessageAttachments } from "@/components/ui/chat-message";
 import { DropdownContent, DropdownMenu, DropdownTrigger } from "@/components/ui/dropdown";
 import { FileType } from "@/components/ui/file-type";
 import { MenuItem } from "@/components/ui/menu-item";
@@ -48,6 +49,31 @@ function ArtifactAddMenu({ resources, onOpen, locale }: { resources: readonly Ar
       leading={resource.kind === "url" ? <Globe aria-hidden /> : <FileType fileName={resource.name} variant="mono" size="mini" aria-hidden />}
       onSelect={() => onOpen(resource)} />)}</DropdownContent>
   </DropdownMenu>;
+}
+
+function ReplyTraceAction({ label, onOpen }: { label: string; onOpen: () => void }) {
+  const anchor = useRef<HTMLSpanElement>(null);
+  const [container, setContainer] = useState<HTMLSpanElement>();
+
+  useLayoutEffect(() => {
+    const actions = anchor.current?.closest('[data-slot="chat-message"]')
+      ?.querySelector(':scope > [data-slot="chat-message-footer"] > span:first-child');
+    if (!actions) return;
+
+    // Share the reply's action visibility and put Trace first in keyboard order.
+    const mount = document.createElement("span");
+    mount.className = "contents";
+    actions.prepend(mount);
+    setContainer(mount);
+    return () => mount.remove();
+  }, []);
+
+  return <>
+    <span ref={anchor} hidden />
+    {container && createPortal(<ChatMessageAction label={label} onClick={onOpen}>
+      <ConversationTraceIcon aria-hidden />
+    </ChatMessageAction>, container)}
+  </>;
 }
 
 function useDemoArtifacts(locale: string, seed = true) {
@@ -99,7 +125,6 @@ function WorkspaceDemo({
   const pending = showFiles ? getPendingReviewResources(artifacts.resources) : [];
   const firstPending = pending[0];
   const ArrowRight = useIcon("arrow-right");
-  const TraceIcon = ConversationTraceIcon;
   const workspace = useRef<HTMLDivElement>(null);
   const [draft, setDraft] = useState("");
   const [sessionTitle, setSessionTitle] = useState("session title");
@@ -200,19 +225,10 @@ function WorkspaceDemo({
             {showFiles && message.artifactIds && <div className="mt-4"><ArtifactCard locale={locale} title={zh ? "本次产出 · 5 项内容" : "Created in this turn · 5 items"} resources={artifacts.resources.filter((resource) => message.artifactIds?.includes(resource.id))} onOpen={open} /></div>}
           </ChatDemoResponseContent>
           {onReplyTraceOpen && activeReplyId !== message.id && (message.text || message.stopped) && (
-            <Button
-              className="mt-2"
-              leadingIcon={TraceIcon}
-              onClick={() => {
-                onReplyTraceOpen(message);
-                openDetails();
-              }}
-              size="sm"
-              type="button"
-              variant="ghost"
-            >
-              {zh ? "查看 Trace" : "View trace"}
-            </Button>
+            <ReplyTraceAction label={zh ? "查看 Trace" : "View trace"} onOpen={() => {
+              onReplyTraceOpen(message);
+              openDetails();
+            }} />
           )}
         </ChatAssistantMessage>)}
     </>;
