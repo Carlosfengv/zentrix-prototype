@@ -300,7 +300,7 @@ export function ConnectRequestLog({ title, onTraceOpen }: { title: string; onTra
     }
   }
 
-  return <WorkspaceSurface title={title}>
+  return <WorkspaceSurface title={title} bodyClassName="pb-16">
     {requests.isError ? <WorkspaceLoadState error={requests.error} onRetry={() => void requests.refetch()} />
       : requests.isPending ? <WorkspaceLoadState loadingLabel="正在加载请求日志…" onRetry={() => void requests.refetch()} /> : <>
         <Tabs className="@container flex min-w-0 flex-col gap-4" color="neutral" variant="segment" value={view} onValueChange={(value) => setView(value === "runs" ? "runs" : "calls")}>

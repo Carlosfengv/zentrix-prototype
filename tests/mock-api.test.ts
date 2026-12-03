@@ -494,6 +494,9 @@ describe("prototype mock API", () => {
     previous.exec(`
       DELETE FROM records WHERE collection IN ('agents', 'skills') OR (collection = 'mcp' AND scope LIKE 'tenant:%');
       DELETE FROM records WHERE collection = 'sessions' AND id LIKE 'demo-%';
+      DELETE FROM records WHERE scope = 'tenant:stellar' AND (
+        (collection = 'requests' AND id LIKE 'req-demo-history-%') OR (collection = 'traces' AND id LIKE 'tr-req-demo-history-%')
+      );
       UPDATE records SET payload = json_remove(payload, '$.source', '$.agentName', '$.ownerId')
         WHERE scope = 'tenant:stellar' AND collection = 'requests';
       UPDATE metadata SET value = '2' WHERE key = 'seed-version';
@@ -518,13 +521,16 @@ describe("prototype mock API", () => {
     expect(cached.prepare("SELECT collection FROM records WHERE scope = 'stellar/quality' AND id = 'legacy-without-agent'").get()?.collection).toBe("legacy-sessions");
     expect(database()).toBe(cached);
     expect((await skills.json()).data).toContainEqual(expect.objectContaining({ id: "knowledge-search" }));
-    expect(cached.prepare("SELECT value FROM metadata WHERE key = 'seed-version'").get()?.value).toBe("15");
+    expect(cached.prepare("SELECT value FROM metadata WHERE key = 'seed-version'").get()?.value).toBe("16");
     expect((await (await call("works/sessions/demo-knowledge-history-21")).json()).data)
       .toMatchObject({ agentId: "stellar-knowledge", title: "整理一份故障复盘提纲" });
     const member = await signIn("stellar-user");
     const personal = await call("connect/requests/req-gateway-001", "GET", undefined, "", member);
     expect(personal.status).toBe(200);
     expect((await personal.json()).data).toMatchObject({ source: "external-agent", agentName: "OpenClaw 研究助手" });
+    const list = await call("connect/requests", "GET", undefined, "", member);
+    const { data }: { data: ConnectRequestLogEntry[] } = await list.json();
+    expect(data.flatMap(({ calls }) => calls)).toHaveLength(100);
   });
 
   it("adds the new demo records when upgrading v7 while keeping existing sessions and grants", async () => {
@@ -1224,6 +1230,9 @@ describe("prototype mock API", () => {
     const personal = await call(path, "GET", undefined, "workspaceId=design", member);
     expect(personal.status).toBe(200);
     const { data }: { data: ConnectRequestLogEntry[] } = await personal.json();
+    const calls = data.flatMap((request) => request.calls);
+    expect(calls).toHaveLength(100);
+    expect(new Set(calls.map(({ id }) => id)).size).toBe(100);
     expect(data).toEqual(expect.arrayContaining([
       expect.objectContaining({ id: worksRequest, source: "works", workspaceId: "platform", agentName: "周报整理助手", calls: [
         expect.objectContaining({ kind: "mcp", target: "Notion / get_page", status: "success" }),

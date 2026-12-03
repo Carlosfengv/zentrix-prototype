@@ -7,6 +7,7 @@ import type { WorksMessage } from "@/lib/api/works";
 import { getWorksAgentDefaultModelId, worksAgentModels, type StoredWorksAgent } from "@/lib/api/works-agents";
 import seed from "../mock/seed.json";
 import { accountAccess, demoTenants, memberIdForAccount, mockAccounts } from "../mock/accounts";
+import { connectRequestHistorySeed } from "../mock/connect-request-history";
 import { channelExchangeCalls, seededChannelAudit, seededChannelBindings, seededChannelExchanges, seededChannelIdentities, seededEnterpriseConnections, type LegacyEnterpriseConnection } from "../mock/enterprise-channels";
 import { mockDatabasePath } from "../mock/local-config";
 import { demoWorksSkills, seededSkills } from "../mock/skills";
@@ -52,7 +53,7 @@ export const collectionNames = [
 export type CollectionName = (typeof collectionNames)[number];
 
 const tenantSeedCollections = ["models", "mcp", "modelServices", "apiKeys", "credentials", "policies", "audits", "requests", "traces"] as const;
-const currentSeedVersion = "15";
+const currentSeedVersion = "16";
 const sessionSeedAgents = new Map<string, StoredWorksAgent>();
 for (const { tenantId, ...agent } of seededWorksAgents) {
   const scope = `${tenantId}/${agent.workspaceId}`;
@@ -158,6 +159,15 @@ function initializeDemoRequestAttribution(db: DatabaseSync) {
   for (const { id, timestamp } of seed.requests) {
     const agentName = connectedAgents.get(id);
     if (agentName) annotate.run(JSON.stringify({ source: "external-agent", agentName, ownerId: "stellar-user" }), tenantRecordScope("stellar"), id, timestamp);
+  }
+}
+
+function initializeConnectRequestHistory(db: DatabaseSync) {
+  const insert = db.prepare("INSERT OR IGNORE INTO records(scope, collection, id, payload) VALUES (?, ?, ?, ?)");
+  const scope = tenantRecordScope("stellar");
+  for (const { request, trace } of connectRequestHistorySeed()) {
+    insert.run(scope, "requests", request.id, JSON.stringify(request));
+    insert.run(scope, "traces", trace.id, JSON.stringify(trace));
   }
 }
 
@@ -382,6 +392,7 @@ function seedDatabase(db: DatabaseSync) {
   initializeEnterpriseChannels(db);
   migrateWorkspaceChannels(db);
   initializeDemoRequestAttribution(db);
+  initializeConnectRequestHistory(db);
   db.prepare("INSERT INTO metadata(key, value) VALUES ('seed-version', ?)").run(currentSeedVersion);
 }
 
@@ -456,6 +467,10 @@ function migrateDatabase(db: DatabaseSync) {
     }
     if (version() === "14") {
       initializeDemoRequestAttribution(db);
+      db.prepare("UPDATE metadata SET value = '15' WHERE key = 'seed-version'").run();
+    }
+    if (version() === "15") {
+      initializeConnectRequestHistory(db);
       db.prepare("UPDATE metadata SET value = ? WHERE key = 'seed-version'").run(currentSeedVersion);
     }
     db.exec("COMMIT");
