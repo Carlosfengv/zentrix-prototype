@@ -119,7 +119,7 @@ describe("workspace scope", () => {
     expect(memberPages).toContain("connect-assets");
     expect(memberPages).not.toContain("connect-keys");
     expect(memberPages).not.toContain("routing");
-    expect(memberPages).not.toContain("connect-requests");
+    expect(memberPages).toContain("connect-requests");
 
     const stellarEval = accessibleProductPages(stellar, "eval", stellar.defaultScope).map(({ id }) => id);
     const polarisEval = accessibleProductPages(polaris, "eval", polaris.defaultScope).map(({ id }) => id);

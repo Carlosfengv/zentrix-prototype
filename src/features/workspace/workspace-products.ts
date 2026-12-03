@@ -77,7 +77,7 @@ export const workspaceProducts = {
     overview: { id: "connect-overview", label: "网关概览", icon: "overview", requiredPermission: "manage_keys" },
     sections: [
       { label: "", pages: [
-        { id: "connect-requests", label: "请求日志", icon: "trace", requiredPermission: "manage_keys" },
+        { id: "connect-requests", label: "请求日志", icon: "trace" },
       ] },
       { label: "模型与凭据", pages: [
         { id: "connect-models", label: "模型中心", icon: "model" },

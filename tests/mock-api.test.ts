@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { GET, POST, PATCH, DELETE } from "../src/app/api/v1/[...path]/route";
 import { buildWorksFileItems } from "../src/features/works/works-file-display";
 import type { ConnectModelCatalogItem } from "../src/lib/api/connect-models";
+import type { ConnectRequestLogEntry } from "../src/lib/api/connect-requests";
 import type { ConnectChannelCatalog, EnterpriseChannelKind, WorksChannelCatalog } from "../src/lib/api/enterprise-channels";
 import type { McpCatalogEntry, McpResource } from "../src/lib/api/mcp";
 import type { WorksModelOptions } from "../src/lib/api/works-models";
@@ -493,6 +494,8 @@ describe("prototype mock API", () => {
     previous.exec(`
       DELETE FROM records WHERE collection IN ('agents', 'skills') OR (collection = 'mcp' AND scope LIKE 'tenant:%');
       DELETE FROM records WHERE collection = 'sessions' AND id LIKE 'demo-%';
+      UPDATE records SET payload = json_remove(payload, '$.source', '$.agentName', '$.ownerId')
+        WHERE scope = 'tenant:stellar' AND collection = 'requests';
       UPDATE metadata SET value = '2' WHERE key = 'seed-version';
     `);
     saveRecord("stellar/platform", "mcp", { id: "legacy-app", name: "已有应用", status: "enabled", visibility: "所有用户" });
@@ -515,9 +518,13 @@ describe("prototype mock API", () => {
     expect(cached.prepare("SELECT collection FROM records WHERE scope = 'stellar/quality' AND id = 'legacy-without-agent'").get()?.collection).toBe("legacy-sessions");
     expect(database()).toBe(cached);
     expect((await skills.json()).data).toContainEqual(expect.objectContaining({ id: "knowledge-search" }));
-    expect(cached.prepare("SELECT value FROM metadata WHERE key = 'seed-version'").get()?.value).toBe("14");
+    expect(cached.prepare("SELECT value FROM metadata WHERE key = 'seed-version'").get()?.value).toBe("15");
     expect((await (await call("works/sessions/demo-knowledge-history-21")).json()).data)
       .toMatchObject({ agentId: "stellar-knowledge", title: "整理一份故障复盘提纲" });
+    const member = await signIn("stellar-user");
+    const personal = await call("connect/requests/req-gateway-001", "GET", undefined, "", member);
+    expect(personal.status).toBe(200);
+    expect((await personal.json()).data).toMatchObject({ source: "external-agent", agentName: "OpenClaw 研究助手" });
   });
 
   it("adds the new demo records when upgrading v7 while keeping existing sessions and grants", async () => {
@@ -1137,25 +1144,29 @@ describe("prototype mock API", () => {
     expect(audits.some((event: { summary: string; policy: string }) => event.policy === policy.name && event.summary.includes(policy.enabled ? "停用" : "启用"))).toBe(true);
   });
   it("streams a reply to the saved first message and exposes its trace through request diagnostics", async () => {
+    const member = await signIn("stellar-user");
     const firstMessage = { id: "user-test", role: "user", text: "hello", startedAt: "2026-11-24T12:00:00Z" };
-    const created = await call("works/sessions", "POST", { id: "stream-test", agentId: "stellar-knowledge", messages: [firstMessage], traces: {}, tools: [] });
+    const created = await call("works/sessions", "POST", { id: "stream-test", agentId: "stellar-knowledge", messages: [firstMessage], traces: {}, tools: [] }, "", member);
     expect(created.status).toBe(200);
     const response = await call("works/sessions/stream-test/runs", "POST", {
       id: "reply-test", parentId: firstMessage.id, prompt: firstMessage.text, startedAt: firstMessage.startedAt,
       model: "Client-supplied label", modelId: "haiku-5.5", provider: "Client-supplied provider",
-    });
+    }, "", member);
     expect(response.headers.get("Content-Type")).toContain("application/x-ndjson");
     const text = await response.text();
     expect(text).toContain('"type":"delta"');
     expect(text).toContain('"type":"done"');
-    const session = (await (await call("works/sessions/stream-test")).json()).data;
+    const session = (await (await call("works/sessions/stream-test", "GET", undefined, "", member)).json()).data;
     expect(session.messages).toEqual([firstMessage, expect.objectContaining({
       id: "reply-test", parentId: "user-test", text: expect.stringMatching(/\S/), modelId: "haiku-5.5", model: "Haiku 5.5", provider: "Anthropic", stopped: false,
     })]);
     const trace = (await (await call("connect/traces/tr-req-works-reply-test")).json()).data;
     expect(trace.requestId).toBe("req-works-reply-test");
     expect(trace.data.spans).toContainEqual(expect.objectContaining({ kind: "chat", model: "Haiku 5.5", attributes: { "model.id": "haiku-5.5" } }));
-    expect((await call("connect/requests/req-works-reply-test")).status).toBe(200);
+    const personalRequest = await call("connect/requests/req-works-reply-test", "GET", undefined, "", member);
+    expect(personalRequest.status).toBe(200);
+    expect((await personalRequest.json()).data).toMatchObject({ source: "works", agentName: "知识问答助手", status: 200 });
+    expect((await call("connect/traces/tr-req-works-reply-test", "GET", undefined, "", member)).status).toBe(403);
   });
   it("keeps partial replies and cancelled traces when a stream is stopped", async () => {
     await call("works/sessions", "POST", { id: "cancel-test", agentId: "stellar-knowledge", messages: [], traces: {}, tools: [] });
@@ -1193,14 +1204,50 @@ describe("prototype mock API", () => {
     expect((await call("connect/mcp", "GET", undefined, "", member)).status).toBe(200);
     expect((await call("connect/mcp", "POST", { name: "Forbidden MCP" }, "", member)).status).toBe(403);
     expect((await call("connect/api-keys", "GET", undefined, "scenario=error", member)).status).toBe(403);
-    expect((await call("connect/requests", "GET", undefined, "", member)).status).toBe(403);
-    // Standalone Connect (ADR-6): connect/requests works in private without Eval for admins, while eval/requests still requires Eval.
+    expect((await call("connect/requests", "GET", undefined, "deployment=private", member)).status).toBe(200);
+    // Standalone Connect (ADR-6): request logs remain available without Eval.
     expect((await call("connect/requests", "GET", undefined, "deployment=private")).status).toBe(200);
     expect((await call("eval/requests", "GET", undefined, "deployment=private")).status).toBe(403);
     expect((await call("mock/reset", "POST", undefined, "", member)).status).toBe(403);
     expect((await call("products/trials", "PATCH", { product: "directory" }, "", member)).status).toBe(403);
     const logout = await call("auth/logout", "POST", undefined, "", member);
     expect(logout.headers.get("set-cookie")).toContain("Max-Age=0");
+  });
+
+  it("shows members only their own Works and connected Agent requests in the current tenant", async () => {
+    const member = await signIn("stellar-user");
+    const path = "connect/requests";
+    const worksRequest = "req-works-demo-engineering-weekly-1-reply";
+    const externalRequest = "req-gateway-001";
+    const otherUsersRequest = "req-works-demo-platform-release-rc2-1-reply";
+    const unattributedRequest = "req-gateway-002";
+    const personal = await call(path, "GET", undefined, "workspaceId=design", member);
+    expect(personal.status).toBe(200);
+    const { data }: { data: ConnectRequestLogEntry[] } = await personal.json();
+    expect(data).toEqual(expect.arrayContaining([
+      expect.objectContaining({ id: worksRequest, source: "works", workspaceId: "platform", agentName: "周报整理助手", calls: [
+        expect.objectContaining({ kind: "mcp", target: "Notion / get_page", status: "success" }),
+        expect.objectContaining({ kind: "model", target: "Haiku 5.5", status: "success", tokens: expect.any(Number) }),
+      ] }),
+      expect.objectContaining({ id: externalRequest, source: "external-agent", agentName: "OpenClaw 研究助手", calls: [
+        expect.objectContaining({ kind: "model", status: "failed" }),
+      ] }),
+    ]));
+    const ownCalls = data.find(({ id }) => id === worksRequest)!.calls;
+    expect(ownCalls.every((call) => !("input" in call) && !("output" in call))).toBe(true);
+    const visibleIds = data.map(({ id }) => id);
+    expect(visibleIds).not.toContain(otherUsersRequest);
+    expect(visibleIds).not.toContain(unattributedRequest);
+
+    const ownDetail = await call(`${path}/${externalRequest}`, "GET", undefined, "", member);
+    expect(ownDetail.status).toBe(200);
+    expect((await ownDetail.json()).data).not.toHaveProperty("ownerId");
+    for (const id of [otherUsersRequest, unattributedRequest]) {
+      expect((await call(`${path}/${id}`, "GET", undefined, "", member)).status).toBe(404);
+      expect((await call(`${path}/${id}`)).status).toBe(200);
+    }
+    expect((await call(`${path}/${externalRequest}`, "GET", undefined, "tenantId=polaris&workspaceId=research", member)).status).toBe(403);
+    expect((await call(path, "POST", { id: "user-request" }, "", member)).status).toBe(403);
   });
 
   it("enforces Ops platform domain permissions, SSRF settings persistence, and tenant impersonation", async () => {

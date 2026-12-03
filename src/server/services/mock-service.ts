@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { connectModelsEndpoint } from "@/lib/api/connect-models";
+import { connectRequestsPath } from "@/lib/api/connect-requests";
 import { connectChannelsPath, worksChannelIdentitiesPath, worksChannelsPath } from "@/lib/api/enterprise-channels";
 import { mcpWriteSchema } from "@/lib/api/mcp";
 import { getWorksAgentDefaultModelId } from "@/lib/api/works-agents";
@@ -37,6 +38,7 @@ import { accountAccess, demoTenants } from "../mock/accounts";
 import { hasSameOrigin, mockLoginPrefillEnabled } from "../mock/local-config";
 import { ApiError } from "./api-error";
 import { connectModelCatalogRecord, readConnectModel, updateConnectModel } from "./connect-model-service";
+import { withConnectRequestCalls } from "./connect-request-log";
 import { changeDirectory, getDirectoryDepartment } from "./directory-service";
 import { handleConnectChannels, handleWorksChannelIdentities, handleWorksChannels } from "./enterprise-channel-service";
 import {
@@ -75,7 +77,7 @@ const routes: Record<string, RouteDefinition> = {
   "connect/model-services": { collection: "modelServices", product: "connect", read: "manage_keys", write: "manage_keys" },
   "connect/api-keys": { collection: "apiKeys", product: "connect", read: "manage_keys", write: "manage_keys" },
   "connect/credentials": { collection: "credentials", product: "connect", read: "manage_keys", write: "manage_keys" },
-  "connect/requests": { collection: "requests", product: "connect", read: "manage_keys" },
+  [connectRequestsPath]: { collection: "requests", product: "connect" },
   "connect/traces": { collection: "traces", product: "connect", diagnostics: true },
   "works/sessions": { collection: "sessions", product: "works", write: "write" },
   [worksModelsPath]: { collection: "preferences", product: "works", write: "read" },
@@ -347,7 +349,10 @@ export async function handleMockRequest(request: Request, segments: string[], re
   const sessionAgents = route.collection === "sessions"
     ? new Set(listReadableWorksAgents(access, ctx).map(({ id }) => id))
     : undefined;
-  const isVisible = (record: MockRecord) => !sessionAgents || isVisibleWorksSession(record, sessionAgents, account.id);
+  const connectRequests = route.product === "connect" && route.collection === "requests";
+  const ownRequests = connectRequests && !hasWorkspacePermission(access, "connect", ctx, "manage_keys");
+  const isVisible = (record: MockRecord) => (!ownRequests || record.ownerId === account.id)
+    && (!sessionAgents || isVisibleWorksSession(record, sessionAgents, account.id));
 
   function getVisibleRecord(recordId: string) {
     const record = requireRecord(scope, route.collection, recordId);
@@ -377,7 +382,10 @@ export async function handleMockRequest(request: Request, segments: string[], re
   }
   if (method === "GET") {
     if (id && route.collection === "departments") return getDirectoryDepartment(scope, identifier.parse(id));
-    if (id) return present(getVisibleRecord(identifier.parse(id)));
+    if (id) {
+      const record = present(getVisibleRecord(identifier.parse(id)));
+      return connectRequests ? withConnectRequestCalls(scope, [record])[0] : record;
+    }
     let records = url.searchParams.get("scenario") === "empty" ? [] : listRecords(scope, route.collection).filter(isVisible).map(present);
     const filterWorkspaceId = url.searchParams.get("filterWorkspaceId");
     if (filterWorkspaceId && filterWorkspaceId !== "all") {
@@ -389,7 +397,7 @@ export async function handleMockRequest(request: Request, segments: string[], re
       const value = url.searchParams.get(field);
       if (value && value !== "all") records = records.filter(record => String(record[field]) === value);
     }
-    return records;
+    return connectRequests ? withConnectRequestCalls(scope, records) : records;
   }
   if (route.collection === "members" || route.collection === "departments") {
     if (method === "DELETE" && !id) throw new ApiError(400, "ID_REQUIRED", "请指定要删除的记录。");

@@ -38,14 +38,13 @@ const liveTraceLabels = {
   close: "关闭 Span 详情", spanDetails: "Span 详情",
 };
 
-export function GatewayRequestLog({ title, onTraceOpen, endpoint = "connect/requests", workspaces }: {
+export function GatewayRequestLog({ title, onTraceOpen, workspaces }: {
   title: string;
   onTraceOpen?: OpenTrace;
-  endpoint?: "connect/requests" | "eval/requests";
   workspaces?: readonly { id: string; label: string }[];
 }) {
   const icons = useIcons();
-  const requests = useMockCollection<GatewayRequest>(endpoint);
+  const requests = useMockCollection<GatewayRequest>("eval/requests");
   const scope = useMockScope();
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<"all" | "failed">("all");
@@ -57,7 +56,8 @@ export function GatewayRequestLog({ title, onTraceOpen, endpoint = "connect/requ
     return (requests.data ?? []).filter((record) =>
       (status === "all" || record.status >= 400) &&
       (workspaceFilter === "all" || record.workspaceId === workspaceFilter) &&
-      (!term || `${record.id} ${record.path} ${record.model} ${record.status}`.toLowerCase().includes(term)),
+      (!term || `${record.id} ${record.path} ${record.model} ${record.status} ${record.agentName ?? ""}`
+        .toLowerCase().includes(term)),
     ).sort((left, right) => right.timestamp.localeCompare(left.timestamp));
   }, [query, status, workspaceFilter, requests.data]);
   const columns = useMemo(() => {
@@ -84,7 +84,7 @@ export function GatewayRequestLog({ title, onTraceOpen, endpoint = "connect/requ
             const trigger = event.currentTarget;
             const traceId = traceForRequest(row.original).data.id;
             try {
-              const trace = await mockRequest<WorkspaceTrace>(`${endpoint.startsWith("eval") ? "eval" : "connect"}/traces/${encodeURIComponent(traceId)}`, { scope });
+              const trace = await mockRequest<WorkspaceTrace>(`eval/traces/${encodeURIComponent(traceId)}`, { scope });
               onTraceOpen(trace, trigger);
             } catch (error) { toast.error(error instanceof Error ? error.message : "无法加载链路。"); }
           }}
@@ -97,7 +97,7 @@ export function GatewayRequestLog({ title, onTraceOpen, endpoint = "connect/requ
       ),
     });
     return definitions;
-  }, [onTraceOpen, endpoint, scope, workspaces, workspaceLabels]);
+  }, [onTraceOpen, scope, workspaces, workspaceLabels]);
   const { table } = useDataTable({
     columns,
     data: records,

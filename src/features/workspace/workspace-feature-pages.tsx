@@ -10,6 +10,7 @@ import type { ConnectModelCatalogItem } from "@/lib/api/connect-models";
 import { useMockCollection } from "@/lib/api/hooks";
 import type { WorksAgentSummary, WorksAgentTemplate } from "@/lib/api/works-agents";
 import { GatewayRequestLog, TraceDetail, type OpenTrace } from "../eval/workspace-diagnostics";
+import { ConnectRequestLog } from "../connect/connect-request-log";
 import { DirectoryOrganization, DirectoryMemberDetail } from "../directory/directory-workspace";
 import { OpsGatewayNodes, OpsOverview, OpsPlatformSecurity, OpsTenants } from "../ops/ops-workspace";
 import { ShieldArsenal, ShieldAuditDetail, ShieldAuditList, ShieldPolicyDetail, ShieldPolicyList } from "../shield/shield-workspace";
@@ -369,14 +370,14 @@ export const WorkspaceFeaturePage = memo(function WorkspaceFeaturePage({
     case "connect-overview":
       return <GatewayOverview onRequestLogOpen={keys ? () => onPageOpen(connectRequestLog, "connect") : undefined} />;
     case "connect-requests":
-      return <GatewayRequestLog title={tab.label} onTraceOpen={diagnostics ? onTraceOpen : undefined} endpoint="connect/requests" />;
+      return <ConnectRequestLog title={tab.label} onTraceOpen={diagnostics ? onTraceOpen : undefined} />;
     case "connect-enterprise-channels":
       return <ConnectEnterpriseChannels
         onOpenSession={scope && licensed.includes("works") ? (session, workspaceId) => onWorksSessionOpen(session, { tenantId: scope.tenantId, workspaceId }) : undefined}
         onOpenTrace={diagnostics && slots["global.context.slide_drawer"] ? onTraceOpen : undefined}
       />;
     case "gateway-requests":
-      return <GatewayRequestLog title={tab.label} onTraceOpen={onTraceOpen} endpoint="eval/requests" workspaces={tenantWorkspaces} />;
+      return <GatewayRequestLog title={tab.label} onTraceOpen={onTraceOpen} workspaces={tenantWorkspaces} />;
     case "connect-models":
       return (
         <WorkspaceSurface title={tab.label}>

@@ -1,0 +1,68 @@
+import type { AgentMessageTraceSpan } from "@/components/blocks/agent-message-trace-01";
+import type { WorkspaceTrace } from "@/features/eval/workspace-trace-data";
+import type { RequestLogCall, RequestLogStatus } from "@/lib/api/connect-requests";
+import { listRecords, type MockRecord } from "../repositories/database";
+
+function number(value: unknown) {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : undefined;
+}
+
+function timestamp(value: unknown) {
+  if (typeof value !== "string") return;
+  const time = Date.parse(value);
+  return Number.isFinite(time) ? time : undefined;
+}
+
+function requestStatus(status: unknown): RequestLogStatus {
+  return status === 499 ? "cancelled" : typeof status === "number" && status >= 400 ? "failed" : "success";
+}
+
+function callForSpan(request: MockRecord, span: AgentMessageTraceSpan, startedAt: number, apps: ReadonlyMap<string, string>): RequestLogCall[] {
+  const isModel = span.kind === "chat";
+  const operation = span.operation && span.operation !== "execute_tool" ? span.operation : span.toolName ?? span.name;
+  const separator = operation.lastIndexOf(".");
+  const app = span.kind === "tool" && separator > 0 ? apps.get(operation.slice(0, separator)) : undefined;
+  if (!isModel && !app) return [];
+
+  const gatewayStatus = requestStatus(request.status);
+  const status = isModel && gatewayStatus !== "success" ? gatewayStatus
+    : span.status === "error" ? "failed" : span.status === "cancelled" ? "cancelled" : "success";
+  const requestedModel = isModel && typeof request.requestedModel === "string" ? request.requestedModel : undefined;
+  const target = isModel ? span.model ?? String(request.model ?? "—") : `${app} / ${operation.slice(separator + 1)}`;
+  const input = number(span.usage?.inputTokens);
+  const output = number(span.usage?.outputTokens);
+  return [{
+    id: span.id,
+    timestamp: startedAt + (number(span.startOffsetMs) ?? 0),
+    kind: isModel ? "model" : "mcp",
+    target,
+    requestedModel,
+    service: isModel ? span.provider ?? String(request.provider ?? "") : app,
+    summary: span.name,
+    status: status === "success" && requestedModel && requestedModel !== target ? "degraded" : status,
+    durationMs: number(span.durationMs),
+    tokens: input === undefined && output === undefined ? undefined : (input ?? 0) + (output ?? 0),
+    costUsd: number(span.usage?.costUsd),
+  }];
+}
+
+export function withConnectRequestCalls(scope: string, requests: readonly MockRecord[]) {
+  if (!requests.length) return [];
+  const traces = new Map((listRecords(scope, "traces") as (MockRecord & WorkspaceTrace)[]).map((trace) => [trace.id, trace]));
+  const apps = new Map(listRecords(scope, "mcp").map(({ id, name }) => [id, typeof name === "string" ? name : id]));
+  return requests.map((request) => {
+    const storedTrace = traces.get(`tr-${request.id}`);
+    const trace = storedTrace?.requestId === request.id && (!storedTrace.workspaceId || storedTrace.workspaceId === request.workspaceId) ? storedTrace : undefined;
+    const startedAt = timestamp(trace?.data.startedAt) ?? timestamp(request.timestamp) ?? 0;
+    const title = trace?.title || `${String(request.method ?? "POST")} ${String(request.path ?? "")}`;
+    const calls = (trace?.data.spans ?? []).flatMap((span) => callForSpan(request, span, startedAt, apps));
+    if (!calls.some(({ kind }) => kind === "model")) {
+      calls.push({
+        id: request.id, timestamp: startedAt, kind: "model", target: String(request.model ?? "—"),
+        service: String(request.provider ?? ""), summary: title, status: requestStatus(request.status),
+        durationMs: number(request.durationMs), costUsd: number(request.costUsd),
+      });
+    }
+    return { ...request, title, startedAt, calls, traceId: trace?.id };
+  });
+}

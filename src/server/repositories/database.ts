@@ -52,7 +52,7 @@ export const collectionNames = [
 export type CollectionName = (typeof collectionNames)[number];
 
 const tenantSeedCollections = ["models", "mcp", "modelServices", "apiKeys", "credentials", "policies", "audits", "requests", "traces"] as const;
-const currentSeedVersion = "14";
+const currentSeedVersion = "15";
 const sessionSeedAgents = new Map<string, StoredWorksAgent>();
 for (const { tenantId, ...agent } of seededWorksAgents) {
   const scope = `${tenantId}/${agent.workspaceId}`;
@@ -140,6 +140,24 @@ function initializeWorksDemoRecords(db: DatabaseSync) {
     insert.run(`${tenantId}/${workspaceId}`, "sessions", record.id, JSON.stringify(record));
     for (const trace of traces) insert.run(tenant, "traces", trace.id, JSON.stringify(trace));
     for (const request of requests) insert.run(tenant, "requests", request.id, JSON.stringify(request));
+  }
+}
+
+function initializeDemoRequestAttribution(db: DatabaseSync) {
+  const annotate = db.prepare(`UPDATE records SET payload = json_patch(payload, ?)
+    WHERE scope = ? AND collection = 'requests' AND id = ? AND json_extract(payload, '$.timestamp') = ?
+    AND json_type(payload, '$.ownerId') IS NULL AND json_type(payload, '$.source') IS NULL`);
+  for (const { tenantId, record, requests } of worksDemoSessionRecords()) {
+    const attribution = JSON.stringify({ source: "works", agentName: record.agent, ownerId: record.agentSessionOwnerId });
+    for (const { id, timestamp } of requests) annotate.run(attribution, tenantRecordScope(tenantId), id, timestamp);
+  }
+  const connectedAgents = new Map([
+    ["req-gateway-001", "OpenClaw 研究助手"],
+    ["req-gateway-003", "项目简报 Agent"],
+  ]);
+  for (const { id, timestamp } of seed.requests) {
+    const agentName = connectedAgents.get(id);
+    if (agentName) annotate.run(JSON.stringify({ source: "external-agent", agentName, ownerId: "stellar-user" }), tenantRecordScope("stellar"), id, timestamp);
   }
 }
 
@@ -363,6 +381,7 @@ function seedDatabase(db: DatabaseSync) {
   initializeWorksScheduledTasks(db);
   initializeEnterpriseChannels(db);
   migrateWorkspaceChannels(db);
+  initializeDemoRequestAttribution(db);
   db.prepare("INSERT INTO metadata(key, value) VALUES ('seed-version', ?)").run(currentSeedVersion);
 }
 
@@ -433,6 +452,10 @@ function migrateDatabase(db: DatabaseSync) {
     }
     if (version() === "13") {
       migrateWorkspaceChannels(db);
+      db.prepare("UPDATE metadata SET value = '14' WHERE key = 'seed-version'").run();
+    }
+    if (version() === "14") {
+      initializeDemoRequestAttribution(db);
       db.prepare("UPDATE metadata SET value = ? WHERE key = 'seed-version'").run(currentSeedVersion);
     }
     db.exec("COMMIT");
