@@ -19,6 +19,8 @@ export type GatewayRequest = {
   status: number;
   durationMs: number;
   workspaceId?: string;
+  source?: "works" | "external-agent";
+  agentName?: string;
 };
 
 type ReplyTraceInput = {

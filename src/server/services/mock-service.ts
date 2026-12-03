@@ -350,6 +350,11 @@ export async function handleMockRequest(request: Request, segments: string[], re
   function present(record: MockRecord): MockRecord {
     if (route.collection === "models") return connectModelCatalogRecord(record);
     if (route.collection === "mcp") return method === "GET" && !id ? readMcpCatalogEntry(record) : readMcpDetail(record);
+    if (route.collection === "requests") {
+      const summary = { ...record };
+      delete summary.ownerId;
+      return summary;
+    }
     if (!hideTraces) return record;
     const visible = { ...record };
     delete visible.traces;
@@ -358,7 +363,7 @@ export async function handleMockRequest(request: Request, segments: string[], re
   if (segments[0] === "works" && segments[1] === "sessions" && id && segments[3] === "runs" && method === "POST") {
     const session = getVisibleRecord(identifier.parse(id));
     const agent = requireRunnableWorksAgent(access, ctx, identifier.parse(session.agentId));
-    return streamMockRun(request, scope, tenantRecordScope(ctx.tenantId), ctx.workspaceId, id,
+    return streamMockRun(request, scope, tenantRecordScope(ctx.tenantId), { workspaceId: ctx.workspaceId, ownerId: account.id, agentName: agent.name }, id,
       modelId => resolveWorksRunModel(access, ctx, modelId ?? session.agentModelId ?? getWorksAgentDefaultModelId(agent)),
       { enabled: enabledProducts.includes("shield"), actor: account.displayName });
   }
@@ -425,9 +430,11 @@ export async function handleMockRequest(request: Request, segments: string[], re
     saveRecord(scope, route.collection, record);
     if (route.collection === "sessions" && Array.isArray(input.messages)) {
       const tenantScope = tenantRecordScope(ctx.tenantId);
+      const agent = typeof record.agentId === "string" ? getRecord(scope, "agents", record.agentId) : undefined;
+      const agentName = typeof agent?.name === "string" ? agent.name : undefined;
       for (const message of input.messages) {
         if (message && typeof message === "object" && "id" in message && "role" in message && "text" in message) {
-          saveMessageTrace(tenantScope, message as Parameters<typeof saveMessageTrace>[1], ctx.workspaceId);
+          saveMessageTrace(tenantScope, message as Parameters<typeof saveMessageTrace>[1], { workspaceId: ctx.workspaceId, ownerId: account.id, agentName });
         }
       }
     }

@@ -14,13 +14,17 @@ export type MockRunShieldContext = {
   actor: string;
 };
 
-export function saveMessageTrace(tenantScope: string, message: Message, workspaceId?: string, blocked?: { policy: string }) {
+type WorksRequestContext = { workspaceId: string; ownerId: string; agentName?: string };
+
+export function saveMessageTrace(tenantScope: string, message: Message, context: WorksRequestContext, blocked?: { policy: string }) {
   if (message.role !== "assistant" || (!message.text && !message.stopped)) return;
   const trace = traceForReply(message);
+  const previous = getRecord(tenantScope, "requests", trace.requestId);
+  if (previous && previous.ownerId !== context.ownerId) return;
   saveRecord(tenantScope, "traces", {
     id: trace.data.id,
     ...trace,
-    ...(workspaceId ? { workspaceId } : {}),
+    workspaceId: context.workspaceId,
     ...(blocked ? { shieldScore: 18, title: `护栏拦截 · ${blocked.policy}` } : {}),
   });
   saveRecord(tenantScope, "requests", {
@@ -33,8 +37,10 @@ export function saveMessageTrace(tenantScope: string, message: Message, workspac
     provider: message.provider ?? "Zentrix",
     status: blocked ? 403 : message.stopped ? 499 : 200,
     durationMs: message.metrics?.durationMs ?? 0,
-    ...(workspaceId ? { workspaceId } : {}),
+    ...context,
+    source: "works",
   });
+  return trace.data.id;
 }
 
 export function matchShieldInputPolicy(tenantScope: string, prompt: string, shield?: MockRunShieldContext) {
@@ -49,7 +55,7 @@ export async function streamMockRun(
   request: Request,
   workspaceScope: string,
   tenantScope: string,
-  workspaceId: string,
+  context: WorksRequestContext,
   sessionId: string,
   resolveModel: (modelId: string | undefined) => Required<WorksModel>,
   shield?: MockRunShieldContext,
@@ -78,8 +84,8 @@ export async function streamMockRun(
     const latestReply = (latest?.messages as Message[] | undefined)?.find(item => item.id === input.id);
     if (latest && latestReply?.attemptId === input.attemptId && latestReply?.startedAt === startedAt) {
       saveRecord(workspaceScope, "sessions", append(latest, message));
-      saveMessageTrace(tenantScope, message, workspaceId, blockedPolicy ? { policy: blockedPolicy.name } : undefined);
-      if (blockedPolicy && shield) {
+      const traceId = saveMessageTrace(tenantScope, message, context, blockedPolicy ? { policy: blockedPolicy.name } : undefined);
+      if (blockedPolicy && shield && traceId) {
         const requestId = `req-works-${input.attemptId ?? input.id}`;
         saveRecord(tenantScope, "audits", {
           id: `audit-${randomUUID()}`,

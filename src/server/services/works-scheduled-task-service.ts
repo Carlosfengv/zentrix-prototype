@@ -111,12 +111,13 @@ function finishRun(ctx: TaskContext, task: StoredWorksTask, run: StoredRun): Sto
   if ("reason" in readiness) return { ...finished, status: "failed", reason: readiness.reason };
   const { agent } = readiness;
   const tenant = tenantRecordScope(ctx.scope.tenantId);
+  const requestContext = { workspaceId: ctx.scope.workspaceId, ownerId: task.ownerId, agentName: agent.name };
   const blocked = runnableBlockPolicy(ctx, task, run.scenario === "shield" ? "内部源码" : run.snapshot.instructions);
   if (blocked) {
     const reason = "输入命中「" + blocked.name + "」，已拦截。调整指令后可重新运行。";
     const reply: Message = { id: run.id + "-reply", role: "assistant", startedAt, text: reason, model: agent.model, stopped: true };
     const trace = traceForReply(reply);
-    saveMessageTrace(tenant, reply, ctx.scope.workspaceId, { policy: blocked.name });
+    saveMessageTrace(tenant, reply, requestContext, { policy: blocked.name });
     saveRecord(tenant, "audits", {
       id: run.id + "-audit",
       time: completedAt, kind: "request", outcome: "blocked", actor: task.ownerName, policy: blocked.name,
@@ -159,7 +160,7 @@ function finishRun(ctx: TaskContext, task: StoredWorksTask, run: StoredRun): Sto
     files: [{ path: artifactPath, content }],
   };
   saveRecord(ctx.storageScope, "sessions", resultSession);
-  saveMessageTrace(tenant, reply, ctx.scope.workspaceId);
+  saveMessageTrace(tenant, reply, requestContext);
   return {
     ...finished, status: "success", summary, session, steps, traceId: traceForReply(reply).data.id,
     artifact: { id: generatedWorksFileId("artifact", session.id, artifactPath), name: "定时任务简报.md" },
