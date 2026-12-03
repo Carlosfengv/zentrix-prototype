@@ -37,11 +37,15 @@ describe("workspace product access", () => {
     const adminPages = accessibleProductPages(stellar, "works", stellar.defaultScope).map(({ label }) => label);
     const memberPages = accessibleProductPages(member, "works", member.defaultScope).map(({ label }) => label);
 
+    for (const pages of [adminPages, memberPages]) {
+      const agentsIndex = pages.indexOf("智能体");
+      expect(pages.slice(agentsIndex, agentsIndex + 3)).toEqual(["智能体", "定时任务", "文件空间"]);
+    }
     expect(adminPages).toEqual(expect.arrayContaining(["智能体", "定时任务", "Persona 模板", "企业频道"]));
     expect(adminPages).not.toContain("智能体运营");
     const adminSections = accessibleProductSections(stellar, "works", stellar.defaultScope);
     expect(adminSections.find(({ label }) => label === "装配与任务")?.pages.map(({ label }) => label))
-      .toEqual(["应用与技能", "定时任务", "Persona 模板", "企业频道"]);
+      .toEqual(["应用与技能", "Persona 模板", "企业频道"]);
     expect(adminSections.some(({ label }) => label === "管理")).toBe(false);
     expect(memberPages).toEqual(expect.arrayContaining(["智能体", "定时任务", "Persona 模板"]));
     expect(memberPages).not.toContain("企业频道");

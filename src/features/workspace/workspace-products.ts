@@ -56,11 +56,11 @@ export const workspaceProducts = {
       { label: "", pages: [
         worksConversationPage,
         worksAgentsPage,
+        worksScheduledTasksPage,
         { id: "files", label: "文件空间", icon: "files" },
       ] },
       { label: "装配与任务", pages: [
         worksCapabilitiesPage,
-        worksScheduledTasksPage,
         worksPersonaTemplatesPage,
         { id: "works-enterprise-channels", label: "企业频道", icon: "chat", requiredPermission: "manage_agents" },
       ] },

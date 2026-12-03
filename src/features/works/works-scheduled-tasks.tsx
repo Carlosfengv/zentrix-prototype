@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -81,10 +81,11 @@ const planFilters = [
   { value: "paused", label: "已暂停" }, { value: "blocked", label: "需处理" },
 ];
 
-function TaskTable({ tasks, agents, agentId, onOpenTask }: {
+function TaskTable({ tasks, agents, agentId, toolbarAction, onOpenTask }: {
   tasks: WorksTaskSummary[];
   agents: WorksTaskAgent[];
   agentId?: string;
+  toolbarAction?: ReactNode;
   onOpenTask: (target: WorksTaskTarget) => void;
 }) {
   const Calendar = useIcon("calendar");
@@ -112,6 +113,7 @@ function TaskTable({ tasks, agents, agentId, onOpenTask }: {
     data: filtered,
     columns: taskColumns,
     getRowId: (task) => task.id,
+    state: { columnVisibility: { agentName: !agentId } },
     initialState: {
       columnPinning: { right: ["planStatus"] },
       pagination: { pageIndex: 0, pageSize: 12 },
@@ -135,26 +137,29 @@ function TaskTable({ tasks, agents, agentId, onOpenTask }: {
       <Button type="button" size="xs" variant="tertiary" iconOnly aria-label={"查看" + next.name}
         onClick={() => openTask(next)}><Arrow aria-hidden /></Button>
     </div>}
-    <div className="mb-3 flex flex-wrap items-center gap-2" aria-label="筛选定时任务">
-      <Input aria-label="搜索定时任务" value={search} onChange={(event) => setSearch(event.target.value)}
-        size="sm" placeholder="搜索任务或智能体" className="min-w-40 flex-1 @min-[38rem]:max-w-64" />
-      {!agentId && <Select value={agent} onValueChange={(value) => setAgent(value ?? "all")} size="sm">
-        <SelectTrigger aria-label="按智能体筛选" className="max-w-48 min-w-30" />
-        <SelectContent><SelectItem value="all">全部智能体</SelectItem>
-          {filterAgents.map(([id, name]) => <SelectItem key={id} value={id}>{name}</SelectItem>)}
-        </SelectContent>
-      </Select>}
-      <Select value={status} onValueChange={(value) => setStatus(value ?? "all")} size="sm">
-        <SelectTrigger aria-label="按计划状态筛选" className="min-w-26" />
-        <SelectContent>{planFilters.map(({ value, label }) => <SelectItem key={value} value={value}>{label}</SelectItem>)}</SelectContent>
-      </Select>
-      <Select value={outcome} onValueChange={(value) => setOutcome(value ?? "all")} size="sm">
-        <SelectTrigger aria-label="按运行结果筛选" className="min-w-26" />
-        <SelectContent><SelectItem value="all">全部结果</SelectItem>
-          {Object.entries(taskRunLabels).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
-          <SelectItem value="delivery_failure">投递失败</SelectItem>
-        </SelectContent>
-      </Select>
+    <div className="mb-3 flex items-start gap-3">
+      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2" role="group" aria-label="筛选定时任务">
+        <Input aria-label="搜索定时任务" value={search} onChange={(event) => setSearch(event.target.value)}
+          size="sm" placeholder="搜索任务或智能体" className="min-w-0 flex-1 basis-40 @min-[38rem]:max-w-64" />
+        {!agentId && <Select value={agent} onValueChange={(value) => setAgent(value ?? "all")} size="sm">
+          <SelectTrigger aria-label="按智能体筛选" className="max-w-48 min-w-30" />
+          <SelectContent><SelectItem value="all">全部智能体</SelectItem>
+            {filterAgents.map(([id, name]) => <SelectItem key={id} value={id}>{name}</SelectItem>)}
+          </SelectContent>
+        </Select>}
+        <Select value={status} onValueChange={(value) => setStatus(value ?? "all")} size="sm">
+          <SelectTrigger aria-label="按计划状态筛选" className="min-w-26" />
+          <SelectContent>{planFilters.map(({ value, label }) => <SelectItem key={value} value={value}>{label}</SelectItem>)}</SelectContent>
+        </Select>
+        <Select value={outcome} onValueChange={(value) => setOutcome(value ?? "all")} size="sm">
+          <SelectTrigger aria-label="按运行结果筛选" className="min-w-26" />
+          <SelectContent><SelectItem value="all">全部结果</SelectItem>
+            {Object.entries(taskRunLabels).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
+            <SelectItem value="delivery_failure">投递失败</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+      {toolbarAction}
     </div>
     {filtered.length ? <>
       <DataTable table={table} className="hidden @min-[45rem]:block" aria-label="定时任务列表"
@@ -163,7 +168,7 @@ function TaskTable({ tasks, agents, agentId, onOpenTask }: {
         {filtered.map((task) => <li key={task.id} className="relative flex min-w-0 items-start gap-2 rounded-md px-2 py-3 hover:bg-bg-muted">
             <div className="grid min-w-0 grow gap-0.5">
               <TaskIdentity task={task} onOpen={() => openTask(task)} />
-              <span className="truncate text-label text-fg-muted">执行智能体 · {task.agentName}</span>
+              {!agentId && <span className="truncate text-label text-fg-muted">执行智能体 · {task.agentName}</span>}
               <span className="text-label tabular-nums text-fg-secondary">{taskScheduleLabel(task.schedule)}</span>
               {task.nextRunAt && <time dateTime={task.nextRunAt} className="text-label text-fg-muted">下次 {taskRunTime(task.nextRunAt)}</time>}
             </div>
@@ -194,14 +199,17 @@ export function WorksScheduledTasks({ agentId, onOpenTask }: {
   const [creating, setCreating] = useState(false);
   const data = query.data;
   const create = data?.canCreate && <Button size="sm" leadingIcon={Plus} onClick={() => setCreating(true)}>新建定时任务</Button>;
+  const toolbarAction = agentId ? create : undefined;
   const content = data && !query.error
-    ? <TaskTable tasks={data.tasks} agents={data.agents} agentId={agentId} onOpenTask={onOpenTask} />
-    : <WorkspaceLoadState error={query.error} loadingLabel="正在加载定时任务…" onRetry={() => void query.refetch()} />;
+    ? <TaskTable tasks={data.tasks} agents={data.agents} agentId={agentId} toolbarAction={toolbarAction} onOpenTask={onOpenTask} />
+    : <div className="flex items-start justify-between gap-3">
+      <WorkspaceLoadState error={query.error} loadingLabel="正在加载定时任务…" onRetry={() => void query.refetch()} />
+      {toolbarAction}
+    </div>;
   const form = creating && data?.canCreate && <WorksScheduledTaskForm agents={data.agents} initialAgentId={agentId}
     onClose={() => setCreating(false)} onSaved={(target) => { setCreating(false); onOpenTask(target); }} />;
 
-  if (agentId) return <section aria-label="智能体定时任务" className="space-y-3">
-    {create && <div className="flex justify-end">{create}</div>}
+  if (agentId) return <section aria-label="智能体定时任务">
     {content}
     {form}
   </section>;
