@@ -521,7 +521,7 @@ describe("prototype mock API", () => {
     expect(cached.prepare("SELECT collection FROM records WHERE scope = 'stellar/quality' AND id = 'legacy-without-agent'").get()?.collection).toBe("legacy-sessions");
     expect(database()).toBe(cached);
     expect((await skills.json()).data).toContainEqual(expect.objectContaining({ id: "knowledge-search" }));
-    expect(cached.prepare("SELECT value FROM metadata WHERE key = 'seed-version'").get()?.value).toBe("16");
+    expect(cached.prepare("SELECT value FROM metadata WHERE key = 'seed-version'").get()?.value).toBe("17");
     expect((await (await call("works/sessions/demo-knowledge-history-21")).json()).data)
       .toMatchObject({ agentId: "stellar-knowledge", title: "整理一份故障复盘提纲" });
     const member = await signIn("stellar-user");

@@ -31,6 +31,14 @@ function callForSpan(request: MockRecord, span: AgentMessageTraceSpan, startedAt
   const target = isModel ? span.model ?? String(request.model ?? "—") : `${app} / ${operation.slice(separator + 1)}`;
   const input = number(span.usage?.inputTokens);
   const output = number(span.usage?.outputTokens);
+  const durationMs = number(span.durationMs);
+  const rawTtft = number(span.attributes?.["gen_ai.response.ttft_ms"]) ?? (isModel ? number(request.ttftMs) : undefined);
+  const ttftMs = isModel && status === "success" && rawTtft !== undefined
+    ? (durationMs !== undefined ? Math.min(rawTtft, durationMs) : rawTtft)
+    : undefined;
+  const httpStatus = number(request.status);
+  const errorCode = status === "failed" && typeof span.error?.code === "string" ? span.error.code : undefined;
+  const errorMessage = status === "failed" && typeof span.error?.message === "string" ? span.error.message : undefined;
   return [{
     id: span.id,
     timestamp: startedAt + (number(span.startOffsetMs) ?? 0),
@@ -40,9 +48,13 @@ function callForSpan(request: MockRecord, span: AgentMessageTraceSpan, startedAt
     service: isModel ? span.provider ?? String(request.provider ?? "") : app,
     summary: span.name,
     status: status === "success" && requestedModel && requestedModel !== target ? "degraded" : status,
-    durationMs: number(span.durationMs),
+    httpStatus,
+    durationMs,
+    ttftMs,
     tokens: input === undefined && output === undefined ? undefined : (input ?? 0) + (output ?? 0),
     costUsd: number(span.usage?.costUsd),
+    errorCode,
+    errorMessage,
   }];
 }
 
@@ -57,10 +69,14 @@ export function withConnectRequestCalls(scope: string, requests: readonly MockRe
     const title = trace?.title || `${String(request.method ?? "POST")} ${String(request.path ?? "")}`;
     const calls = (trace?.data.spans ?? []).flatMap((span) => callForSpan(request, span, startedAt, apps));
     if (!calls.some(({ kind }) => kind === "model")) {
+      const status = requestStatus(request.status);
       calls.push({
         id: request.id, timestamp: startedAt, kind: "model", target: String(request.model ?? "—"),
-        service: String(request.provider ?? ""), summary: title, status: requestStatus(request.status),
-        durationMs: number(request.durationMs), costUsd: number(request.costUsd),
+        service: String(request.provider ?? ""), summary: title, status,
+        httpStatus: number(request.status),
+        durationMs: number(request.durationMs),
+        ttftMs: status === "success" ? number(request.ttftMs) : undefined,
+        costUsd: number(request.costUsd),
       });
     }
     return { ...request, title, startedAt, calls, traceId: trace?.id };

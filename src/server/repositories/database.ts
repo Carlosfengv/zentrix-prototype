@@ -53,7 +53,7 @@ export const collectionNames = [
 export type CollectionName = (typeof collectionNames)[number];
 
 const tenantSeedCollections = ["models", "mcp", "modelServices", "apiKeys", "credentials", "policies", "audits", "requests", "traces"] as const;
-const currentSeedVersion = "16";
+const currentSeedVersion = "17";
 const sessionSeedAgents = new Map<string, StoredWorksAgent>();
 for (const { tenantId, ...agent } of seededWorksAgents) {
   const scope = `${tenantId}/${agent.workspaceId}`;
@@ -162,8 +162,10 @@ function initializeDemoRequestAttribution(db: DatabaseSync) {
   }
 }
 
-function initializeConnectRequestHistory(db: DatabaseSync) {
-  const insert = db.prepare("INSERT OR IGNORE INTO records(scope, collection, id, payload) VALUES (?, ?, ?, ?)");
+function initializeConnectRequestHistory(db: DatabaseSync, overwrite = false) {
+  const insert = db.prepare(overwrite
+    ? "INSERT OR REPLACE INTO records(scope, collection, id, payload) VALUES (?, ?, ?, ?)"
+    : "INSERT OR IGNORE INTO records(scope, collection, id, payload) VALUES (?, ?, ?, ?)");
   const scope = tenantRecordScope("stellar");
   for (const { request, trace } of connectRequestHistorySeed()) {
     insert.run(scope, "requests", request.id, JSON.stringify(request));
@@ -471,6 +473,10 @@ function migrateDatabase(db: DatabaseSync) {
     }
     if (version() === "15") {
       initializeConnectRequestHistory(db);
+      db.prepare("UPDATE metadata SET value = '16' WHERE key = 'seed-version'").run();
+    }
+    if (version() === "16") {
+      initializeConnectRequestHistory(db, true);
       db.prepare("UPDATE metadata SET value = ? WHERE key = 'seed-version'").run(currentSeedVersion);
     }
     db.exec("COMMIT");

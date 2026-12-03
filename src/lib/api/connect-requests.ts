@@ -13,9 +13,13 @@ export type RequestLogCall = {
   service?: string;
   summary: string;
   status: RequestLogStatus;
+  httpStatus?: number;
   durationMs?: number;
+  ttftMs?: number;
   tokens?: number;
   costUsd?: number;
+  errorCode?: string;
+  errorMessage?: string;
 };
 
 export type ConnectRequestLogEntry = GatewayRequest & {
