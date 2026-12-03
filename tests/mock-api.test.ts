@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { GET, POST, PATCH, DELETE } from "../src/app/api/v1/[...path]/route";
+import { buildWorksFileItems } from "../src/features/works/works-file-display";
 import type { ConnectModelCatalogItem } from "../src/lib/api/connect-models";
 import type { WorksModelOptions } from "../src/lib/api/works-models";
 import type { WorksFileSpace } from "../src/lib/api/works-files";
@@ -282,6 +283,24 @@ describe("prototype mock API", () => {
     expect((await command({ action: "restore", ids: [destinationId] })).status).toBe(200);
     expect((await fileSpace()).entries.find((entry) => entry.id === id)?.path).toBe("/复核资料/交付记录-v2.csv");
     expect(await (await readContent()).text()).toBe("状态,数量\n待确认,3\n");
+  });
+
+  it("browses the selected agent's directory and reads files in its workspace", async () => {
+    const agentId = "stellar-design-review";
+    const scope = "workspaceId=design";
+    const data = await fileSpace(adminCookie, scope);
+    const workspaceItems = buildWorksFileItems(data, "agent");
+    expect(workspaceItems.filter((item) => item.parentId === null).map(({ id }) => id)).toContain(`agent-root:${agentId}`);
+
+    const items = buildWorksFileItems(data, "agent", agentId);
+    const rootFolders = items.filter((item) => item.kind === "folder" && item.parentId === null);
+    expect(rootFolders.map(({ name }) => name)).toEqual(["reviews"]);
+    const files = items.filter((item) => item.kind === "file");
+    expect(files.map(({ data }) => [data?.space, data?.origin?.agentId])).toEqual([["agent", agentId]]);
+    expect(files[0]).toMatchObject({ name: "navigation-checklist.md", parentId: rootFolders[0].id });
+    const contentPath = `works/files/${files[0].id}/content`;
+    expect(await (await call(contentPath, "GET", undefined, scope)).text()).toContain("# 导航验收");
+    expect((await call(contentPath)).status).toBe(404);
   });
 
   it("filters artifacts and stars by viewer and archives only an accessible source", async () => {

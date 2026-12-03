@@ -12,6 +12,7 @@ import { Empty, EmptyDescription, EmptyHeader } from "@/components/ui/empty";
 import { Markdown } from "@/components/ui/markdown";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { TabItem, TabPanel, Tabs, TabsList } from "@/components/ui/tabs";
+import { Tooltip } from "@/components/ui/tooltip";
 import { mockKey, useMockScope } from "@/lib/api/hooks";
 import { readWorksFile, type WorksFile, worksFilesPath } from "@/lib/api/works-files";
 import { createHugeIcon } from "@/lib/huge-icon";
@@ -170,8 +171,16 @@ export function WorksFileDetailsPanel({ item, folder, tab, onTabChange, onClose,
         <h2 className="truncate text-body font-medium" title={item?.name}>{item?.name ?? "文件详情"}</h2>
         {path && <p className="truncate text-label text-fg-muted" title={path}>{path}</p>}
       </div>
-      {onDownload && <Button type="button" size="sm" variant="ghost" iconOnly aria-label="下载文件" title="下载文件" onClick={onDownload}><WorksFileDownloadIcon aria-hidden /></Button>}
-      <Button type="button" size="sm" variant="ghost" iconOnly autoFocus={focusClose} aria-label="关闭文件详情" title="关闭文件详情" onClick={onClose}><Close aria-hidden /></Button>
+      {onDownload && <Tooltip content="下载文件" side="bottom">
+        <Button type="button" size="sm" variant="ghost" iconOnly aria-label="下载文件" onClick={onDownload}>
+          <WorksFileDownloadIcon aria-hidden />
+        </Button>
+      </Tooltip>}
+      <Tooltip content="关闭文件详情" side="bottom">
+        <Button type="button" size="sm" variant="ghost" iconOnly autoFocus={focusClose} aria-label="关闭文件详情" onClick={onClose}>
+          <Close aria-hidden />
+        </Button>
+      </Tooltip>
     </header>
     {mode && entry ? <Tabs value={tab} onValueChange={(value) => onTabChange(value === "details" ? "details" : "preview")} variant="underline" color="default"
       className="flex min-h-0 flex-1 flex-col">

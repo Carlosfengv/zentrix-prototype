@@ -11,7 +11,8 @@ import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/componen
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
 import { TabItem, TabPanel, Tabs, TabsList } from "@/components/ui/tabs";
 import { toast } from "@/components/ui/toast";
-import { mockKey, useMockRecord, useMockScope } from "@/lib/api/hooks";
+import { Tooltip } from "@/components/ui/tooltip";
+import { MockScopeProvider, mockKey, useMockRecord, useMockScope } from "@/lib/api/hooks";
 import { changeWorksFiles, readWorksFile, uploadWorksFiles, worksFilesPath, type WorksFile, type WorksFileCommand, type WorksFileSpace } from "@/lib/api/works-files";
 import { defaultIcons, useIcons } from "@/lib/icon-context";
 import { cn } from "@/lib/utils";
@@ -100,11 +101,23 @@ function FileSpaceTrail({ label, trail, onFolderOpen }: { label: string; trail: 
 
 type FileMutation = WorksFileCommand | { action: "upload"; folderId: string | null; files: File[] };
 
-export function WorksFileSpacePage({ canWrite, onOpenSession, onUseFiles }: {
+type FileSpaceProps = {
   canWrite: boolean;
   onOpenSession: (session: WorksSessionSummary) => void;
   onUseFiles: (agentId: string, files: File[]) => Promise<void>;
-}) {
+};
+
+export function WorksFileSpacePage(props: FileSpaceProps) {
+  return <WorksFileBrowser fileSpace={props} />;
+}
+
+export function WorksAgentFolder({ agentId, workspaceId }: { agentId: string; workspaceId: string }) {
+  return <MockScopeProvider value={{ workspaceId }}>
+    <WorksFileBrowser key={agentId} agentId={agentId} />
+  </MockScopeProvider>;
+}
+
+function WorksFileBrowser({ fileSpace, agentId }: { fileSpace: FileSpaceProps; agentId?: never } | { fileSpace?: never; agentId: string }) {
   const icons = useIcons();
   const Search = icons.search;
   const Star = icons.star;
@@ -114,9 +127,10 @@ export function WorksFileSpacePage({ canWrite, onOpenSession, onUseFiles }: {
   const query = useMockRecord<WorksFileSpace>(worksFilesPath);
   const client = useQueryClient();
   const data = query.data ?? emptySpace;
-  const editable = canWrite && scope.scenario !== "readonly";
+  const editable = Boolean(fileSpace?.canWrite) && scope.scenario !== "readonly";
   const canSend = editable && data.agents.some((agent) => agent.status === "running");
-  const [view, setView] = useState<WorksFileView>("shared");
+  const [spaceView, setSpaceView] = useState<WorksFileView>("shared");
+  const view = agentId ? "agent" : spaceView;
   const [layout, setLayout] = useState<FileManagerView>();
   const [folderId, setFolderId] = useState<string | null>(null);
   const [checkedIds, setCheckedIds] = useState(() => new Set<string>());
@@ -156,7 +170,7 @@ export function WorksFileSpacePage({ canWrite, onOpenSession, onUseFiles }: {
     return () => observer.disconnect();
   }, []);
 
-  const items = useMemo(() => buildWorksFileItems(data, view), [data, view]);
+  const items = useMemo(() => buildWorksFileItems(data, view, agentId), [data, view, agentId]);
   const index = useMemo(() => new Map(items.map((item) => [item.id, item])), [items]);
   const folders = useMemo(() => data.entries.filter((item) => item.space === "shared" && item.kind === "folder" && !item.trashedAt)
     .sort((left, right) => left.path.localeCompare(right.path, "zh-CN")), [data.entries]);
@@ -190,7 +204,7 @@ export function WorksFileSpacePage({ canWrite, onOpenSession, onUseFiles }: {
   const selectedIds = layoutMode === "column" ? columnSelectionIds : [...checkedIds];
   const selected = selectedIds.flatMap((id) => shownIndex.get(id) ?? []);
   const selectedFiles = selected.flatMap((item) => item.data ?? []);
-  const title = worksFileViews.find(({ id }) => id === view)?.label ?? "共享网盘";
+  const title = agentId ? "智能体工作目录" : worksFileViews.find(({ id }) => id === view)?.label ?? "共享网盘";
   const wide = width >= 640;
   const keepDetailsOpen = layoutMode !== "column" && wide;
   const openPreviewOnClick = layoutMode !== "icon" || !wide;
@@ -272,7 +286,7 @@ export function WorksFileSpacePage({ canWrite, onOpenSession, onUseFiles }: {
   }
 
   function goTo(nextView: WorksFileView, nextFolder: string | null = null) {
-    setView(nextView);
+    if (fileSpace) setSpaceView(nextView);
     setFolderId(nextFolder);
     setSearch("");
     setType("all");
@@ -357,7 +371,7 @@ export function WorksFileSpacePage({ canWrite, onOpenSession, onUseFiles }: {
 
   function openOrigin(entry: WorksFile) {
     if (!entry.origin?.session) return;
-    onOpenSession(entry.origin.session);
+    fileSpace?.onOpenSession(entry.origin.session);
   }
 
   function startOperation(next: FileOperation) {
@@ -365,7 +379,7 @@ export function WorksFileSpacePage({ canWrite, onOpenSession, onUseFiles }: {
   }
 
   async function submitOperation(value: string | null) {
-    if (!operation) return;
+    if (!operation || !fileSpace) return;
     switch (operation.kind) {
       case "create":
         await change({ action: "createFolder", name: value!, parentId: operation.parentId }, "已新建文件夹");
@@ -381,7 +395,7 @@ export function WorksFileSpacePage({ canWrite, onOpenSession, onUseFiles }: {
         break;
       case "send": {
         const file = await readWorksFile(scope, operation.entry);
-        await onUseFiles(value!, [file]);
+        await fileSpace.onUseFiles(value!, [file]);
         break;
       }
     }
@@ -485,7 +499,143 @@ export function WorksFileSpacePage({ canWrite, onOpenSession, onUseFiles }: {
       onOpenSession={detailEntry?.origin?.session ? () => openOrigin(detailEntry) : undefined} /> : undefined;
   const showFolderInfo = singleSelection?.kind === "folder" && !browseColumns;
 
-  return <WorkspaceSurface title="文件空间" bodyClassName="flex flex-col overflow-hidden p-0" actions={canUpload && <div className="flex items-center gap-2">
+  const content = <>
+    <div className="shrink-0 border-b border-border px-3 py-2.5 sm:px-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <InputGroup size="md" className="min-w-0 flex-1 basis-42 @min-[640px]/files:max-w-68">
+          <InputGroupAddon><Search aria-hidden size={16} /></InputGroupAddon>
+          <InputGroupInput aria-label="搜索文件" placeholder={`搜索${title}`} value={search} onChange={(event) => { setSearch(event.target.value); clearSelection(); }} />
+        </InputGroup>
+        <Select size="md" value={type} onValueChange={(value) => { setType(value); clearSelection(); }}>
+          <SelectTrigger aria-label="按文件类型筛选" className="min-w-28 @min-[640px]/files:min-w-40" />
+          <SelectContent>{fileTypeFilters.map(({ id, label }) => <SelectItem key={id} value={id}>{label}</SelectItem>)}</SelectContent>
+        </Select>
+        {view === "artifact" && <Select size="md" value={agent} onValueChange={(value) => { setAgent(value); clearSelection(); }}>
+          <SelectTrigger aria-label="筛选产物智能体" className="min-w-28 max-w-42 @min-[640px]/files:min-w-40" />
+          <SelectContent><SelectItem value="all">全部智能体</SelectItem>
+            {data.agents.map(({ id, name }) => <SelectItem key={id} value={id}>{name}</SelectItem>)}</SelectContent>
+        </Select>}
+        <Select size="md" value={`${sort.field}:${sort.direction}`} onValueChange={(value) => {
+          const [field, direction] = value.split(":") as [string, FileManagerSort["direction"]];
+          setSort({ field, direction });
+        }}>
+          <SelectTrigger aria-label="排序文件" className="min-w-28 @min-[640px]/files:min-w-40" />
+          <SelectContent>{sortOptions.map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}</SelectContent>
+        </Select>
+        <Tabs value={layoutMode} onValueChange={(value) => {
+          if (value === "column") setColumnSelectionIds(activeItem ? [activeItem.id] : []);
+          setLayout(value as FileManagerView);
+        }} variant="segment" color="neutral" className="ml-auto shrink-0">
+          <TabsList aria-label="文件布局" labelVisibility="active" className="mx-0 my-0">
+            <TabItem value="list" label="列表" icon={defaultIcons.list} />
+            <TabItem value="icon" label="网格" icon={defaultIcons.grid} />
+            <TabItem value="column" label="分栏" icon={defaultIcons["layout-columns"]} />
+          </TabsList>
+        </Tabs>
+      </div>
+    </div>
+    <div className="flex min-h-10 shrink-0 flex-wrap items-center gap-2 border-b border-border px-3 py-1.5 sm:px-4">
+      {selected.length === 0 ? <>
+        <FileSpaceTrail label={title} trail={folderTrail} onFolderOpen={(id) => goTo(view, id)} />
+        {!query.isPending && !query.error && <span className="shrink-0 whitespace-nowrap text-right text-label text-fg-muted">{filtering ? `找到 ${visibleCount} 项` : `${visibleCount} 项`}</span>}
+      </> : <>
+        <span role="status" className="pr-2 text-label text-fg-muted">已选 {selected.length} 项</span>
+        {selected.length === 1 && view !== "trash" && (
+          <WorksFileMenu label="所选文件更多操作" actions={actionsFor(selected[0])} disabled={saving} />
+        )}
+        {batchActions.map(({ label, icon, run }) => <Button key={label} size="xs" variant="tertiary" leadingIcon={view === "trash" ? icon : undefined}
+          disabled={saving} onClick={run}>{label}</Button>)}
+        <Tooltip content="清除选择" side="bottom">
+          <Button type="button" size="xs" variant="ghost" iconOnly aria-label="清除选择" onClick={clearSelection}><Close aria-hidden /></Button>
+        </Tooltip>
+      </>}
+    </div>
+    <div className="relative flex min-h-0 min-w-0 flex-1 overflow-hidden">
+      <ResizablePanelGroup orientation="horizontal" className="min-h-0 flex-1" onLayoutChanged={(sizes, { isUserInteraction }) => {
+        const detailShare = sizes[detailPanelId];
+        if (isUserInteraction && resizableDetails && detailShare > 0) {
+          saveDetailWidth(detailWidthKey, Math.max(minDetailWidth, Math.round(availableWidth * detailShare / 100)));
+        }
+      }}>
+        <ResizablePanel id={`${fileLayoutId}-files`} minSize={resizableDetails ? minBrowserWidth : undefined}
+          className="flex" style={{ overflow: "hidden" }}>
+          <div ref={fileList} className={cn("relative min-h-0 min-w-0 flex-1 overflow-hidden", detailsOnly && "invisible")} inert={detailsOnly || undefined}
+            onClick={layoutMode === "column" ? undefined : browseItem}
+            onKeyDownCapture={layoutMode === "column" ? undefined : (event) => handleWorksFileBrowseKey(event, (id) => {
+              const item = shownIndex.get(id);
+              if (item) openItem(item);
+            })}
+            onPointerOver={layoutMode === "icon" ? trackGridHover : undefined}
+            onPointerLeave={layoutMode === "icon" ? () => setHoveredGridItem(undefined) : undefined}
+            onContextMenu={showContextMenu} onKeyDown={(event) => {
+              if (event.key === "ContextMenu" || event.shiftKey && event.key === "F10") showContextMenu(event);
+            }} onDragOver={onDragOver} onDragLeave={(event) => {
+              if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget)) setDragging(false);
+            }} onDrop={(event) => {
+              if (!event.dataTransfer.files.length) return;
+              event.preventDefault();
+              setDragging(false);
+              if (!canUpload) return;
+              void upload(Array.from(event.dataTransfer.files));
+            }}>
+            <FileManager key={view} items={shown} columns={columns} showToolbar={false} view={layoutMode} currentFolderId={listRoot}
+              className={cn(layoutMode === "list" && listStyles, layoutMode === "icon" && gridStyles, layoutMode === "column" && columnStyles,
+                layoutMode === "column" && (inlineColumnDetails ? columnDetailsStyles : !showFolderInfo && "[&_[role=group]>aside]:hidden"))}
+              selectionMode={layoutMode === "column" ? "multiple" : "none"} selectedIds={layoutMode === "column" ? columnSelectionIds : []}
+              onSelectionChange={layoutMode === "column" ? selectColumnItems : undefined} sort={sort} onSortChange={setSort}
+              onOpen={openItem} loading={query.isPending} error={query.error?.message} renderErrorState={() => <div className="p-4"><WorkspaceLoadState error={query.error} onRetry={() => void query.refetch()} /></div>}
+              labels={{ files: `${title}文件列表`, root: title, name: "名称", size: "大小", details: inlineColumnDetails ? "文件详情" : "文件信息", modified: "更新时间", loading: "正在加载文件…",
+                emptyFolder: filtering ? "没有匹配的文件。" : emptyLabels[view] }}
+              renderIcon={(item, state) => <span className="contents" data-works-file-item={item.id}
+                data-works-file-detail-active={state.view !== "column" && item.id === detailItem?.id ? true : undefined}
+                title={state.view === "icon" ? item.name : undefined}>
+                {item.id.startsWith("agent-root:") && !item.parentId ? <WorksAgentAvatar name={item.name} size={state.view === "icon" ? "lg" : "sm"} />
+                  : <FileItemVisual item={item} {...state} pending={false} />}
+                {state.view !== "column" && <WorksFileSelectionCheckbox id={item.id} name={item.name} view={state.view} checked={checkedIds.has(item.id)}
+                  revealed={selected.length > 0 || (state.view === "icon" && hoveredGridItem === item.id)} disabled={item.disabled}
+                  onCheckedChange={(checked) => setItemsChecked([item.id], checked)} />}
+              </span>}
+              renderDetails={(item) => inlineColumnDetails ? fileDetails : <div className="space-y-2 text-body"><p className="break-words font-medium">{item.name}</p>
+                <p className="break-all text-label text-fg-muted">{item.path ?? "文件夹"}</p>
+              </div>}
+            />
+            {layoutMode === "list" && listHeader && <WorksFileSelectAll header={listHeader} disabled={listSelectableIds.length === 0}
+              checked={checkedListCount === 0 ? false : checkedListCount === listSelectableIds.length ? true : "indeterminate"}
+              onCheckedChange={(checked) => setItemsChecked(listSelectableIds, checked)} />}
+            {dragging && <div className="pointer-events-none absolute inset-2 z-action grid place-items-center rounded-xl border-2 border-dashed border-focus-ring bg-surface-floating/90" role="status">
+              <span className="flex items-center gap-2 text-title font-medium"><Upload aria-hidden /> 松开以上传到当前文件夹</span>
+            </div>}
+          </div>
+        </ResizablePanel>
+        {resizableDetails && <>
+          <ResizableHandle aria-label="调整文件详情宽度" withHandle />
+          <ResizablePanel key={detailPanelId} id={detailPanelId} defaultSize={initialDetailWidth} minSize={minDetailWidth}
+            groupResizeBehavior="preserve-pixel-size" style={{ overflow: "hidden" }}>
+            <PageAside aria-label="文件详情" className="h-full overflow-hidden">{fileDetails}</PageAside>
+          </ResizablePanel>
+        </>}
+      </ResizablePanelGroup>
+      {detailsOnly && <PageAside aria-label="文件详情" className="absolute inset-0 z-raised overflow-hidden bg-surface-floating">
+        {fileDetails}
+      </PageAside>}
+    </div>
+  </>;
+  const browser = <>
+    <div ref={area} className="@container/files flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+      {fileSpace ? <Tabs value={view} onValueChange={(value) => goTo(value as WorksFileView)} className="flex min-h-0 min-w-0 flex-1 flex-col" variant="pill" color="default">
+        <div className="flex min-w-0 shrink-0 border-b border-border px-3 py-1.5 sm:px-4">
+          <TabsList aria-label="文件空间视图" className="w-max min-w-0 max-w-full overflow-x-auto scrollbar-hide">
+            {worksFileViews.map(({ id, label, icon }) => <TabItem key={id} value={id} label={label} icon={worksTabIcons[icon]} className="shrink-0" />)}
+          </TabsList>
+        </div>
+        <TabPanel value={view} className="flex min-h-0 min-w-0 flex-1 flex-col">{content}</TabPanel>
+      </Tabs> : content}
+    </div>
+    {contextMenu && <WorksFileContextMenu menu={contextMenu} onClose={() => setContextMenu(undefined)} />}
+    {operation && <WorksFileOperationDialog key={operation.kind} operation={operation} folders={folders} agents={data.agents} onSubmit={submitOperation} onClose={() => setOperation(undefined)} />}
+  </>;
+
+  return fileSpace ? <WorkspaceSurface title="文件空间" bodyClassName="flex flex-col overflow-hidden p-0" actions={canUpload && <div className="flex items-center gap-2">
     <input ref={fileInput} type="file" multiple className="hidden" aria-label="选择上传文件" onChange={(event) => {
       const files = Array.from(event.currentTarget.files ?? []);
       event.currentTarget.value = "";
@@ -495,135 +645,6 @@ export function WorksFileSpacePage({ canWrite, onOpenSession, onUseFiles }: {
       onClick={() => startOperation({ kind: "create", parentId: currentFolderId })}>新建文件夹</Button>
     <Button type="button" size="sm" leadingIcon={Upload} loading={saving && variables?.action === "upload"} disabled={saving} onClick={() => fileInput.current?.click()}>上传文件</Button>
   </div>}>
-    <div ref={area} className="@container/files flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
-      <Tabs value={view} onValueChange={(value) => goTo(value as WorksFileView)} className="flex min-h-0 min-w-0 flex-1 flex-col" variant="pill" color="default">
-        <div className="flex min-w-0 shrink-0 border-b border-border px-3 py-1.5 sm:px-4">
-          <TabsList aria-label="文件空间视图" className="w-max min-w-0 max-w-full overflow-x-auto scrollbar-hide">
-            {worksFileViews.map(({ id, label, icon }) => <TabItem key={id} value={id} label={label} icon={worksTabIcons[icon]} className="shrink-0" />)}
-          </TabsList>
-        </div>
-        <TabPanel value={view} className="flex min-h-0 min-w-0 flex-1 flex-col">
-          <div className="shrink-0 border-b border-border px-3 py-2.5 sm:px-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <InputGroup size="md" className="min-w-0 flex-1 basis-42 @min-[640px]/files:max-w-68">
-                <InputGroupAddon><Search aria-hidden size={16} /></InputGroupAddon>
-                <InputGroupInput aria-label="搜索文件" placeholder={`搜索${title}`} value={search} onChange={(event) => { setSearch(event.target.value); clearSelection(); }} />
-              </InputGroup>
-              <Select size="md" value={type} onValueChange={(value) => { setType(value); clearSelection(); }}>
-                <SelectTrigger aria-label="按文件类型筛选" className="min-w-28 @min-[640px]/files:min-w-40" />
-                <SelectContent>{fileTypeFilters.map(({ id, label }) => <SelectItem key={id} value={id}>{label}</SelectItem>)}</SelectContent>
-              </Select>
-              {view === "artifact" && <Select size="md" value={agent} onValueChange={(value) => { setAgent(value); clearSelection(); }}>
-                <SelectTrigger aria-label="筛选产物智能体" className="min-w-28 max-w-42 @min-[640px]/files:min-w-40" />
-                <SelectContent><SelectItem value="all">全部智能体</SelectItem>
-                  {data.agents.map(({ id, name }) => <SelectItem key={id} value={id}>{name}</SelectItem>)}</SelectContent>
-              </Select>}
-              <Select size="md" value={`${sort.field}:${sort.direction}`} onValueChange={(value) => {
-                const [field, direction] = value.split(":") as [string, FileManagerSort["direction"]];
-                setSort({ field, direction });
-              }}>
-                <SelectTrigger aria-label="排序文件" className="min-w-28 @min-[640px]/files:min-w-40" />
-                <SelectContent>{sortOptions.map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}</SelectContent>
-              </Select>
-              <Tabs value={layoutMode} onValueChange={(value) => {
-                if (value === "column") setColumnSelectionIds(activeItem ? [activeItem.id] : []);
-                setLayout(value as FileManagerView);
-              }} variant="segment" color="neutral" className="ml-auto shrink-0">
-                <TabsList aria-label="文件布局" labelVisibility="active" className="mx-0 my-0">
-                  <TabItem value="list" label="列表" icon={defaultIcons.list} />
-                  <TabItem value="icon" label="网格" icon={defaultIcons.grid} />
-                  <TabItem value="column" label="分栏" icon={defaultIcons["layout-columns"]} />
-                </TabsList>
-              </Tabs>
-            </div>
-          </div>
-          <div className="flex min-h-10 shrink-0 flex-wrap items-center gap-2 border-b border-border px-3 py-1.5 sm:px-4">
-            {selected.length === 0 ? <>
-              <FileSpaceTrail label={title} trail={folderTrail} onFolderOpen={(id) => goTo(view, id)} />
-              {!query.isPending && !query.error && <span className="shrink-0 whitespace-nowrap text-right text-label text-fg-muted">{filtering ? `找到 ${visibleCount} 项` : `${visibleCount} 项`}</span>}
-            </> : <>
-              <span role="status" className="pr-2 text-label text-fg-muted">已选 {selected.length} 项</span>
-              {selected.length === 1 && view !== "trash" && (
-                <WorksFileMenu label="所选文件更多操作" actions={actionsFor(selected[0])} disabled={saving} />
-              )}
-              {batchActions.map(({ label, icon, run }) => <Button key={label} size="xs" variant="tertiary" leadingIcon={view === "trash" ? icon : undefined}
-                disabled={saving} onClick={run}>{label}</Button>)}
-              <Button size="xs" variant="ghost" iconOnly aria-label="清除选择" title="清除选择" onClick={clearSelection}><Close aria-hidden /></Button>
-            </>}
-          </div>
-          <div className="relative flex min-h-0 min-w-0 flex-1 overflow-hidden">
-            <ResizablePanelGroup orientation="horizontal" className="min-h-0 flex-1" onLayoutChanged={(sizes, { isUserInteraction }) => {
-              const detailShare = sizes[detailPanelId];
-              if (isUserInteraction && resizableDetails && detailShare > 0) {
-                saveDetailWidth(detailWidthKey, Math.max(minDetailWidth, Math.round(availableWidth * detailShare / 100)));
-              }
-            }}>
-              <ResizablePanel id={`${fileLayoutId}-files`} minSize={resizableDetails ? minBrowserWidth : undefined}
-                className="flex" style={{ overflow: "hidden" }}>
-                <div ref={fileList} className={cn("relative min-h-0 min-w-0 flex-1 overflow-hidden", detailsOnly && "invisible")} inert={detailsOnly || undefined}
-                  onClick={layoutMode === "column" ? undefined : browseItem}
-                  onKeyDownCapture={layoutMode === "column" ? undefined : (event) => handleWorksFileBrowseKey(event, (id) => {
-                    const item = shownIndex.get(id);
-                    if (item) openItem(item);
-                  })}
-                  onPointerOver={layoutMode === "icon" ? trackGridHover : undefined}
-                  onPointerLeave={layoutMode === "icon" ? () => setHoveredGridItem(undefined) : undefined}
-                  onContextMenu={showContextMenu} onKeyDown={(event) => {
-                    if (event.key === "ContextMenu" || event.shiftKey && event.key === "F10") showContextMenu(event);
-                  }} onDragOver={onDragOver} onDragLeave={(event) => {
-                    if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget)) setDragging(false);
-                  }} onDrop={(event) => {
-                    if (!event.dataTransfer.files.length) return;
-                    event.preventDefault();
-                    setDragging(false);
-                    if (!canUpload) return;
-                    void upload(Array.from(event.dataTransfer.files));
-                  }}>
-                  <FileManager key={view} items={shown} columns={columns} showToolbar={false} view={layoutMode} currentFolderId={listRoot}
-                    className={cn(layoutMode === "list" && listStyles, layoutMode === "icon" && gridStyles, layoutMode === "column" && columnStyles,
-                      layoutMode === "column" && (inlineColumnDetails ? columnDetailsStyles : !showFolderInfo && "[&_[role=group]>aside]:hidden"))}
-                    selectionMode={layoutMode === "column" ? "multiple" : "none"} selectedIds={layoutMode === "column" ? columnSelectionIds : []}
-                    onSelectionChange={layoutMode === "column" ? selectColumnItems : undefined} sort={sort} onSortChange={setSort}
-                    onOpen={openItem} loading={query.isPending} error={query.error?.message} renderErrorState={() => <div className="p-4"><WorkspaceLoadState error={query.error} onRetry={() => void query.refetch()} /></div>}
-                    labels={{ files: `${title}文件列表`, root: title, name: "名称", size: "大小", details: inlineColumnDetails ? "文件详情" : "文件信息", modified: "更新时间", loading: "正在加载文件…",
-                      emptyFolder: filtering ? "没有匹配的文件。" : emptyLabels[view] }}
-                    renderIcon={(item, state) => <span className="contents" data-works-file-item={item.id}
-                      data-works-file-detail-active={state.view !== "column" && item.id === detailItem?.id ? true : undefined}
-                      title={state.view === "icon" ? item.name : undefined}>
-                      {item.id.startsWith("agent-root:") && !item.parentId ? <WorksAgentAvatar name={item.name} size={state.view === "icon" ? "lg" : "sm"} />
-                        : <FileItemVisual item={item} {...state} pending={false} />}
-                      {state.view !== "column" && <WorksFileSelectionCheckbox id={item.id} name={item.name} view={state.view} checked={checkedIds.has(item.id)}
-                        revealed={selected.length > 0 || (state.view === "icon" && hoveredGridItem === item.id)} disabled={item.disabled}
-                        onCheckedChange={(checked) => setItemsChecked([item.id], checked)} />}
-                    </span>}
-                    renderDetails={(item) => inlineColumnDetails ? fileDetails : <div className="space-y-2 text-body"><p className="break-words font-medium">{item.name}</p>
-                      <p className="break-all text-label text-fg-muted">{item.path ?? "文件夹"}</p>
-                    </div>}
-                  />
-                  {layoutMode === "list" && listHeader && <WorksFileSelectAll header={listHeader} disabled={listSelectableIds.length === 0}
-                    checked={checkedListCount === 0 ? false : checkedListCount === listSelectableIds.length ? true : "indeterminate"}
-                    onCheckedChange={(checked) => setItemsChecked(listSelectableIds, checked)} />}
-                  {dragging && <div className="pointer-events-none absolute inset-2 z-action grid place-items-center rounded-xl border-2 border-dashed border-focus-ring bg-surface-floating/90" role="status">
-                    <span className="flex items-center gap-2 text-title font-medium"><Upload aria-hidden /> 松开以上传到当前文件夹</span>
-                  </div>}
-                </div>
-              </ResizablePanel>
-              {resizableDetails && <>
-                <ResizableHandle aria-label="调整文件详情宽度" withHandle />
-                <ResizablePanel key={detailPanelId} id={detailPanelId} defaultSize={initialDetailWidth} minSize={minDetailWidth}
-                  groupResizeBehavior="preserve-pixel-size" style={{ overflow: "hidden" }}>
-                  <PageAside aria-label="文件详情" className="h-full overflow-hidden">{fileDetails}</PageAside>
-                </ResizablePanel>
-              </>}
-            </ResizablePanelGroup>
-            {detailsOnly && <PageAside aria-label="文件详情" className="absolute inset-0 z-raised overflow-hidden bg-surface-floating">
-              {fileDetails}
-            </PageAside>}
-          </div>
-        </TabPanel>
-      </Tabs>
-    </div>
-    {contextMenu && <WorksFileContextMenu menu={contextMenu} onClose={() => setContextMenu(undefined)} />}
-    {operation && <WorksFileOperationDialog key={operation.kind} operation={operation} folders={folders} agents={data.agents} onSubmit={submitOperation} onClose={() => setOperation(undefined)} />}
-  </WorkspaceSurface>;
+    {browser}
+  </WorkspaceSurface> : browser;
 }

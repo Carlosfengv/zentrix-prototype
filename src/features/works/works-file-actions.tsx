@@ -8,6 +8,7 @@ import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { MenuItem } from "@/components/ui/menu-item";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
+import { Tooltip } from "@/components/ui/tooltip";
 import type { WorksFile, WorksFileSpace } from "@/lib/api/works-files";
 import { useIcon, type IconComponent } from "@/lib/icon-context";
 
@@ -32,8 +33,10 @@ export function WorksFileMenu({ label, actions, disabled, triggerClassName }: {
   const More = useIcon("ellipsis");
   if (!actions.length) return null;
   return <DropdownMenu>
-    <DropdownTrigger render={<Button type="button" size="xs" variant="ghost" iconOnly aria-label={label} title={label}
-      className={triggerClassName} disabled={disabled} onClick={(event) => event.stopPropagation()}><More aria-hidden /></Button>} />
+    <Tooltip content="更多操作" side="bottom">
+      <DropdownTrigger render={<Button type="button" size="xs" variant="ghost" iconOnly aria-label={label}
+        className={triggerClassName} disabled={disabled} onClick={(event) => event.stopPropagation()}><More aria-hidden /></Button>} />
+    </Tooltip>
     <DropdownContent align="end" className="w-44" onClick={(event) => event.stopPropagation()}>
       <FileMenuItems actions={actions} />
     </DropdownContent>

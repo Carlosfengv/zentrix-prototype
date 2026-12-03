@@ -43,17 +43,20 @@ const toItem = (file: WorksFile, parentId = file.parentId): WorksFileItem => ({
   mimeType: file.mimeType, size: file.size, modifiedAt: file.modifiedAt, createdAt: file.createdAt, data: file,
 });
 
-export function buildWorksFileItems(data: WorksFileSpace, view: WorksFileView): WorksFileItem[] {
+export function buildWorksFileItems(data: WorksFileSpace, view: WorksFileView, agentId?: string): WorksFileItem[] {
   if (view === "agent") {
     const items: WorksFileItem[] = [];
     const folders = new Set<string>();
-    for (const agent of data.agents) items.push({ id: `agent-root:${agent.id}`, name: agent.name, kind: "folder", parentId: null });
+    if (!agentId) {
+      for (const agent of data.agents) items.push({ id: `agent-root:${agent.id}`, name: agent.name, kind: "folder", parentId: null });
+    }
     for (const file of data.entries) {
-      if (file.space !== "agent" || !file.origin) continue;
-      let parent = `agent-root:${file.origin.agentId}`;
+      if (file.space !== "agent" || !file.origin || (agentId && file.origin.agentId !== agentId)) continue;
+      const root = `agent-root:${file.origin.agentId}`;
+      let parent = agentId ? null : root;
       const path = file.path.split("/").filter(Boolean).slice(0, -1);
       for (const name of path) {
-        const id = `${parent}/${name}`;
+        const id = `${parent ?? root}/${name}`;
         if (!folders.has(id)) items.push({ id, kind: "folder", name, parentId: parent });
         folders.add(id);
         parent = id;

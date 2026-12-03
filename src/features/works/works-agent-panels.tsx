@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import { DataTable, useDataTable } from "@/components/ui/data-table";
 import { DetailList, DetailListItem, DetailListLabel, DetailListValue } from "@/components/ui/detail-list";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { InlineNotice } from "@/components/ui/inline-notice";
 import { Input } from "@/components/ui/input";
 import { MetricCard } from "@/components/ui/metric-card";
 import { PageDescription } from "@/components/ui/page-layout";
@@ -18,7 +17,6 @@ import type { AgentActivity, AgentActivityType, AgentAuditEntry, AgentCapability
 import { mcpListIconProps } from "../connect/mcp-resource-view";
 import { formatAgentTime } from "./works-agent-display";
 
-const ResourceFiles = dynamic(() => import("../workspace/resource-files").then((module) => module.ResourceFiles));
 const CodeBlock = dynamic(() => import("@/components/ui/code-block").then((module) => module.CodeBlock));
 const printNumber = new Intl.NumberFormat("zh-CN");
 
@@ -174,11 +172,6 @@ export function AgentAuditPanel({ audit }: { audit: readonly AgentAuditEntry[] }
       </DialogContent>}
     </Dialog>
   </>;
-}
-
-export function AgentFilesPanel({ files, offline }: { files: WorksAgentInformation["files"]; offline: boolean }) {
-  if (offline) return <InlineNotice variant="emphasized" tone="warning">智能体已停止。启动后可查看工作目录。</InlineNotice>;
-  return <ResourceFiles files={files} directoryLabel="智能体工作目录" emptyLabel="暂无工作区文件。" />;
 }
 
 export function AgentTerminalPanel({ terminal }: { terminal: WorksAgentInformation["terminal"] }) {

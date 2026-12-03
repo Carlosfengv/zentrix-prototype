@@ -53,7 +53,7 @@ export function WorksFileSelectAll({ header, checked, disabled, onCheckedChange 
   disabled: boolean;
   onCheckedChange: (checked: boolean) => void;
 }) {
-  return createPortal(<span className="absolute start-3 top-1/2 z-content flex size-5 -translate-y-1/2">
+  return createPortal(<span className="absolute start-3 top-1/2 z-content flex size-5 -translate-y-1/2 items-center">
     <Checkbox aria-label="全选" title="全选当前列表" checked={checked} disabled={disabled} onCheckedChange={onCheckedChange} />
   </span>, header);
 }
@@ -122,7 +122,7 @@ export function WorksFileSelectionCheckbox({ id, name, view, checked, revealed, 
 
   return <>
     <span ref={placeCheckbox} className="contents" />
-    {placement && createPortal(<span className={cn("pointer-events-none absolute z-content flex size-5", view === "list" ? "start-3 top-1/2 -translate-y-1/2" : "start-2 top-2")}
+    {placement && createPortal(<span className={cn("pointer-events-none absolute z-content flex size-5", view === "list" ? "start-3 top-1/2 -translate-y-1/2 items-center" : "start-2 top-2")}
       style={placement.column ? { gridColumn: `${placement.column} / span 1`, gridRow: "1 / span 1" } : undefined}
       onClick={(event) => event.stopPropagation()} onDoubleClick={(event) => event.stopPropagation()}
       onKeyDown={(event) => event.stopPropagation()}>

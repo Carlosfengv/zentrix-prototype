@@ -1,7 +1,9 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Alert, AlertAction, AlertIcon, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { DropdownContent, DropdownMenu, DropdownTrigger } from "@/components/ui/dropdown";
@@ -15,13 +17,16 @@ import { mockKey, useMockRecord, useMockScope } from "@/lib/api/hooks";
 import { worksAgentInformationPath, type AgentRuntimeAction, type WorksAgentInformation, type WorksAgentInformationChange } from "@/lib/api/works-agent-information";
 import { tenantWorksAgentQueryScope, worksAgentPath, worksAgentsPath, type WorksAgentSummary } from "@/lib/api/works-agents";
 import { worksScheduledTasksPath } from "@/lib/api/works-scheduled-tasks";
+import { useIcon } from "@/lib/icon-context";
 import { worksAgentsPage } from "../workspace/workspace-products";
 import { WorkspaceTitleBar } from "../workspace/workspace-title-bar";
 import { WorkspaceLoadState, WorkspaceSurface } from "../workspace/zentrix-workspace-views";
 import { AgentInformationPanel } from "./works-agent-information";
-import { AgentAuditPanel, AgentCapabilitiesPanel, AgentEventsPanel, AgentFilesPanel, AgentMemoryPanel, AgentTerminalPanel, AgentUsagePanel } from "./works-agent-panels";
+import { AgentAuditPanel, AgentCapabilitiesPanel, AgentEventsPanel, AgentMemoryPanel, AgentTerminalPanel, AgentUsagePanel } from "./works-agent-panels";
 import { WorksScheduledTasks, type WorksTaskTarget } from "./works-scheduled-tasks";
 import { worksTabIcons } from "./works-tab-icons";
+
+const WorksAgentFolder = dynamic(() => import("./works-file-space").then(({ WorksAgentFolder }) => WorksAgentFolder));
 
 const detailTabs = [
   { id: "information", label: "智能体", icon: "user" },
@@ -90,11 +95,13 @@ export function WorksAgentProfile({ id, name, tenantWide, onBack, conversationWo
   }
 
   const information = query.data;
+  const needsAttention = information?.agent.runtime.phase === "needs_attention";
+  const RuntimeStatusIcon = useIcon(needsAttention ? "circle-x" : "pause");
   if (!information || query.error) return <WorkspaceSurface title={name} breadcrumb={breadcrumb}>
     <WorkspaceLoadState error={query.error} loadingLabel="正在加载智能体…" onRetry={() => void query.refetch()} />
   </WorkspaceSurface>;
 
-  const { agent, activity, capabilities, files, terminal, memory, usage, statistics, audit } = information;
+  const { agent, activity, capabilities, terminal, memory, usage, statistics, audit } = information;
   const canChat = conversationWorkspaceId === agent.workspaceId;
   const allowed = agent.runtime.allowedActions;
   const visibleTabs = detailTabs.filter(({ id }) => id !== "audit" || audit !== undefined);
@@ -110,10 +117,13 @@ export function WorksAgentProfile({ id, name, tenantWide, onBack, conversationWo
     </DropdownMenu>} />
     <PageTitle className="sr-only">{agent.name}</PageTitle>
     {unavailable && <div className="shrink-0 px-4 pt-2">
-      <InlineNotice variant="emphasized" tone={agent.runtime.phase === "needs_attention" ? "danger" : "warning"}>
-        <span>{agent.runtime.phase === "needs_attention" ? "智能体运行需要处理。" : "智能体已停止。"}</span>
-        {agent.runtime.nextStep === "view_events" && <Button size="xs" variant="ghost" className="ml-2" onClick={() => setTab("events")}>查看运行历史</Button>}
-      </InlineNotice>
+      <Alert status={needsAttention ? "danger" : "warning"} role="group">
+        <AlertIcon><RuntimeStatusIcon size={16} /></AlertIcon>
+        <AlertTitle>{needsAttention ? "智能体运行需要处理。" : "智能体已停止。"}</AlertTitle>
+        {agent.runtime.nextStep === "view_events" && <AlertAction>
+          <Button type="button" size="sm" variant="tertiary" onClick={() => setTab("events")}>查看运行历史</Button>
+        </AlertAction>}
+      </Alert>
     </div>}
     <Tabs value={activeTab} onValueChange={setTab} variant="pill" className="flex min-h-0 min-w-0 flex-1 flex-col gap-0">
       <PageContentHeader className="flex-nowrap overflow-hidden border-b-hairline px-3 py-1.5">
@@ -121,7 +131,7 @@ export function WorksAgentProfile({ id, name, tenantWide, onBack, conversationWo
           {visibleTabs.map(({ id, label, icon }) => <TabItem key={id} value={id} label={label} icon={worksTabIcons[icon]} className="shrink-0" />)}
         </TabsList>
       </PageContentHeader>
-      <PageBody className="max-w-none p-4">
+      <PageBody className={activeTab === "workspace" && !unavailable ? "flex max-w-none flex-col overflow-hidden p-0" : "max-w-none p-4"}>
         <TabPanel value="information">
           <AgentInformationPanel information={information} saving={isPending} canChat={canChat} starting={starting} onChat={() => void startConversation()}
             onOpenEvents={() => setTab("events")} onSave={save} />
@@ -135,7 +145,10 @@ export function WorksAgentProfile({ id, name, tenantWide, onBack, conversationWo
           : <InlineNotice>任务记录按智能体所属工作空间授权。</InlineNotice>}
         </TabPanel>
         <TabPanel value="events"><AgentEventsPanel events={activity.recentEvents.items} /></TabPanel>
-        <TabPanel value="workspace"><AgentFilesPanel files={files} offline={unavailable} /></TabPanel>
+        <TabPanel value="workspace" className="flex min-h-0 min-w-0 flex-1 flex-col">
+          {unavailable ? <InlineNotice variant="emphasized" tone="warning">智能体已停止。启动后可查看工作目录。</InlineNotice>
+            : <WorksAgentFolder agentId={agent.id} workspaceId={agent.workspaceId} />}
+        </TabPanel>
         <TabPanel value="workspaceConsole"><AgentTerminalPanel terminal={unavailable ? [] : terminal} /></TabPanel>
         <TabPanel value="memory"><AgentMemoryPanel memory={memory} /></TabPanel>
         <TabPanel value="conversations"><AgentUsagePanel usage={usage} statistics={statistics} onOpenSession={onOpenSession} /></TabPanel>
