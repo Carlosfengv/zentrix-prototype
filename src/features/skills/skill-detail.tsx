@@ -16,6 +16,7 @@ import { mockKey, useMockCollection, useMockRecord, useMockScope } from "@/lib/a
 import { skillCatalogPaths, skillResourcePath, type ConnectSkillChange, type SkillCatalogArea, type SkillCatalogEntry, type SkillResource } from "@/lib/api/skills";
 import { worksAgentPath } from "@/lib/api/works-agents";
 import { isWorksAgentInformationPath, worksAgentInformationPath } from "@/lib/api/works-agent-information";
+import { WorksCapabilityCallHistory } from "../works/works-capability-call-history";
 import { WorkspaceRecordHeader } from "../workspace/workspace-record-header";
 import { WorkspaceLoadState } from "../workspace/zentrix-workspace-views";
 import { skillScopeLabel, toSkillListItem, type SkillRecordTarget } from "./skill-catalog";
@@ -33,7 +34,8 @@ function SkillFact({ label, value }: { label: string; value: ReactNode }) {
   return <DetailListItem><DetailListLabel>{label}</DetailListLabel><DetailListValue>{value}</DetailListValue></DetailListItem>;
 }
 
-function SkillDetailContent({ skill, header, workspaceLabel, workspaces, saving, onManage, onBind }: {
+function SkillDetailContent({ area, skill, header, workspaceLabel, workspaces, saving, onManage, onBind }: {
+  area: SkillCatalogArea;
   skill: SkillResource;
   header: ReactNode;
   workspaceLabel?: string;
@@ -44,6 +46,7 @@ function SkillDetailContent({ skill, header, workspaceLabel, workspaces, saving,
 }) {
   const [tab, setTab] = useState("overview");
   const overview = tab === "overview";
+  const isConnect = area === "connect";
   const statusLabel = skill.effectiveEnabled ? "可用" : skill.installed ? "已发布" : "未发布";
   const hasScripts = skill.files?.some(({ path }) => path.startsWith("scripts/"));
   const boundAgentNames = skill.bindingTargets?.filter(({ bound }) => bound).map(({ name }) => name).join("、");
@@ -54,7 +57,7 @@ function SkillDetailContent({ skill, header, workspaceLabel, workspaces, saving,
       contentHeader={header}
       leading={<ResourceListItemIcon resource={toSkillListItem(skill)} size="lg" />}
       title={skill.name}
-      status={<Badge size="sm" variant="strong" status={skill.installed || skill.effectiveEnabled ? "info" : "neutral"}>{statusLabel}</Badge>}
+      status={isConnect && <Badge size="sm" variant="strong" status={skill.installed || skill.effectiveEnabled ? "info" : "neutral"}>{statusLabel}</Badge>}
       actions={onBind && Boolean(skill.bindingTargets?.length) && <SkillAgentPicker targets={skill.bindingTargets ?? []} saving={saving} onBind={onBind} />}
       aside={overview && <DetailList aria-label="技能属性">
         <SkillFact label="分类" value={skill.categoryMeta.raw} />
@@ -64,10 +67,18 @@ function SkillDetailContent({ skill, header, workspaceLabel, workspaces, saving,
         <SkillFact label="添加时间" value={dateFormat.format(new Date(skill.createdAt))} />
         <SkillFact label="更新时间" value={dateFormat.format(new Date(skill.updatedAt))} />
         {onManage && <SkillFact label="部署次数" value={skill.installCount} />}
-        {!skill.effectiveEnabled && <SkillFact label="发布状态" value={onManage ? <Switch
+        {isConnect && !skill.effectiveEnabled && <SkillFact label="发布状态" value={onManage ? <Switch
           label="发布技能" checked={skill.installed} disabled={saving}
           onCheckedChange={(installed) => void onManage({ installed })}
         /> : statusLabel} />}
+        {isConnect && (onManage || skill.effectiveEnabled) && <SkillFact label="可用范围" value={<div className="flex flex-wrap items-center justify-end gap-2">
+            <span className="min-w-0 wrap-anywhere">{skillScopeLabel(skill)}</span>
+            {onManage && <SkillScopeEditor distribution={skill.distribution} workspaces={workspaces} saving={saving}
+              onSave={(distribution) => onManage({ distribution })} />}
+        </div>} />}
+        {!isConnect && <SkillFact label="调用次数" value={skill.callCount ?? 0} />}
+        {workspaceLabel && <SkillFact label="当前工作空间" value={workspaceLabel} />}
+        {boundAgentNames && <SkillFact label="已添加到" value={boundAgentNames} />}
       </DetailList>}
       asideLabel="技能属性"
       asideSide="left"
@@ -76,7 +87,7 @@ function SkillDetailContent({ skill, header, workspaceLabel, workspaces, saving,
       tabs={<TabsList aria-label="技能详情" className="my-0 w-max">
         <TabItem value="overview" label="基本信息" />
         {skill.files && <TabItem value="files" label="技能文件" badge={skill.files.length} />}
-        {(onManage || skill.effectiveEnabled) && <TabItem value="scope" label="可用范围" />}
+        {!isConnect && <TabItem value="usage" label="调用情况" badge={skill.callCount ?? 0} />}
       </TabsList>}
     >
       <TabPanel value="overview">
@@ -84,18 +95,7 @@ function SkillDetailContent({ skill, header, workspaceLabel, workspaces, saving,
         <PageDescription className="whitespace-pre-wrap">{skill.description}</PageDescription>
       </TabPanel>
       {skill.files && <TabPanel value="files"><ResourceFiles files={skill.files} directoryLabel="技能文件目录" emptyLabel="暂无技能文件。" /></TabPanel>}
-      {(onManage || skill.effectiveEnabled) && <TabPanel value="scope">
-        <div className="max-w-xl">
-          {onManage && <div className="mb-3 flex justify-end">
-            <SkillScopeEditor distribution={skill.distribution} workspaces={workspaces} saving={saving} onSave={(distribution) => onManage({ distribution })} />
-          </div>}
-          <DetailList aria-label="技能可用范围">
-            <SkillFact label="已分发范围" value={skillScopeLabel(skill)} />
-            {workspaceLabel && <SkillFact label="当前工作空间" value={workspaceLabel} />}
-            {boundAgentNames && <SkillFact label="已添加到" value={boundAgentNames} />}
-          </DetailList>
-        </div>
-      </TabPanel>}
+      {!isConnect && <TabPanel value="usage"><WorksCapabilityCallHistory records={skill.callRecords} /></TabPanel>}
     </ResourceDetailLayout>
   </Tabs>;
 }
@@ -170,6 +170,6 @@ export function SkillDetail({ area, target, listLabel, workspaceLabel, workspace
     </PageBody>
   </div>;
 
-  return <SkillDetailContent skill={skill} header={header} workspaceLabel={workspaceLabel} workspaces={workspaces} saving={isPending}
+  return <SkillDetailContent area={area} skill={skill} header={header} workspaceLabel={workspaceLabel} workspaces={workspaces} saving={isPending}
     onManage={canManage ? save : undefined} onBind={area === "works" ? (agentId) => save({ agentId }) : undefined} />;
 }

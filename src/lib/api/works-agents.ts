@@ -1,4 +1,5 @@
 import type { AgentMindFilename, AgentResponseStyle } from "./works-agent-information";
+import type { McpCatalogEntry } from "./mcp";
 
 export const worksAgentsPath = "works/agents";
 export const worksAgentPath = (id: string) => `${worksAgentsPath}/${encodeURIComponent(id)}`;
@@ -26,6 +27,7 @@ export type WorksAgentTemplate = {
   instructions: string;
   modelId: WorksAgentModelId;
   skills: readonly string[];
+  mcpServers?: readonly Pick<McpCatalogEntry, "id" | "name" | "iconName" | "brandIcon">[];
 };
 
 export type CreateWorksAgentInput = {
@@ -75,6 +77,7 @@ export type WorksAgent = WorksAgentSummary & {
 export type StoredWorksAgent = Omit<WorksAgent, "workspaceLabel" | "allowedActions" | "events"> & {
   ownerId: string;
   personaId?: string;
+  appIds?: readonly string[];
   responseStyle?: AgentResponseStyle;
   mindFiles?: Partial<Record<AgentMindFilename, string>>;
   events: readonly WorksAgentEvent[];

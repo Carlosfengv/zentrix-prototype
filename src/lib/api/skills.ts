@@ -1,4 +1,5 @@
 import type { CapabilityDistribution } from "./capability-distribution";
+import type { WorksCapabilityCallRecord, WorksCapabilityCallSummary } from "./works-capability-calls";
 
 export const skillCatalogPaths = { connect: "connect/skills", works: "works/skills" } as const;
 export type SkillCatalogArea = keyof typeof skillCatalogPaths;
@@ -22,16 +23,17 @@ export type SkillCatalogEntry = {
   updatedAt: string;
   distribution?: CapabilityDistribution;
   effectiveEnabled?: boolean;
-};
+} & Partial<WorksCapabilityCallSummary>;
 
 export type SkillFile = { path: string; content: string };
 export type SkillBindingTarget = { id: string; name: string; bound: boolean };
 export type SkillResource = SkillCatalogEntry & {
   files?: readonly SkillFile[];
   bindingTargets?: readonly SkillBindingTarget[];
+  callRecords?: readonly WorksCapabilityCallRecord[];
 };
 
-export type StoredSkill = Omit<SkillResource, "effectiveEnabled" | "bindingTargets"> & { files: readonly SkillFile[] };
+export type StoredSkill = Omit<SkillResource, "effectiveEnabled" | "bindingTargets" | "callRecords" | keyof WorksCapabilityCallSummary> & { files: readonly SkillFile[] };
 
 export type SkillDistributionSelection = { type: "tenant" } | { type: "workspaces"; workspaceIds: string[] };
 export type ConnectSkillChange = { installed?: boolean; distribution?: SkillDistributionSelection };

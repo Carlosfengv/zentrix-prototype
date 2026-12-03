@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { GET, POST, PATCH, DELETE } from "../src/app/api/v1/[...path]/route";
 import { buildWorksFileItems } from "../src/features/works/works-file-display";
 import type { ConnectModelCatalogItem } from "../src/lib/api/connect-models";
+import type { McpCatalogEntry, McpResource } from "../src/lib/api/mcp";
 import type { WorksModelOptions } from "../src/lib/api/works-models";
 import type { WorksFileSpace } from "../src/lib/api/works-files";
 import { nextWorksTaskRuns, type WorksTaskDetail } from "../src/lib/api/works-scheduled-tasks";
@@ -458,18 +459,30 @@ describe("prototype mock API", () => {
     expect(memberInfo.audit).toBeUndefined();
     expect(memberInfo.mind.files.map(({ filename }: { filename: string }) => filename)).toEqual(["SOUL.md", "AGENTS.md", "IDENTITY.md", "USER.md"]);
     expect(memberInfo.channels.bound).toContainEqual(expect.objectContaining({ name: "飞书", channelReadiness: { status: "ready" } }));
-    expect(memberInfo.capabilities.apps).toContainEqual(expect.objectContaining({ id: "notion", brandIcon: "notion" }));
-    expect(memberInfo.capabilities.skills).toContainEqual(expect.objectContaining({ name: "知识检索", version: "v3", catalogId: "knowledge-search" }));
+    expect(memberInfo.capabilities.apps).toContainEqual(expect.objectContaining({ id: "feishu-suite", callCount: 2, lastCalledAt: "2026-11-30T02:43:00.443Z" }));
+    const notion = memberInfo.capabilities.apps.find(({ id }: { id: string }) => id === "notion");
+    expect(notion).toMatchObject({ brandIcon: "notion", callCount: 0 });
+    expect(notion).not.toHaveProperty("lastCalledAt");
+    expect(memberInfo.capabilities.skills).toContainEqual(expect.objectContaining({ name: "知识检索", version: "v3", catalogId: "knowledge-search", callCount: 0 }));
+    const weeklyInfo = (await (await call("works/agents/stellar-weekly/information", "GET", undefined, "", member)).json()).data;
+    expect(weeklyInfo.capabilities.apps).toContainEqual(expect.objectContaining({ id: "notion", callCount: 1, lastCalledAt: "2026-11-27T08:05:00.070Z" }));
+    const ticketInfo = (await (await call("works/agents/stellar-ticket-digest/information", "GET", undefined, "", member)).json()).data;
+    expect(ticketInfo.capabilities.apps).toContainEqual(expect.objectContaining({ id: "service-desk", callCount: 3, lastCalledAt: "2026-11-30T01:24:06.341Z" }));
+    expect(ticketInfo.capabilities.skills).toContainEqual(expect.objectContaining({ id: "ticket-weekly-report", callCount: 1, lastCalledAt: "2026-11-30T01:20:19.065Z" }));
     expect((await call(path, "GET", undefined, "workspaceId=design", member)).status).toBe(404);
 
     saveRecord("stellar/platform", "sessions", { id: "private-usage", title: "成员私有会话", agentId: "stellar-knowledge", agentSessionOwnerId: "stellar-user",
+      tools: [{ id: "private-usage-tool", kind: "tool", name: "notion.get_page", time: Date.parse("2026-11-30T08:00:00Z") }],
       messages: [{ role: "assistant", metrics: { inputTokens: 10, outputTokens: 5 }, startedAt: "2026-11-30T08:00:00Z" }] });
-    expect((await read(member)).usage).toContainEqual(expect.objectContaining({ sessionId: "private-usage", llmCalls: 1, tokenInput: 10, tokenOutput: 5 }));
+    const memberWithPrivateUsage = await read(member);
+    expect(memberWithPrivateUsage.usage).toContainEqual(expect.objectContaining({ sessionId: "private-usage", llmCalls: 1, tokenInput: 10, tokenOutput: 5 }));
+    expect(memberWithPrivateUsage.capabilities.apps).toContainEqual(expect.objectContaining({ id: "notion", callCount: 1, lastCalledAt: "2026-11-30T08:00:00.000Z" }));
     const adminInfo = await read(tenantAdmin, "workspaceId=design");
     expect(adminInfo.access).toEqual({ canEdit: true, canManage: true });
     expect(adminInfo.agent.workspaceId).toBe("platform");
     expect(adminInfo.audit).toContainEqual(expect.objectContaining({ action: "创建智能体" }));
     expect(adminInfo.usage).not.toContainEqual(expect.objectContaining({ sessionId: "private-usage" }));
+    expect(adminInfo.capabilities.apps).toContainEqual(expect.objectContaining({ id: "notion", callCount: 0 }));
     expect((await read(tenantAdmin, "scenario=readonly")).agent.runtime).toMatchObject({ allowedActions: [], chat: { canSend: false } });
   });
 
@@ -563,6 +576,7 @@ describe("prototype mock API", () => {
     const template = templates.find(({ id }: { id: string }) => id === "design-review");
     expect(template).toMatchObject({
       name: "设计评审助手", category: "creative", modelId: "opus-5.5", skills: ["设计检查", "反馈归纳"],
+      mcpServers: [{ id: "figma", name: "Figma", brandIcon: "figma" }],
       shortDescription: expect.any(String), soul: expect.stringContaining("设计评审助手"), instructions: expect.stringContaining("验收清单"),
     });
     const input = { templateId: template.id, name: " 原型验收助手 ", description: template.description, modelId: "haiku-5.5", skills: ["设计检查"] };
@@ -578,6 +592,8 @@ describe("prototype mock API", () => {
 
     const list = (await (await call("works/agents", "GET", undefined, design, member)).json()).data;
     expect(list[0]).toMatchObject({ id: agent.id, name: agent.name });
+    const information = (await (await call(`works/agents/${agent.id}/information`, "GET", undefined, design, member)).json()).data;
+    expect(information.capabilities.apps).toMatchObject([{ id: "figma", name: "Figma", catalogId: "figma", effectiveEnabled: true }]);
     expect((await call(`works/agents/${agent.id}`, "GET", undefined, "", member)).status).toBe(404);
     const adminDetail = (await (await call(`works/agents/${agent.id}`, "GET", undefined, "", tenantAdmin)).json()).data;
     expect(adminDetail.events[0]).toMatchObject({ summary: "创建智能体", actor: "恒星普通用户" });
@@ -794,30 +810,76 @@ describe("prototype mock API", () => {
     expect((await call(path, "PATCH", { status: "enabled" })).status).toBe(200);
     expect((await (await call(path, "GET", undefined, design)).json()).data.status).toBe("enabled");
   });
-  it("projects the tenant MCP catalog into Works with member visibility on both list and detail", async () => {
+  it("serves sourced Markdown overviews for the existing MCP catalog", async () => {
+    const response = await call("connect/mcp");
+    expect(response.status).toBe(200);
+    const { data: catalog } = await response.json() as { data: McpCatalogEntry[] };
+    expect(catalog).toContainEqual(expect.objectContaining({ id: "feishu-suite" }));
+    const workspaceSamples = new Set(["service-desk", "warehouse-inspector"]);
+    for (const { id } of catalog) {
+      const detail = await call(`connect/mcp/${id}`);
+      expect(detail.status).toBe(200);
+      const { data: resource } = await detail.json() as { data: McpResource };
+      expect(resource.overview?.summary, id).toBeTruthy();
+      expect(resource.overview?.markdown, id).toContain("\n- ");
+      if (workspaceSamples.has(id)) expect(resource.overview?.markdown, id).toContain("样例 MCP 服务");
+      else expect(resource.overview?.markdown, id).toMatch(/\]\(https:\/\//);
+    }
+    const lab = await call("works/apps/lab-notebook", "GET", undefined, "tenantId=polaris&workspaceId=research");
+    expect(lab.status).toBe(200);
+    expect((await lab.json()).data.overview.markdown).toContain("复测记录");
+  });
+
+  it("applies Connect MCP grants and scopes Works call summaries and history", async () => {
     const member = await signIn("stellar-user");
+    const tenantAdmin = await signIn("stellar-admin");
     const design = "tenantId=stellar&workspaceId=design";
     const memberApps = (await (await call("works/apps", "GET", undefined, design, member)).json()).data;
-    expect(memberApps).toContainEqual(expect.objectContaining({ id: "feishu-suite", status: "enabled", category: "办公协同" }));
+    expect(memberApps).toContainEqual(expect.objectContaining({ id: "feishu-suite", status: "enabled", category: "办公协同", callCount: 0 }));
     expect(memberApps.map(({ id }: { id: string }) => id)).not.toContain("google-cloud");
     expect(memberApps.map(({ id }: { id: string }) => id)).not.toContain("zoom");
     expect((await call("works/apps/google-cloud", "GET", undefined, design, member)).status).toBe(404);
     expect((await call("works/apps/zoom", "GET", undefined, design, member)).status).toBe(404);
-    expect((await call("works/apps/zoom")).status).toBe(200);
+    expect((await call("works/apps/zoom")).status).toBe(404);
+    expect((await call("works/apps/service-desk", "GET", undefined, design)).status).toBe(404);
+    const adminApps = (await (await call("works/apps")).json()).data;
+    expect(adminApps).toContainEqual(expect.objectContaining({ id: "service-desk", callCount: 3, lastCalledAt: "2026-11-30T01:24:06.341Z" }));
+    expect(adminApps).toContainEqual(expect.objectContaining({ id: "notion", callCount: 0 }));
+    expect(adminApps.find(({ id }: { id: string }) => id === "notion")).not.toHaveProperty("lastCalledAt");
+    expect(adminApps).toContainEqual(expect.objectContaining({ id: "google-cloud" }));
+    const memberPlatformApps = (await (await call("works/apps", "GET", undefined, "", member)).json()).data;
+    expect(memberPlatformApps).toContainEqual(expect.objectContaining({ id: "notion", callCount: 1, lastCalledAt: "2026-11-27T08:05:00.070Z" }));
     expect((await call("works/apps", "GET", undefined, "tenantId=stellar&workspaceId=quality", member)).status).toBe(403);
     expect((await call("works/apps", "GET", undefined, "tenantId=polaris&workspaceId=research", member)).status).toBe(403);
     expect((await call("works/apps/zoom", "PATCH", { status: "enabled" })).status).toBe(403);
 
     const feishu = (await (await call("works/apps/feishu-suite", "GET", undefined, design, member)).json()).data;
     expect(feishu.tools).toContainEqual(expect.objectContaining({ toolName: "search_docs", sideEffects: "read", status: "active" }));
-    expect(feishu).toMatchObject({ published: true, authMethod: "oauth", protocolFacts: { transport: "streamable_http", protocolVersion: "2025-11-25" } });
+    expect(feishu).toMatchObject({ published: true, authMethod: "oauth", protocolFacts: { transport: "streamable_http", protocolVersion: "2025-11-25" }, usage: { callCount: 0 } });
+    expect(feishu.overview.markdown).toContain("https://open.feishu.cn/document/mcp_open_tools/supported-tools");
+
+    const serviceDeskPath = "works/apps/service-desk";
+    saveRecord("stellar/platform", "sessions", {
+      id: "private-desk-session", agentId: "stellar-ticket-digest", agentSessionOwnerId: "stellar-user", title: "私人客服会话",
+      tools: [{ id: "private-desk-call", kind: "tool", name: "service-desk.get_ticket", time: Date.parse("2026-12-01T08:00:00Z"), status: "success" }],
+    });
+    const ownerDetail = (await (await call(serviceDeskPath, "GET", undefined, "", tenantAdmin)).json()).data;
+    expect(ownerDetail).toMatchObject({ usage: { callCount: 3 }, callRecords: [
+      { agentName: "周度工单复盘助手", sessionTitle: "客服工单周报 · 11/23—11/29", toolName: "get_ticket", calledAt: "2026-11-30T01:24:06.341Z", status: "error" },
+      { toolName: "get_ticket", calledAt: "2026-11-30T01:24:06.070Z", status: "success" },
+      { toolName: "export_tickets", calledAt: "2026-11-30T01:20:18.070Z", status: "success" },
+    ] });
+    expect((await (await call(serviceDeskPath)).json()).data).toMatchObject({ usage: { callCount: 0 }, callRecords: [] });
+    expect((await (await call("works/apps/notion", "GET", undefined, "", member)).json()).data).toMatchObject({ callRecords: [
+      { agentName: "周报整理助手", sessionTitle: "平台研发周报草稿 · 11/27", toolName: "get_page", calledAt: "2026-11-27T08:05:00.070Z" },
+    ] });
+
     const api = "connect/mcp/zoom";
     expect((await call(api, "PATCH", { status: "enabled", securityLevel: "internal" })).status).toBe(200);
     const published = (await (await call("works/apps/zoom", "GET", undefined, design, member)).json()).data;
     expect(published).toMatchObject({ id: "zoom", status: "enabled", visibility: "组织成员" });
     expect(published).not.toHaveProperty("securityLevel");
-    const otherTenant = (await (await call("works/apps/zoom", "GET", undefined, "tenantId=polaris&workspaceId=research")).json()).data;
-    expect(otherTenant.status).toBe("draft");
+    expect((await call("works/apps/zoom", "GET", undefined, "tenantId=polaris&workspaceId=research")).status).toBe(404);
   });
 
   it("uses MCP publication and distribution fields while exposing only display-safe configuration", async () => {
@@ -835,6 +897,7 @@ describe("prototype mock API", () => {
     const detail = (await (await call(path)).json()).data;
     expect(detail).toMatchObject({ status: "draft", published: true, category: "工作应用", categoryId: "category-test", endpointDisplay: { visible: false } });
     expect(detail).not.toHaveProperty("endpointUrl");
+    expect((await call("works/apps/mcp-contract-fixture")).status).toBe(404);
     expect((await call("works/apps/mcp-contract-fixture", "GET", undefined, "workspaceId=platform", member)).status).toBe(404);
     expect((await call("works/apps/mcp-contract-fixture", "GET", undefined, "workspaceId=design", member)).status).toBe(200);
     expect((await call(path, "PATCH", { published: false })).status).toBe(200);
@@ -843,6 +906,7 @@ describe("prototype mock API", () => {
     expect((await distributed.json()).data.published).toBe(false);
     expect((await call(path, "PATCH", { distribution: { enabledForDistribution: false, reachesNobody: true, targets: [] } })).status).toBe(200);
     expect((await call("works/apps/mcp-contract-fixture", "GET", undefined, "workspaceId=design", member)).status).toBe(404);
+    expect((await call("works/apps/mcp-contract-fixture", "GET", undefined, "workspaceId=design")).status).toBe(404);
   });
   it("projects tenant skills and workspace-only skills into the appropriate catalogs", async () => {
     const member = await signIn("stellar-user");
@@ -857,6 +921,15 @@ describe("prototype mock API", () => {
     const worksIds = works.map(({ id }: { id: string }) => id);
     expect(worksIds).toEqual(expect.arrayContaining(["knowledge-search", "design-check", "interview-summary"]));
     expect(worksIds).not.toContain("structured-writing");
+    expect(works).toContainEqual(expect.objectContaining({ id: "ticket-weekly-report", callCount: 0 }));
+    const platform = (await (await call("works/skills", "GET", undefined, "", member)).json()).data;
+    expect(platform).toContainEqual(expect.objectContaining({ id: "ticket-weekly-report", callCount: 1, lastCalledAt: "2026-11-30T01:20:19.065Z" }));
+    const reportPath = "works/skills/ticket-weekly-report";
+    expect((await (await call(reportPath, "GET", undefined, "", tenantAdmin)).json()).data).toMatchObject({ callCount: 1, callRecords: [
+      { agentName: "周度工单复盘助手", sessionTitle: "客服工单周报 · 11/23—11/29", calledAt: "2026-11-30T01:20:19.065Z", status: "success" },
+    ] });
+    expect((await (await call(reportPath, "GET", undefined, "", member)).json()).data).toMatchObject({ callCount: 0, callRecords: [] });
+    expect((await (await call(reportPath, "GET", undefined, design, tenantAdmin)).json()).data).toMatchObject({ callCount: 0, callRecords: [] });
     expect((await call("works/skills/design-check", "GET", undefined, "workspaceId=platform", member)).status).toBe(404);
     expect((await call("connect/skills/lab-notes", "GET", undefined, "", tenantAdmin)).status).toBe(404);
     expect((await call("connect/skills/delivery-checklist", "GET", undefined, "", member)).status).toBe(404);

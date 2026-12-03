@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
+import { ResourceListItemIdentity, type ResourceListItem } from "@/components/blocks/resource-list-table-01";
 import { Badge } from "@/components/ui/badge";
 import { DataTable, useDataTable } from "@/components/ui/data-table";
 import { DetailList, DetailListItem, DetailListLabel, DetailListValue } from "@/components/ui/detail-list";
@@ -11,6 +12,7 @@ import { TabItem, TabPanel, Tabs, TabsList } from "@/components/ui/tabs";
 import { useMockCollection } from "@/lib/api/hooks";
 import { worksAgentModels, worksAgentTemplatesPath, type WorksAgentTemplate } from "@/lib/api/works-agents";
 import { useIcon, type SemanticIconName } from "@/lib/icon-context";
+import { mcpListIconProps } from "../connect/mcp-resource-view";
 import { WorkspaceLoadState, WorkspaceSurface } from "../workspace/zentrix-workspace-views";
 import { worksPersonaTemplatesPage } from "../workspace/workspace-products";
 import { WorksAgentCreateWizard } from "./works-agent-create-wizard";
@@ -20,7 +22,6 @@ const categories = {
   office: { label: "办公", icon: "file" },
   creative: { label: "创意", icon: "paintbrush" },
 } satisfies Record<WorksAgentTemplate["category"], { label: string; icon: SemanticIconName }>;
-const scopeLabel = "所有 Works 工作空间";
 
 function PersonaTemplateIcon({ category }: { category: WorksAgentTemplate["category"] }) {
   const Icon = useIcon(categories[category].icon);
@@ -41,7 +42,14 @@ const columns: ColumnDef<WorksAgentTemplate>[] = [
   ) },
   { accessorKey: "category", header: "分类", cell: ({ row }) => categories[row.original.category].label },
   { id: "status", header: "状态", cell: () => <Badge size="sm" status="info">内置</Badge> },
-  { id: "scope", header: "可用范围", cell: () => scopeLabel },
+];
+
+type TemplateCapability = ResourceListItem & { type: "Skill" | "MCP" };
+const capabilityColumns: ColumnDef<TemplateCapability>[] = [
+  { accessorKey: "name", header: "能力名称", cell: ({ row }) => <ResourceListItemIdentity resource={row.original} showDescription={false} /> },
+  { accessorKey: "type", header: "类型", cell: ({ row }) => <Badge size="sm" color={row.original.type === "Skill" ? "violet" : "blue"}>
+    {row.original.type}
+  </Badge> },
 ];
 
 export function WorksPersonaTemplateCatalog({ onOpen }: { onOpen: (template: WorksAgentTemplate) => void }) {
@@ -81,6 +89,15 @@ export function WorksPersonaTemplateDetail({ id, name, tenantWide, createWorkspa
   const query = useMockCollection<WorksAgentTemplate>(worksAgentTemplatesPath);
   const template = query.data?.find((item) => item.id === id);
   const breadcrumb = { label: worksPersonaTemplatesPage.label, onBack };
+  const capabilities = useMemo(() => [
+    ...(template?.skills ?? []).map<TemplateCapability>((name) => ({
+      id: `skill:${name}`, name, type: "Skill", status: "enabled", description: "", iconName: "file-text",
+    })),
+    ...(template?.mcpServers ?? []).map<TemplateCapability>((server) => ({
+      id: `mcp:${server.id}`, name: server.name, type: "MCP", status: "enabled", description: "", ...mcpListIconProps(server),
+    })),
+  ], [template]);
+  const { table } = useDataTable({ columns: capabilityColumns, data: capabilities, getRowId: (capability) => capability.id });
 
   if (!template || query.error) return <WorkspaceSurface title={name} breadcrumb={breadcrumb}>
     {query.isPending || query.error
@@ -109,8 +126,7 @@ export function WorksPersonaTemplateDetail({ id, name, tenantWide, createWorkspa
       <TabsList aria-label="Persona 模板详情页签" className="w-full justify-start overflow-x-auto">
         <TabItem value="info" label="基本信息" />
         <TabItem value="persona" label="灵魂与职责" />
-        <TabItem value="capabilities" label="能力管理" badge={template.skills.length} />
-        <TabItem value="scope" label="可用范围" />
+        <TabItem value="capabilities" label="能力管理" badge={capabilities.length} />
       </TabsList>
       <TabPanel value="info" className="mt-4">
         <PageColumns asideSide="left" asideWidth={320}>
@@ -134,20 +150,8 @@ export function WorksPersonaTemplateDetail({ id, name, tenantWide, createWorkspa
           <p className="mt-1.5 whitespace-pre-wrap rounded-lg border border-border bg-surface-floating p-3 text-body leading-6 text-fg-muted">{value}</p>
         </section>)}
       </TabPanel>
-      <TabPanel value="capabilities" className="mt-4 max-w-3xl">
-        <h2 className="text-body font-semibold text-fg-default">默认技能</h2>
-        <ul className="mt-2 divide-y divide-border-subtle text-body text-fg-default">
-          {template.skills.map((skill) => <li className="py-2.5" key={skill}>{skill}</li>)}
-        </ul>
-      </TabPanel>
-      <TabPanel value="scope" className="mt-4 max-w-xl">
-        <DetailList aria-label="模板可用范围">
-          <DetailListItem>
-            <DetailListLabel>工作空间</DetailListLabel>
-            <DetailListValue>{scopeLabel}</DetailListValue>
-          </DetailListItem>
-        </DetailList>
-        <PageDescription>拥有当前工作空间创建权限的成员，可以使用此模板新建智能体。</PageDescription>
+      <TabPanel value="capabilities" className="mt-4">
+        <DataTable aria-label="模板默认能力" table={table} emptyMessage="此模板暂无默认能力。" showPagination={capabilities.length > 10} />
       </TabPanel>
     </Tabs>
   </WorkspaceSurface>;

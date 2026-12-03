@@ -5,9 +5,9 @@ import { nextWorksTaskRuns, worksScheduledTaskTimeZone, type StoredWorksTask, ty
 import type { WorksMessage } from "@/lib/api/works";
 import { agentInformationFixtures } from "../mock/agent-information";
 import { worksAgentTemplates } from "../mock/works-agents";
-import { getRecord, listRecords, tenantRecordScope } from "../repositories/database";
-import { readMcpCatalogEntry } from "./mcp-catalog-view";
-import { isWorksApplicationAvailable } from "./works-application-service";
+import { getRecord, listRecords, tenantRecordScope, type MockRecord } from "../repositories/database";
+import { isWorksApplicationAvailable, readMcpCatalogEntry } from "./mcp-catalog-view";
+import { readCapabilityCalls } from "./works-capability-calls";
 import { readWorksSkillCatalog } from "./works-skill-catalog";
 
 const mindDescriptions = {
@@ -22,11 +22,10 @@ const runtimePhases = {
   stopped: { phase: "disabled", phaseReason: "disabled", reasonCategory: "disabled" },
   failed: { phase: "needs_attention", phaseReason: "runtime_start_failing", reasonCategory: "platform" },
 } as const;
+const noCapabilityCalls = { callCount: 0 };
 
-function readUsage(agent: StoredWorksAgent, storageScope: string, accountId: string): AgentUsageRow[] {
-  return listRecords(storageScope, "sessions").flatMap((session) => {
-    if (session.agentId !== agent.id) return [];
-    if (typeof session.agentSessionOwnerId === "string" && session.agentSessionOwnerId !== accountId) return [];
+function readUsage(agent: StoredWorksAgent, sessions: readonly MockRecord[]): AgentUsageRow[] {
+  return sessions.flatMap((session) => {
     const replies = (Array.isArray(session.messages) ? session.messages as WorksMessage[] : [])
       .filter((message) => message?.role === "assistant" && message.metrics);
     const lastReply = replies.at(-1);
@@ -63,7 +62,10 @@ export function readAgentInformation(agent: StoredWorksAgent, summary: WorksAgen
     };
   });
 
-  const usage = [...(fixture?.usage ?? []), ...readUsage(agent, storageScope, access.account.id)]
+  const sessions = listRecords(storageScope, "sessions").filter((session) => session.agentId === agent.id &&
+    (typeof session.agentSessionOwnerId !== "string" || session.agentSessionOwnerId === access.account.id));
+  const capabilityCalls = readCapabilityCalls(sessions);
+  const usage = [...(fixture?.usage ?? []), ...readUsage(agent, sessions)]
     .sort((left, right) => right.lastMessageAt.localeCompare(left.lastMessageAt));
   const events: AgentActivity[] = [
     ...(fixture?.events ?? []).map((event) => ({ ...event, agentId: agent.id })),
@@ -124,8 +126,8 @@ export function readAgentInformation(agent: StoredWorksAgent, summary: WorksAgen
       current: { modelId: currentModelId, modelName: agent.model, displayName: agent.model },
       recommended: template ? { modelId: template.modelId, modelName: worksAgentModels[template.modelId], displayName: worksAgentModels[template.modelId] } : undefined,
     },
-    channels: { bound: agent.channels.map((channel, index) => ({
-      id: `${agent.id}-channel-${index}`, name: channel.name, channelType: channel.name === "飞书" ? "feishu" : "wecom",
+    channels: { bound: summary.channels.map((channel, index) => ({
+      id: `${agent.id}-channel-${index}`, name: channel.name, channelType: channel.name === "钉钉" ? "dingtalk" : channel.name === "飞书" ? "feishu" : "wecom",
       effectiveEnabled: channel.status === "connected", channelReadiness: { status: channel.status === "connected" ? "ready" : "unavailable" },
     })) },
     activity: { recentEvents: { items: events, total: events.length }, timestamps: events.map(({ createdAt }) => createdAt) },
@@ -136,18 +138,21 @@ export function readAgentInformation(agent: StoredWorksAgent, summary: WorksAgen
       monthlyTokenInput, monthlyTokenOutput, monthlyTokenTotal: monthlyTokenInput + monthlyTokenOutput,
     },
     capabilities: {
-      apps: (fixture?.appIds ?? []).flatMap((id) => {
+      apps: (agent.appIds ?? fixture?.appIds ?? []).flatMap((id) => {
         const record = getRecord(tenantRecordScope(scope.tenantId), "mcp", id);
         if (!record) return [];
         const app = readMcpCatalogEntry(record);
-        const effectiveEnabled = isWorksApplicationAvailable(app, agentScope, access.account.id);
+        const effectiveEnabled = isWorksApplicationAvailable(app, agentScope, access);
         const { name, description, iconName, brandIcon } = app;
-        return [{ id, name, description, iconName, brandIcon, effectiveEnabled, source: "MCP", catalogId: effectiveEnabled ? id : undefined }];
+        return [{ id, name, description, iconName, brandIcon, effectiveEnabled, source: "MCP", catalogId: effectiveEnabled ? id : undefined,
+          ...(capabilityCalls.get(id) ?? noCapabilityCalls) }];
       }),
       skills: agent.skills.map((name) => {
         const skill = visibleSkills.get(name);
+        const calls = skill && capabilityCalls.get(`skill.${skill.id}`);
         return { id: skill?.id ?? name, name, description: skill?.description ?? "", source: skill?.forkWorkspaceId ? "工作空间" : "技能目录",
-          effectiveEnabled: Boolean(skill), version: skill ? `v${skill.skillVersion}` : undefined, catalogId: skill?.id };
+          effectiveEnabled: Boolean(skill), version: skill ? `v${skill.skillVersion}` : undefined, catalogId: skill?.id,
+          ...(calls ?? noCapabilityCalls) };
       }),
     },
     automations,

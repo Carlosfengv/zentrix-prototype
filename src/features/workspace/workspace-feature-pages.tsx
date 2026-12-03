@@ -254,7 +254,6 @@ export const WorkspaceFeaturePage = memo(function WorkspaceFeaturePage({
   />;
   if (record?.kind === "works-application") return <WorksApplicationDetail
     target={record.value}
-    workspaceLabel={workspaceLabel}
     onBack={() => onPageOpen(worksCapabilitiesPage, "works")}
     onClose={onDetailClose}
     onNavigate={(value) => onRecordOpen({ kind: "works-application", value }, "current-tab")}
@@ -412,7 +411,7 @@ export const WorkspaceFeaturePage = memo(function WorkspaceFeaturePage({
       return (
         <WorkspaceSurface title={tab.label}>
           <Tabs defaultValue="mcp-list" color="default">
-            <TabsList aria-label="MCP 与 API 视图">
+            <TabsList aria-label={`${connectMcpPage.label}视图`}>
               <TabItem value="mcp-list" label="MCP 服务" />
               <TabItem value="http-api" label="API 服务（API-to-MCP）" />
               <TabItem value="registry" label="外部注册中心" />

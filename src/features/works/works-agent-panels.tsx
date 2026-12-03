@@ -3,12 +3,13 @@
 import { useMemo, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import type { ColumnDef } from "@tanstack/react-table";
-import { ResourceListItemIdentity } from "@/components/blocks/resource-list-table-01";
+import { ResourceListItemIcon } from "@/components/blocks/resource-list-table-01";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DataTable, useDataTable } from "@/components/ui/data-table";
 import { DetailList, DetailListItem, DetailListLabel, DetailListValue } from "@/components/ui/detail-list";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { InfoItem, InfoItemContent, InfoItemDescription, InfoItemLeading, InfoItemTitle } from "@/components/ui/info-item";
 import { Input } from "@/components/ui/input";
 import { MetricCard } from "@/components/ui/metric-card";
 import { PageDescription } from "@/components/ui/page-layout";
@@ -16,6 +17,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/u
 import type { AgentActivity, AgentActivityType, AgentAuditEntry, AgentCapability, AgentMemory, AgentUsageRow, WorksAgentInformation } from "@/lib/api/works-agent-information";
 import { mcpListIconProps } from "../connect/mcp-resource-view";
 import { formatAgentTime } from "./works-agent-display";
+import { WorksLastCallTime } from "./works-last-call-time";
 
 const CodeBlock = dynamic(() => import("@/components/ui/code-block").then((module) => module.CodeBlock));
 const printNumber = new Intl.NumberFormat("zh-CN");
@@ -39,6 +41,8 @@ const capabilityColumns: ColumnDef<AgentCapability>[] = [
   { accessorKey: "effectiveEnabled", header: "状态", cell: ({ row }) => <Badge size="sm" variant="dot" status={row.original.effectiveEnabled ? "success" : "warning"}>
     {row.original.effectiveEnabled ? "已启用" : "当前空间不可用"}
   </Badge> },
+  { accessorKey: "callCount", header: "调用次数", cell: ({ row }) => <span className="tabular-nums">{printNumber.format(row.original.callCount ?? 0)}</span> },
+  { accessorKey: "lastCalledAt", header: "最近调用时间", cell: ({ row }) => <WorksLastCallTime value={row.original.lastCalledAt} /> },
 ];
 
 export function AgentCapabilitiesPanel({ kind, capabilities, onOpen }: {
@@ -52,27 +56,28 @@ export function AgentCapabilitiesPanel({ kind, capabilities, onOpen }: {
     const keyword = search.trim().toLowerCase();
     return capabilities.filter(({ name, description }) => `${name} ${description}`.toLowerCase().includes(keyword));
   }, [capabilities, search]);
-  const columns = useMemo<ColumnDef<AgentCapability>[]>(() => {
-    const result: ColumnDef<AgentCapability>[] = [{
+  const columns = useMemo<ColumnDef<AgentCapability>[]>(() => [
+    {
       accessorKey: "name", header: "名称", cell: ({ row }) => {
-        const { id, name, description, effectiveEnabled } = row.original;
+        const { id, name, description, effectiveEnabled, catalogId } = row.original;
         const { iconName, brandIcon } = mcpListIconProps(row.original);
-        return <div className="min-w-36 max-w-96" title={description || name}>
-          <ResourceListItemIdentity resource={{
-            id, name, description, status: effectiveEnabled ? "enabled" : "draft", brandIcon,
-            iconName: iconName ?? (kind === "apps" ? "grid" : "file-text"),
-          }} showDescription={Boolean(description)} />
-        </div>;
+        return <InfoItem className="min-w-36 max-w-96 gap-2.5 p-0" title={description || name}>
+          <InfoItemLeading className="border-hairline border-border bg-surface-overlay text-fg-brand">
+            <ResourceListItemIcon resource={{ id, name, description, status: effectiveEnabled ? "enabled" : "draft", brandIcon,
+              iconName: iconName ?? (kind === "apps" ? "grid" : "file-text") }} />
+          </InfoItemLeading>
+          <InfoItemContent>
+            <InfoItemTitle>{onOpen && catalogId
+              ? <button type="button" className="block max-w-full cursor-pointer truncate rounded-sm text-left outline-none focus-visible:ring-1 focus-visible:ring-focus-ring"
+                onClick={() => onOpen(catalogId, name)}>{name}</button>
+              : <span className="block truncate">{name}</span>}</InfoItemTitle>
+            {description && <InfoItemDescription className="truncate">{description}</InfoItemDescription>}
+          </InfoItemContent>
+        </InfoItem>;
       },
-    }, ...capabilityColumns];
-    if (onOpen) result.push({
-      id: "open", header: "操作", cell: ({ row }) => {
-        const { name, catalogId } = row.original;
-        return catalogId ? <Button size="sm" variant="ghost" aria-label={`查看${name}`} onClick={() => onOpen(catalogId, name)}>查看</Button> : "—";
-      },
-    });
-    return result;
-  }, [kind, onOpen]);
+    },
+    ...capabilityColumns,
+  ], [kind, onOpen]);
   return <AgentDataTable columns={columns} data={data} label={`已添加的${label}`} empty={`暂无匹配的${label}。`}>
     <Input aria-label={`搜索已添加的${label}`} placeholder={`搜索${label}`} className="w-full sm:max-w-xs" value={search} onChange={(event) => setSearch(event.target.value)} />
   </AgentDataTable>;

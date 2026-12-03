@@ -6,6 +6,7 @@ export const mcpResourcesPath = "connect/mcp";
 export const mcpResourcePath = (id: string) => `${mcpResourcesPath}/${encodeURIComponent(id)}`;
 
 const categoryMetaSchema = z.object({ key: z.string().nullish(), raw: z.string().nullish() }).nullish();
+const mcpOverviewSchema = z.object({ summary: z.string(), markdown: z.string() }).nullish();
 
 const protectionSchema = z.object({
   rateLimitEnabled: z.boolean(),
@@ -21,6 +22,7 @@ export const mcpWriteSchema = z.looseObject({
   name: z.string().trim().min(1).max(200).optional(),
   title: z.string().trim().min(1).max(200).optional(),
   description: z.string().optional(),
+  overview: mcpOverviewSchema,
   status: z.enum(["enabled", "draft"]).optional(),
   published: z.boolean().optional(),
   type: z.string().optional(),
@@ -49,6 +51,7 @@ export const mcpResourceSchema = z.object({
   name: z.string().optional(),
   title: z.string().optional(),
   description: z.string().nullish(),
+  overview: mcpOverviewSchema,
   status: z.string().optional(),
   published: z.boolean().optional(),
   version: z.string().optional(),

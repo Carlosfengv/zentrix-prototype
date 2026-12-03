@@ -7,6 +7,7 @@ import { worksAgentTemplates } from "../mock/works-agents";
 import { getRecord, inTransaction, listRecords, saveRecord, type MockRecord } from "../repositories/database";
 import { ApiError } from "./api-error";
 import { readAgentInformation } from "./works-agent-information";
+import { readCapabilityCallRecords, readCapabilityCalls } from "./works-capability-calls";
 
 const actionInput = z.strictObject({ action: z.enum(worksAgentActions) });
 const actionLabels = { start: "启动智能体", stop: "停止智能体", restart: "重启智能体" };
@@ -52,9 +53,27 @@ export function listReadableWorksAgents(access: WorkspaceAccess, scope: Workspac
     .filter((agent) => manage || canReadAgent(agent, access));
 }
 
-export function isVisibleWorksSession(record: MockRecord, agents: { has: (id: string) => boolean }, accountId: string) {
+export function isVisibleWorksSession(record: MockRecord, agents: Pick<ReadonlySet<string>, "has">, accountId: string): record is MockRecord & { agentId: string } {
   return typeof record.agentId === "string" && agents.has(record.agentId) &&
     (typeof record.agentSessionOwnerId !== "string" || record.agentSessionOwnerId === accountId);
+}
+
+function visibleWorkspaceSessions(scope: WorkspaceScope, agents: Pick<ReadonlySet<string>, "has">, accountId: string) {
+  return listRecords(agentScope(scope.tenantId, scope.workspaceId), "sessions")
+    .filter((session) => isVisibleWorksSession(session, agents, accountId));
+}
+
+export function readWorkspaceCapabilityCalls(access: WorkspaceAccess, scope: WorkspaceScope) {
+  const agents = new Set(listReadableWorksAgents(access, scope).map(({ id }) => id));
+  return readCapabilityCalls(visibleWorkspaceSessions(scope, agents, access.account.id));
+}
+
+export function readWorkspaceCapabilityCallRecords(access: WorkspaceAccess, scope: WorkspaceScope, capabilityKey: string) {
+  const accountId = access.account.id;
+  const agentNames = new Map(listReadableWorksAgents(access, scope)
+    .filter(({ ownerId }) => ownerId === accountId).map(({ id, name }) => [id, name]));
+  if (!agentNames.size) return [];
+  return readCapabilityCallRecords(visibleWorkspaceSessions(scope, agentNames, accountId), capabilityKey, agentNames);
 }
 
 export function listEditableWorksAgents(access: WorkspaceAccess, scope: WorkspaceScope) {
@@ -179,6 +198,7 @@ export async function handleWorksAgents(request: Request, access: WorkspaceAcces
       visibility: "private", status: "running", version: "2026.11", createdAt,
       persona: template.name, personaId: template.id, modelId, model: worksAgentModels[modelId],
       skills: template.skills.filter((skill) => skills.includes(skill)), channels: [],
+      appIds: template.mcpServers?.map(({ id }) => id),
       events: [{ id: randomUUID(), time: createdAt, summary: "创建智能体", actor: owner }],
     };
     saveRecord(agentScope(scope.tenantId, workspace.id), "agents", agent);

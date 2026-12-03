@@ -44,6 +44,8 @@ export type AgentCapability = {
   brandIcon?: string;
   effectiveEnabled: boolean;
   catalogId?: string;
+  callCount: number;
+  lastCalledAt?: string;
 };
 
 export type AgentAutomation = {

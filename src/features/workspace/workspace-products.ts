@@ -83,8 +83,8 @@ export const workspaceProducts = {
         { id: "connect-keys", label: "密钥与凭据", icon: "key", requiredPermission: "manage_keys" },
       ] },
       { label: "AI 能力与转化", pages: [
-        { id: "mcp", label: "MCP 与 API", icon: "mcp" },
-        { id: "connect-assets", label: "AI 资产库", icon: "element" },
+        { id: "mcp", label: "应用连接", icon: "mcp" },
+        { id: "connect-assets", label: "技能分发", icon: "element" },
       ] },
       { label: "流量编排与 FinOps", plugin: true, pages: [
         { id: "routing", label: "路由策略", icon: "service", requiredPermission: "manage_routing" },

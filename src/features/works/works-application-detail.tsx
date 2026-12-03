@@ -8,12 +8,12 @@ import { McpDetailContent } from "../connect/mcp-detail-content";
 import { WorkspaceRecordHeader } from "../workspace/workspace-record-header";
 import { worksCapabilitiesPage } from "../workspace/workspace-products";
 import { WorkspaceLoadState } from "../workspace/zentrix-workspace-views";
+import { WorksCapabilityCallHistory } from "./works-capability-call-history";
 
 export type WorksApplicationTarget = { id: string; name: string; recordIds: readonly string[] };
 
-export function WorksApplicationDetail({ target, workspaceLabel, onBack, onClose, onNavigate }: {
+export function WorksApplicationDetail({ target, onBack, onClose, onNavigate }: {
   target: WorksApplicationTarget;
-  workspaceLabel?: string;
   onBack: () => void;
   onClose?: () => void;
   onNavigate: (target: WorksApplicationTarget) => void;
@@ -45,5 +45,6 @@ export function WorksApplicationDetail({ target, workspaceLabel, onBack, onClose
     </PageBody>
   </div>;
 
-  return <McpDetailContent key={application.id} resource={application} header={titleBar} workspaceLabel={workspaceLabel} />;
+  return <McpDetailContent key={application.id} resource={application} header={titleBar} area="works"
+    usageContent={<WorksCapabilityCallHistory records={application.callRecords} showTool />} />;
 }

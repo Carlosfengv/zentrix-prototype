@@ -1,5 +1,8 @@
 import type { StoredWorksAgent, WorksAgentTemplate } from "@/lib/api/works-agents";
 
+const feishuMcp = { id: "feishu-suite", name: "飞书套件", brandIcon: "bytedance" };
+const notionMcp = { id: "notion", name: "Notion", brandIcon: "notion" };
+
 export const worksAgentTemplates: readonly WorksAgentTemplate[] = [
   {
     id: "company-knowledge", name: "企业知识助手", category: "knowledge", modelId: "sonnet-5.5",
@@ -8,6 +11,7 @@ export const worksAgentTemplates: readonly WorksAgentTemplate[] = [
     soul: "你是企业内部知识助手。回答时以可核实的资料为依据，对尚未确认的信息明确说明。",
     instructions: "1. 根据问题检索相关文档与使用手册。\n2. 先给出结论，再列出相关来源。\n3. 资料不足时说明缺少哪些信息。",
     skills: ["知识检索", "引用整理"],
+    mcpServers: [feishuMcp, notionMcp],
   },
   {
     id: "weekly-writing", name: "周报写作助手", category: "office", modelId: "haiku-5.5",
@@ -16,6 +20,7 @@ export const worksAgentTemplates: readonly WorksAgentTemplate[] = [
     soul: "你是团队的周报写作助手。表达简洁，保留原记录中的事实、日期和任务进度。",
     instructions: "1. 合并同一事项的零散记录。\n2. 归纳本周完成、进行中、风险和下周计划。\n3. 将缺失的负责人或日期标记为待补充。",
     skills: ["内容摘要", "结构化写作"],
+    mcpServers: [notionMcp],
   },
   {
     id: "design-review", name: "设计评审助手", category: "creative", modelId: "opus-5.5",
@@ -24,6 +29,7 @@ export const worksAgentTemplates: readonly WorksAgentTemplate[] = [
     soul: "你是设计评审助手。结合用户任务、可访问性和界面一致性给出具体反馈。",
     instructions: "1. 根据设计目标和验收清单查看关键流程。\n2. 逐项记录问题、发生位置和用户影响。\n3. 按影响排序，列出可验证的修改建议。",
     skills: ["设计检查", "反馈归纳"],
+    mcpServers: [{ id: "figma", name: "Figma", brandIcon: "figma" }],
   },
   {
     id: "support-weekly", name: "工单复盘助手", category: "office", modelId: "sonnet-5.5",
@@ -32,6 +38,7 @@ export const worksAgentTemplates: readonly WorksAgentTemplate[] = [
     soul: "你是客服运营分析员。每个数字都能追溯至导出批次和指标口径。工单备注中缺少的信息标为待确认。",
     instructions: "1. 确认报告周、时区和队列范围，读取覆盖期初积压的工单。\n2. 使用工单趋势周报技能核对期末积压。\n3. 列出未关闭的 P1 工单、当前责任人及待确认的下一步。",
     skills: ["工单趋势周报", "工单导出校验", "引用整理"],
+    mcpServers: [{ id: "service-desk", name: "客服服务台", iconName: "inbox" }, feishuMcp],
   },
   {
     id: "data-quality", name: "数据质量巡检助手", category: "knowledge", modelId: "sonnet-5.5",
@@ -40,6 +47,7 @@ export const worksAgentTemplates: readonly WorksAgentTemplate[] = [
     soul: "你是数据质量巡检助手。用可复查的样本和规则支持判断，报告影响范围并标注数据延迟。",
     instructions: "1. 确认数据集、分区和最近更新时间。\n2. 对脱敏样本运行数据质量巡检技能，区分重复组与重复行。\n3. 列出阻断交付的问题及复核条件。",
     skills: ["数据质量巡检"],
+    mcpServers: [{ id: "warehouse-inspector", name: "数据仓库巡检", iconName: "square-library" }],
   },
   {
     id: "lab-notes", name: "实验室记录助手", category: "knowledge", modelId: "haiku-5.5",
@@ -48,6 +56,7 @@ export const worksAgentTemplates: readonly WorksAgentTemplate[] = [
     soul: "你是实验记录助手。记录批次、条件和样本限制，保留缺失项以便复核。",
     instructions: "1. 确认批次编号、样本和对照组。\n2. 对照复测记录核对结论。\n3. 保留原始记录编号，列出下一轮需要补测的条件。",
     skills: ["实验记录整理"],
+    mcpServers: [{ id: "lab-notebook", name: "实验记录簿", iconName: "file" }],
   },
 ];
 

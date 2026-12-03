@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { DetailList, DetailListItem, DetailListLabel, DetailListSection, DetailListSectionLabel, DetailListSeparator, DetailListValue } from "@/components/ui/detail-list";
 import { DropdownContent, DropdownMenu, DropdownTrigger } from "@/components/ui/dropdown";
 import { InfoItem, InfoItemContent, InfoItemDescription, InfoItemGroup, InfoItemTitle, InfoItemTrailing } from "@/components/ui/info-item";
+import { Markdown } from "@/components/ui/markdown";
 import { MenuItem } from "@/components/ui/menu-item";
 import { PageDescription } from "@/components/ui/page-layout";
 import { ResourceDetailLayout } from "@/components/ui/resource-detail-layout";
@@ -31,10 +32,11 @@ function Fact({ label, value }: { label: string; value: ReactNode }) {
   </DetailListItem>;
 }
 
-function McpMetadata({ resource, categories, isSaving, onChange }: {
+function McpMetadata({ resource, categories, isSaving, showPublication, onChange }: {
   resource: McpResource;
   categories: readonly CategoryOption[];
   isSaving: boolean;
+  showPublication: boolean;
   onChange?: (change: McpChange) => void;
 }) {
   const selectedCategories = resource.categories?.length ? resource.categories : resource.category ? [resource.category] : [];
@@ -66,8 +68,8 @@ function McpMetadata({ resource, categories, isSaving, onChange }: {
           {categories.map(({ id, label }, index) => <MenuItem key={id} index={index} label={label} checked={selectedCategories.includes(label)} onSelect={() => toggleCategory(label)} />)}
         </DropdownContent>
       </DropdownMenu> : selectedCategories.join("、") || "未分类"} />
-      <Fact label="发布状态" value={onChange ? <Switch label="发布 MCP 服务" checked={resource.published} disabled={isSaving} onCheckedChange={(published) => onChange({ published })} />
-        : resource.published ? "已发布" : "未发布"} />
+      {showPublication && <Fact label="发布状态" value={onChange ? <Switch label="发布 MCP 服务" checked={resource.published} disabled={isSaving} onCheckedChange={(published) => onChange({ published })} />
+        : resource.published ? "已发布" : "未发布"} />}
     </DetailListSection>
     <DetailListSeparator />
     <DetailListSection>
@@ -105,16 +107,18 @@ function McpTools({ tools }: { tools?: readonly McpTool[] }) {
   </InfoItemGroup>;
 }
 
-export function McpDetailContent({ resource, header, workspaceLabel, categoryOptions = [], isSaving = false, onChange }: {
+export function McpDetailContent({ resource, header, area = "connect", categoryOptions = [], isSaving = false, onChange, usageContent }: {
   resource: McpResource;
   header: ReactNode;
-  workspaceLabel?: string;
+  area?: "connect" | "works";
   categoryOptions?: readonly CategoryOption[];
   isSaving?: boolean;
   onChange?: (change: McpChange) => void;
+  usageContent?: ReactNode;
 }) {
   const [tab, setTab] = useState("overview");
   const overview = tab === "overview";
+  const isConnect = area === "connect";
   const callCount = resource.usage?.callCount;
   const userCount = resource.usage?.userCount;
   return <Tabs value={tab} onValueChange={setTab} variant="pill" className="h-full min-h-0 min-w-0 flex-1">
@@ -124,10 +128,10 @@ export function McpDetailContent({ resource, header, workspaceLabel, categoryOpt
       className="h-full"
       leading={<ResourceListItemIcon resource={toMcpListItem(resource)} size="lg" />}
       title={resource.name}
-      description={resource.description}
-      status={<Badge size="sm" variant="strong" status={resource.published ? "info" : "neutral"}>{resource.published ? "已发布" : "未发布"}</Badge>}
+      description={resource.overview?.summary ?? resource.description}
+      status={isConnect && <Badge size="sm" variant="strong" status={resource.published ? "info" : "neutral"}>{resource.published ? "已发布" : "未发布"}</Badge>}
       actions={isSaving && <span role="status" className="text-label text-fg-muted">正在保存…</span>}
-      aside={overview && <McpMetadata resource={resource} categories={categoryOptions} isSaving={isSaving} onChange={onChange} />}
+      aside={overview && <McpMetadata resource={resource} categories={categoryOptions} isSaving={isSaving} showPublication={isConnect} onChange={onChange} />}
       asideLabel="MCP 服务属性"
       asideSide="left"
       asideWidth="25rem"
@@ -135,25 +139,25 @@ export function McpDetailContent({ resource, header, workspaceLabel, categoryOpt
       tabs={<TabsList aria-label="MCP 服务详情" className="my-0 w-max">
         <TabItem value="overview" label="基本信息" />
         <TabItem value="tools" label="工具" badge={resource.tools?.length} />
-        <TabItem value="scope" label="可用范围" />
+        {isConnect && <TabItem value="scope" label="可用范围" />}
         <TabItem value="usage" label="调用情况" badge={callCount ?? undefined} />
         <TabItem value="audit" label="操作审计" />
       </TabsList>}
     >
       <TabPanel value="overview">
         <h2 className="text-title font-semibold text-fg-default">服务介绍</h2>
-        <PageDescription className="whitespace-pre-wrap">{resource.description || "暂无服务介绍。"}</PageDescription>
+        <Markdown className="mt-3 max-w-3xl" text={resource.overview?.markdown.trim() || resource.description.trim() || "暂无服务介绍。"}
+          codeVariant="plain" footnoteLabel="脚注" />
       </TabPanel>
       <TabPanel value="tools"><McpTools tools={resource.tools} /></TabPanel>
-      <TabPanel value="scope"><DetailList aria-label="MCP 可用范围" className="max-w-xl">
+      {isConnect && <TabPanel value="scope"><DetailList aria-label="MCP 可用范围" className="max-w-xl">
         <Fact label="已分发范围" value={mcpVisibilityLabel(resource)} />
-        {workspaceLabel && <Fact label="当前工作空间" value={workspaceLabel} />}
-      </DetailList></TabPanel>
-      <TabPanel value="usage">{callCount == null && userCount == null ? <PageDescription className="mt-0">暂无调用统计。</PageDescription>
+      </DetailList></TabPanel>}
+      <TabPanel value="usage">{usageContent ?? (callCount == null && userCount == null ? <PageDescription className="mt-0">暂无调用统计。</PageDescription>
         : <DetailList aria-label="MCP 调用情况" className="max-w-xl">
           <Fact label="调用次数" value={callCount} />
-          <Fact label="使用人数" value={userCount} />
-        </DetailList>}
+          {isConnect && <Fact label="使用人数" value={userCount} />}
+        </DetailList>)}
       </TabPanel>
       <TabPanel value="audit"><PageDescription className="mt-0">暂无操作审计记录。</PageDescription></TabPanel>
     </ResourceDetailLayout>

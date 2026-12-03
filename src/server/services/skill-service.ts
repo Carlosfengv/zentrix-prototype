@@ -4,7 +4,7 @@ import type { CapabilityDistribution } from "@/lib/api/capability-distribution";
 import type { SkillCatalogArea, SkillDistributionSelection, SkillResource, StoredSkill } from "@/lib/api/skills";
 import { getRecord, inTransaction, listRecords, saveRecord, tenantRecordScope } from "../repositories/database";
 import { ApiError } from "./api-error";
-import { listEditableWorksAgents } from "./works-agent-service";
+import { listEditableWorksAgents, readWorkspaceCapabilityCallRecords, readWorkspaceCapabilityCalls } from "./works-agent-service";
 import { presentWorksSkill, readWorksSkillCatalog } from "./works-skill-catalog";
 
 const identifier = z.string().min(1).max(160);
@@ -81,14 +81,20 @@ export async function handleSkills(request: Request, area: SkillCatalogArea, acc
     if (!resource) throw skillNotFound();
     return resource;
   };
-  const detail = (resource: SkillResource): SkillResource => ({
-    ...resource,
-    bindingTargets: listEditableWorksAgents(access, scope).map(({ id, name, skills }) => ({ id, name, bound: skills.includes(resource.name) })),
-  });
+  const detail = (resource: SkillResource): SkillResource => {
+    const callRecords = readWorkspaceCapabilityCallRecords(access, scope, `skill.${resource.id}`);
+    return {
+      ...resource, callRecords, callCount: callRecords.length,
+      lastCalledAt: callRecords[0]?.calledAt,
+      bindingTargets: listEditableWorksAgents(access, scope).map(({ id, name, skills }) => ({ id, name, bound: skills.includes(resource.name) })),
+    };
+  };
 
   if (request.method === "GET") {
     if (id) return detail(requireWorksSkill(id));
-    return empty ? [] : readWorksSkillCatalog(scope);
+    if (empty) return [];
+    const calls = readWorkspaceCapabilityCalls(access, scope);
+    return readWorksSkillCatalog(scope).map((resource) => ({ ...resource, ...(calls.get(`skill.${resource.id}`) ?? { callCount: 0 }) }));
   }
   if (request.method !== "PATCH" || !id) throw new ApiError(405, "METHOD_NOT_ALLOWED", "不支持此操作。");
   const { agentId } = bindingInput.parse(await request.json());

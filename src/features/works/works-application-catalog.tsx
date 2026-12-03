@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ResourceListTable, type ResourceListTableLabels } from "@/components/blocks/resource-list-table-01";
 import { Tabs, TabsList, TabItem, TabPanel } from "@/components/ui/tabs";
 import { useMockCollection } from "@/lib/api/hooks";
 import { worksApplicationsPath, type WorksApplication } from "@/lib/api/works-applications";
@@ -10,24 +9,16 @@ import { toMcpListItem } from "../connect/mcp-resource-view";
 import { SkillCatalog, type SkillRecordTarget } from "../skills/skill-catalog";
 import { WorkspaceLoadState, WorkspaceSurface } from "../workspace/zentrix-workspace-views";
 import type { WorksApplicationTarget } from "./works-application-detail";
-
-const listLabels = {
-  ariaLabel: "应用列表",
-  toolbarAriaLabel: "应用列表操作",
-  name: "应用名称",
-  searchPlaceholder: "搜索应用",
-  statusFilter: "状态",
-  enabled: "已发布",
-  draft: "未发布",
-  empty: "暂无匹配的应用。",
-} satisfies Partial<ResourceListTableLabels>;
+import { WorksCapabilityTable } from "./works-capability-table";
 
 export function WorksApplicationCatalog({ onOpen, onSkillOpen }: {
   onOpen: (target: WorksApplicationTarget) => void;
   onSkillOpen: (target: SkillRecordTarget) => void;
 }) {
   const query = useMockCollection<WorksApplication>(worksApplicationsPath);
-  const resources = useMemo(() => query.data?.map(toMcpListItem) ?? [], [query.data]);
+  const resources = useMemo(() => query.data?.map((application) => ({
+    ...toMcpListItem(application), callCount: application.callCount ?? 0, lastCalledAt: application.lastCalledAt,
+  })) ?? [], [query.data]);
   const [listPortal, setListPortal] = useState<HTMLDivElement | null>(null);
 
   return <WorkspaceSurface title="应用与技能">
@@ -39,16 +30,12 @@ export function WorksApplicationCatalog({ onOpen, onSkillOpen }: {
       <TabPanel value="apps" className="mt-4">
         <div ref={setListPortal} />
         <PortalContainerProvider value={listPortal}>
-          {query.isError ? <WorkspaceLoadState error={query.error} onRetry={() => void query.refetch()} /> : <ResourceListTable
-            preset="mcp"
-            surface="plain"
-            labels={listLabels}
+          {query.isError ? <WorkspaceLoadState error={query.error} onRetry={() => void query.refetch()} /> : <WorksCapabilityTable
+            kind="应用"
             resources={resources}
-            loadingMessage="正在加载应用…"
             isLoading={query.isPending}
-            showCreateAction={false}
             onRefresh={() => void query.refetch()}
-            onRowActivate={({ id, name }, records) => onOpen({ id, name, recordIds: records.map((record) => record.id) })}
+            onOpen={onOpen}
           />}
         </PortalContainerProvider>
       </TabPanel>
