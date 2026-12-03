@@ -42,6 +42,8 @@ export const worksAgentsPage = { id: "works-agents", label: "智能体", icon: "
 export const worksScheduledTasksPage = { id: "agent-tasks", label: "定时任务", icon: "tasks" } as const;
 export const worksCapabilitiesPage = { id: "works-capabilities", label: "应用与技能", icon: "mcp" } as const;
 export const worksPersonaTemplatesPage = { id: "works-persona-templates", label: "Persona 模板", icon: "element" } as const;
+export const worksImToolsPage = { id: "works-im-tools", label: "IM 工具", icon: "chat" } as const;
+export const connectChannelsPage = { id: "connect-enterprise-channels", label: "企业频道", icon: "chat", requiredPermission: "manage_agents" } as const;
 
 export const workspaceProducts = {
   works: {
@@ -62,7 +64,7 @@ export const workspaceProducts = {
       { label: "装配与任务", pages: [
         worksCapabilitiesPage,
         worksPersonaTemplatesPage,
-        { id: "works-enterprise-channels", label: "企业频道", icon: "chat", requiredPermission: "manage_agents" },
+        worksImToolsPage,
       ] },
     ],
   },
@@ -85,6 +87,7 @@ export const workspaceProducts = {
       { label: "AI 能力与转化", pages: [
         { id: "mcp", label: "应用连接", icon: "mcp" },
         { id: "connect-assets", label: "技能分发", icon: "element" },
+        connectChannelsPage,
       ] },
       { label: "流量编排与 FinOps", plugin: true, pages: [
         { id: "routing", label: "路由策略", icon: "service", requiredPermission: "manage_routing" },

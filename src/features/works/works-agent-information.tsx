@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { Badge, type BadgeStatus } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DetailList, DetailListItem, DetailListLabel, DetailListValue } from "@/components/ui/detail-list";
@@ -56,7 +56,7 @@ function AgentActivityGrid({ timestamps }: { timestamps: readonly string[] }) {
   </section>;
 }
 
-function AgentIdentity({ information, saving, canChat, starting, onChat, onEdit, onSave }: {
+function AgentIdentity({ information, saving, canChat, starting, onChat, onEdit, onSave, channelTools }: {
   information: WorksAgentInformation;
   saving: boolean;
   canChat: boolean;
@@ -64,10 +64,11 @@ function AgentIdentity({ information, saving, canChat, starting, onChat, onEdit,
   onChat: () => void;
   onEdit: () => void;
   onSave: (change: WorksAgentInformationChange) => Promise<boolean>;
+  channelTools: ReactNode;
 }) {
   const Chat = useIcon("message-circle");
   const Edit = useIcon("pencil");
-  const { agent, access, channels, statistics, activity } = information;
+  const { agent, access, statistics, activity } = information;
   const phase = phasePresentation[agent.runtime.phase];
   const version = agent.runtime.version.current?.version ?? agent.runtime.version.nextStart?.version;
   const style = agent.responseStyle ? styleLabels[agent.responseStyle] : "默认风格";
@@ -100,17 +101,7 @@ function AgentIdentity({ information, saving, canChat, starting, onChat, onEdit,
         <dd className="text-title font-semibold tabular-nums text-fg-default">{numberFormat.format(count)}</dd>
       </div>)}
     </dl>
-    <section className="space-y-2 border-b border-border pb-4">
-      <h2 className="text-body font-medium text-fg-default">渠道</h2>
-      {channels.bound.length ? <div className="flex flex-wrap gap-2">
-        {channels.bound.map((channel) => <div key={channel.id} className="flex min-w-0 items-center gap-2 rounded-lg border-hairline border-border px-2.5 py-2 text-label">
-          <span className="truncate">{channel.name}</span>
-          <Badge size="sm" variant="dot" status={channel.channelReadiness.status === "ready" ? "success" : "neutral"}>
-            {channel.channelReadiness.status === "ready" ? "已连接" : "未连接"}
-          </Badge>
-        </div>)}
-      </div> : <PageDescription className="mt-0">暂无渠道绑定。</PageDescription>}
-    </section>
+    {channelTools}
     <AgentActivityGrid timestamps={activity.timestamps} />
     <DetailList aria-label="智能体基本属性" className="border-t border-border pt-3">
       {[["工作空间", agent.workspaceLabel], ["拥有者", agent.owner], ["可见范围", agent.visibility === "private" ? "仅自己" : "工作空间共享"],
@@ -121,7 +112,7 @@ function AgentIdentity({ information, saving, canChat, starting, onChat, onEdit,
   </div>;
 }
 
-export function AgentInformationPanel({ information, saving, canChat, starting, onChat, onOpenEvents, onSave }: {
+export function AgentInformationPanel({ information, saving, canChat, starting, onChat, onOpenEvents, onSave, channelTools }: {
   information: WorksAgentInformation;
   saving: boolean;
   canChat: boolean;
@@ -129,6 +120,7 @@ export function AgentInformationPanel({ information, saving, canChat, starting, 
   onChat: () => void;
   onOpenEvents: () => void;
   onSave: (change: WorksAgentInformationChange) => Promise<boolean>;
+  channelTools: ReactNode;
 }) {
   const fieldId = useId();
   const [draft, setDraft] = useState<EditDraft | null>(null);
@@ -137,7 +129,7 @@ export function AgentInformationPanel({ information, saving, canChat, starting, 
 
   return <PageColumns asideSide="left" asideWidth={340} columnsAt="xl" className="gap-5">
     <PageAside aria-label="智能体档案" className="xl:pr-4">
-      <AgentIdentity information={information} saving={saving} canChat={canChat} starting={starting} onChat={onChat} onSave={onSave}
+      <AgentIdentity information={information} saving={saving} canChat={canChat} starting={starting} onChat={onChat} onSave={onSave} channelTools={channelTools}
         onEdit={() => setDraft({ kind: "profile", name: agent.name, description: agent.description })} />
     </PageAside>
     <PagePrimary className="space-y-5">

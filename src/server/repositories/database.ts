@@ -1,9 +1,13 @@
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
-import { worksAgentModels, type StoredWorksAgent } from "@/lib/api/works-agents";
+import { traceForReply } from "@/features/eval/workspace-trace-data";
+import { enterpriseChannelKinds, type ChannelBinding, type ChannelCall, type EnterpriseChannelKind } from "@/lib/api/enterprise-channels";
+import type { WorksMessage } from "@/lib/api/works";
+import { getWorksAgentDefaultModelId, worksAgentModels, type StoredWorksAgent } from "@/lib/api/works-agents";
 import seed from "../mock/seed.json";
 import { accountAccess, demoTenants, memberIdForAccount, mockAccounts } from "../mock/accounts";
+import { channelExchangeCalls, seededChannelAudit, seededChannelBindings, seededChannelExchanges, seededChannelIdentities, seededEnterpriseConnections, type LegacyEnterpriseConnection } from "../mock/enterprise-channels";
 import { mockDatabasePath } from "../mock/local-config";
 import { demoWorksSkills, seededSkills } from "../mock/skills";
 import { demoWorksAgents, seededWorksAgents } from "../mock/works-agents";
@@ -28,6 +32,13 @@ export const collectionNames = [
   "traces",
   "sessions",
   "agents",
+  "enterpriseChannels",
+  "enterpriseChannelTypes",
+  "enterpriseChannelAudit",
+  "enterpriseChannelCalls",
+  "worksChannelBindings",
+  "worksChannelIdentities",
+  "worksChannelChallenges",
   "worksFiles",
   "worksFileContents",
   "worksFileStars",
@@ -41,7 +52,7 @@ export const collectionNames = [
 export type CollectionName = (typeof collectionNames)[number];
 
 const tenantSeedCollections = ["models", "mcp", "modelServices", "apiKeys", "credentials", "policies", "audits", "requests", "traces"] as const;
-const currentSeedVersion = "12";
+const currentSeedVersion = "14";
 const sessionSeedAgents = new Map<string, StoredWorksAgent>();
 for (const { tenantId, ...agent } of seededWorksAgents) {
   const scope = `${tenantId}/${agent.workspaceId}`;
@@ -138,6 +149,111 @@ function initializeWorksSessionHistory(db: DatabaseSync) {
   if (!agentExists) return;
   const insert = db.prepare("INSERT OR IGNORE INTO records(scope, collection, id, payload) VALUES (?, 'sessions', ?, ?)");
   for (const record of records) insert.run(scope, record.id, JSON.stringify(record));
+}
+
+function initializeEnterpriseChannels(db: DatabaseSync) {
+  const insert = db.prepare("INSERT OR IGNORE INTO records(scope, collection, id, payload) VALUES (?, ?, ?, ?)");
+  for (const { tenantId, ...connection } of seededEnterpriseConnections) {
+    insert.run(tenantRecordScope(tenantId), "enterpriseChannels", connection.id, JSON.stringify(connection));
+  }
+  for (const { scope, ...binding } of seededChannelBindings) {
+    insert.run(scope, "worksChannelBindings", binding.id, JSON.stringify(binding));
+  }
+  for (const { tenantId, accountId, ...identity } of seededChannelIdentities) {
+    const id = `${tenantId}/${identity.id}`;
+    insert.run(accountRecordScope(accountId), "worksChannelIdentities", id, JSON.stringify({ ...identity, id, kind: identity.id }));
+  }
+  for (const { tenantId, ...entry } of seededChannelAudit) {
+    insert.run(tenantRecordScope(tenantId), "enterpriseChannelAudit", entry.id, JSON.stringify(entry));
+  }
+}
+
+function migrateWorkspaceChannels(db: DatabaseSync) {
+  const all = db.prepare("SELECT payload FROM records WHERE scope = ? AND collection = ?");
+  const get = db.prepare("SELECT payload FROM records WHERE scope = ? AND collection = ? AND id = ?");
+  const insert = db.prepare("INSERT OR IGNORE INTO records(scope, collection, id, payload) VALUES (?, ?, ?, ?)");
+  const upsert = db.prepare(`INSERT INTO records(scope, collection, id, payload) VALUES (?, ?, ?, ?)
+    ON CONFLICT(scope, collection, id) DO UPDATE SET payload = excluded.payload`);
+  const read = <T>(scope: string, collection: CollectionName, id: string): T | undefined => {
+    const row = get.get(scope, collection, id);
+    return row ? JSON.parse(String(row.payload)) as T : undefined;
+  };
+
+  for (const tenant of demoTenants) {
+    const tenantScope = tenantRecordScope(tenant.id);
+    const workspaces = tenant.workspaces.map(({ id }) => id);
+    const primary = tenant.workspaces.find(({ products }) => products.includes("works"))?.id;
+    const grants = new Map(enterpriseChannelKinds.map((kind) => [kind, new Set<string>()]));
+    const legacy = all.all(tenantScope, "enterpriseChannels").map(({ payload }) => JSON.parse(String(payload)) as LegacyEnterpriseConnection);
+    for (const { workspaceIds, ...connection } of legacy) {
+      const targets = workspaces.filter((id) => workspaceIds.includes(id));
+      for (const id of targets) grants.get(connection.kind)?.add(id);
+      const bindings = new Map(workspaces.map((id) => [id, read<ChannelBinding>(`${tenant.id}/${id}`, "worksChannelBindings", connection.id)]));
+      const destinations = workspaces.filter((id) => targets.includes(id) || bindings.get(id));
+      if (!destinations.length && primary) destinations.push(primary);
+      for (const id of destinations) {
+        const ownBinding = bindings.get(id);
+        const copy = { ...connection, enabled: connection.enabled && targets.includes(id), lastMessageAt: ownBinding?.lastMessageAt };
+        insert.run(`${tenant.id}/${id}`, "enterpriseChannels", copy.id, JSON.stringify(copy));
+      }
+    }
+    for (const [kind, ids] of grants) {
+      const previous = read<{ enabled: boolean; workspaceIds?: string[] }>(tenantScope, "enterpriseChannelTypes", kind);
+      // Preserve an explicit policy if this migration is replayed.
+      if (previous?.workspaceIds) continue;
+      upsert.run(tenantScope, "enterpriseChannelTypes", kind, JSON.stringify({
+        id: kind, enabled: previous?.enabled ?? (ids.size > 0), workspaceIds: workspaces.filter((id) => ids.has(id)),
+      }));
+    }
+
+    if (tenant.id === "stellar") {
+      const scope = "stellar/platform";
+      for (const exchange of seededChannelExchanges) {
+        const connection = legacy.find(({ id }) => id === exchange.connectionId);
+        const agent = read<StoredWorksAgent>(scope, "agents", exchange.agentId);
+        if (!connection || !agent) continue;
+        const user: WorksMessage = { id: `in-${exchange.id}`, role: "user", text: exchange.prompt, startedAt: exchange.receivedAt };
+        const assistant: WorksMessage = {
+          id: `out-${exchange.id}`, role: "assistant", parentId: user.id, text: exchange.reply,
+          startedAt: exchange.receivedAt, model: agent.model, modelId: getWorksAgentDefaultModelId(agent),
+          metrics: { durationMs: Date.parse(exchange.repliedAt) - Date.parse(exchange.receivedAt), ttftMs: 210 },
+        };
+        insert.run(scope, "sessions", exchange.id, JSON.stringify({
+          id: exchange.id, title: exchange.prompt, description: `${connection.name}的私聊消息`,
+          ...sessionAgentFields(agent), agentSessionOwnerId: "stellar-admin", updatedAt: exchange.repliedAt,
+          tools: [], messages: [user, assistant], channelSource: { kind: connection.kind, connectionName: connection.name },
+        }));
+      }
+      const expired: ChannelCall = {
+        id: "im-demo-stellar-release-expired", kind: "wecom", workspaceId: "platform",
+        connectionName: "发布值守机器人", agentId: "stellar-release", agentName: "发布巡检助手",
+        at: "2026-12-03T01:17:34.000Z", direction: "inbound", status: "failed",
+        error: { code: "CHANNEL_NOT_READY", message: "机器人凭据已过期，请在 Works 轮换凭据。" },
+      };
+      insert.run(tenantScope, "enterpriseChannelCalls", expired.id, JSON.stringify(expired));
+    }
+
+    for (const workspaceId of workspaces) {
+      for (const row of all.all(`${tenant.id}/${workspaceId}`, "sessions")) {
+        const session = JSON.parse(String(row.payload)) as {
+          id: string; agentId?: string; agent?: string; updatedAt?: string; messages?: WorksMessage[];
+          channelSource?: { kind: EnterpriseChannelKind; connectionName: string };
+        };
+        const { id, agentId, agent, updatedAt, messages, channelSource } = session;
+        const user = messages?.[0];
+        const reply = messages?.[1];
+        if (!id.startsWith("im-") || !channelSource || !agentId || !agent || !updatedAt ||
+          user?.role !== "user" || !user.startedAt || reply?.role !== "assistant") continue;
+        const traceId = traceForReply(reply).data.id;
+        const repliedAt = reply.metrics?.durationMs !== undefined
+          ? new Date(Date.parse(user.startedAt) + reply.metrics.durationMs).toISOString()
+          : updatedAt;
+        const events = channelExchangeCalls({ ...channelSource, workspaceId, agentId, agentName: agent }, id, user.startedAt, repliedAt,
+          get.get(tenantScope, "traces", traceId) ? traceId : undefined);
+        for (const event of events) insert.run(tenantScope, "enterpriseChannelCalls", event.id, JSON.stringify(event));
+      }
+    }
+  }
 }
 
 function initializeWorksFiles(db: DatabaseSync) {
@@ -245,6 +361,8 @@ function seedDatabase(db: DatabaseSync) {
   initializeWorksSessionHistory(db);
   initializeWorksFiles(db);
   initializeWorksScheduledTasks(db);
+  initializeEnterpriseChannels(db);
+  migrateWorkspaceChannels(db);
   db.prepare("INSERT INTO metadata(key, value) VALUES ('seed-version', ?)").run(currentSeedVersion);
 }
 
@@ -307,6 +425,14 @@ function migrateDatabase(db: DatabaseSync) {
     }
     if (version() === "11") {
       initializeWorksSessionHistory(db);
+      db.prepare("UPDATE metadata SET value = '12' WHERE key = 'seed-version'").run();
+    }
+    if (version() === "12") {
+      initializeEnterpriseChannels(db);
+      db.prepare("UPDATE metadata SET value = '13' WHERE key = 'seed-version'").run();
+    }
+    if (version() === "13") {
+      migrateWorkspaceChannels(db);
       db.prepare("UPDATE metadata SET value = ? WHERE key = 'seed-version'").run(currentSeedVersion);
     }
     db.exec("COMMIT");

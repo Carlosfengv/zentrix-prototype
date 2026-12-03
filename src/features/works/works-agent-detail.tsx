@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DropdownContent, DropdownMenu, DropdownTrigger } from "@/components/ui/dropdown";
 import { MenuItem } from "@/components/ui/menu-item";
+import { enterpriseChannelProviders } from "@/lib/api/enterprise-channels";
 import type { WorksPromptModel } from "@/lib/api/works-models";
 import { useIcons } from "@/lib/icon-context";
 import { TabItem, TabPanel, Tabs, TabsList } from "@/components/ui/tabs";
@@ -138,6 +139,7 @@ function WorksSessionPanel({ session, demoArtifacts, tabs, active, onSelect, onE
   const fields = [
     ["会话 ID", session.id],
     ["智能体", session.agent],
+    ...(session.channelSource ? [["会话来源", `${enterpriseChannelProviders[session.channelSource.kind].label}私聊 · ${session.channelSource.connectionName}`]] : []),
     ...(session.description ? [["说明", session.description]] : []),
   ];
 

@@ -11,6 +11,7 @@ import {
 } from "@/lib/api/works";
 import { worksModelsPath, type WorksPromptModel } from "@/lib/api/works-models";
 import type { WorkspaceTrace } from "../eval/workspace-trace-data";
+import type { EnterpriseChannelKind } from "@/lib/api/enterprise-channels";
 import type { WorksAgentModelId } from "@/lib/api/works-agents";
 import { worksAgentInformationPath } from "@/lib/api/works-agent-information";
 import type { WorksSession } from "./works-sessions";
@@ -19,6 +20,7 @@ export type StoredSession = Omit<WorksSession, "traces" | "messages"> & {
   agentId: string;
   agentModelId?: WorksAgentModelId;
   updatedAt?: string;
+  channelSource?: { kind: EnterpriseChannelKind; connectionName: string };
   traces?: Record<string, WorkspaceTrace>;
   messages?: readonly WorksMessage[];
   skillUses?: readonly { id: string; name: string }[];

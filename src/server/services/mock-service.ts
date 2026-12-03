@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { connectModelsEndpoint } from "@/lib/api/connect-models";
+import { connectChannelsPath, worksChannelIdentitiesPath, worksChannelsPath } from "@/lib/api/enterprise-channels";
 import { mcpWriteSchema } from "@/lib/api/mcp";
 import { getWorksAgentDefaultModelId } from "@/lib/api/works-agents";
 import { worksModelsPath } from "@/lib/api/works-models";
@@ -37,6 +38,7 @@ import { hasSameOrigin, mockLoginPrefillEnabled } from "../mock/local-config";
 import { ApiError } from "./api-error";
 import { connectModelCatalogRecord, readConnectModel, updateConnectModel } from "./connect-model-service";
 import { changeDirectory, getDirectoryDepartment } from "./directory-service";
+import { handleConnectChannels, handleWorksChannelIdentities, handleWorksChannels } from "./enterprise-channel-service";
 import {
   credentialLoginCookie,
   loginAccounts,
@@ -69,6 +71,7 @@ const routes: Record<string, RouteDefinition> = {
   [connectModelsEndpoint]: { collection: "models", product: "connect" },
   "connect/mcp": { collection: "mcp", product: "connect", write: "manage_mcp" },
   "connect/skills": { collection: "skills", product: "connect", write: "manage_skills" },
+  [connectChannelsPath]: { collection: "enterpriseChannels", product: "connect", read: "manage_agents", write: "manage_agents" },
   "connect/model-services": { collection: "modelServices", product: "connect", read: "manage_keys", write: "manage_keys" },
   "connect/api-keys": { collection: "apiKeys", product: "connect", read: "manage_keys", write: "manage_keys" },
   "connect/credentials": { collection: "credentials", product: "connect", read: "manage_keys", write: "manage_keys" },
@@ -79,6 +82,8 @@ const routes: Record<string, RouteDefinition> = {
   "works/files": { collection: "worksFiles", product: "works", write: "write" },
   "works/scheduled-tasks": { collection: "worksScheduledTasks", product: "works", write: "write" },
   "works/agents": { collection: "agents", product: "works" },
+  [worksChannelsPath]: { collection: "worksChannelBindings", product: "works", write: "write" },
+  [worksChannelIdentitiesPath]: { collection: "worksChannelIdentities", product: "works", write: "write" },
   "works/apps": { collection: "mcp", product: "works" },
   "works/skills": { collection: "skills", product: "works", write: "write" },
   "eval/requests": { collection: "requests", product: "eval", diagnostics: true },
@@ -300,6 +305,9 @@ export async function handleMockRequest(request: Request, segments: string[], re
     authorize(access, ctx, route, method);
   }
   const id = segments[2];
+  if (routePath === connectChannelsPath) return handleConnectChannels(request, access, ctx, segments.slice(2));
+  if (routePath === worksChannelsPath) return handleWorksChannels(request, access, ctx, segments.slice(2));
+  if (routePath === worksChannelIdentitiesPath) return handleWorksChannelIdentities(request, access, ctx, segments.slice(2));
   if (routePath === worksModelsPath) {
     if (id || (method !== "GET" && method !== "PATCH")) throw new ApiError(404, "ENDPOINT_NOT_FOUND", "接口不存在。");
     return worksModelOptions(access, ctx, method === "GET" && url.searchParams.get("scenario") === "empty", method === "PATCH" ? await request.json() : undefined);

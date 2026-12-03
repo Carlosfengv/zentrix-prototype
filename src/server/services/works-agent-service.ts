@@ -3,9 +3,11 @@ import { z } from "zod";
 import { canManageTenantAgents, hasWorkspacePermission, type WorkspaceAccess, type WorkspaceScope } from "@/features/workspace/workspace-scope";
 import { worksAgentActions, worksAgentModels, type StoredWorksAgent, type WorksAgent, type WorksAgentAction, type WorksAgentSummary } from "@/lib/api/works-agents";
 import { agentMindFilenames, agentResponseStyles } from "@/lib/api/works-agent-information";
+import { enterpriseChannelProviders } from "@/lib/api/enterprise-channels";
 import { worksAgentTemplates } from "../mock/works-agents";
 import { getRecord, inTransaction, listRecords, saveRecord, type MockRecord } from "../repositories/database";
 import { ApiError } from "./api-error";
+import { readAgentChannelBindings } from "./enterprise-channel-state";
 import { readAgentInformation } from "./works-agent-information";
 import { readCapabilityCallRecords, readCapabilityCalls } from "./works-capability-calls";
 
@@ -83,18 +85,25 @@ export function listEditableWorksAgents(access: WorkspaceAccess, scope: Workspac
     .filter((agent) => manage || agent.ownerId === access.account.id);
 }
 
-function summarize(agent: StoredWorksAgent, workspaceLabel: string): WorksAgentSummary {
+function summarize(agent: StoredWorksAgent, workspaceLabel: string, channels: WorksAgent["channels"]): WorksAgentSummary {
   const { id, name, description, workspaceId, owner, visibility, status, version, createdAt } = agent;
   return {
     id, name, description, workspaceId, workspaceLabel, owner, visibility, status, version, createdAt,
-    channelTypes: agent.channels?.map(({ name }) => name) ?? [],
+    channelTypes: [...new Set(channels.map(({ name }) => name))],
   };
 }
 
-function describeAgent(agent: StoredWorksAgent, workspaceLabel: string, manage: boolean): WorksAgent {
-  const { persona, model, modelId, skills, channels, events } = agent;
+function agentChannels(tenantId: string, agent: StoredWorksAgent): WorksAgent["channels"] {
+  return readAgentChannelBindings(tenantId, agent).map(({ kind, state }) => ({
+    name: enterpriseChannelProviders[kind].label, status: state === "ready" ? "connected" : "offline",
+  }));
+}
+
+function describeAgent(tenantId: string, agent: StoredWorksAgent, workspaceLabel: string, manage: boolean): WorksAgent {
+  const { persona, model, modelId, skills, events } = agent;
+  const channels = agentChannels(tenantId, agent);
   return {
-    ...summarize(agent, workspaceLabel), persona, model, modelId, skills, channels,
+    ...summarize(agent, workspaceLabel, channels), persona, model, modelId, skills, channels,
     allowedActions: manage ? allowedActions(agent) : [],
     ...(manage ? { events } : {}),
   };
@@ -131,7 +140,7 @@ export async function handleWorksAgents(request: Request, access: WorkspaceAcces
     const readOnly = new URL(request.url).searchParams.get("scenario") === "readonly";
     const canEdit = (agent: StoredWorksAgent) => manage || (agent.ownerId === access.account.id && hasWorkspacePermission(access, "works", scope, "write"));
     const present = (agent: StoredWorksAgent, label: string) => readAgentInformation(
-      agent, describeAgent(agent, label, manage), scope, access,
+      agent, describeAgent(scope.tenantId, agent, label, manage), scope, access,
       { canEdit: !readOnly && canEdit(agent), canManage: !readOnly && manage }, manage, readOnly,
     );
 
@@ -171,12 +180,12 @@ export async function handleWorksAgents(request: Request, access: WorkspaceAcces
     if (id === "templates") return empty ? [] : worksAgentTemplates;
     if (id) {
       const { agent, workspace } = findAgent();
-      return describeAgent(agent, workspace.label, manage);
+      return describeAgent(scope.tenantId, agent, workspace.label, manage);
     }
     if (empty) return [];
     return workspaces.flatMap((workspace) => (listRecords(agentScope(scope.tenantId, workspace.id), "agents") as StoredWorksAgent[])
       .filter((agent) => manage || canReadAgent(agent, access))
-      .map((agent) => summarize(agent, workspace.label)))
+      .map((agent) => summarize(agent, workspace.label, agentChannels(scope.tenantId, agent))))
       .sort((left, right) => right.createdAt.localeCompare(left.createdAt));
   }
 
@@ -202,7 +211,7 @@ export async function handleWorksAgents(request: Request, access: WorkspaceAcces
       events: [{ id: randomUUID(), time: createdAt, summary: "创建智能体", actor: owner }],
     };
     saveRecord(agentScope(scope.tenantId, workspace.id), "agents", agent);
-    return describeAgent(agent, workspace.label, manage);
+    return describeAgent(scope.tenantId, agent, workspace.label, manage);
   }
 
   if (!manage) throw new ApiError(403, "WRITE_FORBIDDEN", "当前账号没有智能体管理权限。");
@@ -212,6 +221,6 @@ export async function handleWorksAgents(request: Request, access: WorkspaceAcces
     const { agent, workspace, storageScope } = findAgent();
     const updated = changeRuntime(agent, action, access.account.displayName);
     saveRecord(storageScope, "agents", updated);
-    return describeAgent(updated, workspace.label, manage);
+    return describeAgent(scope.tenantId, updated, workspace.label, manage);
   });
 }

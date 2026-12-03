@@ -33,7 +33,7 @@ describe("workspace product access", () => {
     expect(productPages("market")).toContain(marketProductsPage);
   });
 
-  it("shows separate agent and Persona catalogs and restricts enterprise channels to admins", () => {
+  it("shows Works IM tools and restricts Connect enterprise channel management to admins", () => {
     const adminPages = accessibleProductPages(stellar, "works", stellar.defaultScope).map(({ label }) => label);
     const memberPages = accessibleProductPages(member, "works", member.defaultScope).map(({ label }) => label);
 
@@ -41,14 +41,16 @@ describe("workspace product access", () => {
       const agentsIndex = pages.indexOf("智能体");
       expect(pages.slice(agentsIndex, agentsIndex + 3)).toEqual(["智能体", "定时任务", "文件空间"]);
     }
-    expect(adminPages).toEqual(expect.arrayContaining(["智能体", "定时任务", "Persona 模板", "企业频道"]));
     expect(adminPages).not.toContain("智能体运营");
     const adminSections = accessibleProductSections(stellar, "works", stellar.defaultScope);
     expect(adminSections.find(({ label }) => label === "装配与任务")?.pages.map(({ label }) => label))
-      .toEqual(["应用与技能", "Persona 模板", "企业频道"]);
+      .toEqual(["应用与技能", "Persona 模板", "IM 工具"]);
     expect(adminSections.some(({ label }) => label === "管理")).toBe(false);
-    expect(memberPages).toEqual(expect.arrayContaining(["智能体", "定时任务", "Persona 模板"]));
-    expect(memberPages).not.toContain("企业频道");
+    expect(memberPages).toContain("Persona 模板");
+    expect(memberPages).toContain("IM 工具");
+    expect(adminPages).not.toContain("企业频道");
+    expect(accessibleProductPages(stellar, "connect", stellar.defaultScope).map(({ label }) => label)).toContain("企业频道");
+    expect(accessibleProductPages(member, "connect", member.defaultScope).map(({ label }) => label)).not.toContain("企业频道");
   });
 });
 

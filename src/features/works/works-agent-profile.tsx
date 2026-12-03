@@ -22,6 +22,7 @@ import { worksAgentsPage } from "../workspace/workspace-products";
 import { WorkspaceTitleBar } from "../workspace/workspace-title-bar";
 import { WorkspaceLoadState, WorkspaceSurface } from "../workspace/zentrix-workspace-views";
 import { AgentInformationPanel } from "./works-agent-information";
+import { WorksAgentChannelsSection } from "./works-agent-channels";
 import { AgentAuditPanel, AgentCapabilitiesPanel, AgentEventsPanel, AgentMemoryPanel, AgentTerminalPanel, AgentUsagePanel } from "./works-agent-panels";
 import { WorksScheduledTasks, type WorksTaskTarget } from "./works-scheduled-tasks";
 import { worksTabIcons } from "./works-tab-icons";
@@ -134,6 +135,7 @@ export function WorksAgentProfile({ id, name, tenantWide, onBack, conversationWo
       <PageBody className={activeTab === "workspace" && !unavailable ? "flex max-w-none flex-col overflow-hidden p-0" : "max-w-none p-4"}>
         <TabPanel value="information">
           <AgentInformationPanel information={information} saving={isPending} canChat={canChat} starting={starting} onChat={() => void startConversation()}
+            channelTools={<WorksAgentChannelsSection key={`${agent.workspaceId}/${id}`} agentId={id} workspaceId={agent.workspaceId} canUse={canChat} onOpenSession={onOpenSession} />}
             onOpenEvents={() => setTab("events")} onSave={save} />
         </TabPanel>
         <TabPanel value="apps"><AgentCapabilitiesPanel kind="apps" capabilities={capabilities.apps}

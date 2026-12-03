@@ -826,9 +826,10 @@ export function ZentrixWorkspace({ deployment, runtime, access, accounts }: {
   }, []);
 
   const openWorksSession = useCallback((session: WorksSessionSummary, originScope = worksScope, firstTurn?: WorksFirstTurn) => {
-    if (!enabled.includes("works")) return;
+    if (!enabled.includes("works") || !originScope || !hasWorkspacePermission(effectiveAccess, "works", originScope, "read")) return;
     const id = `works-session:${session.id}`;
     if (locationRef.current.tabId === id) return;
+    if (!matchesScope("works", originScope, worksScope)) handleScopeChange(originScope);
     setCloseWidth(null);
     const tab: StandaloneTab = {
       id, product: "works", label: session.title, icon: "chat",
@@ -839,7 +840,7 @@ export function ZentrixWorkspace({ deployment, runtime, access, accounts }: {
     if (firstTurn && activeScenario) setScenarios((current) => ({ ...current, [id]: activeScenario }));
     focusAfterChange.current = true;
     setWorkspace((current) => activateTab(current, tab));
-  }, [enabled, worksScope, activeScenario]);
+  }, [enabled, effectiveAccess, worksScope, handleScopeChange, activeScenario]);
 
   const sendFirstWorksMessage = useCallback(async (agentId: string, firstTurn: WorksFirstTurn) => {
     if (!worksScope || !canWriteWorks) return false;

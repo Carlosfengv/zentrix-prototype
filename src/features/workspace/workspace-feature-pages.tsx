@@ -20,6 +20,7 @@ import type { WorkspaceIconName } from "./workspace-icons";
 import {
   connectApiKeysPage,
   connectAssetsPage,
+  connectChannelsPage,
   connectMcpPage,
   connectModelsPage,
   connectRequestLog,
@@ -88,10 +89,12 @@ export type OpenWorkspaceRecord = (record: WorkspaceRecord, target?: "current-ta
 const ConnectModelCatalog = dynamic(() => import("../connect/connect-model-catalog").then(({ ConnectModelCatalog }) => ConnectModelCatalog));
 const ConnectModelDetail = dynamic(() => import("../connect/connect-model-detail").then(({ ConnectModelDetail }) => ConnectModelDetail));
 const ConnectMcpDetail = dynamic(() => import("../connect/connect-mcp-detail").then(({ ConnectMcpDetail }) => ConnectMcpDetail));
+const ConnectEnterpriseChannels = dynamic(() => import("../connect/connect-enterprise-channels").then(({ ConnectEnterpriseChannels }) => ConnectEnterpriseChannels));
 const ConnectRouting = dynamic(() => import("../connect/connect-routing").then(({ ConnectRouting }) => ConnectRouting));
 const PersonalSettings = dynamic(() => import("./workspace-personal-settings").then(({ WorkspacePersonalSettings }) => WorkspacePersonalSettings));
 const McpAssets = dynamic(() => import("../connect/mcp-catalog").then(({ McpCatalog }) => McpCatalog));
 const WorksAgentCatalog = dynamic(() => import("../works/works-agent-catalog").then((module) => module.WorksAgentCatalog));
+const WorksEnterpriseChannels = dynamic(() => import("../works/works-enterprise-channels").then(({ WorksEnterpriseChannels }) => WorksEnterpriseChannels));
 const WorksAgentProfile = dynamic(() => import("../works/works-agent-profile").then((module) => module.WorksAgentProfile));
 const WorksScheduledTasks = dynamic(() => import("../works/works-scheduled-tasks").then((module) => module.WorksScheduledTasks));
 const WorksScheduledTaskDetail = dynamic(() => import("../works/works-scheduled-task-detail").then((module) => module.WorksScheduledTaskDetail));
@@ -163,7 +166,7 @@ export const WorkspaceFeaturePage = memo(function WorkspaceFeaturePage({
   onWorksChatFilesApplied: (files: File[]) => void;
   onWorksFirstMessage: (agentId: string, turn: WorksFirstTurn) => Promise<boolean>;
   onWorksAgentUpdated: (agent: WorksAgentSummary) => void;
-  onWorksSessionOpen: (session: WorksSessionSummary) => void;
+  onWorksSessionOpen: (session: WorksSessionSummary, originScope?: WorkspaceScope) => void;
   onOpenMock?: () => void;
   selectedWorksAgentId?: string;
   worksChatAgentId?: string;
@@ -337,6 +340,15 @@ export const WorkspaceFeaturePage = memo(function WorkspaceFeaturePage({
         onOpen={(value) => onRecordOpen({ kind: "works-application", value }, "current-tab")}
         onSkillOpen={(value) => onRecordOpen({ kind: "works-skill", value }, "current-tab")}
       />;
+    case "works-im-tools":
+      return <WorksEnterpriseChannels
+        key={scope ? scope.tenantId + "/" + scope.workspaceId : undefined}
+        workspaceLabel={workspaceLabel}
+        canWrite={hasWorkspacePermission(access, "works", scope, "write")}
+        onOpenAgents={() => onPageOpen(worksAgentsPage, "works")}
+        onManage={licensed.includes("connect") && hasWorkspacePermission(access, "connect", scope, "manage_agents")
+          ? () => onPageOpen(connectChannelsPage, "connect") : undefined}
+      />;
     case "works-overview":
       return <WorkspaceSurface title={workspaceProducts.works.label}>
         <PageDescription className="mt-0">此功能尚未接入 Web 预览。</PageDescription>
@@ -358,6 +370,11 @@ export const WorkspaceFeaturePage = memo(function WorkspaceFeaturePage({
       return <GatewayOverview onRequestLogOpen={keys ? () => onPageOpen(connectRequestLog, "connect") : undefined} />;
     case "connect-requests":
       return <GatewayRequestLog title={tab.label} onTraceOpen={diagnostics ? onTraceOpen : undefined} endpoint="connect/requests" />;
+    case "connect-enterprise-channels":
+      return <ConnectEnterpriseChannels
+        onOpenSession={scope && licensed.includes("works") ? (session, workspaceId) => onWorksSessionOpen(session, { tenantId: scope.tenantId, workspaceId }) : undefined}
+        onOpenTrace={diagnostics && slots["global.context.slide_drawer"] ? onTraceOpen : undefined}
+      />;
     case "gateway-requests":
       return <GatewayRequestLog title={tab.label} onTraceOpen={onTraceOpen} endpoint="eval/requests" workspaces={tenantWorkspaces} />;
     case "connect-models":

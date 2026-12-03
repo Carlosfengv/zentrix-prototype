@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { GET, POST, PATCH, DELETE } from "../src/app/api/v1/[...path]/route";
 import { buildWorksFileItems } from "../src/features/works/works-file-display";
 import type { ConnectModelCatalogItem } from "../src/lib/api/connect-models";
+import type { ConnectChannelCatalog, EnterpriseChannelKind, WorksChannelCatalog } from "../src/lib/api/enterprise-channels";
 import type { McpCatalogEntry, McpResource } from "../src/lib/api/mcp";
 import type { WorksModelOptions } from "../src/lib/api/works-models";
 import type { WorksFileSpace } from "../src/lib/api/works-files";
@@ -51,6 +52,158 @@ async function fileSpace(cookie = adminCookie, query = ""): Promise<WorksFileSpa
   expect(response.status).toBe(200);
   return (await response.json()).data;
 }
+
+describe("enterprise channels", () => {
+  const connect = "connect/enterprise-channels";
+  const works = "works/enterprise-channels";
+  const connections = works + "/connections";
+  const identities = "works/channel-identities";
+  const workspacePolicy = { directMessages: "workspace" };
+  const configuration = {
+    kind: "dingtalk", name: "平台发布联调", description: "用钉钉私聊核对发布窗口。",
+    credentials: { clientId: "ding_mock_RP672N", secret: "mock-rotation-plain-text" },
+  };
+
+  async function channel(kind: EnterpriseChannelKind, cookie = adminCookie) {
+    const response = await call(connect, "GET", undefined, "", cookie);
+    expect(response.status).toBe(200);
+    const catalog: ConnectChannelCatalog = (await response.json()).data;
+    return catalog.types.find((item) => item.kind === kind)!;
+  }
+
+  it("isolates channel policy, connections and administrator controls by tenant and workspace", async () => {
+    const member = await signIn("stellar-user");
+    expect((await call(connect, "GET", undefined, "", member)).status).toBe(403);
+    expect((await call(connections, "POST", configuration, "", member)).status).toBe(403);
+    const polaris = await signIn("polaris-admin");
+    expect(await channel("dingtalk", polaris)).toMatchObject({ enabled: true, workspaceIds: ["research"], bindings: [], calls: [] });
+    expect(await channel("feishu", polaris)).toMatchObject({ enabled: false, workspaceIds: [] });
+    expect((await call(connect + "/types/dingtalk", "PATCH", { workspaceIds: ["research"] })).status).toBe(400);
+
+    const design: WorksChannelCatalog = (await (await call(works, "GET", undefined, "workspaceId=design", member)).json()).data;
+    expect(design).toMatchObject({ canManage: false, authorizedKinds: ["feishu"] });
+    expect(design.connections).toEqual([expect.objectContaining({ id: "stellar-feishu-design", state: "ready" })]);
+    expect(design.connections[0]).not.toHaveProperty("configuration");
+    expect((await call(works + "/stellar-ticket-digest/stellar-feishu-design", "POST", workspacePolicy)).status).toBe(404);
+    expect((await call(works + "/stellar-ticket-digest/stellar-ding-service", "DELETE", undefined, "", member)).status).toBe(403);
+  });
+
+  it("grants a channel to workspaces, configures a local robot, and records actual receives, replies and denials", async () => {
+    const policy = connect + "/types/dingtalk";
+    expect((await call(connect, "POST", configuration)).status).toBe(404);
+    expect((await call(connections, "POST", configuration, "workspaceId=design")).status).toBe(403);
+    expect((await call(policy, "PATCH", { workspaceIds: ["platform", "design"] })).status).toBe(200);
+
+    const created = await call(connections, "POST", configuration);
+    expect(created.status).toBe(200);
+    const { id, clientIdHint, ...record } = (await created.json()).data;
+    expect(clientIdHint).toBe("ding••••672N");
+    expect(record).not.toHaveProperty("credentials");
+    expect((await call(connections + "/" + id + "/probe", "POST", undefined, "workspaceId=design")).status).toBe(404);
+    expect((await call(connect + "/" + id + "/probe", "POST")).status).toBe(404);
+    const binding = works + "/stellar-weekly/" + id;
+    expect((await call(binding, "POST", workspacePolicy)).status).toBe(409);
+    expect((await (await call(connections + "/" + id + "/probe", "POST")).json()).data.status).toBe("healthy");
+    expect((await call(binding, "POST", workspacePolicy)).status).toBe(200);
+    expect((await call(works + "/stellar-knowledge/" + id, "POST", workspacePolicy)).status).toBe(409);
+
+    const sent = await call(binding + "/simulate", "POST", { text: "今天发布窗口几点？" });
+    expect(sent.status).toBe(200);
+    const { session, channel: sentKind } = (await sent.json()).data;
+    expect(sentKind).toBe("dingtalk");
+    expect((await (await call("works/sessions/" + session.id)).json()).data).toMatchObject({
+      agentId: "stellar-weekly", channelSource: { kind: "dingtalk", connectionName: "平台发布联调" },
+      messages: [{ role: "user", text: "今天发布窗口几点？" }, { role: "assistant" }],
+    });
+
+    const active = await channel("dingtalk");
+    expect(active.bindings).toContainEqual(expect.objectContaining({ agentId: "stellar-weekly", workspaceId: "platform", state: "ready" }));
+    const matchingCalls = active.calls.filter(({ sessionId }) => sessionId === session.id);
+    expect(matchingCalls).toEqual([
+      expect.objectContaining({ workspaceId: "platform", direction: "outbound", status: "succeeded", session, traceId: expect.any(String) }),
+      expect.objectContaining({ workspaceId: "platform", direction: "inbound", status: "succeeded", session }),
+    ]);
+    expect((await call("connect/traces/" + matchingCalls[0].traceId)).status).toBe(200);
+    const otherAdmin = await signIn("stellar-admin");
+    expect((await channel("dingtalk", otherAdmin)).calls.find(({ sessionId }) => sessionId === session.id)).not.toHaveProperty("session");
+    expect((await call("works/sessions/" + session.id, "GET", undefined, "", otherAdmin)).status).toBe(404);
+
+    expect((await call(policy, "PATCH", { workspaceIds: ["design"] })).status).toBe(200);
+    const platform: WorksChannelCatalog = (await (await call(works)).json()).data;
+    expect(platform.authorizedKinds).not.toContain("dingtalk");
+    expect(platform.connections).toContainEqual(expect.objectContaining({ id, state: "revoked" }));
+    expect((await call(connections + "/" + id + "/probe", "POST")).status).toBe(403);
+    const detail = (await (await call(works + "/stellar-weekly")).json()).data;
+    expect(detail.bound).toContainEqual(expect.objectContaining({ id, state: "revoked" }));
+    expect((await call(binding + "/simulate", "POST", { text: "再查一次" })).status).toBe(403);
+    expect((await channel("dingtalk")).calls).toContainEqual(expect.objectContaining({
+      connectionName: "平台发布联调", direction: "inbound", status: "blocked", error: expect.objectContaining({ code: "CHANNEL_NOT_AUTHORIZED" }),
+    }));
+    expect((await call("works/sessions/" + session.id)).status).toBe(200);
+    expect((await call(policy, "PATCH", { workspaceIds: ["platform", "design"] })).status).toBe(200);
+    expect((await channel("dingtalk")).bindings).toContainEqual(expect.objectContaining({ agentId: "stellar-weekly", state: "ready" }));
+  });
+
+  it("rotates expired credentials in Works and applies short-code identity to private messages", async () => {
+    const expired = connections + "/stellar-wecom-release";
+    expect((await (await call(expired + "/probe", "POST")).json()).data.status).toBe("expired");
+    expect((await call(expired, "PATCH", { credentials: { clientId: "aibot_MOCK_R48C", secret: "mock-new-im-secret" } })).status).toBe(200);
+    const updated: WorksChannelCatalog = (await (await call(works)).json()).data;
+    expect(updated.connections.find(({ id }) => id === "stellar-wecom-release")).toMatchObject({
+      state: "unverified", configuration: { clientIdHint: "aibo••••R48C" },
+    });
+    expect((await (await call(expired + "/probe", "POST")).json()).data.status).toBe("healthy");
+    expect((await call(expired, "PATCH", { enabled: false, description: "更新后的发布值守用途。" })).status).toBe(200);
+    expect((await channel("wecom")).bindings).toContainEqual(expect.objectContaining({ connectionId: "stellar-wecom-release", state: "disabled" }));
+
+    const binding = works + "/stellar-ticket-digest/stellar-ding-service";
+    expect((await call(binding, "PATCH", { directMessages: "linked_identity" })).status).toBe(200);
+    expect((await call(binding + "/simulate", "POST", { text: "请核对 SUP-481" })).status).toBe(403);
+    const challenge = (await (await call(identities + "/stellar-ding-service/code", "POST")).json()).data;
+    expect((await call(identities, "POST", { code: challenge.code }, "workspaceId=design")).status).toBe(400);
+    expect((await call(identities, "POST", { code: challenge.code })).status).toBe(200);
+    expect((await call(identities, "POST", { code: challenge.code })).status).toBe(400);
+    const receipt = await call(binding + "/simulate", "POST", { text: "请核对 SUP-481" });
+    expect(receipt.status).toBe(200);
+    expect((await receipt.json()).data.reply).toContain("陆遥");
+    expect((await call(connect + "/types/dingtalk", "PATCH", { enabled: false })).status).toBe(200);
+    expect(await channel("dingtalk")).toMatchObject({ enabled: false, workspaceIds: ["platform"] });
+    expect((await call(binding + "/simulate", "POST", { text: "再查一次" })).status).toBe(403);
+  });
+
+  it("migrates older workspace grants and real sessions without reactivating a revoked robot", async () => {
+    const simulated = await call(works + "/stellar-ticket-digest/stellar-ding-service/simulate", "POST", { text: "迁移前的工单查询" });
+    expect(simulated.status).toBe(200);
+    const { session } = (await simulated.json()).data;
+    const oldConnection = {
+      id: "legacy-ding", kind: "dingtalk", name: "旧机器人", description: "", enabled: true, clientIdHint: "ding••••2026",
+      credentialUpdatedAt: "2026-11-01T02:30:00.000Z", createdBy: "恒星管理员",
+    };
+    saveRecord("tenant:stellar", "enterpriseChannels", { ...oldConnection, workspaceIds: ["platform"] });
+    saveRecord("tenant:stellar", "enterpriseChannels", { ...oldConnection, id: "legacy-design-ding", workspaceIds: ["design"] });
+    saveRecord("stellar/design", "worksChannelBindings", {
+      id: oldConnection.id, agentId: "stellar-design-review", boundAt: "2026-11-02T02:30:00.000Z", directMessages: "workspace",
+    });
+    const previous = database();
+    previous.exec(`
+      DELETE FROM records WHERE collection = 'enterpriseChannels' AND scope NOT LIKE 'tenant:%';
+      DELETE FROM records WHERE collection IN ('enterpriseChannelTypes', 'enterpriseChannelCalls');
+      UPDATE metadata SET value = '13' WHERE key = 'seed-version';
+    `);
+    saveRecord("tenant:stellar", "enterpriseChannelTypes", { id: "wecom", enabled: false });
+    previous.close();
+    state.zentrixMockDatabase = new DatabaseSync(join(directory, "prototype.sqlite"));
+
+    const ding = await channel("dingtalk");
+    expect(ding.workspaceIds).toEqual(["platform", "design"]);
+    expect(ding.bindings).toContainEqual(expect.objectContaining({ connectionId: oldConnection.id, workspaceId: "design", state: "disabled" }));
+    expect(ding.calls.filter(({ sessionId }) => sessionId === session.id)).toEqual([
+      expect.objectContaining({ direction: "outbound", traceId: expect.any(String) }),
+      expect.objectContaining({ direction: "inbound" }),
+    ]);
+    expect(await channel("wecom")).toMatchObject({ enabled: false, workspaceIds: ["platform"] });
+  });
+});
 
 describe("Works scheduled tasks", () => {
   const path = "works/scheduled-tasks";
@@ -362,7 +515,7 @@ describe("prototype mock API", () => {
     expect(cached.prepare("SELECT collection FROM records WHERE scope = 'stellar/quality' AND id = 'legacy-without-agent'").get()?.collection).toBe("legacy-sessions");
     expect(database()).toBe(cached);
     expect((await skills.json()).data).toContainEqual(expect.objectContaining({ id: "knowledge-search" }));
-    expect(cached.prepare("SELECT value FROM metadata WHERE key = 'seed-version'").get()?.value).toBe("12");
+    expect(cached.prepare("SELECT value FROM metadata WHERE key = 'seed-version'").get()?.value).toBe("14");
     expect((await (await call("works/sessions/demo-knowledge-history-21")).json()).data)
       .toMatchObject({ agentId: "stellar-knowledge", title: "整理一份故障复盘提纲" });
   });
