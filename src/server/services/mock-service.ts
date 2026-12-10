@@ -162,6 +162,19 @@ function requirePlatformDomain(access: WorkspaceAccess, domain?: PlatformDomain)
   }
 }
 
+function listFilter(params: URLSearchParams) {
+  const workspaceId = params.get("filterWorkspaceId");
+  const query = params.get("q")?.trim().toLowerCase();
+  const fields = (["provider", "category", "status"] as const).flatMap((field) => {
+    const value = params.get(field);
+    return value && value !== "all" ? [{ field, value }] : [];
+  });
+  return (record: { id: string; workspaceId?: unknown; provider?: unknown; category?: unknown; status?: unknown }) =>
+    (!workspaceId || workspaceId === "all" || String(record.workspaceId ?? "") === workspaceId) &&
+    (!query || JSON.stringify(record).toLowerCase().includes(query)) &&
+    fields.every(({ field, value }) => String(record[field] ?? "") === value);
+}
+
 function authorize(access: WorkspaceAccess, ctx: ReturnType<typeof context>, route: RouteDefinition, method: string) {
   if (route.product === "ops") {
     requirePlatformDomain(access, route.platformDomain);
@@ -380,8 +393,22 @@ export async function handleMockRequest(request: Request, segments: string[], re
     const { enabled } = productAccess(ctx.deployment, getSetting<WorkspaceProduct[]>(`trials:${ctx.deployment}`, []));
     return handleWorksScheduledTasks(request, scope, access, ctx, enabled, segments.slice(2));
   }
-  if (route.collection === "models" && segments.length > 3) {
+  if ((routePath === connectModelsEndpoint || routePath === "connect/mcp") && segments.length > 3) {
     throw new ApiError(404, "ENDPOINT_NOT_FOUND", "接口不存在。");
+  }
+  const memberCatalog = method === "GET" && (
+    (routePath === connectModelsEndpoint && !hasWorkspacePermission(access, "connect", ctx, "manage_models")) ||
+    (routePath === "connect/mcp" && !hasWorkspacePermission(access, "connect", ctx, "manage_mcp"))
+  );
+  if (memberCatalog) {
+    const model = routePath === connectModelsEndpoint;
+    const empty = url.searchParams.get("scenario") === "empty";
+    if (id) {
+      if (empty) throw new ApiError(404, "RESOURCE_UNAVAILABLE", "当前没有可查看的资源。");
+      return readConnectMyResource(access, ctx.tenantId, model ? "model" : "mcp", identifier.parse(id));
+    }
+    const granted = readConnectMyResources(access, ctx.tenantId, empty);
+    return (model ? granted.models : granted.mcp).filter(listFilter(url.searchParams));
   }
   if (modelDetail) {
     const modelId = identifier.parse(id);
@@ -450,17 +477,8 @@ export async function handleMockRequest(request: Request, segments: string[], re
       const record = present(getVisibleRecord(identifier.parse(id)));
       return connectRequests ? withConnectRequestCalls(scope, [record])[0] : record;
     }
-    let records = url.searchParams.get("scenario") === "empty" ? [] : listRecords(scope, route.collection).filter(isVisible).map(present);
-    const filterWorkspaceId = url.searchParams.get("filterWorkspaceId");
-    if (filterWorkspaceId && filterWorkspaceId !== "all") {
-      records = records.filter((record) => String(record.workspaceId ?? "") === filterWorkspaceId);
-    }
-    const query = url.searchParams.get("q")?.trim().toLowerCase();
-    if (query) records = records.filter(record => JSON.stringify(record).toLowerCase().includes(query));
-    for (const field of ["provider", "category", "status"]) {
-      const value = url.searchParams.get(field);
-      if (value && value !== "all") records = records.filter(record => String(record[field]) === value);
-    }
+    const records = url.searchParams.get("scenario") === "empty" ? []
+      : listRecords(scope, route.collection).filter(isVisible).map(present).filter(listFilter(url.searchParams));
     return connectRequests ? withConnectRequestCalls(scope, records) : records;
   }
   if (route.collection === "members" || route.collection === "departments") {

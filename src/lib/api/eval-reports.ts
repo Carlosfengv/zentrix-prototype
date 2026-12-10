@@ -19,6 +19,7 @@ export type EvalReportQueryParams = {
   source: EvalReportSourceFilter;
   search: string;
   selectedIds: string[];
+  selectionOnly?: boolean;
 };
 
 export const defaultEvalReportQueryParams: EvalReportQueryParams = {
@@ -41,6 +42,7 @@ export const evalReportQueryParamsSchema = z.object({
   source: z.enum(["all", "works", "external-agent", "connect"]).default("all"),
   search: z.string().max(200).default(""),
   selectedIds: z.array(z.string().max(160)).max(200).default([]),
+  selectionOnly: z.boolean().optional(),
 });
 
 export type EvalDatasetRow = {
@@ -346,6 +348,7 @@ export function buildDatasetQueryString(params: EvalReportQueryParams): string {
   if (params.source && params.source !== "all") search.set("source", params.source);
   if (params.search.trim()) search.set("q", params.search.trim());
   if (params.selectedIds.length > 0) search.set("selectedIds", params.selectedIds.join(","));
+  if (params.selectionOnly) search.set("selectionOnly", "true");
   const text = search.toString();
   return text ? `?${text}` : "";
 }

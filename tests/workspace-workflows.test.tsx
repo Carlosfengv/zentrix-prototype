@@ -10,6 +10,7 @@ import { WorksModelPicker } from "../src/features/works/components/works-model-p
 import { useWorksModelSelection } from "../src/features/works/use-works-model-selection";
 import { useProductRuntime } from "../src/features/workspace/use-product-runtime";
 import { defaultMockScope } from "../src/lib/api/client";
+import { defaultEvalReportQueryParams, useEvalReportDataset } from "../src/lib/api/eval-reports";
 import { MockScopeProvider } from "../src/lib/api/hooks";
 import type { WorksMessage, WorksRunInput } from "../src/lib/api/works";
 import type { WorksModelOptions } from "../src/lib/api/works-models";
@@ -34,6 +35,23 @@ function failure(status: number, message: string) {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+});
+
+it("sends Eval dataset filters and the active scope as separate URL parameters", async () => {
+  const { wrapper: QueryWrapper } = setup();
+  const wrapper = ({ children }: { children: ReactNode }) => (
+    <QueryWrapper><MockScopeProvider value={{ ...defaultMockScope, deployment: "private", scenario: "empty" }}>{children}</MockScopeProvider></QueryWrapper>
+  );
+  const fetcher = vi.fn(async (path: string) => success(new URL(path, "http://localhost").search));
+  vi.stubGlobal("fetch", fetcher);
+  const filters = { ...defaultEvalReportQueryParams, timeRange: "24h" as const };
+  const { result, rerender } = renderHook(({ params }) => useEvalReportDataset(params), { wrapper, initialProps: { params: filters } });
+  await waitFor(() => expect(result.current.isSuccess).toBe(true));
+  const paramsSent = () => Object.fromEntries(new URL(fetcher.mock.calls.at(-1)![0], "http://localhost").searchParams);
+  expect(paramsSent()).toEqual({ timeRange: "24h", deployment: "private", tenantId: "stellar", workspaceId: "platform", scenario: "empty" });
+  rerender({ params: { ...filters, workspaceId: "design", search: "费用 & 延迟?", selectedIds: ["request-1", "request-2"] } });
+  await waitFor(() => expect(result.current.isSuccess).toBe(true));
+  expect(paramsSent()).toMatchObject({ filterWorkspaceId: "design", q: "费用 & 延迟?", selectedIds: "request-1,request-2", deployment: "private" });
 });
 
 it("keeps model lists exclusive and applies the selected order to the quick menu", async () => {

@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { GET, POST, PATCH, DELETE } from "@/app/api/v1/[...path]/route";
 import type { EvalReport, EvalReportDatasetResponse, EvalReportSummary } from "@/lib/api/eval-reports";
+import { defaultEvalReportQueryParams } from "@/lib/api/eval-reports";
+import { exportReportMarkdownWithTables } from "@/features/eval/reports/eval-report-renderer";
 import { mockAccountById } from "@/server/mock/accounts";
 import { mockLoginPassword } from "@/server/mock/local-config";
 
@@ -32,6 +34,12 @@ async function signIn(accountId: string) {
   const cookie = response.headers.get("set-cookie")?.split(";")[0] ?? "";
   expect(cookie).toContain("zentrix_mock_session=");
   return cookie;
+}
+
+async function reportData<T = EvalReport>(cookie: string, path: string, method = "GET", body?: unknown, query = ""): Promise<T> {
+  const response = await call(path, method, body, query, cookie);
+  expect(response.status).toBe(200);
+  return (await response.json()).data;
 }
 
 describe("eval conversational reports API", () => {
@@ -86,6 +94,109 @@ describe("eval conversational reports API", () => {
     expect((await call("eval/report-dataset", "GET", undefined, "deployment=private", admin)).status).toBe(403);
     // Regular member still cannot read tenant-wide eval traces
     expect((await call("eval/requests", "GET", undefined, "tenantId=stellar", member)).status).toBe(403);
+  });
+
+  it("renders live detail, list, export and copy from the recipient's data and chart settings", async () => {
+    const [admin, designer] = await Promise.all([signIn("stellar-admin"), signIn("stellar-designer")]);
+    const params = { ...defaultEvalReportQueryParams, timeRange: "all" };
+    const personal = await reportData<EvalReportDatasetResponse>(designer, "eval/report-dataset", "GET", undefined, "timeRange=all");
+    const tenant = await reportData<EvalReportDatasetResponse>(admin, "eval/report-dataset", "GET", undefined, "timeRange=all");
+    const privateRow = tenant.rows.find((row) => row.ownerId === "stellar-admin")!;
+    const { id } = await reportData(admin, "eval/reports", "POST", { title: "质量周报" });
+    const path = `eval/reports/${id}`;
+    const generated = await reportData(admin, `${path}/generate`, "POST", { prompt: "仅供创建人的提问", queryParams: params });
+    const chart = {
+      id: "author-chart", type: "pie", title: "内部统计", subtitle: "仅供创建人的说明",
+      datasetRef: "by_workspace", xKey: "label", series: [{ key: "requests", label: "内部统计" }],
+    };
+    const edited = await reportData(admin, `${path}/revisions`, "POST", {
+      markdown: `租户调用数为 ${tenant.rows.length}\n\n\`\`\`chart\n${JSON.stringify(chart)}\n\`\`\``, summary: "内部统计",
+    });
+    await reportData(admin, `${path}/share`, "PATCH", { enabled: true, mode: "live", audience: "tenant" });
+    const view = await reportData(designer, path);
+    const [revision] = view.revisions;
+    expect(view.revisions).toHaveLength(1);
+    expect(view.messages).toEqual([]);
+    expect(revision.id).toBe(edited.activeRevisionId);
+    expect(revision.datasets).toEqual(personal.datasets);
+    expect(view.effectiveDatasets).toEqual(personal.datasets);
+    expect(revision.markdown).toContain(`共 ${personal.rows.length} 条调用`);
+    expect(revision.markdown).toContain('"type": "pie"');
+    expect(revision.scopeLabel).toContain("本人调用");
+    const exported = exportReportMarkdownWithTables(revision.markdown, revision.datasets);
+    expect(exported).toContain(`| 设计协作 | ${personal.rows.length} |`);
+    const hub = await reportData<EvalReportSummary[]>(designer, "eval/reports");
+    const entry = hub.find((r) => r.id === id)!;
+    const copy = await reportData(designer, `${path}/duplicate`, "POST");
+    expect(copy.revisions[0]).toMatchObject({ markdown: revision.markdown, datasets: personal.datasets });
+    const visible = JSON.stringify([view, entry, exported, copy]);
+    for (const field of ["内部统计", "仅供创建人", "租户调用数为", generated.activeRevisionId, "author-chart"]) {
+      expect(visible).not.toContain(field);
+    }
+    const owner = await reportData(admin, path);
+    expect(owner.revisions).toHaveLength(2);
+    expect(owner.messages).toHaveLength(2);
+
+    await reportData(admin, path, "PATCH", { queryParams: { ...params, selectedIds: [privateRow.id] } });
+    const empty = await reportData(designer, path);
+    expect(empty.revisions[0].datasets.overview.totalRequests).toBe(0);
+    expect(empty.revisions[0].markdown).toContain("没有匹配的调用");
+    expect(empty.queryParams).toMatchObject({ selectedIds: [], selectionOnly: true });
+    expect(JSON.stringify(empty)).not.toContain(privateRow.id);
+    const emptyCopy = await reportData(designer, `${path}/duplicate`, "POST");
+    expect((await call(`eval/reports/${emptyCopy.id}/generate`, "POST", {
+      prompt: "重新统计", queryParams: emptyCopy.queryParams,
+    }, "", designer)).status).toBe(400);
+  });
+
+  it("pins the shared snapshot across later edits, the hub, exported Markdown and a personal copy", async () => {
+    const [admin, designer] = await Promise.all([signIn("stellar-admin"), signIn("stellar-designer")]);
+    const { id } = await reportData(admin, "eval/reports", "POST", {});
+    const path = `eval/reports/${id}`;
+    const share = { enabled: true, mode: "snapshot", audience: "tenant" };
+    expect((await call(`${path}/share`, "PATCH", share, "", admin)).status).toBe(400);
+    const tenant = await reportData<EvalReportDatasetResponse>(admin, "eval/report-dataset", "GET", undefined, "timeRange=all");
+    const selectedId = tenant.rows.find((row) => row.ownerId === "stellar-admin")!.id;
+    const first = await reportData(admin, `${path}/generate`, "POST", {
+      prompt: "生成成本周报", queryParams: { timeRange: "all", selectedIds: [selectedId] },
+    });
+    const pinned = first.revisions[0];
+    await reportData(admin, `${path}/share`, "PATCH", { ...share, snapshotRevisionId: pinned.id });
+    const next = await reportData(admin, `${path}/revisions`, "POST", {
+      title: "尚未分享的标题", summary: "尚未分享的摘要", markdown: "# 尚未分享的正文", queryParams: { status: "failed" },
+    });
+    expect((await call(`${path}/share`, "PATCH", { ...share, snapshotRevisionId: "missing" }, "", admin)).status).toBe(400);
+    const snapshot = await reportData(designer, path);
+    const hub = await reportData<EvalReportSummary[]>(designer, "eval/reports");
+    const entry = hub.find((r) => r.id === id)!;
+    const copy = await reportData(designer, `${path}/duplicate`, "POST");
+    expect(snapshot).toMatchObject({ title: pinned.title, activeRevisionId: pinned.id, messages: [], effectiveDatasets: pinned.datasets });
+    expect(snapshot.revisions).toHaveLength(1);
+    expect(snapshot.revisions[0]).toMatchObject({ id: pinned.id, markdown: pinned.markdown, datasets: pinned.datasets });
+    expect(snapshot.revisions[0]).not.toHaveProperty("messageId");
+    expect(entry).toMatchObject({ title: pinned.title, revisionCount: 1, latestVersion: 1, latestSummary: pinned.summary });
+    expect(copy.revisions[0]).toMatchObject({ markdown: pinned.markdown, datasets: pinned.datasets, scopeLabel: pinned.scopeLabel });
+    expect(copy.queryParams.timeRange).toBe("all");
+    const exported = exportReportMarkdownWithTables(snapshot.revisions[0].markdown, snapshot.revisions[0].datasets);
+    expect(exported).toBe(exportReportMarkdownWithTables(pinned.markdown, pinned.datasets));
+    expect(JSON.stringify([snapshot, entry, copy, exported])).not.toContain("尚未分享");
+    expect(JSON.stringify([snapshot, copy])).not.toContain(selectedId);
+    expect(JSON.stringify(snapshot)).not.toContain(next.activeRevisionId);
+    await reportData(admin, `${path}/share`, "PATCH", { ...share, enabled: false, audience: "private" });
+    expect((await call(path, "GET", undefined, "", designer)).status).toBe(403);
+    expect((await call(`${path}/duplicate`, "POST", undefined, "", designer)).status).toBe(403);
+  });
+
+  it("freezes the displayed aggregates when publishing a seeded report as a snapshot", async () => {
+    const [admin, designer] = await Promise.all([signIn("stellar-admin"), signIn("stellar-designer")]);
+    const path = "eval/reports/rep-stellar-weekly-gateway";
+    const preview = await reportData(admin, path);
+    expect(preview.effectiveDatasets).toBeDefined();
+    await reportData(admin, `${path}/share`, "PATCH", {
+      enabled: true, mode: "snapshot", audience: "tenant", snapshotRevisionId: preview.activeRevisionId,
+    });
+    const snapshot = await reportData(designer, path);
+    expect(snapshot.revisions[0].datasets).toEqual(preview.effectiveDatasets);
   });
 
   it("supports report generation, block-targeted revision, manual save, restore, and permission-scoped sharing", async () => {

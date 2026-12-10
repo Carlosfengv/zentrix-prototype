@@ -16,7 +16,7 @@ import type { WorksFileSpace } from "../src/lib/api/works-files";
 import { nextWorksTaskRuns, type WorksTaskDetail } from "../src/lib/api/works-scheduled-tasks";
 import { database, resetDatabase, saveRecord } from "../src/server/repositories/database";
 import { mockLoginPassword } from "../src/server/mock/local-config";
-import { mockAccountById } from "../src/server/mock/accounts";
+import { memberIdForAccount, mockAccountById } from "../src/server/mock/accounts";
 import openRouterSnapshot from "../src/server/mock/openrouter-models.json";
 import { DatabaseSync } from "node:sqlite";
 
@@ -547,7 +547,9 @@ describe("prototype mock API", () => {
     expect((await call(modelPath, "PATCH", {
       published: true, distributionTargets: [{ targetType: "workspace", targetId: "platform" }],
     }, "", manager)).status).toBe(200);
-    expect((await call(mcpPath, "PATCH", { distributionTargets: [{ targetType: "user", targetId: "stellar-user" }] }, "", manager)).status).toBe(200);
+    expect((await call(mcpPath, "PATCH", { distributionTargets: [
+      { targetType: "user", targetId: "stellar-user" }, { targetType: "workspace", targetId: "quality" },
+    ] }, "", manager)).status).toBe(200);
     const memberView = await personal(member, design);
     expect(memberView.models.find(({ id }) => id === model)?.access).toMatchObject({
       workspaces: [{ id: "platform", label: "平台工程" }],
@@ -556,6 +558,18 @@ describe("prototype mock API", () => {
     expect(memberView.mcp.find(({ id }) => id === mcp)?.access.sources[0].target.targetId).toBe("stellar-user");
     expect((await personal(designer)).models.find(({ id }) => id === model)).toBeUndefined();
     expect((await personal(designer)).mcp.find(({ id }) => id === mcp)).toBeUndefined();
+    for (const [path, kind] of [[modelPath, "models"], [mcpPath, "mcp"]] as const) {
+      expect((await call(path, "GET", undefined, design, designer)).status).toBe(404);
+      const catalog = await call(`connect/${kind}`, "GET", undefined, design, member);
+      expect((await catalog.json()).data).toEqual(memberView[kind]);
+    }
+    const personalMcp = (await (await call(mcpPath, "GET", undefined, design, member)).json()).data;
+    expect(personalMcp.access.sources[0].target.targetId).toBe("stellar-user");
+    for (const field of ["distribution", "visibility", "endpointDisplay", "credentialsConfigured", "usage"]) {
+      expect(personalMcp).not.toHaveProperty(field);
+    }
+    expect(personalMcp.access.sources).toHaveLength(1);
+    expect((await (await call(mcpPath, "GET", undefined, design, manager)).json()).data.distribution.targets).toHaveLength(2);
     expect((await call(`works/apps/${mcp}`, "GET", undefined, platform, member)).status).toBe(200);
     expect((await call("connect/my-resources", "GET", undefined, "tenantId=polaris&workspaceId=research", member)).status).toBe(403);
 
@@ -779,6 +793,27 @@ describe("prototype mock API", () => {
     expect((await call("works/files", "POST", star, "", member)).status).toBe(200);
     expect((await fileSpace(member)).entries.find(({ id }) => id === copyId)?.starred).toBe(true);
     expect((await fileSpace()).entries.find(({ id }) => id === copyId)?.starred).toBe(false);
+  });
+
+  it("adds the new designer to a v17 database without restoring removed directory accounts", async () => {
+    const db = database();
+    const scope = "tenant:stellar";
+    const adminId = memberIdForAccount("stellar-admin");
+    const designerId = memberIdForAccount("stellar-designer");
+    db.prepare("DELETE FROM records WHERE scope = ? AND collection = 'members' AND id IN (?, ?)").run(scope, adminId, designerId);
+    db.prepare("DELETE FROM records WHERE scope = 'tenant:polaris' AND collection = 'members' AND id = 'polaris-researcher'").run();
+    db.prepare("UPDATE records SET payload = json_set(payload, '$.status', 'suspended') WHERE scope = ? AND collection = 'members' AND id = ?")
+      .run(scope, memberIdForAccount("stellar-user"));
+    db.prepare("UPDATE metadata SET value = '17' WHERE key = 'seed-version'").run();
+    db.close();
+    delete state.zentrixMockDatabase;
+
+    const member = database().prepare("SELECT json_extract(payload, '$.status') AS status FROM records WHERE scope = ? AND collection = 'members' AND id = ?");
+    expect(member.get(scope, adminId)).toBeUndefined();
+    expect(member.get("tenant:polaris", "polaris-researcher")).toBeUndefined();
+    expect(member.get(scope, memberIdForAccount("stellar-user"))?.status).toBe("suspended");
+    expect(member.get(scope, designerId)?.status).toBe("active");
+    expect(await signIn("stellar-designer")).toBeTruthy();
   });
 
   it("migrates a cached v2 database after a module reload and preserves existing Works data", async () => {
@@ -1202,20 +1237,17 @@ describe("prototype mock API", () => {
       published: false,
       audit: [expect.objectContaining({ actor: "恒星管理员", fields: ["displayName", "displayDescription", "published"] })],
     });
-    const memberView = await memberDetail("workspaceId=design");
-    expect(memberView).toMatchObject({
-      name: "GLM 5.2 测试", displayDescription, availability: "unpublished",
-      openRouter: { modelId: "z-ai/glm-5.2", capturedOn: "2026-12-01" },
-    });
-    expect(memberView).not.toHaveProperty("modelAudit");
-    expect(memberView).not.toHaveProperty("management");
+    expect((await call(path, "GET", undefined, "workspaceId=design", member)).status).toBe(404);
     const catalog = (await (await call("connect/models", "GET", undefined, "", member)).json()).data;
-    expect(catalog.find((model: { id: string }) => model.id === "glm-5.2")).toMatchObject({ name: "GLM 5.2 测试" });
+    expect(catalog.find((model: { id: string }) => model.id === "glm-5.2")).toBeUndefined();
+    expect((await (await call(path, "GET", undefined, "", manager)).json()).data).toMatchObject({
+      name: "GLM 5.2 测试", displayDescription, availability: "unpublished",
+    });
 
     const otherTenant = await call(path, "GET", undefined, "tenantId=polaris&workspaceId=research");
     expect((await otherTenant.json()).data).toMatchObject({ name: "GLM-5.2", availability: "available" });
     expect((await call(path, "PATCH", { published: true, directDistribution: false }, "", manager)).status).toBe(200);
-    expect(await memberDetail()).toMatchObject({ availability: "not_distributed" });
+    expect((await call(path, "GET", undefined, "", member)).status).toBe(404);
 
     const groupModel = await call("connect/models/gpt-4-1", "PATCH", { directDistribution: false }, "", manager);
     expect((await groupModel.json()).data).toMatchObject({

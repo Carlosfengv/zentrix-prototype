@@ -29,6 +29,7 @@ import { hasWorkspacePermission, type WorkspaceAccess } from "@/features/workspa
 import { getRecord, listRecords, removeRecord, saveRecord, tenantRecordScope, type MockRecord } from "../repositories/database";
 import { ApiError } from "./api-error";
 import { withConnectRequestCalls } from "./connect-request-log";
+import { liveReportContent, viewerQueryParams } from "./eval-report-live-view";
 import type { StoredEvalReport } from "../mock/eval-report-seeds";
 
 const createReportSchema = z.object({
@@ -415,7 +416,7 @@ export function queryEvalReportDataset(
   const allRows = normalizeRows(access, resolved, emptyScenario);
   const filteredRows = applyRowFilters(allRows, params);
   const selectedSet = new Set(params.selectedIds);
-  const activeRows = selectedSet.size > 0
+  const activeRows = selectedSet.size > 0 || params.selectionOnly
     ? filteredRows.filter((row) => selectedSet.has(row.id))
     : filteredRows;
   const datasets = aggregateRows(activeRows);
@@ -456,6 +457,7 @@ function parseQueryParamsFromUrl(url: URL): EvalReportQueryParams {
     source: url.searchParams.get("source") ?? "all",
     search: url.searchParams.get("q") ?? "",
     selectedIds: selectedRaw ? selectedRaw.split(",").map((item) => item.trim()).filter(Boolean) : [],
+    selectionOnly: url.searchParams.get("selectionOnly") === "true",
   });
 }
 
@@ -498,6 +500,30 @@ function canViewReport(access: WorkspaceAccess, resolved: ResolvedEvalReportScop
   return { visible: false, isOwner: false, viewerMode: "snapshot", canEdit: false, canShare: false };
 }
 
+function reportViewRevision(report: StoredEvalReport, snapshot: boolean) {
+  if (snapshot) return report.revisions.find(({ id }) => id === report.share.snapshotRevisionId);
+  return report.revisions.find(({ id }) => id === report.activeRevisionId) ?? report.revisions.at(-1);
+}
+
+function recipientShare(report: StoredEvalReport, resolved: ResolvedEvalReportScope) {
+  return {
+    ...report.share,
+    workspaceIds: report.share.workspaceIds.filter((id) => resolved.allowedWorkspaceIds.has(id)),
+    snapshotRevisionId: report.share.mode === "snapshot" ? report.share.snapshotRevisionId : undefined,
+  };
+}
+
+function revisionMetadata({ id, version, source, createdAt, createdBy }: EvalReportRevision) {
+  return { id, version, source, createdAt, createdBy };
+}
+
+function seedPreviewDatasets(access: WorkspaceAccess, report: StoredEvalReport, emptyScenario: boolean) {
+  const latest = report.revisions.at(-1);
+  if (!latest || !/^rev-(stellar|polaris)-/.test(latest.id)) return undefined;
+  if (report.share.enabled && report.share.mode === "snapshot" && report.share.snapshotRevisionId === latest.id) return undefined;
+  return queryEvalReportDataset(access, report.tenantId, latest.queryParams, emptyScenario).datasets;
+}
+
 function presentReport(
   access: WorkspaceAccess,
   resolved: ResolvedEvalReportScope,
@@ -507,41 +533,47 @@ function presentReport(
   const perm = canViewReport(access, resolved, report);
   if (!perm.visible) throw new ApiError(403, "REPORT_FORBIDDEN", "当前账号无权查看该报表。");
 
-  let effectiveDatasets: EvalReportDatasetMap | undefined;
-  let viewerNotice: string | undefined;
-
+  const permissions = {
+    isOwner: perm.isOwner, canEdit: perm.canEdit, canShare: perm.canShare, viewerMode: perm.viewerMode,
+    canShareTenant: resolved.canShareTenant, allowedWorkspaces: resolved.allowedWorkspaces,
+  };
   if (!perm.isOwner && report.share.enabled) {
-    if (report.share.mode === "snapshot") {
-      const snapRev = report.revisions.find((r) => r.id === report.share.snapshotRevisionId) ?? report.revisions.at(-1);
-      effectiveDatasets = snapRev?.datasets;
-      viewerNotice = `静态快照 · v${snapRev?.version ?? 1} · 由 ${report.ownerName} 分享（仅含聚合统计，不含原始请求明细）`;
-    } else {
-      const liveData = queryEvalReportDataset(access, resolved.tenantId, report.queryParams, emptyScenario);
-      effectiveDatasets = liveData.datasets;
-      viewerNotice = resolved.mode === "personal"
-        ? `动态权限视图 · 已按您的账号权限（${resolved.scopeLabel}）实时重算数据（命中 ${liveData.datasets.overview.totalRequests} 条调用）`
-        : `动态权限视图 · 已按当前租户权限实时重算数据（命中 ${liveData.datasets.overview.totalRequests} 条调用）`;
+    const snapshot = report.share.mode === "snapshot";
+    const source = reportViewRevision(report, snapshot);
+    const shared = {
+      ...permissions, id: report.id, tenantId: report.tenantId, ownerId: report.ownerId,
+      ownerName: report.ownerName, createdAt: report.createdAt, share: recipientShare(report, resolved), messages: [],
+    };
+    if (snapshot) {
+      if (!source) throw new ApiError(404, "REVISION_NOT_FOUND", "分享的快照版本不存在。");
+      const { title, markdown, summary, datasets, scopeLabel, queryParams: params } = source;
+      const queryParams = {
+        ...params, search: "", selectedIds: [],
+        selectionOnly: Boolean(params.selectionOnly || params.selectedIds.length || params.search),
+      };
+      const revision = { ...revisionMetadata(source), title, markdown, summary, datasets, scopeLabel, queryParams };
+      return {
+        ...shared, title, updatedAt: report.share.updatedAt ?? source.createdAt, queryParams,
+        activeRevisionId: source.id, revisions: [revision], effectiveDatasets: datasets,
+        viewerNotice: `静态快照 · v${source.version} · ${scopeLabel} · 由 ${report.ownerName} 分享`,
+      };
     }
-  } else {
-    // Hydrate owner's seeded placeholder datasets with live computed numbers when datasets are from initial seed.
-    const latest = report.revisions.at(-1);
-    if (latest && (latest.id.startsWith("rev-stellar-") || latest.id.startsWith("rev-polaris-"))) {
-      const liveData = queryEvalReportDataset(access, resolved.tenantId, latest.queryParams, emptyScenario);
-      effectiveDatasets = liveData.datasets;
-    }
+
+    const data = queryEvalReportDataset(access, resolved.tenantId, report.queryParams, emptyScenario);
+    const queryParams = viewerQueryParams(report.queryParams, data);
+    const scopeLabel = describeContext(data.scopeSummary, queryParams);
+    const revision = source && {
+      ...revisionMetadata(source), title: report.title, datasets: data.datasets, scopeLabel, queryParams,
+      ...liveReportContent(report.title, source.markdown, data, scopeLabel),
+    };
+    return {
+      ...shared, title: report.title, updatedAt: report.updatedAt, queryParams,
+      activeRevisionId: revision?.id, revisions: revision ? [revision] : [], effectiveDatasets: data.datasets,
+      viewerNotice: `动态权限视图 · ${resolved.scopeLabel} · 命中 ${data.datasets.overview.totalRequests} 条调用`,
+    };
   }
 
-  return {
-    ...report,
-    isOwner: perm.isOwner,
-    canEdit: perm.canEdit,
-    canShare: perm.canShare,
-    canShareTenant: resolved.canShareTenant,
-    allowedWorkspaces: resolved.allowedWorkspaces,
-    viewerMode: perm.viewerMode,
-    viewerNotice,
-    effectiveDatasets,
-  };
+  return { ...report, ...permissions, effectiveDatasets: seedPreviewDatasets(access, report, emptyScenario) };
 }
 
 function summarizeReport(
@@ -551,21 +583,25 @@ function summarizeReport(
 ): EvalReportSummary | null {
   const perm = canViewReport(access, resolved, report);
   if (!perm.visible) return null;
-  const latest = report.revisions.at(-1);
+  const shared = !perm.isOwner && report.share.enabled;
+  const snapshot = shared && report.share.mode === "snapshot";
+  const latest = reportViewRevision(report, snapshot);
+  if (snapshot && !latest) return null;
+  const live = shared && !snapshot;
   return {
     id: report.id,
     tenantId: report.tenantId,
-    title: report.title,
+    title: snapshot && latest ? latest.title : report.title,
     ownerId: report.ownerId,
     ownerName: report.ownerName,
-    activeRevisionId: report.activeRevisionId ?? latest?.id,
-    revisionCount: report.revisions.length,
+    activeRevisionId: latest?.id,
+    revisionCount: shared ? Number(Boolean(latest)) : report.revisions.length,
     latestVersion: latest?.version ?? 0,
-    latestSummary: latest?.summary ?? "尚未生成报表内容",
-    scopeLabel: latest?.scopeLabel ?? resolved.scopeLabel,
-    share: report.share,
+    latestSummary: live && latest ? "按当前账号权限实时计算" : latest?.summary ?? "尚未生成报表内容",
+    scopeLabel: live ? resolved.scopeLabel : latest?.scopeLabel ?? resolved.scopeLabel,
+    share: shared ? recipientShare(report, resolved) : report.share,
     createdAt: report.createdAt,
-    updatedAt: report.updatedAt,
+    updatedAt: snapshot && latest ? report.share.updatedAt ?? latest.createdAt : report.updatedAt,
     isOwner: perm.isOwner,
     canEdit: perm.canEdit,
     canShare: perm.canShare,
@@ -589,7 +625,7 @@ function describeContext(scopeSummary: EvalReportScopeSummary, params: EvalRepor
     parts.push(params.status === "failed" ? "仅失败" : params.status === "degraded" ? "仅降级" : "仅成功");
   }
   if (params.model !== "all") parts.push(`模型：${params.model}`);
-  if (scopeSummary.selectedCount > 0) parts.push(`已勾选 ${scopeSummary.selectedCount} 条`);
+  if (params.selectionOnly || params.selectedIds.length) parts.push(`已勾选 ${scopeSummary.selectedCount} 条`);
   else parts.push(`${scopeSummary.filteredCount} 条调用`);
   return parts.join(" · ");
 }
@@ -1083,24 +1119,24 @@ export async function handleEvalReports(
     if (!resolved.canWrite) throw new ApiError(403, "WRITE_FORBIDDEN", "当前账号只有只读权限，无法复制报表。");
     const now = new Date().toISOString();
     const copyId = `rep-${randomUUID().slice(0, 8)}`;
-    const liveData = queryEvalReportDataset(access, tenantId, existing.queryParams, emptyScenario);
-    const sourceRev = existing.revisions.find((r) => r.id === existing.activeRevisionId) ?? existing.revisions.at(-1);
+    const view = presentReport(access, resolved, existing, emptyScenario);
+    const sourceRev = view.revisions.find((revision) => revision.id === view.activeRevisionId) ?? view.revisions.at(-1);
     const copiedRevisions: EvalReportRevision[] = sourceRev ? [{
       ...sourceRev,
       id: `rev-${randomUUID().slice(0, 8)}`,
       version: 1,
-      datasets: existing.share.mode === "snapshot" && !perm.isOwner ? sourceRev.datasets : liveData.datasets,
-      scopeLabel: resolved.scopeLabel,
+      datasets: view.effectiveDatasets ?? sourceRev.datasets,
+      messageId: undefined,
       createdAt: now,
       createdBy: access.account.displayName,
     }] : [];
     const copy: StoredEvalReport = {
       id: copyId,
       tenantId,
-      title: `${existing.title}（副本）`,
+      title: `${view.title}（副本）`,
       ownerId: access.account.id,
       ownerName: access.account.displayName,
-      queryParams: existing.queryParams,
+      queryParams: view.queryParams,
       activeRevisionId: copiedRevisions[0]?.id,
       revisions: copiedRevisions,
       messages: [],
@@ -1273,14 +1309,25 @@ export async function handleEvalReports(
     if (input.enabled && input.audience === "workspaces" && workspaceIds.length === 0) {
       throw new ApiError(400, "WORKSPACES_REQUIRED", "请至少选择一个您有权限的工作空间。");
     }
-    const snapshotRevisionId = input.snapshotRevisionId && existing.revisions.some((r) => r.id === input.snapshotRevisionId)
-      ? input.snapshotRevisionId
-      : existing.activeRevisionId ?? existing.revisions.at(-1)?.id;
+    const enabled = input.enabled && input.audience !== "private";
+    let snapshotRevisionId: string | undefined;
+    let revisions = existing.revisions;
+    if (enabled && input.mode === "snapshot") {
+      snapshotRevisionId = input.snapshotRevisionId ?? existing.share.snapshotRevisionId ?? existing.activeRevisionId ?? existing.revisions.at(-1)?.id;
+      if (!existing.revisions.some(({ id }) => id === snapshotRevisionId)) {
+        throw new ApiError(400, "SNAPSHOT_REVISION_REQUIRED", "请选择一个已生成的报表版本再分享快照。");
+      }
+      if (snapshotRevisionId === revisions.at(-1)?.id) {
+        const preview = seedPreviewDatasets(access, existing, emptyScenario);
+        if (preview) revisions = revisions.map((rev) => rev.id === snapshotRevisionId ? { ...rev, datasets: preview } : rev);
+      }
+    }
     const now = new Date().toISOString();
     const updated: StoredEvalReport = {
       ...existing,
+      revisions,
       share: {
-        enabled: input.enabled && input.audience !== "private",
+        enabled,
         mode: input.mode,
         audience: input.enabled ? input.audience : "private",
         workspaceIds: input.audience === "workspaces" ? workspaceIds : [],

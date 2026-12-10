@@ -23,7 +23,10 @@ type MockRequestOptions = {
 
 export async function mockResponse(path: string, options: MockRequestOptions = {}): Promise<Response> {
   const scope = options.scope ?? defaultMockScope;
-  const query = new URLSearchParams({ deployment: scope.deployment });
+  const separator = path.indexOf("?");
+  const pathname = separator < 0 ? path : path.slice(0, separator);
+  const query = new URLSearchParams(separator < 0 ? "" : path.slice(separator + 1));
+  query.set("deployment", scope.deployment);
   if (scope.tenantId) query.set("tenantId", scope.tenantId);
   if (scope.workspaceId) query.set("workspaceId", scope.workspaceId);
   if (scope.scenario && scope.scenario !== "normal") query.set("scenario", scope.scenario);
@@ -31,7 +34,7 @@ export async function mockResponse(path: string, options: MockRequestOptions = {
   const form = options.body instanceof FormData ? options.body : undefined;
   if (options.body !== undefined && !form) headers.set("Content-Type", "application/json");
   if (scope.sessionId) headers.set("X-Mock-Session", scope.sessionId);
-  const response = await fetch(`/api/v1/${path}?${query}`, {
+  const response = await fetch(`/api/v1/${pathname}?${query}`, {
     method: options.method ?? "GET", signal: options.signal, headers,
     body: form ?? (options.body === undefined ? undefined : JSON.stringify(options.body)),
   });

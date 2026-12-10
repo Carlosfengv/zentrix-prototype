@@ -169,7 +169,7 @@ export function EvalReportShareDialog({
                   <InlineNoticeContent>
                     {mode === "snapshot"
                       ? "静态快照仅冻结该版本的 Markdown 与聚合图表指标，不包含任何原始请求明细或 Prompt 文本。"
-                      : "动态权限视图在接收人打开时，按接收人自身的数据权限重新聚合计算；无权空间数据自动过滤。"}
+                      : "接收人看到的正文、指标和图表按本人权限重新生成。需要保留手写正文时，可选择静态快照。"}
                   </InlineNoticeContent>
                 </InlineNotice>
               </div>

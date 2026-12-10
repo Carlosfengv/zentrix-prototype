@@ -100,7 +100,8 @@ export function EvalReportStudio({
     });
   }, [report, initialFilter]);
 
-  const datasetQuery = useEvalReportDataset(queryParams, Boolean(report));
+  const isSharedSnapshot = report?.viewerMode === "snapshot";
+  const datasetQuery = useEvalReportDataset(queryParams, Boolean(report) && !isSharedSnapshot);
   const generateMutation = useGenerateEvalReport(reportId);
   const saveManualMutation = useSaveEvalReportManual(reportId);
   const restoreMutation = useRestoreEvalReportRevision(reportId);
@@ -173,8 +174,9 @@ export function EvalReportStudio({
 
   const scopeSummary = datasetQuery.data?.scopeSummary;
   const contextChipLabel = useMemo(() => {
+    if (isSharedSnapshot && activeRevision) return activeRevision.scopeLabel;
     const timeText = queryParams.timeRange === "1h" ? "近 1 小时" : queryParams.timeRange === "24h" ? "近 24 小时" : queryParams.timeRange === "7d" ? "近 7 天" : "全部时间";
-    if (queryParams.selectedIds.length > 0) {
+    if (queryParams.selectedIds.length > 0 || queryParams.selectionOnly) {
       return `${timeText} · 已勾选 ${queryParams.selectedIds.length} 条请求`;
     }
     const count = scopeSummary?.filteredCount ?? 0;
@@ -182,7 +184,7 @@ export function EvalReportStudio({
       ? (scopeSummary?.allowedWorkspaces.find(({ id }) => id === queryParams.workspaceId)?.label ?? queryParams.workspaceId)
       : (scopeSummary?.mode === "personal" ? "本人有权数据" : scopeSummary?.tenantLabel ?? "当前租户");
     return `${timeText} · ${scopeName} · ${count} 条调用`;
-  }, [queryParams, scopeSummary]);
+  }, [queryParams, scopeSummary, isSharedSnapshot, activeRevision]);
 
   const handleSend = async (rawText: string) => {
     const text = rawText.trim();
@@ -481,7 +483,7 @@ export function EvalReportStudio({
     </div>
   );
 
-  const rightWorkspace = (
+  const rightWorkspace = isSharedSnapshot ? reportCanvasSection : (
     <div className="flex size-full min-h-0 min-w-0 flex-col overflow-hidden bg-surface-floating">
       {/* Top Tabs switching between Data Source (DataGrid) and Report Canvas */}
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b-hairline border-border px-4 py-2">
@@ -565,11 +567,11 @@ export function EvalReportStudio({
               <Badge size="sm" status={queryParams.selectedIds.length > 0 ? "info" : "neutral"}>
                 {contextChipLabel}
               </Badge>
-              {queryParams.selectedIds.length > 0 && (
+              {!isSharedSnapshot && (queryParams.selectedIds.length > 0 || queryParams.selectionOnly) && (
                 <button
                   type="button"
                   className="text-label text-fg-subtle underline hover:text-fg-default"
-                  onClick={() => setQueryParams((prev) => ({ ...prev, selectedIds: [] }))}
+                  onClick={() => setQueryParams((prev) => ({ ...prev, selectedIds: [], selectionOnly: false }))}
                 >
                   恢复全集
                 </button>

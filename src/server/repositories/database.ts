@@ -313,15 +313,17 @@ function initializeWorksScheduledTasks(db: DatabaseSync) {
   }
 }
 
-function initializeDirectoryAccounts(db: DatabaseSync) {
+function initializeDirectoryAccounts(db: DatabaseSync, onlyAccount?: (typeof mockAccounts)[number]["id"]) {
   const insert = db.prepare("INSERT OR IGNORE INTO records(scope, collection, id, payload) VALUES (?, ?, ?, ?)");
   const northDepartment = { id: "polaris-research", name: "北辰研发部", status: "active" };
   const northMember = {
     id: "polaris-researcher", name: "林星", email: "linxing@polaris.example", functionGroup: "研发",
     status: "active", departmentId: northDepartment.id, departmentPath: [northDepartment.name],
   };
-  insert.run(tenantRecordScope("polaris"), "departments", northDepartment.id, JSON.stringify(northDepartment));
-  insert.run(tenantRecordScope("polaris"), "members", northMember.id, JSON.stringify(northMember));
+  if (!onlyAccount) {
+    insert.run(tenantRecordScope("polaris"), "departments", northDepartment.id, JSON.stringify(northDepartment));
+    insert.run(tenantRecordScope("polaris"), "members", northMember.id, JSON.stringify(northMember));
+  }
   const stellarScope = tenantRecordScope("stellar");
   const departmentForFixture = db.prepare("SELECT payload FROM records WHERE scope = ? AND collection = 'departments' AND id = ?");
   const root = departmentForFixture.get(stellarScope, "research-and-development");
@@ -329,6 +331,7 @@ function initializeDirectoryAccounts(db: DatabaseSync) {
   const platform = stellarDepartment?.children?.find(({ id }) => id === "platform");
   const stellarPath = stellarDepartment && platform ? [stellarDepartment.name, platform.name] : [];
   for (const account of mockAccounts) {
+    if (onlyAccount && account.id !== onlyAccount) continue;
     const profile = account.id === "carlos" ? seed.profile : {
       displayName: account.displayName, email: account.email, avatarLabel: account.avatarLabel, devices: [],
     };
@@ -535,7 +538,7 @@ function migrateDatabase(db: DatabaseSync) {
       db.prepare("UPDATE metadata SET value = '17' WHERE key = 'seed-version'").run();
     }
     if (version() === "17") {
-      initializeDirectoryAccounts(db);
+      initializeDirectoryAccounts(db, "stellar-designer");
       initializeConnectModelGroup(db);
       db.prepare("UPDATE metadata SET value = '18' WHERE key = 'seed-version'").run();
     }

@@ -137,7 +137,7 @@ export function EvalReportDataGrid({
     const selectedIds = Object.entries(nextState)
       .filter(([, checked]) => Boolean(checked))
       .map(([id]) => id);
-    onQueryParamsChange({ ...queryParams, selectedIds });
+    onQueryParamsChange({ ...queryParams, selectedIds, selectionOnly: false });
   };
 
   const workspaceSelectOptions = useMemo(() => {
@@ -373,10 +373,10 @@ export function EvalReportDataGrid({
           </span>
         </div>
         <div className="flex items-center gap-1.5">
-          {queryParams.selectedIds.length > 0 && (
+          {(queryParams.selectedIds.length > 0 || queryParams.selectionOnly) && (
             <>
               <Badge size="sm" status="info">已勾选 {queryParams.selectedIds.length} 条</Badge>
-              <Button size="xs" variant="ghost" type="button" onClick={() => onQueryParamsChange({ ...queryParams, selectedIds: [] })}>
+              <Button size="xs" variant="ghost" type="button" onClick={() => onQueryParamsChange({ ...queryParams, selectedIds: [], selectionOnly: false })}>
                 清除勾选
               </Button>
             </>
