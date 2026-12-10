@@ -68,8 +68,28 @@ function credentialHint(clientId: string) {
   return `${clientId.slice(0, visible)}••••${clientId.slice(-visible)}`;
 }
 
-function channelCatalog(access: WorkspaceAccess, tenantId: string, empty: boolean): ConnectChannelCatalog {
-  const workspaces = allowedWorkspaces(access, tenantId).map(({ id, label }) => ({ id, label }));
+function channelCatalog(access: WorkspaceAccess, scope: WorkspaceScope, empty: boolean): ConnectChannelCatalog {
+  const { tenantId } = scope;
+  const canManage = hasWorkspacePermission(access, "connect", scope, "manage_agents");
+  const workspaces = allowedWorkspaces(access, tenantId)
+    .filter(({ permissions }) => canManage || permissions.includes("read"))
+    .map(({ id, label }) => ({ id, label }));
+  const workspaceIds = new Set(workspaces.map(({ id }) => id));
+  const types = enterpriseChannelKinds.map((kind) => {
+    const policy = readChannelType(tenantId, kind);
+    return { ...policy, workspaceIds: empty ? [] : policy.workspaceIds.filter((id) => workspaceIds.has(id)) };
+  });
+
+  if (!canManage) {
+    const grantedTypes = types.filter((type) => type.enabled && type.workspaceIds.length > 0);
+    const grantedWorkspaces = new Set(grantedTypes.flatMap((type) => type.workspaceIds));
+    return {
+      canManage,
+      workspaces: workspaces.filter(({ id }) => grantedWorkspaces.has(id)),
+      types: grantedTypes.map((type) => ({ ...type, bindings: [], calls: [] })),
+    };
+  }
+
   const visibleAgents = new Map(workspaces.map(({ id }) => [
     id, new Set(listReadableWorksAgents(access, { tenantId, workspaceId: id }).map((agent) => agent.id)),
   ]));
@@ -90,12 +110,12 @@ function channelCatalog(access: WorkspaceAccess, tenantId: string, empty: boolea
     .sort((left, right) => right.at.localeCompare(left.at));
 
   return {
+    canManage,
     workspaces,
-    types: enterpriseChannelKinds.map((kind) => {
-      const type = readChannelType(tenantId, kind);
+    types: types.map((type) => {
+      const { kind } = type;
       return {
         ...type,
-        workspaceIds: empty ? [] : type.workspaceIds.filter((id) => visibleAgents.has(id)),
         bindings: bindings.filter((link) => link.kind === kind),
         calls: calls.filter((call) => call.kind === kind).slice(0, 50).map((call) => {
           const agents = visibleAgents.get(call.workspaceId);
@@ -109,9 +129,10 @@ function channelCatalog(access: WorkspaceAccess, tenantId: string, empty: boolea
   };
 }
 
-export async function handleConnectChannels(request: Request, access: WorkspaceAccess, { tenantId }: WorkspaceScope, path: string[]) {
+export async function handleConnectChannels(request: Request, access: WorkspaceAccess, scope: WorkspaceScope, path: string[]) {
+  const { tenantId } = scope;
   if (request.method === "GET" && path.length === 0) {
-    return channelCatalog(access, tenantId, new URL(request.url).searchParams.get("scenario") === "empty");
+    return channelCatalog(access, scope, new URL(request.url).searchParams.get("scenario") === "empty");
   }
   if (path.length === 2 && path[0] === "types" && request.method === "PATCH") {
     const kind = kindInput.parse(path[1]);

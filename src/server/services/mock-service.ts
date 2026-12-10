@@ -1,8 +1,15 @@
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { connectModelsEndpoint } from "@/lib/api/connect-models";
-import { connectRequestsPath } from "@/lib/api/connect-requests";
+import { connectModelProvidersPath } from "@/lib/api/connect-model-providers";
+import { routingPath } from "@/lib/api/routing/catalog";
+import { connectMyRequestsPath, connectRequestsPath } from "@/lib/api/connect-requests";
+import {
+  connectCredentialReviewPath, connectDemoCallsPath, connectDistributionOptionsPath, connectMyCredentialsPath, connectMyResourcesPath,
+} from "@/lib/api/connect-resources";
+import { distributionTargetsSchema } from "@/lib/api/capability-distribution";
 import { connectChannelsPath, worksChannelIdentitiesPath, worksChannelsPath } from "@/lib/api/enterprise-channels";
+import { evalReportDatasetPath, evalReportsPath } from "@/lib/api/eval-reports";
 import { mcpWriteSchema } from "@/lib/api/mcp";
 import { getWorksAgentDefaultModelId } from "@/lib/api/works-agents";
 import { worksModelsPath } from "@/lib/api/works-models";
@@ -23,6 +30,7 @@ import {
   accountRecordScope,
   getRecord,
   getSetting,
+  inTransaction,
   listRecords,
   platformRecordScope,
   removeRecord,
@@ -34,13 +42,22 @@ import {
   type CollectionName,
   type MockRecord,
 } from "../repositories/database";
-import { accountAccess, demoTenants } from "../mock/accounts";
+import { accountAccess, demoTenants, mockAccountById } from "../mock/accounts";
 import { hasSameOrigin, mockLoginPrefillEnabled } from "../mock/local-config";
 import { ApiError } from "./api-error";
-import { connectModelCatalogRecord, readConnectModel, updateConnectModel } from "./connect-model-service";
+import { connectModelCatalogRecord, modelGroupDistribution, readConnectModel, updateConnectModel } from "./connect-model-service";
+import { handleModelProviders } from "./connect-model-providers";
 import { withConnectRequestCalls } from "./connect-request-log";
+import { handleConnectRouting } from "./connect-routing";
+import { buildConnectDistribution, distributionOptions } from "./connect-distribution";
+import {
+  changeConnectCredential, readConnectCredentialReview, readConnectCredentials, reviewConnectCredential,
+  revokeDisconnectedMcpCredentials, runConnectDemoCall,
+} from "./connect-demo-service";
+import { readConnectMyResource, readConnectMyResources } from "./connect-my-resources";
 import { changeDirectory, getDirectoryDepartment } from "./directory-service";
 import { handleConnectChannels, handleWorksChannelIdentities, handleWorksChannels } from "./enterprise-channel-service";
+import { handleEvalReportDataset, handleEvalReports } from "./eval-report-service";
 import {
   credentialLoginCookie,
   loginAccounts,
@@ -70,14 +87,22 @@ type RouteDefinition = {
 };
 
 const routes: Record<string, RouteDefinition> = {
+  [routingPath]: { collection: "routingRules", product: "connect", read: "manage_routing", write: "manage_routing" },
   [connectModelsEndpoint]: { collection: "models", product: "connect" },
+  [connectModelProvidersPath]: { collection: "modelProviders", product: "connect", read: "manage_keys", write: "manage_keys" },
   "connect/mcp": { collection: "mcp", product: "connect", write: "manage_mcp" },
   "connect/skills": { collection: "skills", product: "connect", write: "manage_skills" },
-  [connectChannelsPath]: { collection: "enterpriseChannels", product: "connect", read: "manage_agents", write: "manage_agents" },
+  [connectChannelsPath]: { collection: "enterpriseChannels", product: "connect", read: "read", write: "manage_agents" },
   "connect/model-services": { collection: "modelServices", product: "connect", read: "manage_keys", write: "manage_keys" },
   "connect/api-keys": { collection: "apiKeys", product: "connect", read: "manage_keys", write: "manage_keys" },
   "connect/credentials": { collection: "credentials", product: "connect", read: "manage_keys", write: "manage_keys" },
   [connectRequestsPath]: { collection: "requests", product: "connect" },
+  [connectMyRequestsPath]: { collection: "requests", product: "connect" },
+  [connectMyResourcesPath]: { collection: "models", product: "connect" },
+  [connectDistributionOptionsPath]: { collection: "members", product: "connect" },
+  [connectMyCredentialsPath]: { collection: "connectDemoCredentials", product: "connect", write: "read" },
+  [connectCredentialReviewPath]: { collection: "connectDemoCredentials", product: "connect", read: "manage_keys", write: "manage_keys" },
+  [connectDemoCallsPath]: { collection: "requests", product: "connect", write: "read" },
   "connect/traces": { collection: "traces", product: "connect", diagnostics: true },
   "works/sessions": { collection: "sessions", product: "works", write: "write" },
   [worksModelsPath]: { collection: "preferences", product: "works", write: "read" },
@@ -90,6 +115,8 @@ const routes: Record<string, RouteDefinition> = {
   "works/skills": { collection: "skills", product: "works", write: "write" },
   "eval/requests": { collection: "requests", product: "eval", diagnostics: true },
   "eval/traces": { collection: "traces", product: "eval", diagnostics: true },
+  [evalReportsPath]: { collection: "evalReports", product: "eval", write: "write" },
+  [evalReportDatasetPath]: { collection: "requests", product: "eval" },
   "shield/policies": { collection: "policies", product: "shield", read: "manage_policies", write: "manage_policies" },
   "shield/audits": { collection: "audits", product: "shield" },
   "directory/members": { collection: "members", product: "directory", write: "write" },
@@ -296,7 +323,7 @@ export async function handleMockRequest(request: Request, segments: string[], re
   const definition = routes[routePath];
   if (!definition) throw new ApiError(404, "ENDPOINT_NOT_FOUND", "接口不存在。");
   const agentInformation = definition.collection === "agents" && segments.length === 4 && segments[3] === "information";
-  const modelDetail = definition.collection === "models" && segments.length === 3;
+  const modelDetail = routePath === connectModelsEndpoint && segments.length === 3;
   const route: RouteDefinition = agentInformation ? { ...definition, write: "write" }
     : modelDetail && method === "PATCH" ? { ...definition, write: "manage_models" }
     : definition;
@@ -307,7 +334,41 @@ export async function handleMockRequest(request: Request, segments: string[], re
     authorize(access, ctx, route, method);
   }
   const id = segments[2];
+  if (routePath === connectModelProvidersPath) return handleModelProviders(request, scope, access.account.displayName, segments.slice(2));
+  if (routePath === routingPath) return handleConnectRouting(request, access, ctx, segments.slice(2));
+  if (routePath === connectMyResourcesPath) {
+    const empty = url.searchParams.get("scenario") === "empty";
+    if (!id) return readConnectMyResources(access, ctx.tenantId, empty);
+    if ((id !== "model" && id !== "mcp") || segments.length !== 4 || empty) {
+      throw new ApiError(404, "RESOURCE_UNAVAILABLE", "当前没有可查看的资源。");
+    }
+    return readConnectMyResource(access, ctx.tenantId, id, identifier.parse(segments[3]));
+  }
+  if (routePath === connectDistributionOptionsPath) {
+    if (!(["manage_models", "manage_mcp", "manage_keys", "manage_skills"] as const).some((permission) =>
+      hasWorkspacePermission(access, "connect", ctx, permission))) {
+      throw new ApiError(403, "READ_FORBIDDEN", "当前账号没有资源分发权限。");
+    }
+    if (id) throw new ApiError(404, "ENDPOINT_NOT_FOUND", "接口不存在。");
+    return distributionOptions(access, ctx.tenantId);
+  }
+  if (routePath === connectMyCredentialsPath) {
+    if (!id && method === "GET") return url.searchParams.get("scenario") === "empty" ? [] : readConnectCredentials(access, ctx.tenantId);
+    if (!id && method === "POST") return changeConnectCredential(access, ctx.tenantId, await request.json());
+    throw new ApiError(405, "METHOD_NOT_ALLOWED", "不支持此操作。");
+  }
+  if (routePath === connectCredentialReviewPath) {
+    if (!id && method === "GET") return readConnectCredentialReview(ctx.tenantId);
+    if (id && segments.length === 3 && method === "PATCH") return reviewConnectCredential(ctx.tenantId, identifier.parse(id), await request.json());
+    throw new ApiError(405, "METHOD_NOT_ALLOWED", "不支持此操作。");
+  }
+  if (routePath === connectDemoCallsPath) {
+    if (!id && method === "POST") return runConnectDemoCall(access, ctx.tenantId, await request.json());
+    throw new ApiError(405, "METHOD_NOT_ALLOWED", "不支持此操作。");
+  }
   if (routePath === connectChannelsPath) return handleConnectChannels(request, access, ctx, segments.slice(2));
+  if (routePath === evalReportDatasetPath) return handleEvalReportDataset(request, access, ctx.tenantId);
+  if (routePath === evalReportsPath) return handleEvalReports(request, access, ctx.tenantId, segments.slice(2));
   if (routePath === worksChannelsPath) return handleWorksChannels(request, access, ctx, segments.slice(2));
   if (routePath === worksChannelIdentitiesPath) return handleWorksChannelIdentities(request, access, ctx, segments.slice(2));
   if (routePath === worksModelsPath) {
@@ -325,12 +386,11 @@ export async function handleMockRequest(request: Request, segments: string[], re
   if (modelDetail) {
     const modelId = identifier.parse(id);
     const canInvoke = hasWorkspacePermission(access, "connect", ctx, "invoke_models");
-    const workspaceId = url.searchParams.get("workspaceId") ?? undefined;
+    const audience = { ...ctx, accountId: account.id };
     if (method === "PATCH") {
-      const workspaceIds = access.tenants.find(tenant => tenant.id === ctx.tenantId)?.workspaces.map(workspace => workspace.id) ?? [];
-      return updateConnectModel(scope, modelId, await request.json(), account.displayName, canInvoke, workspaceIds, workspaceId);
+      return updateConnectModel(access, audience, modelId, await request.json());
     }
-    return readConnectModel(scope, modelId, hasWorkspacePermission(access, "connect", ctx, "manage_models"), canInvoke, workspaceId);
+    return readConnectModel(audience, modelId, hasWorkspacePermission(access, "connect", ctx, "manage_models"), canInvoke);
   }
   if (route.collection === "skills") {
     if (segments.length > 3) throw new ApiError(404, "ENDPOINT_NOT_FOUND", "接口不存在。");
@@ -350,7 +410,7 @@ export async function handleMockRequest(request: Request, segments: string[], re
     ? new Set(listReadableWorksAgents(access, ctx).map(({ id }) => id))
     : undefined;
   const connectRequests = route.product === "connect" && route.collection === "requests";
-  const ownRequests = connectRequests && !hasWorkspacePermission(access, "connect", ctx, "manage_keys");
+  const ownRequests = connectRequests && (routePath === connectMyRequestsPath || !hasWorkspacePermission(access, "connect", ctx, "view_connect_requests"));
   const isVisible = (record: MockRecord) => (!ownRequests || record.ownerId === account.id)
     && (!sessionAgents || isVisibleWorksSession(record, sessionAgents, account.id));
 
@@ -363,8 +423,12 @@ export async function handleMockRequest(request: Request, segments: string[], re
   function present(record: MockRecord): MockRecord {
     if (route.collection === "models") return connectModelCatalogRecord(record);
     if (route.collection === "mcp") return method === "GET" && !id ? readMcpCatalogEntry(record) : readMcpDetail(record);
+    if (route.collection === "modelServices") return { ...record, distribution: modelGroupDistribution(ctx.tenantId, record) };
     if (route.collection === "requests") {
       const summary = { ...record };
+      if (connectRequests && !summary.callerName && typeof record.ownerId === "string") {
+        summary.callerName = mockAccountById(record.ownerId)?.displayName;
+      }
       delete summary.ownerId;
       return summary;
     }
@@ -407,7 +471,14 @@ export async function handleMockRequest(request: Request, segments: string[], re
   }
   if (method === "DELETE") {
     if (!id) throw new ApiError(400, "ID_REQUIRED", "请指定要删除的记录。");
-    getVisibleRecord(id); removeRecord(scope, route.collection, id); return { id, deleted: true };
+    const record = getVisibleRecord(id);
+    if (route.collection === "mcp") {
+      inTransaction(() => {
+        removeRecord(scope, route.collection, id);
+        revokeDisconnectedMcpCredentials(ctx.tenantId, { ...record, published: false });
+      });
+    } else removeRecord(scope, route.collection, id);
+    return { id, deleted: true };
   }
   if (method === "POST" || method === "PATCH") {
     const body = await request.json();
@@ -443,7 +514,20 @@ export async function handleMockRequest(request: Request, segments: string[], re
       id: recordId,
       ...(route.collection === "platformSettings" ? { updatedAt: new Date().toISOString(), updatedBy: account.displayName } : {}),
     };
-    saveRecord(scope, route.collection, record);
+    if (route.collection === "mcp" || route.collection === "modelServices") {
+      if (input.distributionTargets !== undefined) {
+        record.distribution = buildConnectDistribution(access, ctx.tenantId, distributionTargetsSchema.parse(input.distributionTargets));
+        delete record.distributionTargets;
+      } else if (route.collection === "modelServices" && "workspaceIds" in input && !("distribution" in input)) {
+        delete record.distribution;
+      }
+    }
+    if (route.collection === "mcp") {
+      inTransaction(() => {
+        saveRecord(scope, route.collection, record);
+        revokeDisconnectedMcpCredentials(ctx.tenantId, record);
+      });
+    } else saveRecord(scope, route.collection, record);
     if (route.collection === "sessions" && Array.isArray(input.messages)) {
       const tenantScope = tenantRecordScope(ctx.tenantId);
       const agent = typeof record.agentId === "string" ? getRecord(scope, "agents", record.agentId) : undefined;

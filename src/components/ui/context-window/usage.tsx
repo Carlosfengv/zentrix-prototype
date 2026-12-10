@@ -1,4 +1,5 @@
 "use client";
+import { EMPTY_VALUE } from "@/lib/display-value";
 import { useMemo } from "react";
 import { PieChart, PieSlice, type PieData } from "@/components/ui/pie-chart";
 import { cn } from "@/lib/utils";
@@ -28,6 +29,6 @@ export function ContextWindowUsage({ data, locale = "en-US", className, ...props
           </PieChart>
         </span>
         <span>{percent.format(usage.ratio)}</span>
-      </> : "—"}
+      </> : EMPTY_VALUE}
     </span>);
 }

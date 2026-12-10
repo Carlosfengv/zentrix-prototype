@@ -1,5 +1,6 @@
 "use client";
 
+import { displayValue } from "@/lib/display-value";
 import { useMemo, useRef, useState } from "react";
 import { Menu } from "@base-ui/react/menu";
 import { modelCatalogItems } from "@/components/blocks/resource-catalog-01";
@@ -17,6 +18,8 @@ import { connectModelDescription, connectModelSummary, connectModelTypeLabels } 
 import { CopyTabIcon, RefreshTabIcon as ReloadIcon } from "../workspace/workspace-tab-icons";
 import { useMockCollection } from "@/lib/api/hooks";
 import { connectModelsEndpoint, type ConnectModelCatalogItem } from "@/lib/api/connect-models";
+import { WorkspaceLoadState } from "../workspace/zentrix-workspace-views";
+import { ConnectWorkspacePicker, useConnectGrantedResources } from "./connect-resource-access";
 const emptyModels: readonly ConnectModelCatalogItem[] = [];
 const modelTypes = [...new Set(modelCatalogItems.map((item) => item.typeLabel))];
 const typeOptions = [{ value: "all", label: "全部类型" }, ...modelTypes.map((value) => ({ value, label: connectModelTypeLabels[value] ?? value }))];
@@ -59,38 +62,46 @@ function ModelCard({ item, index, onOpen, onOpenNewTab, onMenu }: {
       </CardContent>
       <div aria-hidden className="mx-4 mt-3 border-t border-border-subtle" />
       <CardFooter className="mt-auto flex-wrap justify-between gap-2 px-4 py-3 text-label text-fg-muted tabular-nums">
-        <span>上下文：{item.context ?? "—"}</span>
-        <span>{item.typeLabel === "Embedding" ? "向量维度" : "最大输出"}：{item.maxOutput ?? "—"}</span>
+        <span>上下文：{displayValue(item.context)}</span>
+        <span>{item.typeLabel === "Embedding" ? "向量维度" : "最大输出"}：{displayValue(item.maxOutput)}</span>
+        {item.access && <span className="basis-full">适用空间 {item.access.workspaces.map(({ label }) => label).join("、")}</span>}
       </CardFooter>
     </Card>
   );
 }
 
 /** Model catalog content adapted from resource-catalog-01 for the existing workspace surface. */
-export function ConnectModelCatalog({ onOpen, onOpenNewTab }: { onOpen: ModelAction; onOpenNewTab: ModelAction }) {
+export function ConnectModelCatalog({ canManage, onOpen, onOpenNewTab }: { canManage: boolean; onOpen: ModelAction; onOpenNewTab: ModelAction }) {
   const SearchIcon = useIcon("search");
-  const modelQuery = useMockCollection<ConnectModelCatalogItem>(connectModelsEndpoint);
-  const models = modelQuery.data ?? emptyModels;
+  const inventory = useMockCollection<ConnectModelCatalogItem>(connectModelsEndpoint, { enabled: canManage });
+  const grants = useConnectGrantedResources(!canManage);
+  const modelQuery = canManage ? inventory : grants;
+  const models = (canManage ? inventory.data : grants.data?.models) ?? emptyModels;
+  const workspaces = canManage ? undefined : grants.data?.workspaces;
   const [query, setQuery] = useState("");
   const [modelType, setModelType] = useState("all");
   const [provider, setProvider] = useState("all");
+  const [workspace, setWorkspace] = useState("all");
   const [menu, setMenu] = useState<{ item: ConnectModelCatalogItem; x: number; y: number } | null>(null);
   const menuTrigger = useRef<HTMLElement | null>(null);
   const menuActionChosen = useRef(false);
   const portal = usePortalContainer();
   const menuPosition = useMemo(() => ({ getBoundingClientRect: () => DOMRect.fromRect({ x: menu?.x ?? 0, y: menu?.y ?? 0 }) }), [menu?.x, menu?.y]);
   const normalizedQuery = query.trim().toLocaleLowerCase();
-  const hasConditions = Boolean(query) || modelType !== "all" || provider !== "all";
+  const workspaceId = workspaces?.some(({ id }) => id === workspace) ? workspace : "all";
+  const hasConditions = Boolean(query) || modelType !== "all" || provider !== "all" || workspaceId !== "all";
   const visibleModels = useMemo(() => models.filter((item) => (
     (modelType === "all" || item.typeLabel === modelType)
     && (provider === "all" || item.provider === provider)
+    && (workspaceId === "all" || item.access?.workspaces.some(({ id }) => id === workspaceId))
     && (!normalizedQuery || `${item.name} ${item.modelId} ${item.provider} ${item.vendor ?? ""} ${item.description} ${connectModelDescription(item)} ${connectModelTypeLabels[item.typeLabel]}`.toLocaleLowerCase().includes(normalizedQuery))
-  )), [models, modelType, provider, normalizedQuery]);
+  )), [models, modelType, provider, workspaceId, normalizedQuery]);
 
   function resetConditions() {
     setQuery("");
     setModelType("all");
     setProvider("all");
+    setWorkspace("all");
   }
 
   async function refreshModels() {
@@ -99,10 +110,12 @@ export function ConnectModelCatalog({ onOpen, onOpenNewTab }: { onOpen: ModelAct
     else toast.success("模型列表已刷新");
   }
 
+  if (modelQuery.isPending || modelQuery.isError) {
+    return <WorkspaceLoadState error={modelQuery.error} loadingLabel="正在加载模型…" onRetry={() => void modelQuery.refetch()} />;
+  }
+  const noGrants = !canManage && models.length === 0;
   return (
     <div className="@container space-y-4">
-      {modelQuery.isPending && <p role="status" className="text-body text-fg-muted">正在加载模型…</p>}
-      {modelQuery.error && <p role="alert" className="text-body text-fg-danger">{modelQuery.error.message}</p>}
       <div role="search" aria-label="筛选模型" className="flex flex-wrap items-center gap-2">
         <div className="w-full min-w-0 @3xl:w-auto @3xl:flex-1">
           <InputGroup>
@@ -141,6 +154,7 @@ export function ConnectModelCatalog({ onOpen, onOpenNewTab }: { onOpen: ModelAct
             </SelectContent>
           </Select>
         </div>
+        {workspaces && workspaces.length > 1 && <ConnectWorkspacePicker value={workspaceId} options={workspaces} onChange={setWorkspace} all />}
         <Button leadingIcon={ReloadIcon} onClick={hasConditions ? resetConditions : refreshModels} variant="ghost">
           {hasConditions ? "重置" : "刷新"}
         </Button>
@@ -158,10 +172,10 @@ export function ConnectModelCatalog({ onOpen, onOpenNewTab }: { onOpen: ModelAct
         <Empty reason={normalizedQuery ? "no-results" : "no-filter-results"} scope="section" announce>
           <EmptyMedia><EmptyIllustration variant={normalizedQuery ? "search" : "filter"} /></EmptyMedia>
           <EmptyHeader>
-            <EmptyTitle>没有匹配的模型</EmptyTitle>
-            <EmptyDescription>尝试更换关键词、模型类型或厂商，或重置筛选查看全部模型。</EmptyDescription>
+            <EmptyTitle>{noGrants ? "暂无已分发模型" : "没有匹配的模型"}</EmptyTitle>
+            <EmptyDescription>{noGrants ? "请联系租户管理员为你分发模型。" : "尝试调整筛选条件，或重置筛选查看全部结果。"}</EmptyDescription>
           </EmptyHeader>
-          <EmptyActions><Button leadingIcon={ReloadIcon} onClick={resetConditions} variant="secondary">重置筛选</Button></EmptyActions>
+          {hasConditions && <EmptyActions><Button leadingIcon={ReloadIcon} onClick={resetConditions} variant="secondary">重置筛选</Button></EmptyActions>}
         </Empty>
       )}
       <Menu.Root open={menu !== null} modal={false} onOpenChange={(open) => { if (!open) setMenu(null); }}>

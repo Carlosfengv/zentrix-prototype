@@ -1,3 +1,4 @@
+import { displayValue } from "@/lib/display-value";
 import type { ResourceListItem } from "@/components/blocks/resource-list-table-01";
 import { defaultIcons, type IconName } from "@/lib/icon-context";
 import type { McpCatalogEntry } from "@/lib/api/mcp";
@@ -18,7 +19,7 @@ export function mcpListIconProps({ iconName, brandIcon }: Pick<McpCatalogEntry, 
 }
 
 export function mcpVisibilityLabel({ distribution, visibility }: Pick<McpCatalogEntry, "distribution" | "visibility">) {
-  if (!distribution) return visibility ?? "—";
+  if (!distribution) return displayValue(visibility);
   if (!distribution.enabledForDistribution || distribution.reachesNobody) return "未分发";
   const effectiveTargets = distribution.targets.filter((target) => target.status === "effective");
   if (effectiveTargets.length) return effectiveTargets.map((target) => target.displayName).join("、");

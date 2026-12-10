@@ -667,6 +667,33 @@ body { margin: 0; font-family: var(--font-family-sans); -webkit-font-smoothing: 
 :root { color-scheme: light dark; }
 html.light { color-scheme: light; }
 html.dark { color-scheme: dark; }
+
+/* Feature view tabs stay registered so their panel keeps its selection. */
+[data-slot="app-shell-main"] {
+  [role="tablist"]:not([data-slot="artifact-tab-bar"] *) {
+    &:has(> [role="tab"]:not([hidden], [aria-hidden="true"])):not(:has(
+      > :nth-child(2 of [role="tab"]:not([hidden], [aria-hidden="true"])),
+      > [data-slot="closable-tab"]
+    )) {
+      display: none;
+
+      & ~ [role="tabpanel"] {
+        margin-block-start: 0;
+      }
+    }
+  }
+
+  /* Tab-only headers collapse with the strip, including their padding. */
+  :is([data-slot="resource-detail-tabs"], [data-slot="page-content-header"]) {
+    &:has(> [role="tablist"]:only-child > [role="tab"]:not([hidden], [aria-hidden="true"])):not(:has(
+      > [role="tablist"] > :nth-child(2 of [role="tab"]:not([hidden], [aria-hidden="true"])),
+      > [role="tablist"] > [data-slot="closable-tab"]
+    )) {
+      display: none;
+    }
+  }
+}
+
 @layer base {
   * { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
   :focus-visible { outline-color: var(--focus-ring); }

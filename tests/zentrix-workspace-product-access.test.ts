@@ -33,7 +33,7 @@ describe("workspace product access", () => {
     expect(productPages("market")).toContain(marketProductsPage);
   });
 
-  it("shows Works IM tools and restricts Connect enterprise channel management to admins", () => {
+  it("uses the same IM tools label in Works and Connect for admins and members", () => {
     const adminPages = accessibleProductPages(stellar, "works", stellar.defaultScope).map(({ label }) => label);
     const memberPages = accessibleProductPages(member, "works", member.defaultScope).map(({ label }) => label);
 
@@ -48,9 +48,8 @@ describe("workspace product access", () => {
     expect(adminSections.some(({ label }) => label === "管理")).toBe(false);
     expect(memberPages).toContain("Persona 模板");
     expect(memberPages).toContain("IM 工具");
-    expect(adminPages).not.toContain("企业频道");
-    expect(accessibleProductPages(stellar, "connect", stellar.defaultScope).map(({ label }) => label)).toContain("企业频道");
-    expect(accessibleProductPages(member, "connect", member.defaultScope).map(({ label }) => label)).not.toContain("企业频道");
+    expect(accessibleProductPages(stellar, "connect", stellar.defaultScope).map(({ label }) => label)).toContain("IM 工具");
+    expect(accessibleProductPages(member, "connect", member.defaultScope).map(({ label }) => label)).toContain("IM 工具");
   });
 });
 
@@ -115,19 +114,22 @@ describe("workspace scope", () => {
     expect(adminPages).toContain("connect-keys");
     expect(adminPages).toContain("routing");
     expect(adminPages).toContain("connect-requests");
-    expect(memberPages).toContain("connect-models");
-    expect(memberPages).toContain("connect-assets");
-    expect(memberPages).not.toContain("connect-keys");
-    expect(memberPages).not.toContain("routing");
-    expect(memberPages).toContain("connect-requests");
+    expect(memberPages).toEqual(["connect-requests", "connect-models", "connect-keys", "mcp", "connect-assets", "connect-enterprise-channels"]);
+    expect(adminPages).toEqual(expect.arrayContaining(["connect-models", "connect-assets", "mcp"]));
+    expect(accessibleProductSections(member, "connect", stellar.defaultScope)).toEqual(
+      accessibleProductSections(stellar, "connect", stellar.defaultScope)
+        .map((section) => ({ ...section, pages: section.pages.filter(({ id }) => memberPages.includes(id)) }))
+        .filter(({ pages }) => pages.length > 0),
+    );
 
     const stellarEval = accessibleProductPages(stellar, "eval", stellar.defaultScope).map(({ id }) => id);
     const polarisEval = accessibleProductPages(polaris, "eval", polaris.defaultScope).map(({ id }) => id);
     const memberEval = accessibleProductPages(member, "eval", stellar.defaultScope).map(({ id }) => id);
     expect(stellarEval).toContain("sessions");
     expect(stellarEval).toContain("gateway-requests");
+    expect(stellarEval).toContain("eval-reports");
     expect(stellarEval).toContain("collector");
-    expect(memberEval).toEqual([]);
+    expect(memberEval).toEqual(["eval-reports"]);
     expect(stellarEval).toEqual(polarisEval);
     expect(adminPages).toEqual(accessibleProductPages(polaris, "connect", polaris.defaultScope).map(({ id }) => id));
   });

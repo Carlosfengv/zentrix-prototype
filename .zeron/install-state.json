@@ -121,6 +121,7 @@
       "files": [
         "src/lib/tailwind-merge-tokens.ts",
         "src/lib/utils.ts",
+        "src/lib/display-value.ts",
         "src/components/ui/app-shell.tsx",
         "src/lib/springs.ts",
         "src/lib/surface-classes.ts",
@@ -2763,9 +2764,9 @@
           "installedHash": "d6d68de6aff3bf46f952d22b93ce3b98fe37c70a976ab73505dbe32e6e015866"
         },
         "src/components/ui/charts/tooltip/chart-tooltip.tsx": {
-          "sourceHash": "961e15f25b0bb56a11bd7e659d1f5f9221dfb4968659af34f974e0f34eb08e2b",
+          "sourceHash": "b44eed1737cb622f683a42dbbde42c223abde570f3b89baf461ce2c683084930",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
-          "installedHash": "bf1ca300e7b43c36ecbe663a96a965fe4e28f4f5aba908171edd64e62ffde382"
+          "installedHash": "74c7f31328951a0bc9608798179446038424c81972e6f4df5821a0fb7229ce8d"
         },
         "src/components/ui/charts/tooltip/date-ticker.tsx": {
           "sourceHash": "f0c1ff73d9f56c80ff8509fad261766671a687a30639f35ef53a9e01149c4ab5",
@@ -2943,9 +2944,9 @@
           "installedHash": "5c754e963f9a795feb2c4f9212449d8afd63b5819a9badcea7e79f68f3d861e1"
         },
         "src/components/ui/context-window.tsx": {
-          "sourceHash": "fc515fe0fd2be4478b3b46c324332abb724b8cb23883cf91e1c712c30bf74aa3",
+          "sourceHash": "f4b5199f9b41d8adec67c9f0f21334ba5c4c45b7977fc4100a7a0b64e50736ad",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
-          "installedHash": "018cac57dc6dae83c6da663ada3034ed54c1a12fa66e3b8d41f912484a54498b"
+          "installedHash": "a238473eb29463bb1fc30b4af2c9ec4056167562212134569911d6b68a428d50"
         },
         "src/components/ui/context-window/types.ts": {
           "sourceHash": "1dc63bd6878da4d1baef6f2ed69864e3222d71c3961ffc7af32e98abdacd124d",
@@ -2968,9 +2969,9 @@
           "installedHash": "9240a00a1ad2025a6541dde871691b4f275b821637aeb4aea64b1778a2073d9e"
         },
         "src/components/ui/context-window/usage.tsx": {
-          "sourceHash": "3e5124a94c82f7e13c5fa57909988ed9be2cb14b4d3c7cbaf5ab7b68fa7f3ae5",
+          "sourceHash": "c907c0f5a6c3a9256102276a41593f7230c6f5b4f35ff49525c33e103aa86fb8",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
-          "installedHash": "dd20ed11790ab85aa1ce39b3d1bca806c1f44d5600f60dab200be1cc3d0e8bb3"
+          "installedHash": "320b47393303ed922af13182f88bd204414fa48cfb3dc213468d5c8bb1207401"
         },
         "src/components/ui/card.tsx": {
           "sourceHash": "d2c0100627a535393f87f730bb1a2e362cf6fea528165ee13698135794abfece",
@@ -2978,9 +2979,9 @@
           "installedHash": "7fdc9891e0c0e6fd9a549015951aea689b726feb7337b24c27674ff9ad57b90d"
         },
         "src/components/ui/chart-primitives.tsx": {
-          "sourceHash": "68326b3d8f87c51041b9219386e078bbb4652206f9937b88b414212c14e2d691",
+          "sourceHash": "7aed31b0c2eae2b5e6c93294379b830de82a45c21f5ed683412fa9c2f027b8b6",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
-          "installedHash": "f8f88de8bc159f47b8de88b5e04321bb6ac0c1e445d4109a72b1ea712ea42078"
+          "installedHash": "9609a52b902608a81aa98bf0ed4b7771dce1775c8d98e8ad8affac346726a9de"
         },
         "src/components/ui/area-chart.tsx": {
           "sourceHash": "264492e655a7cbf8c9efe4229977a48acea755e000b3b982a38c6053baa10f3b",
@@ -3013,14 +3014,14 @@
           "installedHash": "6a8634b32ebcd75592fa9c48bd2337435f3d58adb6e64762a8bfbc8c3b596b62"
         },
         "src/components/ui/chart-summary.tsx": {
-          "sourceHash": "d7576b6f6c2315786bc46eff9b36cc243cfadecfba793d51e9916b1c4cfbf5d2",
+          "sourceHash": "2bbb0acbca7686a5a3a641467c1b69e7d3209265f0fc87a7a7e362702b996266",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
-          "installedHash": "3e4b0633b1a4f0f8e843bbba153855a267fe048263591b89f058c822d1469963"
+          "installedHash": "239285c2f1065a92a5f0c401383fdcd83b3fe794ce74bded167af4e935e950f0"
         },
         "src/components/ui/metric-card.tsx": {
-          "sourceHash": "97982afa223951ae0fe03dcb8bf566f06fae9efb9fa7969f291a05dbdaf7edcf",
+          "sourceHash": "ae5473315bde481f2eadb02bdea7d75644d4a39ec27b081c96fbac1f59a432da",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
-          "installedHash": "23a81eab2582d0872a14907ee0dc4c40fc954091645a636daa0d2a50e9643ab4"
+          "installedHash": "d81d0256e54d0bd6592a73023607c8235ed19afb77e6c862447b001551a289a3"
         },
         "src/components/ui/bar-chart.tsx": {
           "sourceHash": "33e6aaad1d6e1b09e154e8358fcd1526341800f1d3240b8b2782aeecee2e6783",
@@ -3133,14 +3134,14 @@
           "installedHash": "3c1c53c63b06085e170704f6abe36950d5b71ddc78a7aac863de5024d196cecc"
         },
         "src/components/blocks/ai-gateway-overview-01/ai-gateway-overview-charts.tsx": {
-          "sourceHash": "1c6c54281df087d674aeead5b9d00978434f3fad8a99c811328fa7cf9a65e8b5",
+          "sourceHash": "821d19dfa7f47f5871d16371a1061e39dd75126182237caef5a56563c752afe8",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
-          "installedHash": "6ccd35ee44370ef536093498b4eb446f1245de9bffde50c36140fbf50ee04aa4"
+          "installedHash": "22aad45dccd374b7c558bbe22441bd8e218a4677b4aa07da70a0a1353bd4e928"
         },
         "src/components/blocks/ai-gateway-overview-01/ai-gateway-overview.tsx": {
-          "sourceHash": "d5720c77024772ae5484c417d13808fe168544bbfd0c3637fb0c6de3a4ab6467",
+          "sourceHash": "947047fab98f8ea2926d5f626003cd264c951bc359aa2b12ff320cf45fdd054f",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
-          "installedHash": "f3be83cf52a06e2e10d4650ad42f6a5aa20e6147509637e1f91780f1e3b4eb9e"
+          "installedHash": "e1cc104ed1778a2797034373cbca7c095016a7174afacc8267fb13370353341a"
         },
         "src/components/blocks/ai-gateway-overview-01/index.ts": {
           "sourceHash": "47aef7f6ab8e205af810969e9d6c8058a0cb0c35080223ab86e316da390c43da",
@@ -3158,9 +3159,9 @@
           "installedHash": "8038ad5b95060bdcafe1a88e00aabe71601ee5e997d31e6b3aee8eb7b31860c2"
         },
         "src/components/blocks/ai-gateway-session-list-01/ai-gateway-session-list.tsx": {
-          "sourceHash": "51411be160cfef2377db5dd9144c5ef533f0da56ad93c7d7aca8d37b7c93d4ca",
+          "sourceHash": "43cef623055f9103478773bded2131ae840bebfbebf7183ea2a1d1bb2369774b",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
-          "installedHash": "e88dbff23e37a279eafc7df108cec29ffcdaefa08c3397f0abbb5a45c8c58fc9"
+          "installedHash": "51468cd13dad3751d5f2ebc5b96649fbe02b0c8723386c34ba0e9c0589ca1f23"
         },
         "src/components/blocks/ai-gateway-session-list-01/index.ts": {
           "sourceHash": "70b1f6bde747ccf582058c1243b0ed6f653244767b16017fe1231f3e7445ee5b",
@@ -3173,9 +3174,9 @@
           "installedHash": "3c528bf9c29983a2c7348b27e9c73e1362a930fc8fef88cb3c5030062b3e5d32"
         },
         "src/components/blocks/agent-trace-01/agent-trace.tsx": {
-          "sourceHash": "c165c1b829f7bb09ee5cb568dc24d5cba7078807c0d34f9c17166177072aa13e",
+          "sourceHash": "39a78e1bb2b18882ac4cd629b6da41e2658eb311abf864d09a92a752e9ab7456",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
-          "installedHash": "32457a3acb71ebbd4a2411ebfe8c2e2097328cf5caddb5c9cfbc73d4df368373"
+          "installedHash": "17d73305fcc9061bcb87b85cfeb7410b82be916e05eb97e0ea1e820b4961463f"
         },
         "src/components/blocks/agent-trace-01/session-default.ts": {
           "sourceHash": "95506dff3228262d48ecff3a61048ccc9592ba5d13e869ae82e56354f85a7c6e",
@@ -3213,9 +3214,9 @@
           "installedHash": "3cdc376097c1e305215fee5c9b55282740f158a70f47ab03427039a6130914d6"
         },
         "src/components/blocks/agent-trace-01/transcript-flow.tsx": {
-          "sourceHash": "fb0dcce49245cdb041356bf8cddba8c5977497440156c0ea84b827fdd35fc9af",
+          "sourceHash": "8c207ebdb0e556a97e91f94ac4d9c6a7bf800e3c1329494df112ea88fc620ba8",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
-          "installedHash": "686876d78e086c48472a7c85b27b1c79d13160070bca9ae41bcb24baaaa0adad"
+          "installedHash": "1f54f668c37c728e2b2d78fbdc2d07f3d539c01508dc2dbf55c6332fc833ae73"
         },
         "src/components/blocks/agent-trace-01/transcript-grouping.ts": {
           "sourceHash": "603bb42fcadc78e7e6e827570150975bd774d48647901425a4e11eef7b72c0b0",
@@ -3278,9 +3279,9 @@
           "installedHash": "5790cf371576970130233edcf90e3a2eb6e1106d3dec5499f0a21440ff7c5756"
         },
         "src/components/blocks/agent-message-trace-01/agent-message-trace-live.tsx": {
-          "sourceHash": "9dfea2997a647046151711ffbdad729668c9308de6738d4cb631820a5eec0c6a",
+          "sourceHash": "57c3f009587177934a2eb2729207942a655327dd73be04269cea08e49c17a00c",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
-          "installedHash": "1a65e5ab5caf49b8fb654838abe202cb46a448b7440fed177e54055b470244a7"
+          "installedHash": "f243e1882b01788bb3d3d7457a353c8660ac3823d6dfb083a09370df329b91b7"
         },
         "src/components/blocks/agent-message-trace-01/agent-message-trace-demo-data.ts": {
           "sourceHash": "9b9d6118b50dacdcee82df44f59d74b5e849bc31c3bc27e29688334f0e9287ea",
@@ -3288,9 +3289,9 @@
           "installedHash": "f6736175acf515f3b64fb7aeba3edf14c701e1556e4e66b8b1492fbe5ae82a9e"
         },
         "src/components/blocks/agent-message-trace-01/agent-message-trace.tsx": {
-          "sourceHash": "6a2e41a4fefd74c693978ac728d19cca30dd776c35810ddce33f549a336c018b",
+          "sourceHash": "489a3a1c7680782ee210f89f41de901c71b396f249f286dc7916d64d662f85f3",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
-          "installedHash": "e9144f9817c19056af1dc25cbb52f8e69c6c0d0adcda186f368acdcbfd871d36"
+          "installedHash": "127d30bb593089ec0063d0b77d47de2d542939bb6761f00f9f7a81673ad6b27f"
         },
         "src/components/blocks/agent-message-trace-01/agent-message-trace-inspector.tsx": {
           "sourceHash": "260d0d39d2889d68120e1d5af6a6125df64790a59212fd2cec3eee953cc12da8",
@@ -3353,14 +3354,14 @@
           "installedHash": "38b38bb14aea8f774f4a320955e5042a9fada6a8149c52c4e0695ecc70cc28c1"
         },
         "src/components/blocks/member-department-01/department-directory.tsx": {
-          "sourceHash": "3a7a2ddcd248a91721db61ff667dfb63487c1e9dc1b8bfc593731f1d010b35a0",
+          "sourceHash": "a7082634682ef100e9ef10240733d5e635de3e52a7b52adc6413a7094c947061",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
-          "installedHash": "3eb911cbb891a4768bea56e2e7bf19a4401b00122433aa14f768dac219fdc2cc"
+          "installedHash": "c15fe4342648a578e002204e1aa4b1fb10873f2c9e27a374ab0dc76dd34e70de"
         },
         "src/components/blocks/member-department-01/member-department.tsx": {
-          "sourceHash": "d2fbf01f93bc4d379dee3253f70669fe79653d95dc39253191039085a181346f",
+          "sourceHash": "5a8ea69440917e89297b23609e585a246720b4f71d5cadeb5d7c8921719f6b09",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
-          "installedHash": "f988ae9189a14507f4fc4913e4c0b915ce0dad9ad71e2eee28444dd7594b0fd1"
+          "installedHash": "7898ddd04edb816ba325e4ab1f95ad4a4727d3a5ec07509958b272d1448c7828"
         },
         "src/components/blocks/member-department-01/index.ts": {
           "sourceHash": "918083bea761612361e84601048476eecfc94c08c51a6819fec5bcea87277995",
@@ -3378,9 +3379,9 @@
           "installedHash": "e333b02579b24aff36bde418660aa6b9b62c603cefcb3f44bfe477f59c2a3566"
         },
         "src/components/blocks/model-detail-02/model-availability.tsx": {
-          "sourceHash": "ef80f3665c8c4470215a876176dc7b8ae6c83f32f3ab8d3d2201e2d5a1f76176",
+          "sourceHash": "96d345c9325bf5f36e4774aeea59fcbb1b929089621d631a05c29323508379b1",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
-          "installedHash": "0868a8ab31e5e8e55b436bce7bec10ab9aa8267df929f85545fd1644d58630ab"
+          "installedHash": "bc6bc147dfd436bf3cc987bccfe5af029f596339ad19d355dc0799fd5b6e87ca"
         },
         "src/components/blocks/model-detail-02/model-detail-02-data.ts": {
           "sourceHash": "a3b8433b13a8b9ae55a60a6f7509b7507152343246ad0f3002608e165170aa47",
@@ -3388,9 +3389,9 @@
           "installedHash": "3b707b9d5fe0f334a5af9db96f76505886400725bfcd3da89267d9ea9dace16f"
         },
         "src/components/blocks/model-detail-02/model-detail-02.tsx": {
-          "sourceHash": "ed975c53e578aa3e8cb56f9bbfbdd2015efde57f02a1213e316a0a1d81cb67e0",
+          "sourceHash": "0d3336d6f43add64f3947cdc9582e945e6ccf1b79f0bf17ea16576cba32c63b2",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
-          "installedHash": "3c26b74d169608fe9713f991a0abe34d2b77e5a218e341280a3060f7ec4fd24b"
+          "installedHash": "0655c260aca02651393dbe33fc690833b127938f603af13af472a2d461c3d493"
         },
         "src/components/blocks/model-detail-02/index.ts": {
           "sourceHash": "7962a07a3507f6f99d09f8e7ca97fa90e7a37b11f4d1b0e6e816b5234a55419e",
@@ -3538,9 +3539,9 @@
           "installedHash": "08f0d825a9611658501d83882d10f842cdfa570ac21b39a17d31b101e6ffbbce"
         },
         "src/components/blocks/personal-settings-01/personal-settings.tsx": {
-          "sourceHash": "52bcb39a38c8a4d62cadbc51235ef129cc11f1e2bae315cff2748c94b8f1661d",
+          "sourceHash": "f27a07aa18494e270d7e6e02d9fb79bea5e5f1a749da2ced077dca87b690193f",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
-          "installedHash": "f01a897190066510c120615c0aa1dc4216cba9785c311abe957e394d266dd493"
+          "installedHash": "68a5eacdafc4e2697162dbe1448b967a8f2d13d75aa76dcdd5f3e1effae99968"
         },
         "src/components/blocks/personal-settings-01/personal-settings-types.ts": {
           "sourceHash": "7640854ad2ab6744379bd9145fd5a1aa76f7778d0db85f9e6621184723320aaf",
@@ -3548,9 +3549,9 @@
           "installedHash": "e7587df98fbb2d861801e9750d4066a00cbc411d20a06095ca2444d452deab8d"
         },
         "src/components/blocks/personal-settings-01/personal-settings-demo-data.ts": {
-          "sourceHash": "4dfe0fadf84b298065bfc2b6f5dd2a579743081fa47aebbfb9823f61c4ca1af8",
+          "sourceHash": "dc20b5cc323979144158bfe8c15145f41e8ce5025f75644a5a25f0d67027858c",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
-          "installedHash": "775240fe53ae63a8ddb18e9c705f2d7494616f40aa02656c92bb58fde99a3568"
+          "installedHash": "8b04e4b556e422b35c4b29080db680275f50be287022f68219d1bf75b0c19e5e"
         },
         "src/components/blocks/personal-settings-01/index.ts": {
           "sourceHash": "a8cd7d5c97c4838d743d0bcdefb066194aa599dfe10c3d254da8b34ae89b91b7",
@@ -3623,9 +3624,9 @@
           "installedHash": "8c78dc9e4684f95e9fff1988062c322de6f5078699b15fd88a24e174e03f7a37"
         },
         "src/components/blocks/resource-list-table-01/resource-list-table.tsx": {
-          "sourceHash": "e336530ff4d3afbb56c478fb100e451bfda291c9fdd4e1b70066d9f6253f920e",
+          "sourceHash": "bc8efb2b5837914fb8f5e13b5a815e4dfc613f4d7776e7da89db836fa003ed17",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
-          "installedHash": "510d630e6ea5ad4b3dbaafbce2f0422231dbcf2c1e878cb6063f5855dfec31d1"
+          "installedHash": "f653a8056b1545e772ccd4aada230489c031b5e36c078c17d56648d21fce91cf"
         },
         "src/components/blocks/resource-list-table-01/index.ts": {
           "sourceHash": "5845a2e10ec4d4c9fe6abc3b759ca4f0e52c6324086a4b8b60ddf8055beb4ba0",
@@ -3893,9 +3894,9 @@
           "installedHash": "bcef19676b506aca28651c6e4733c3acf03e458b80e8a80974f0749d0a58c3e6"
         },
         "src/components/blocks/file-manager-01/file-manager.tsx": {
-          "sourceHash": "788fd36e83ad41f77d872eb27bb81c07bf2197716189971d2d171ccfae5d0d07",
+          "sourceHash": "123d7374de33ab222f29e0977dcf1a334836be8b70fb8225027a647c8cb4a51c",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
-          "installedHash": "95b40c5425e21c6a80be7019b06d811b95bd2cc91f21a688527d9cf751778c3a"
+          "installedHash": "799e76f1345881356371731fc8177a975b8f7523550424ee5a9c7a6fad6943cc"
         },
         "src/components/blocks/file-manager-01/file-manager-types.ts": {
           "sourceHash": "b6a413624930a87c8603f54b714fa98784eab1d4efa56da9f6ef6a62136595df",
@@ -3906,6 +3907,11 @@
           "sourceHash": "4397a055183e65673597166cc8f74cc2c487684467d4b3076c78edd71b9624da",
           "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
           "installedHash": "dbfecab8ac1ed4c32a387faf2131dd4e3d682d4701c57901d89cbf3fce258cbb"
+        },
+        "src/lib/display-value.ts": {
+          "sourceHash": "e25fa819f64d289f53fff54a5c21c11a0163601920d8834b28b591dc5e1f3755",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "88e8bb65c2c36e9398606da022cddc537903622cc6adb62095098e967cf495d3"
         }
       },
       "dependencies": [
@@ -3949,6 +3955,176 @@
         "@tanstack/react-virtual@^3.14.9",
         "@visx/heatmap@4.0.0",
         "@thesvg/icons@^3.2.15"
+      ],
+      "devDependencies": []
+    },
+    {
+      "items": [
+        "data-grid"
+      ],
+      "registryBase": "https://zeron-ui.vercel.app/r",
+      "cliVersion": "0.2.0-beta.18",
+      "files": [
+        "src/components/ui/data-grid/index.ts",
+        "src/components/ui/data-grid/data-grid.tsx",
+        "src/components/ui/data-grid/data-grid-row.tsx",
+        "src/components/ui/data-grid/data-grid-cell.tsx",
+        "src/components/ui/data-grid/data-grid-cell-wrapper.tsx",
+        "src/components/ui/data-grid/data-grid-cell-variants.tsx",
+        "src/components/ui/data-grid/data-grid-column-header.tsx",
+        "src/components/ui/data-grid/data-grid-context-menu.tsx",
+        "src/components/ui/data-grid/data-grid-keyboard-shortcuts.tsx",
+        "src/components/ui/data-grid/data-grid-paste-dialog.tsx",
+        "src/components/ui/data-grid/data-grid-search.tsx",
+        "src/components/ui/data-grid/data-grid-calendar.tsx",
+        "src/components/ui/data-grid/data-grid-tooltip.tsx",
+        "src/components/ui/data-grid/data-grid-popover.tsx",
+        "src/components/ui/data-grid/data-grid-primitives.tsx",
+        "src/hooks/use-data-grid.ts",
+        "src/hooks/use-as-ref.ts",
+        "src/hooks/use-badge-overflow.ts",
+        "src/hooks/use-debounced-callback.ts",
+        "src/hooks/use-callback-ref.ts",
+        "src/hooks/use-isomorphic-layout-effect.ts",
+        "src/hooks/use-lazy-ref.ts",
+        "src/lib/data-grid.ts",
+        "src/lib/data-grid-types.ts",
+        "src/lib/filter-types.ts"
+      ],
+      "fileHashes": {
+        "src/components/ui/data-grid/index.ts": {
+          "sourceHash": "4088a52c7049c9cc16063aae3cd0893d76f23903b049384ad42c3df524428a08",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "f0433ec0920e137ca48eba0d199f7caac926e3b8ccfe87386bce5a11121b49ab"
+        },
+        "src/components/ui/data-grid/data-grid.tsx": {
+          "sourceHash": "5805f314969d90181bed02b9c5f68416a8eafc1b8599c516d84a3d44530d66e8",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "78b730c181a5bacaf265c789d1a6bc652a4d4d6093932fb18f1489527c579731"
+        },
+        "src/components/ui/data-grid/data-grid-row.tsx": {
+          "sourceHash": "02234ecd51564515cc1df6e24f6f05ce64dafe58f8a213fe7414fa8451831e6c",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "db49bf6a1c1daf5fabec4126593cc3a27c365fabf86b9dcce76160e6d6108e65"
+        },
+        "src/components/ui/data-grid/data-grid-cell.tsx": {
+          "sourceHash": "255370cd9e8de01ab32f6308b3f1f09d385e19c68b43de2795f5ec6304e07f59",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "d23a8c8876c0aa8d7a2c81653d60fa867063c91505a199d71ef337a7bb252339"
+        },
+        "src/components/ui/data-grid/data-grid-cell-wrapper.tsx": {
+          "sourceHash": "6f2cc918363260c1e606c51952e2faff9d12d62b040233455d7cb091cdde9352",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "453d00eca680a9198c0f965019a1ce785e18d812ea8c401c7a51e7b75dceb094"
+        },
+        "src/components/ui/data-grid/data-grid-cell-variants.tsx": {
+          "sourceHash": "d49fb386bcab84d854ee5afdda271ded154aaff530dd592c7b34a5af3d59a5b5",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "1b3fff1b4e6baf04f0629ae912a5635207353b582089cafeb317998fd4103510"
+        },
+        "src/components/ui/data-grid/data-grid-column-header.tsx": {
+          "sourceHash": "f5dc7b3ac23cb47b5827a7aa45f2c5ca58a48580ecdd32c3576325d9135c5161",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "4055d009190bfa6e6aaf984173ed4c9903a22835ee6facc25679d9e500e8e377"
+        },
+        "src/components/ui/data-grid/data-grid-context-menu.tsx": {
+          "sourceHash": "fc4783b9b0847646b01c0024eec28dedd37c866ab814b0ae7871c22cd37a4c32",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "4d35352fc9e7209246ed896f06a2c2d816c8b265802627271a1d60b22d043a91"
+        },
+        "src/components/ui/data-grid/data-grid-keyboard-shortcuts.tsx": {
+          "sourceHash": "f6b015b3194fd8af1955671aded9ef77ece7a96420b9cdeea541f40ce30425e8",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "c691150488d68be356bbfd3be277aeda9536df00bb74c82252c3f14de5086670"
+        },
+        "src/components/ui/data-grid/data-grid-paste-dialog.tsx": {
+          "sourceHash": "1f6c92a4a6a6d34d0d5cd922b25889cee06ee08e41243555481012e7271e01d5",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "094c22c4b168b3d299c23a4025180f125bf25bd60b4053c05fa20f6bbaf57a35"
+        },
+        "src/components/ui/data-grid/data-grid-search.tsx": {
+          "sourceHash": "fe5c581414f8f3f6737da2fca61519e3db34c7cab02e3a3160e65bb1bae244c8",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "aed1d057ba7f3dfbc525f5f159afc94cd96ccb49040ed9b5de4f716057ff5051"
+        },
+        "src/components/ui/data-grid/data-grid-calendar.tsx": {
+          "sourceHash": "3afce6f7a60ef2f76e9c749afadf5099b89f47c7361240dd7921945c54909d1b",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "bbbf53f9ba6cf4c7c567a4ade35edaceca348790190bf30863613c95f099cda2"
+        },
+        "src/components/ui/data-grid/data-grid-tooltip.tsx": {
+          "sourceHash": "0076f278a2171eaace8565d031b14c927b60238f6cbe81c2a7475fb61d5df8e3",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "797e37debc2156554a4bb4280d9aa850aa41466cf5735280078e4d1358e782f4"
+        },
+        "src/components/ui/data-grid/data-grid-popover.tsx": {
+          "sourceHash": "4ecc20930aa752e3cb7f6268c4561d2fdfe6cf42da1881e6b5781802cfd576a0",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "e75d672355d6cfaca815b35aabcd2f737a9cc532fc9706b123a82711802caf87"
+        },
+        "src/components/ui/data-grid/data-grid-primitives.tsx": {
+          "sourceHash": "dbab930a389ad1bb798e03afd9989eac6b1f995eda7b38d6040553263fe1531c",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "d3d23164bd78f11271e09a3e87644a43caf54e88c13a2327b5d9fecfac715ab8"
+        },
+        "src/hooks/use-data-grid.ts": {
+          "sourceHash": "d452bc845b967882c6adbbd76141e5c883c6e49947ac51ea2501b6cc8af9ae04",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "0bfa498a8745c2e2f2a356701811d7c97be06c7c8b6b94e962095b5194868c07"
+        },
+        "src/hooks/use-as-ref.ts": {
+          "sourceHash": "540a19001bc0415c46a28bffb8a95ddad497cc62e29d8579e17dc1d949a70f0c",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "540a19001bc0415c46a28bffb8a95ddad497cc62e29d8579e17dc1d949a70f0c"
+        },
+        "src/hooks/use-badge-overflow.ts": {
+          "sourceHash": "137516c3361b0367618e72782df1a8c28680142a90effcb5704f7b5e84783091",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "137516c3361b0367618e72782df1a8c28680142a90effcb5704f7b5e84783091"
+        },
+        "src/hooks/use-debounced-callback.ts": {
+          "sourceHash": "65fb17caefa2c42ce568b39d7a62a8bb429872925de4327c89906529e7fc0bfd",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "65fb17caefa2c42ce568b39d7a62a8bb429872925de4327c89906529e7fc0bfd"
+        },
+        "src/hooks/use-callback-ref.ts": {
+          "sourceHash": "348e8867ad22b53553dee0aec8db1f063b0347b7f402a9074cb2c68bb10071ba",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "348e8867ad22b53553dee0aec8db1f063b0347b7f402a9074cb2c68bb10071ba"
+        },
+        "src/hooks/use-isomorphic-layout-effect.ts": {
+          "sourceHash": "2c25a44630987aac91255e3197bde07010aabc9be32c7aae74e7358eb4256104",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "2c25a44630987aac91255e3197bde07010aabc9be32c7aae74e7358eb4256104"
+        },
+        "src/hooks/use-lazy-ref.ts": {
+          "sourceHash": "35689ebcc5c04d40a88cfccb9f33f218b51c0b25712a8f58d5c6667f29133162",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "35689ebcc5c04d40a88cfccb9f33f218b51c0b25712a8f58d5c6667f29133162"
+        },
+        "src/lib/data-grid.ts": {
+          "sourceHash": "9a39830b3d660b43c45e113d03735a4e3201e9921671054e6c472bffec4b1be7",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "9a39830b3d660b43c45e113d03735a4e3201e9921671054e6c472bffec4b1be7"
+        },
+        "src/lib/data-grid-types.ts": {
+          "sourceHash": "4e7de7e1161933f477ecff5ff8ea1c81766b4e742bd577fe391b01d391afa736",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "6850c63440453f15ac457a5f01399f9b052fb59ae22b1be27a4407fd2bda1241"
+        },
+        "src/lib/filter-types.ts": {
+          "sourceHash": "2b0485dfb31e93073c245eabe5ebfad9e8ce2f56bf7bffcbacda125b493cac89",
+          "configHash": "d8fe7de0dc9443fa4e47d0844b2bfc244a3c2d36eb8706ab2feab339e77389ba",
+          "installedHash": "2b0485dfb31e93073c245eabe5ebfad9e8ce2f56bf7bffcbacda125b493cac89"
+        }
+      },
+      "dependencies": [
+        "@base-ui/react@^1.4.1",
+        "@tanstack/react-table@^8.21.3",
+        "@tanstack/react-virtual@^3.14.9",
+        "cmdk@^1.1.1",
+        "react-day-picker@^9.14.0",
+        "tw-animate-css@^1.4.0"
       ],
       "devDependencies": []
     }

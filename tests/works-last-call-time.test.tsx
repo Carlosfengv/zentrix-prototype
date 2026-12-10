@@ -34,7 +34,7 @@ it("updates the latest call age across seconds, minutes, hours, and days", () =>
 
 it("shows a dash when there is no valid call time", () => {
   const { rerender } = render(<WorksLastCallTime />);
-  expect(screen.getByText("—")).toBeTruthy();
+  expect(screen.getByText("-")).toBeTruthy();
   rerender(<WorksLastCallTime value="invalid" />);
-  expect(screen.getByText("—")).toBeTruthy();
+  expect(screen.getByText("-")).toBeTruthy();
 });

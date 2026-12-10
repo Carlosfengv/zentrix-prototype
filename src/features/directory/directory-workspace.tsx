@@ -1,5 +1,6 @@
 "use client";
 
+import { displayValue } from "@/lib/display-value";
 import { useMemo, useState } from "react";
 import { useMockCollection, useMockMutation, useMockRecord, useMockScope } from "@/lib/api/hooks";
 import {
@@ -153,7 +154,7 @@ export function DirectoryMemberDetail({ id, name, onBack }: { id: string; name: 
 
   function open(next: typeof dialog) {
     if (!member) return;
-    setDraft({ name: member.name, email: member.email, departmentId: member.departmentId, functionGroup: member.functionGroup, phone: member.phone ?? "" });
+    setDraft({ name: member.name, email: member.email, departmentId: member.departmentId, functionGroup: displayValue(member.functionGroup, ""), phone: member.phone ?? "" });
     setError("");
     setDialog(next);
   }
@@ -172,7 +173,7 @@ export function DirectoryMemberDetail({ id, name, onBack }: { id: string; name: 
 
   return <WorkspaceRecordDetail title={member.name} description="成员详情" breadcrumb={breadcrumb} fields={[
     ["邮箱", member.email], ["所属部门", member.departmentPath.join(" / ")], ["职能组", member.functionGroup],
-    ["手机号", member.phone || "—"], ["账号状态", memberStatuses[member.status]],
+    ["手机号", member.phone], ["账号状态", memberStatuses[member.status]],
   ]}>
     <div className="mt-4 flex flex-wrap gap-2">
       <Button variant="tertiary" onClick={() => open("edit")}>编辑信息</Button>

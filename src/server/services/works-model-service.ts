@@ -1,12 +1,12 @@
 import { hasWorkspacePermission, type WorkspaceAccess, type WorkspaceScope } from "@/features/workspace/workspace-scope";
 import { worksModelPreferenceSchema, type WorksModelOptions } from "@/lib/api/works-models";
-import { accountRecordScope, getRecord, saveRecord, tenantRecordScope } from "../repositories/database";
+import { accountRecordScope, getRecord, saveRecord } from "../repositories/database";
 import { ApiError } from "./api-error";
 import { availableConnectChatModels } from "./connect-model-service";
 
 function availableModels(access: WorkspaceAccess, scope: WorkspaceScope) {
   if (!hasWorkspacePermission(access, "works", scope, "invoke_models") || !hasWorkspacePermission(access, "connect", scope, "invoke_models")) return [];
-  return availableConnectChatModels(tenantRecordScope(scope.tenantId), scope.workspaceId);
+  return availableConnectChatModels({ ...scope, accountId: access.account.id });
 }
 
 export function worksModelOptions(access: WorkspaceAccess, scope: WorkspaceScope, empty: boolean, change?: unknown): WorksModelOptions {

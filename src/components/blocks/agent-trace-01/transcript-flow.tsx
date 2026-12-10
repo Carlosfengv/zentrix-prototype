@@ -1,4 +1,5 @@
 "use client";
+import { EMPTY_VALUE } from "@/lib/display-value";
 import { useMemo } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,7 +14,7 @@ import { formatTraceTime } from "./trace-time";
 import { useStreamScroll } from "./use-stream-scroll";
 function compactNumber(value: number | undefined): string {
     if (value === undefined)
-        return "—";
+        return EMPTY_VALUE;
     const absolute = Math.abs(value);
     if (absolute >= 1000000)
         return `${(value / 1000000).toFixed(2)} M`;

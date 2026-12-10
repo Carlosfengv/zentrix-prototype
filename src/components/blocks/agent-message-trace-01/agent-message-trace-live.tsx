@@ -1,4 +1,5 @@
 "use client";
+import { EMPTY_VALUE } from "@/lib/display-value";
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import Loading02Icon from "@hugeicons/core-free-icons/Loading02Icon";
@@ -536,7 +537,7 @@ inspectorLabels: _inspectorLabels, inspectorDefaultSize: _inspectorDefaultSize, 
               {label}
             </dt>
             <dd className={cn("text-body font-medium tabular-nums", index === 5 && usage.errors > 0 && "text-fg-danger")}>
-              {state === "ready" ? value : "—"}
+              {state === "ready" ? value : EMPTY_VALUE}
             </dd>
           </div>))}
       </dl>

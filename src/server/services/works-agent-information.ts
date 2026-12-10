@@ -105,7 +105,7 @@ export function readAgentInformation(agent: StoredWorksAgent, summary: WorksAgen
     };
   });
   const currentModelId = getWorksAgentDefaultModelId(agent);
-  const visibleSkills = new Map(readWorksSkillCatalog(agentScope).map((skill) => [skill.name, skill]));
+  const visibleSkills = new Map(readWorksSkillCatalog({ ...agentScope, accountId: access.account.id }).map((skill) => [skill.name, skill]));
   const phase = runtimePhases[agent.status];
 
   return {

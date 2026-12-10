@@ -14,7 +14,7 @@ export type WorkspacePageConfig = {
   id: string;
   label: string;
   icon: WorkspaceIconName;
-  requiredPermission?: WorkspacePermission;
+  requiredPermission?: WorkspacePermission | readonly WorkspacePermission[];
   requiredPlatformDomain?: PlatformDomain;
 };
 
@@ -36,14 +36,21 @@ type WorkspaceProductConfig = {
   sections: readonly WorkspaceProductSection[];
 };
 
+const imToolsLabel = "IM 工具";
+
 export const marketProductsPage = { id: "market-products", label: "产品与应用管理", icon: "overview" } as const;
 export const worksConversationPage = { id: "conversation", label: "新会话", icon: "new-chat", requiredPermission: "write" } as const;
 export const worksAgentsPage = { id: "works-agents", label: "智能体", icon: "capability" } as const;
 export const worksScheduledTasksPage = { id: "agent-tasks", label: "定时任务", icon: "tasks" } as const;
 export const worksCapabilitiesPage = { id: "works-capabilities", label: "应用与技能", icon: "mcp" } as const;
 export const worksPersonaTemplatesPage = { id: "works-persona-templates", label: "Persona 模板", icon: "element" } as const;
-export const worksImToolsPage = { id: "works-im-tools", label: "IM 工具", icon: "chat" } as const;
-export const connectChannelsPage = { id: "connect-enterprise-channels", label: "企业频道", icon: "chat", requiredPermission: "manage_agents" } as const;
+export const worksImToolsPage = { id: "works-im-tools", label: imToolsLabel, icon: "chat" } as const;
+export const connectChannelsPage = { id: "connect-enterprise-channels", label: imToolsLabel, icon: "chat" } as const;
+export const connectRequestLog = { id: "connect-requests", label: "请求日志", icon: "trace" } as const;
+export const connectModelsPage = { id: "connect-models", label: "模型中心", icon: "model", requiredPermission: ["invoke_models", "manage_models"] } as const;
+export const connectModelProvidersPage = { id: "model-providers", label: "模型供应商", icon: "provider", requiredPermission: "manage_keys" } as const;
+export const connectApiKeysPage = { id: "connect-keys", label: "密钥与凭据", icon: "key" } as const;
+export const connectMcpPage = { id: "mcp", label: "应用连接", icon: "mcp" } as const;
 
 export const workspaceProducts = {
   works: {
@@ -77,15 +84,15 @@ export const workspaceProducts = {
     overview: { id: "connect-overview", label: "网关概览", icon: "overview", requiredPermission: "manage_keys" },
     sections: [
       { label: "", pages: [
-        { id: "connect-requests", label: "请求日志", icon: "trace" },
+        connectRequestLog,
       ] },
       { label: "模型与凭据", pages: [
-        { id: "connect-models", label: "模型中心", icon: "model" },
-        { id: "model-providers", label: "模型供应商", icon: "provider", requiredPermission: "manage_keys" },
-        { id: "connect-keys", label: "密钥与凭据", icon: "key", requiredPermission: "manage_keys" },
+        connectModelsPage,
+        connectModelProvidersPage,
+        connectApiKeysPage,
       ] },
       { label: "AI 能力与转化", pages: [
-        { id: "mcp", label: "应用连接", icon: "mcp" },
+        connectMcpPage,
         { id: "connect-assets", label: "技能分发", icon: "element" },
         connectChannelsPage,
       ] },
@@ -102,19 +109,20 @@ export const workspaceProducts = {
     description: "OTLP 可观测与 Agent 质量实验室",
     logo: "eval",
     scopeMode: "tenant",
-    overview: { id: "eval-overview", label: "可观测概览", icon: "overview" },
+    overview: { id: "eval-overview", label: "可观测概览", icon: "overview", requiredPermission: "view_connect_requests" },
     sections: [
       { label: "运行观测", pages: [
-        { id: "sessions", label: "会话与工作流", icon: "chat" },
-        { id: "gateway-requests", label: "全链路追踪", icon: "trace" },
-        { id: "eval-clients", label: "客户端遥测", icon: "service" },
+        { id: "sessions", label: "会话与工作流", icon: "chat", requiredPermission: "view_connect_requests" },
+        { id: "gateway-requests", label: "全链路追踪", icon: "trace", requiredPermission: "view_connect_requests" },
+        { id: "eval-clients", label: "客户端遥测", icon: "service", requiredPermission: "view_connect_requests" },
+        { id: "eval-reports", label: "分析与报表", icon: "tasks" },
       ] },
       { label: "智能体诊断", plugin: true, pages: [
-        { id: "eval-diagnosis", label: "会话诊断", icon: "capability" },
+        { id: "eval-diagnosis", label: "会话诊断", icon: "capability", requiredPermission: "view_connect_requests" },
       ] },
       { label: "质量实验室", plugin: true, pages: [
-        { id: "eval-datasets", label: "数据集与实验", icon: "model" },
-        { id: "eval-review", label: "人工评审与评分", icon: "tasks" },
+        { id: "eval-datasets", label: "数据集与实验", icon: "model", requiredPermission: "view_connect_requests" },
+        { id: "eval-review", label: "人工评审与评分", icon: "tasks", requiredPermission: "view_connect_requests" },
       ] },
       { label: "告警与数据管线", pages: [
         { id: "eval-alerts", label: "告警中心", icon: "key", requiredPermission: "manage_collector" },
@@ -219,14 +227,11 @@ export const productIds = ["works", "connect", "eval", "shield", "directory"] as
 export const systemAreaIds = ["market", "ops"] as const satisfies readonly WorkspaceArea[];
 export const workspaceAreaIds = [...productIds, ...systemAreaIds] as const;
 
-export const connectRequestLog = workspaceProducts.connect.sections[0].pages[0];
-export const connectModelsPage = workspaceProducts.connect.sections[1].pages[0];
-export const connectApiKeysPage = workspaceProducts.connect.sections[1].pages[2];
-export const connectMcpPage = workspaceProducts.connect.sections[2].pages[0];
 export const connectAssetsPage = workspaceProducts.connect.sections[2].pages[1];
 export const connectRoutingPage = workspaceProducts.connect.sections[3].pages[0];
 export const evalSessionsPage = workspaceProducts.eval.sections[0].pages[0];
 export const evalTracePage = workspaceProducts.eval.sections[0].pages[1];
+export const evalReportsPage = workspaceProducts.eval.sections[0].pages[3];
 export const shieldPoliciesPage = workspaceProducts.shield.sections[0].pages[0];
 export const shieldAuditPage = workspaceProducts.shield.sections[1].pages[0];
 export const directoryMembersPage = workspaceProducts.directory.sections[0].pages[0];
@@ -253,7 +258,10 @@ export function canAccessWorkspacePage(access: WorkspaceAccess, product: Workspa
   if (product === "ops") {
     return hasPlatformDomain(access.account, page.requiredPlatformDomain);
   }
-  return hasWorkspacePermission(access, product, scope, page.requiredPermission);
+  const permission = page.requiredPermission;
+  return permission && typeof permission !== "string"
+    ? permission.some((value) => hasWorkspacePermission(access, product, scope, value))
+    : hasWorkspacePermission(access, product, scope, permission);
 }
 
 export type AccessibleProductSection = {

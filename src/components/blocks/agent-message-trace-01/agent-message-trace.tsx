@@ -1,4 +1,5 @@
 "use client";
+import { EMPTY_VALUE } from "@/lib/display-value";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
@@ -211,7 +212,7 @@ function TimelineCell({ span, domainEnd, labels, locale, nowOffsetMs, selected, 
     const endPosition = Math.min(100, (start + duration) / domainEnd * 100);
     const width = Math.max(0, endPosition - startPosition);
     const nearEnd = endPosition > 80;
-    const label = `${span.name} · ${span.operation ?? "—"} · ${statusLabel(span.status, labels)} · ${formatAgentMessageTraceDuration(duration, locale)}`;
+    const label = `${span.name} · ${span.operation ?? EMPTY_VALUE} · ${statusLabel(span.status, labels)} · ${formatAgentMessageTraceDuration(duration, locale)}`;
     return (<div className="relative min-w-0 border-l-hairline border-border-subtle" role="gridcell">
       <Tooltip content={<span className="block max-w-72 whitespace-pre-wrap">{label}</span>}>
         <span aria-hidden className={cn("absolute top-1/2 h-5 -translate-y-1/2 rounded-md border", "ring-offset-1 ring-offset-surface-floating", selected && "ring-1 ring-fg-default", span.status === "running" && "animate-pulse motion-reduce:animate-none", span.status === "error" && "outline outline-1 outline-offset-1 outline-fg-danger")} style={{
@@ -262,7 +263,7 @@ function TraceRow({ gridClassName, row, rowIndex, expanded, labels, locale, nowO
       <SpanCell expanded={expanded} labels={labels} onToggle={onToggle} row={row} selected={selected}/>
       <div className={cn("flex min-w-0 items-center border-l-hairline border-border-subtle bg-surface-floating px-3 transition-colors duration-fast group-hover/trace-row:bg-hover", selected && "bg-selection group-hover/trace-row:bg-selection")} role="gridcell">
         <span className="truncate text-body text-fg-subtle" title={span.operation}>
-          {span.operation ?? "—"}
+          {span.operation ?? EMPTY_VALUE}
         </span>
       </div>
       <TimelineCell domainEnd={domainEnd} labels={labels} locale={locale} nowOffsetMs={nowOffsetMs} selected={selected} span={span}/>

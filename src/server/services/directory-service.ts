@@ -70,7 +70,7 @@ export function changeDirectory(
         name: name.parse(input.name ?? previous?.name),
         email: z.email().parse(input.email ?? previous?.email).toLowerCase(),
         status: input.status ?? previous?.status ?? "invited",
-        functionGroup: input.functionGroup ?? previous?.functionGroup ?? "—",
+        functionGroup: input.functionGroup ?? previous?.functionGroup ?? "",
         departmentId: idSchema.parse(input.departmentId ?? previous?.departmentId),
       };
       if (listRecords(scope, "members").some(row => row.id !== recordId && String(row.email).toLowerCase() === member.email)) {

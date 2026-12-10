@@ -1,5 +1,6 @@
 "use client";
 
+import { EMPTY_VALUE } from "@/lib/display-value";
 import { useEffect, useMemo, useState } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import { useQueryClient } from "@tanstack/react-query";
@@ -39,7 +40,7 @@ const runColumns: ColumnDef<RunRow>[] = [
   { accessorKey: "status", header: "运行状态", cell: ({ row }) => <TaskRunBadge status={row.original.status} /> },
   { id: "delivery", header: "投递状态", cell: ({ row }) => {
     const state = row.original.delivery?.status;
-    if (!state) return <span className="text-fg-muted">—</span>;
+    if (!state) return <span className="text-fg-muted">{EMPTY_VALUE}</span>;
     return <Badge size="sm" status={state === "failed" ? "warning" : "success"}>{state === "failed" ? "投递失败" : "已投递"}</Badge>;
   } },
 ];

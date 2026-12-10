@@ -19,7 +19,7 @@ export type GatewayRequest = {
   status: number;
   durationMs: number;
   workspaceId?: string;
-  source?: "works" | "external-agent";
+  source?: "works" | "external-agent" | "connect";
   agentName?: string;
 };
 

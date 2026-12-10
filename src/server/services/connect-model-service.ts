@@ -1,4 +1,6 @@
 import { randomUUID } from "node:crypto";
+import { hasWorkspacePermission, type WorkspaceAccess } from "@/features/workspace/workspace-scope";
+import { capabilityDistributionSchema } from "@/lib/api/capability-distribution";
 import {
   connectModelChangeSchema,
   type ConnectModelAvailability,
@@ -8,8 +10,9 @@ import {
 } from "@/lib/api/connect-models";
 import type { WorksPromptModel } from "@/lib/api/works-models";
 import openRouterSnapshot from "../mock/openrouter-models.json";
-import { getRecord, inTransaction, listRecords, saveRecord, type MockRecord } from "../repositories/database";
+import { getRecord, inTransaction, listRecords, saveRecord, tenantRecordScope, type MockRecord } from "../repositories/database";
 import { ApiError } from "./api-error";
+import { activeTargets, buildConnectDistribution, distributionFromWorkspaces, type ConnectAudience } from "./connect-distribution";
 
 const openRouterModels: Readonly<Partial<Record<string, Omit<OpenRouterModelReference, "capturedOn">>>> = openRouterSnapshot.models;
 const formatTokens = new Intl.NumberFormat("en-US");
@@ -21,6 +24,7 @@ export function connectModelCatalogRecord(record: MockRecord): MockRecord {
   delete item.published;
   delete item.directDistribution;
   delete item.directWorkspaceIds;
+  delete item.distribution;
   delete item.modelAudit;
   const reference = Object.hasOwn(openRouterModels, record.id) ? openRouterModels[record.id] : undefined;
   if (reference) {
@@ -54,22 +58,36 @@ function workspaceIds(value: unknown): string[] | null {
   return Array.isArray(value) ? value.filter((id): id is string => typeof id === "string") : null;
 }
 
-function coversWorkspace(targets: string[] | null, workspaceId?: string) {
-  return targets === null || (workspaceId ? targets.includes(workspaceId) : targets.length > 0);
+function modelDistribution(tenantId: string, record: MockRecord) {
+  return capabilityDistributionSchema.safeParse(record.distribution).data
+    ?? distributionFromWorkspaces(tenantId, record.directWorkspaceIds, record.directDistribution !== false);
 }
 
-function modelAvailability(record: MockRecord, groups: readonly MockRecord[], canInvoke: boolean, workspaceId?: string): ConnectModelAvailability {
+export function modelGroupDistribution(tenantId: string, record: MockRecord) {
+  return capabilityDistributionSchema.safeParse(record.distribution).data ?? distributionFromWorkspaces(tenantId, record.workspaceIds);
+}
+
+export function connectModelSources(record: MockRecord, services: readonly MockRecord[], audience: ConnectAudience) {
+  if (record.published === false) return [];
+  const { tenantId } = audience;
+  const direct = activeTargets(modelDistribution(tenantId, record), audience).map((target) => ({ name: "直接分发", target }));
+  const inherited = modelGroups(services, modelNames(record)).filter(({ status }) => status === "正常")
+    .flatMap((group) => activeTargets(modelGroupDistribution(tenantId, group), audience)
+      .map((target) => ({ name: String(group.name), target })));
+  return [...direct, ...inherited];
+}
+
+function modelAvailability(record: MockRecord, services: readonly MockRecord[], canInvoke: boolean, audience: ConnectAudience): ConnectModelAvailability {
   if (record.published === false) return "unpublished";
   if (!canInvoke) return "forbidden";
-  const direct = record.directDistribution !== false && coversWorkspace(workspaceIds(record.directWorkspaceIds), workspaceId);
-  const inherited = groups.some(group => group.status === "正常" && coversWorkspace(workspaceIds(group.workspaceIds), workspaceId));
-  return direct || inherited ? "available" : "not_distributed";
+  return connectModelSources(record, services, audience).length ? "available" : "not_distributed";
 }
 
-export function availableConnectChatModels(scope: string, workspaceId: string): WorksPromptModel[] {
+export function availableConnectChatModels(audience: ConnectAudience): WorksPromptModel[] {
+  const scope = tenantRecordScope(audience.tenantId);
   const services = listRecords(scope, "modelServices");
   return listRecords(scope, "models").flatMap(record => {
-    if (record.category !== "chat" || modelAvailability(record, modelGroups(services, modelNames(record)), true, workspaceId) !== "available") return [];
+    if (record.category !== "chat" || !connectModelSources(record, services, audience).length) return [];
     const name = typeof record.displayName === "string" ? record.displayName : typeof record.name === "string" ? record.name : record.id;
     const provider = typeof record.provider === "string" ? record.provider : "";
     const vendor = typeof record.vendor === "string" ? record.vendor.trim() : provider;
@@ -77,13 +95,14 @@ export function availableConnectChatModels(scope: string, workspaceId: string): 
   });
 }
 
-function describeConnectModel(scope: string, record: MockRecord, canManage: boolean, canInvoke: boolean, workspaceId?: string) {
+function describeConnectModel(scope: string, record: MockRecord, canManage: boolean, canInvoke: boolean, audience: ConnectAudience) {
   const published = record.published !== false;
-  const directDistribution = record.directDistribution !== false;
+  const distribution = modelDistribution(audience.tenantId, record);
+  const directDistribution = distribution.enabledForDistribution && !distribution.reachesNobody;
   const directWorkspaceIds = workspaceIds(record.directWorkspaceIds);
   const names = modelNames(record);
   const groups = modelGroups(listRecords(scope, "modelServices"), names);
-  const availability = modelAvailability(record, groups, canInvoke, workspaceId);
+  const availability = modelAvailability(record, groups, canInvoke, audience);
   const item = { ...connectModelCatalogRecord(record), availability };
   if (!canManage) return item;
 
@@ -95,33 +114,43 @@ function describeConnectModel(scope: string, record: MockRecord, canManage: bool
   ).sort((a, b) => b.timestamp.localeCompare(a.timestamp)).slice(0, 20);
   return {
     ...item,
-    management: { published, directDistribution, directWorkspaceIds, groups: groups.map(({ id, name, status, usage }): ConnectModelGroup => ({
-      id, name: String(name), status: String(status), usage: typeof usage === "string" ? usage : undefined,
+    management: { published, directDistribution, directWorkspaceIds, distribution, groups: groups.map((group): ConnectModelGroup => ({
+      id: group.id, name: String(group.name), status: String(group.status), usage: typeof group.usage === "string" ? group.usage : undefined,
+      distribution: modelGroupDistribution(audience.tenantId, group),
     })), recentCalls, audit: Array.isArray(record.modelAudit) ? record.modelAudit : [] },
   };
 }
 
-export function readConnectModel(scope: string, id: string, canManage: boolean, canInvoke: boolean, workspaceId?: string) {
-  return describeConnectModel(scope, modelRecord(scope, id), canManage, canInvoke, workspaceId);
+export function readConnectModel(audience: ConnectAudience, id: string, canManage: boolean, canInvoke: boolean) {
+  const scope = tenantRecordScope(audience.tenantId);
+  return describeConnectModel(scope, modelRecord(scope, id), canManage, canInvoke, audience);
 }
 
-export function updateConnectModel(scope: string, id: string, body: unknown, actor: string, canInvoke: boolean, allowedWorkspaceIds: readonly string[], workspaceId?: string) {
-  const change = connectModelChangeSchema.parse(body);
+export function updateConnectModel(access: WorkspaceAccess, audience: ConnectAudience, id: string, body: unknown) {
+  const { tenantId } = audience;
+  const scope = tenantRecordScope(tenantId);
+  const { distributionTargets, ...change } = connectModelChangeSchema.parse(body);
+  const allowedWorkspaceIds = access.tenants.find((tenant) => tenant.id === tenantId)?.workspaces.map(({ id }) => id) ?? [];
   if (change.directWorkspaceIds) {
     if (change.directWorkspaceIds.some(id => !allowedWorkspaceIds.includes(id))) {
       throw new ApiError(400, "INVALID_WORKSPACE", "只能分发到当前租户的工作空间。");
     }
     change.directWorkspaceIds = [...new Set(change.directWorkspaceIds)].sort();
   }
+  const distribution = distributionTargets && buildConnectDistribution(access, tenantId, distributionTargets);
   const model = inTransaction(() => {
     const previous = modelRecord(scope, id);
-    const fields = (Object.keys(change) as (keyof ConnectModelChange)[]).filter(field => field === "directWorkspaceIds"
+    const fields: (keyof ConnectModelChange)[] = (Object.keys(change) as (keyof typeof change)[]).filter(field => field === "directWorkspaceIds"
       ? JSON.stringify(workspaceIds(previous[field])) !== JSON.stringify(change[field])
       : previous[field] !== change[field]);
+    if (distribution && JSON.stringify(modelDistribution(tenantId, previous)) !== JSON.stringify(distribution)) fields.push("distributionTargets");
     if (!fields.length) return previous;
-    const entry = { id: randomUUID(), timestamp: new Date().toISOString(), actor, fields };
+    const entry = { id: randomUUID(), timestamp: new Date().toISOString(), actor: access.account.displayName, fields };
     const history = Array.isArray(previous.modelAudit) ? previous.modelAudit : [];
-    return saveRecord(scope, "models", { ...previous, ...change, modelAudit: [entry, ...history].slice(0, 30) });
+    const updated: MockRecord = { ...previous, ...change, modelAudit: [entry, ...history].slice(0, 30) };
+    if (distribution) updated.distribution = distribution;
+    else if ("directDistribution" in change || "directWorkspaceIds" in change) delete updated.distribution;
+    return saveRecord(scope, "models", updated);
   });
-  return describeConnectModel(scope, model, true, canInvoke, workspaceId);
+  return describeConnectModel(scope, model, true, hasWorkspacePermission(access, "connect", audience, "invoke_models"), audience);
 }

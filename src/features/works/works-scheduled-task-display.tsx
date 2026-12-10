@@ -1,3 +1,4 @@
+import { EMPTY_VALUE } from "@/lib/display-value";
 import { Badge, type BadgeStatus } from "@/components/ui/badge";
 import { worksScheduledTaskTimeZone, type WorksTaskRun, type WorksTaskRunStatus, type WorksTaskSchedule, type WorksTaskSummary } from "@/lib/api/works-scheduled-tasks";
 
@@ -22,7 +23,7 @@ const fullTime = new Intl.DateTimeFormat("zh-CN", {
 });
 
 export function taskRunTime(value?: string, full = false) {
-  if (!value) return "—";
+  if (!value) return EMPTY_VALUE;
   return (full ? fullTime : shortTime).format(new Date(value));
 }
 

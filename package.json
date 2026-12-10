@@ -55,6 +55,7 @@
     "next": "15.5.29",
     "pdfjs-dist": "5.7.284",
     "react": "19.2.0",
+    "react-day-picker": "^9.14.0",
     "react-dom": "19.2.0",
     "react-markdown": "10.1.0",
     "react-resizable-panels": "4.12.3",

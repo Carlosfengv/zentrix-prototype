@@ -10,6 +10,7 @@ const allPermissions: readonly WorkspacePermission[] = [
   "invoke_models",
   "manage_models",
   "manage_keys",
+  "view_connect_requests",
   "manage_routing",
   "manage_policies",
   "manage_collector",
@@ -17,7 +18,7 @@ const allPermissions: readonly WorkspacePermission[] = [
   "manage_directory",
 ];
 const usePermissions: readonly WorkspacePermission[] = ["read", "write", "invoke_models"];
-const everydayProducts: readonly WorkspaceProduct[] = ["works", "connect"];
+const everydayProducts: readonly WorkspaceProduct[] = ["works", "connect", "eval"];
 const allPlatformDomains: readonly PlatformDomain[] = ["operations", "config", "audit", "governance"];
 const opsOnlyDomains: readonly PlatformDomain[] = ["operations", "config"];
 
@@ -55,6 +56,7 @@ export const mockAccounts = [
   { id: "stellar-admin", displayName: "恒星管理员", email: "admin@stellar.example", avatarLabel: "恒", role: "tenant_admin", tenantLabel: stellar.label },
   { id: "polaris-admin", displayName: "北辰管理员", email: "admin@polaris.example", avatarLabel: "北", role: "tenant_admin", tenantLabel: polaris.label },
   { id: "stellar-user", displayName: "恒星普通用户", email: "member@stellar.example", avatarLabel: "员", role: "member", tenantLabel: stellar.label },
+  { id: "stellar-designer", displayName: "恒星设计成员", email: "design@stellar.example", avatarLabel: "设", role: "member", tenantLabel: stellar.label },
 ] as const satisfies readonly MockAccount[];
 
 export function mockAccountById(id: string) {
@@ -62,7 +64,8 @@ export function mockAccountById(id: string) {
 }
 
 export function accountAccess(account: MockAccount): WorkspaceAccess {
-  const memberWorkspaces: WorkspaceGrant[] = stellar.workspaces.slice(0, 2).map((space) => ({
+  const memberWorkspaces: WorkspaceGrant[] = stellar.workspaces.slice(0, 2)
+    .filter((space) => account.id !== "stellar-designer" || space.id === "design").map((space) => ({
     ...space, role: "member", roleLabel: "开发者", products: everydayProducts, permissions: usePermissions,
   }));
   const tenants: TenantGrant[] = account.role === "super_admin"

@@ -112,6 +112,8 @@ MCP 列表、详情和发布是业务适配示例。[`src/lib/api/mcp.ts`](src/l
 
 组件和主题来自 Zeron UI GitHub 的固定提交。冻结快照保留了原型依赖的部分嵌入、列表导航和本地化接口。提交与保留项见 [来源清单](.zeron/source-manifest.json)。通过组件 API 和业务适配调整页面。
 
+详情字段和表格单元格用 `@/lib/display-value` 的 `displayValue(value)` 显示空值。日期、金额等格式化函数在缺值分支返回 `EMPTY_VALUE`，支持 `labels.unavailable` 的区块可直接传入该常量。占位符只用于展示。此工具随本地 Zeron 的 `utils` 快照安装，升级快照时运行 `pnpm test` 检查详情与表格的实际输出。
+
 ```sh
 pnpm ui:doctor
 ```

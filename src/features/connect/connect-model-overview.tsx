@@ -1,5 +1,6 @@
 "use client";
 
+import { displayValue } from "@/lib/display-value";
 import { useId, useState, type ReactNode } from "react";
 import type { FaqRecord } from "@/components/blocks/model-detail-02";
 import { AccordionContent, AccordionGroup, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -83,7 +84,7 @@ function ModelSpecifications({ model }: { model: ConnectModelRecord }) {
   const outputUnit = embedding ? "维" : "Token";
 
   return <div className="grid gap-3 @sm:grid-cols-2 @4xl:grid-cols-4">
-    <MetricCard className="self-stretch" label="上下文窗口" value={model.context ?? "—"} unit={reference ? "Token" : undefined} />
+    <MetricCard className="self-stretch" label="上下文窗口" value={displayValue(model.context)} unit={reference ? "Token" : undefined} />
     {model.maxOutput && <MetricCard className="self-stretch" label={embedding ? "向量维度" : "最大输出"}
       value={model.maxOutput} unit={reference ? outputUnit : undefined} />}
     {reference && <>

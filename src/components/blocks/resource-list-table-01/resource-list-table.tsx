@@ -1,4 +1,5 @@
 "use client";
+import { displayValue } from "@/lib/display-value";
 import { type ColumnDef, type ColumnFiltersState, functionalUpdate, type SortingState, } from "@tanstack/react-table";
 import bytedance from "@thesvg/icons/bytedance";
 import canva from "@thesvg/icons/canva";
@@ -710,7 +711,7 @@ export function ResourceListTable({ "aria-label": ariaLabel, activeRowId, classN
                     accessorFn: (resource) => resource.categoryId ?? resource.category,
                     id: "category",
                     header: labels.category,
-                    cell: ({ row }) => row.original.category ?? row.original.categoryId ?? "—",
+                    cell: ({ row }) => displayValue(row.original.category ?? row.original.categoryId),
                     filterFn: statusFilter,
                     meta: {
                         filterIcon: CategoryIcon,

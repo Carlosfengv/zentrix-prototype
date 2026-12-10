@@ -1,4 +1,5 @@
 "use client";
+import { EMPTY_VALUE } from "@/lib/display-value";
 import { curveLinear } from "@visx/curve";
 import { Area, AreaChart } from "@/components/ui/area-chart";
 import { Bar, BarChart, BarXAxis, BarYAxis } from "@/components/ui/bar-chart";
@@ -58,7 +59,7 @@ export function CostBarChart({ data, formatCost, label, locale, timeZone }: {
 }) {
     const date = chartDateFormatter(locale, timeZone, data);
     const chartData = data.map((point) => ({ ...point, cost: point.costMicros / 1000000 }));
-    const formatValue = (value: unknown) => typeof value === "number" && Number.isFinite(value) ? formatCost(value * 1000000) : "—";
+    const formatValue = (value: unknown) => typeof value === "number" && Number.isFinite(value) ? formatCost(value * 1000000) : EMPTY_VALUE;
     return <div className="min-w-0" aria-label={label}>
     <BarChart className="h-56" aspectRatio="auto" data={chartData} xDataKey="timestamp" margin={{ left: 64, right: 8, top: 12, bottom: 36 }} animationDuration={0}>
       <Grid horizontal/><BarXAxis formatLabel={date} maxLabels={5}/><YAxis formatValue={formatValue}/>
@@ -151,7 +152,7 @@ export function MetricSeriesChart({ metric, locale, timeZone }: {
     timeZone: string;
 }) {
     const date = chartDateFormatter(locale, timeZone, metric.points);
-    const formatValue = (value: unknown) => typeof value === "number" && Number.isFinite(value) ? `${createChartNumberFormatter(locale, { maximumFractionDigits: 1 })(value)}${metric.unit}` : "—";
+    const formatValue = (value: unknown) => typeof value === "number" && Number.isFinite(value) ? `${createChartNumberFormatter(locale, { maximumFractionDigits: 1 })(value)}${metric.unit}` : EMPTY_VALUE;
     const valueAxisWidth = metric.unit === "ms" ? 64 : metric.unit === "%" ? 50 : 54;
     return <div className="min-w-0" aria-label={metric.label}>
     <AreaChart className="h-36" aspectRatio="auto" data={metric.points.map(point => ({ ...point, timestamp: Date.parse(point.timestamp) }))} xDataKey="timestamp" margin={{ left: valueAxisWidth, right: 8, top: 12, bottom: 36 }} animationDuration={0} yDomainTween={false} yDomain={["dataMin", "dataMax"]}>
@@ -185,7 +186,7 @@ export function LatencyDistributionChart({ buckets, percentiles, requestLabel }:
     <BarChart className="h-64" aspectRatio="auto" data={chartData} xDataKey="label" margin={{ left: 40, right: 8, top: 28, bottom: 36 }} animationDuration={0}>
       <Grid horizontal/><BarXAxis /><YAxis /><Bar dataKey="count" fill={primaryColor} lineCap={4} animate={false}/>
       {markers.map(marker => marker.value ? <ReferenceLine key={marker.key} x={chartData.find(bucket => bucket.id === marker.value)?.label} stroke={marker.color} label={marker.key}/> : null)}
-      <ChartTooltip showDatePill={false} showDots={false} content={({ point }) => <TooltipContent title={`${point.lowerMs}ms–${point.upperMs ?? "∞"}ms`} rows={[{ label: requestLabel, color: primaryColor, value: String(point.count ?? "—") }]}/>}/>
+      <ChartTooltip showDatePill={false} showDots={false} content={({ point }) => <TooltipContent title={`${point.lowerMs}ms–${point.upperMs ?? "∞"}ms`} rows={[{ label: requestLabel, color: primaryColor, value: String(point.count ?? EMPTY_VALUE) }]}/>}/>
     </BarChart>
     <ChartDataTable {...chartTable(requestLabel, chartData.map(bucket => ({ id: bucket.id, label: `${bucket.lowerMs}ms–${bucket.upperMs ?? "∞"}ms`, values: [String(bucket.count)] })), ["Latency", requestLabel])}/>
   </div>;

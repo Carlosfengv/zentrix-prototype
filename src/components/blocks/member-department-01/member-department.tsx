@@ -1,4 +1,5 @@
 "use client";
+import { displayValue } from "@/lib/display-value";
 import type { ColumnDef } from "@tanstack/react-table";
 import { useEffect, useMemo, useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -173,13 +174,14 @@ export function MemberDepartment({ "aria-label": ariaLabel, className, defaultVi
         {
             accessorKey: "functionGroup",
             header: labels.functionGroup,
+            cell: ({ row }) => displayValue(row.original.functionGroup),
             meta: { label: labels.functionGroup },
             size: 150,
         },
         {
             accessorKey: "phone",
             header: labels.phone,
-            cell: ({ row }) => <span className="text-fg-muted">{row.original.phone ?? "—"}</span>,
+            cell: ({ row }) => <span className="text-fg-muted">{displayValue(row.original.phone)}</span>,
             meta: { label: labels.phone },
             size: 148,
         },

@@ -1,4 +1,5 @@
 "use client";
+import { EMPTY_VALUE } from "@/lib/display-value";
 import { InlineNotice, InlineNoticeContent } from "@/components/ui/inline-notice";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -85,7 +86,7 @@ function displayName<TData>(item: FileManagerItem<TData>, showExtensions: boolea
 }
 function formatSize(size: number | undefined) {
     if (size === undefined)
-        return "—";
+        return EMPTY_VALUE;
     if (size === 0)
         return "0 B";
     const units = ["B", "KB", "MB", "GB", "TB"];
@@ -95,10 +96,10 @@ function formatSize(size: number | undefined) {
 }
 function formatDate(value: Date | string | undefined) {
     if (!value)
-        return "—";
+        return EMPTY_VALUE;
     const date = value instanceof Date ? value : new Date(value);
     if (Number.isNaN(date.getTime()))
-        return "—";
+        return EMPTY_VALUE;
     return new Intl.DateTimeFormat(undefined, {
         month: "short",
         day: "numeric",
@@ -440,7 +441,7 @@ export function FileManager<TData>({ items, view, defaultView = "icon", onViewCh
         { id: "name", label: labels.name, sortable: true, value: (item) => displayName(item, showFileExtensions) },
         { id: "modifiedAt", label: labels.modified, sortable: true, width: "8rem", value: (item) => formatDate(item.modifiedAt) },
         { id: "kind", label: labels.kind, sortable: true, width: "7rem", value: kindLabel },
-        { id: "size", label: labels.size, sortable: true, width: "5rem", className: "text-right", value: (item) => item.kind === "folder" ? "—" : formatSize(item.size) },
+        { id: "size", label: labels.size, sortable: true, width: "5rem", className: "text-right", value: (item) => item.kind === "folder" ? EMPTY_VALUE : formatSize(item.size) },
     ];
     const activeColumns = columns ?? defaultColumns;
     const actionContext: FileManagerActionContext<TData> = {
@@ -866,7 +867,7 @@ function FileDetails<TData>({ item, labels, renderIcon, renderThumbnail, }: {
         <p className="mt-1 text-label text-fg-muted">{kindLabel(item)}</p>
       </div>
       <dl className="w-full divide-y divide-border-subtle border-y border-border-subtle text-left text-label">
-        <DetailRow label={labels.size} value={item.kind === "folder" ? "—" : formatSize(item.size)}/>
+        <DetailRow label={labels.size} value={item.kind === "folder" ? EMPTY_VALUE : formatSize(item.size)}/>
         <DetailRow label={labels.modified} value={formatDate(item.modifiedAt)}/>
         {item.path ? <DetailRow label="Path" value={item.path}/> : null}
       </dl>

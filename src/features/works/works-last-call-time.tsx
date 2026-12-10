@@ -1,5 +1,6 @@
 "use client";
 
+import { EMPTY_VALUE } from "@/lib/display-value";
 import { useEffect, useState } from "react";
 
 const relativeTime = new Intl.RelativeTimeFormat("zh-CN", { numeric: "always", style: "short" });
@@ -24,7 +25,7 @@ function relativeCallTime(timestamp: number) {
 export function WorksLastCallTime({ value }: { value?: string }) {
   const timestamp = Date.parse(value ?? "");
   const hasTimestamp = Number.isFinite(timestamp);
-  const [label, setLabel] = useState(() => hasTimestamp ? relativeCallTime(timestamp).label : "—");
+  const [label, setLabel] = useState(() => hasTimestamp ? relativeCallTime(timestamp).label : EMPTY_VALUE);
 
   useEffect(() => {
     if (!hasTimestamp) return;
@@ -38,6 +39,6 @@ export function WorksLastCallTime({ value }: { value?: string }) {
     return () => window.clearTimeout(timer);
   }, [hasTimestamp, timestamp]);
 
-  if (!hasTimestamp) return "—";
+  if (!hasTimestamp) return EMPTY_VALUE;
   return <time dateTime={value} title={exactTime.format(timestamp)} className="whitespace-nowrap tabular-nums">{label}</time>;
 }

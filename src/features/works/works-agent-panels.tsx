@@ -1,5 +1,6 @@
 "use client";
 
+import { displayValue, EMPTY_VALUE } from "@/lib/display-value";
 import { useMemo, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -37,7 +38,7 @@ function AgentDataTable<T extends { id: string }>({ columns, data, label, empty,
 
 const capabilityColumns: ColumnDef<AgentCapability>[] = [
   { accessorKey: "source", header: "来源" },
-  { accessorKey: "version", header: "版本", cell: ({ row }) => row.original.version ?? "—" },
+  { accessorKey: "version", header: "版本", cell: ({ row }) => displayValue(row.original.version) },
   { accessorKey: "effectiveEnabled", header: "状态", cell: ({ row }) => <Badge size="sm" variant="dot" status={row.original.effectiveEnabled ? "success" : "warning"}>
     {row.original.effectiveEnabled ? "已启用" : "当前空间不可用"}
   </Badge> },
@@ -145,7 +146,7 @@ export function AgentUsagePanel({ usage, statistics, onOpenSession }: {
   const columns = useMemo<ColumnDef<AgentUsageRow>[]>(() => !onOpenSession ? usageColumns : [...usageColumns, {
     id: "open", header: "操作", cell: ({ row }) => {
       const { sessionId, title } = row.original;
-      return sessionId ? <Button size="sm" variant="ghost" onClick={() => onOpenSession({ id: sessionId, title })}>查看会话</Button> : "—";
+      return sessionId ? <Button size="sm" variant="ghost" onClick={() => onOpenSession({ id: sessionId, title })}>查看会话</Button> : EMPTY_VALUE;
     },
   }], [onOpenSession]);
   const counters = [["本月模型调用", statistics.monthlyLlmCalls], ["本月 Token", statistics.monthlyTokenTotal],

@@ -1,4 +1,5 @@
 "use client";
+import { EMPTY_VALUE } from "@/lib/display-value";
 import { motion, useReducedMotion, useSpring } from "motion/react";
 import { memo, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
@@ -145,7 +146,7 @@ const ChartTooltipInner = memo(function ChartTooltipInner({ showDatePill = true,
             color: line.stroke,
             label: line.dataKey,
             value: typeof tooltipData.point[line.dataKey] === "number" && Number.isFinite(tooltipData.point[line.dataKey])
-                ? tooltipData.point[line.dataKey] as number : "—",
+                ? tooltipData.point[line.dataKey] as number : EMPTY_VALUE,
         }));
     }, [tooltipData, lines, rowsRenderer]);
     const resolveDotColor = useMemo(() => {

@@ -1,5 +1,6 @@
 "use client";
 
+import { displayValue } from "@/lib/display-value";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -145,7 +146,7 @@ export function WorksFileDetailsPanel({ item, folder, tab, onTabChange, onClose,
   const path = folder?.path ?? item?.path;
   const modifiedAt = entry?.modifiedAt ?? item?.modifiedAt;
   const details = item ? [
-    ["位置", path ?? "—"],
+    ["位置", displayValue(path)],
     ...(folder ? [["类型", "文件夹"], ["内容", `${folder.folders} 个文件夹，${folder.files} 个文件`]] : [["大小", formatWorksFileSize(item.size)]]),
     ...(modifiedAt ? [["更新时间", formatWorksFileTime(modifiedAt)]] : []),
     ...(entry?.trashedAt ? [["删除时间", formatWorksFileTime(entry.trashedAt)]] : []),

@@ -1,9 +1,10 @@
 "use client";
 
+import { displayValue, EMPTY_VALUE } from "@/lib/display-value";
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { ColumnDef, VisibilityState } from "@tanstack/react-table";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge, type BadgeStatus } from "@/components/ui/badge";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { chartColor, chartStatusColors } from "@/components/ui/chart-primitives";
 import { CodeBlock } from "@/components/ui/code-block";
@@ -16,7 +17,9 @@ import { TabItem, TabPanel, Tabs, TabsList } from "@/components/ui/tabs";
 import { TimeRangeHistogram, type TimeRangeHistogramRange, type TimeRangeHistogramSeries } from "@/components/ui/time-range-histogram";
 import { toast } from "@/components/ui/toast";
 import { mockRequest } from "@/lib/api/client";
-import { connectRequestsPath, type ConnectRequestLogEntry, type RequestLogCall, type RequestLogStatus } from "@/lib/api/connect-requests";
+import { connectMyRequestsPath, connectRequestsPath, type ConnectRequestLogEntry, type RequestLogCall, type RequestLogStatus } from "@/lib/api/connect-requests";
+import { useCreateEvalReport, type EvalReportQueryParams } from "@/lib/api/eval-reports";
+import type { ConnectWorkspaceOption } from "@/lib/api/connect-resources";
 import { useMockCollection, useMockScope } from "@/lib/api/hooks";
 import { useIcons } from "@/lib/icon-context";
 import { cn } from "@/lib/utils";
@@ -24,46 +27,27 @@ import type { OpenTrace } from "../eval/workspace-diagnostics";
 import type { WorkspaceTrace } from "../eval/workspace-trace-data";
 import { WorkspaceLoadState, WorkspaceSurface } from "../workspace/zentrix-workspace-views";
 import { getModelProviderIcon } from "./connect-model-icons";
+import {
+  day, formatCost, formatDuration, formatRange, formatTokens, number, paginationLabels, shortDate, shortHour,
+  statuses, summarizeRun, timeRanges, trendBuckets, type RunRow,
+} from "./connect-request-log-data";
 
 const minute = 60_000;
 const hour = 60 * minute;
-const day = 24 * hour;
 
 const fullDateTime = new Intl.DateTimeFormat("zh-CN", {
   year: "numeric", month: "2-digit", day: "2-digit",
   hour: "2-digit", minute: "2-digit", second: "2-digit", fractionalSecondDigits: 3,
   hourCycle: "h23", timeZone: "Asia/Shanghai",
 });
-const rangeDateTime = new Intl.DateTimeFormat("zh-CN", {
-  month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Shanghai",
-});
 const timeMsOnly = new Intl.DateTimeFormat("en-GB", {
   hour: "2-digit", minute: "2-digit", second: "2-digit", fractionalSecondDigits: 3, hourCycle: "h23", timeZone: "Asia/Shanghai",
 });
 const monthDay = new Intl.DateTimeFormat("en-CA", { month: "2-digit", day: "2-digit", timeZone: "Asia/Shanghai" });
 const dayKeyFormat = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Asia/Shanghai" });
-const shortDate = new Intl.DateTimeFormat("zh-CN", { month: "numeric", day: "numeric", timeZone: "Asia/Shanghai" });
-const shortHour = new Intl.DateTimeFormat("zh-CN", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Shanghai" });
-const number = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 0 });
-const compactNumber = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
-
-const statuses = {
-  success: { label: "成功", tone: "success" },
-  failed: { label: "失败", tone: "danger" },
-  degraded: { label: "已降级", tone: "warning" },
-  cancelled: { label: "已取消", tone: "neutral" },
-} satisfies Record<RequestLogStatus, { label: string; tone: BadgeStatus }>;
-
 const kindLabels = { model: "MODEL", mcp: "MCP" } as const;
-const sourceLabels = { works: "Works", "external-agent": "接入 Agent", gateway: "网关" } as const;
-const sourceTypes = ["works", "external-agent", "gateway"] as const;
-
-const timeRanges = [
-  { value: "day", label: "最近 24 小时", days: 1 },
-  { value: "week", label: "最近 7 天", days: 7 },
-  { value: "month", label: "最近 30 天", days: 30 },
-  { value: "all", label: "全部时间", days: 0 },
-] as const;
+const sourceLabels = { works: "Works", "external-agent": "接入 Agent", connect: "Connect", gateway: "网关" } as const;
+const sourceTypes = ["works", "external-agent", "connect", "gateway"] as const;
 
 const statusTrendSeries: TimeRangeHistogramSeries[] = [
   { dataKey: "normal", label: "正常", color: chartColor(1), inactiveColor: "var(--surface-raised)" },
@@ -75,11 +59,6 @@ const kindTrendSeries: TimeRangeHistogramSeries[] = [
   { dataKey: "model", label: "MODEL", color: chartColor(1), inactiveColor: "var(--surface-raised)" },
   { dataKey: "mcp", label: "MCP", color: chartColor(2), inactiveColor: "var(--surface-raised)" },
 ];
-
-const paginationLabels = {
-  rowsPerPage: "每页行数", firstPage: "第一页", previousPage: "上一页", nextPage: "下一页", lastPage: "最后一页",
-  pageSummary: (page: number, total: number) => `第 ${page} / ${total} 页`,
-};
 
 const tableControlLabels: DataTableControlLabels = {
   ascending: "升序排列",
@@ -102,26 +81,6 @@ const codeBlockMessages = {
 };
 
 const unrecorded = "未记录";
-
-function formatRange({ start, end }: TimeRangeHistogramRange) {
-  return `${rangeDateTime.format(start)} 至 ${rangeDateTime.format(end)}`;
-}
-
-function formatDuration(value?: number) {
-  if (value === undefined || !Number.isFinite(value)) return "—";
-  if (value >= 1000) return `${(value / 1000).toFixed(value >= 10_000 ? 1 : 2)}s`;
-  return `${Math.round(value)}ms`;
-}
-
-function formatCost(value?: number) {
-  if (value === undefined || !Number.isFinite(value)) return "—";
-  return `$${value.toFixed(value > 0 && value < 0.01 ? 4 : 3)}`;
-}
-
-function formatTokens(value?: number) {
-  if (value === undefined || !Number.isFinite(value)) return "—";
-  return value >= 1000 ? compactNumber.format(value) : number.format(value);
-}
 
 function formatBucketStep(intervalMs: number) {
   if (intervalMs < hour) return `每柱 ${Math.max(1, Math.round(intervalMs / minute))} 分钟`;
@@ -151,33 +110,6 @@ function agentSourceValue(request: ConnectRequestLogEntry) {
   return JSON.stringify([requestSource(request), request.source === "works" ? request.workspaceId : null, request.agentName]);
 }
 
-function usageTotal(calls: readonly RequestLogCall[], key: "tokens" | "costUsd") {
-  const values = calls.flatMap((call) => call[key] === undefined ? [] : [call[key]]);
-  return values.length ? values.reduce((total, value) => total + value, 0) : undefined;
-}
-
-function summarizeRun(request: ConnectRequestLogEntry) {
-  const modelCalls = request.calls.filter(({ kind }) => kind === "model").length;
-  const outcome: RequestLogStatus = request.status === 499 ? "cancelled" : request.status >= 400 ? "failed"
-    : request.calls.some(({ status }) => status === "degraded") ? "degraded" : "success";
-  const failedCall = request.calls.find(({ status }) => status === "failed");
-  const degradedCall = request.calls.find(({ status }) => status === "degraded");
-  const firstTtft = request.calls.find(({ ttftMs }) => ttftMs !== undefined)?.ttftMs;
-  return {
-    ...request,
-    outcome,
-    modelCalls,
-    mcpCalls: request.calls.length - modelCalls,
-    tokens: usageTotal(request.calls, "tokens"),
-    costUsd: usageTotal(request.calls, "costUsd"),
-    ttftMs: firstTtft,
-    errorCode: failedCall?.errorCode,
-    errorMessage: failedCall?.errorMessage,
-    degradedFrom: degradedCall?.requestedModel,
-  };
-}
-
-type RunRow = ReturnType<typeof summarizeRun>;
 type CallRow = RequestLogCall & { request: RunRow };
 type Selection = { requestId: string; callId?: string };
 type FilterOption = { value: string; label: string };
@@ -188,7 +120,7 @@ function sourceFilters(runs: readonly RunRow[]) {
   const groups: FilterGroup[] = [];
   for (const source of sourceTypes) {
     const requests = runs.filter((run) => requestSource(run) === source);
-    if (source === "gateway" && !requests.length) continue;
+    if ((source === "gateway" || source === "connect") && !requests.length) continue;
     options.push({ value: source, label: sourceLabels[source] });
     const agents = new Map<string, RunRow>();
     for (const request of requests) {
@@ -243,7 +175,7 @@ function KindBadge({ kind }: { kind: "model" | "mcp" }) {
 
 function LogTimestamp({ timestamp, status, anchorDayKey }: { timestamp: number; status: RequestLogStatus; anchorDayKey: string }) {
   const marker = status === "failed" ? "bg-danger-strong" : status === "degraded" ? "bg-warning-strong" : "bg-transparent";
-  if (timestamp <= 0) return <span className="block font-mono text-fg-subtle">—</span>;
+  if (timestamp <= 0) return <span className="block font-mono text-fg-subtle">{EMPTY_VALUE}</span>;
   const sameDay = dayKeyFormat.format(timestamp) === anchorDayKey;
   return <div className="flex items-center gap-2 whitespace-nowrap font-mono tabular-nums" title={fullDateTime.format(timestamp)}>
     <span aria-hidden className={cn("h-4 w-0.5 shrink-0 rounded-full", marker)} />
@@ -280,7 +212,7 @@ function CallTargetCell({ call }: { call: RequestLogCall }) {
   const detailTone = call.status === "failed" ? "text-fg-danger" : call.status === "degraded" ? "text-fg-warning" : "text-fg-subtle";
   return <div className="flex min-w-0 max-w-xl items-center gap-1.5" title={[target, call.service, detailText].filter(Boolean).join(" · ")}>
     {Logo ? <Logo aria-hidden size={16} className="block shrink-0" /> : <Layers aria-hidden size={15} className="block shrink-0 text-fg-subtle" />}
-    <span className="shrink-0 font-mono font-medium text-fg-default">{target}</span>
+    <span className="shrink-0 font-mono font-medium text-fg-default">{displayValue(target)}</span>
     {call.service && <span className="shrink-0 font-mono text-fg-subtle">· {call.service}</span>}
     {detailText && <span className={cn("min-w-0 truncate", detailTone)}>· {detailText}</span>}
   </div>;
@@ -297,42 +229,12 @@ function LatencyCell({ durationMs, ttftMs }: { durationMs?: number; ttftMs?: num
 
 function UsageCell({ tokens, costUsd }: { tokens?: number; costUsd?: number }) {
   if (tokens === undefined && costUsd === undefined) {
-    return <span className="block text-right font-mono text-fg-subtle">—</span>;
+    return <span className="block text-right font-mono text-fg-subtle">{EMPTY_VALUE}</span>;
   }
   return <span className="block whitespace-nowrap text-right font-mono tabular-nums" title={tokens !== undefined ? `${number.format(tokens)} tokens` : undefined}>
     {tokens !== undefined && <span className="text-fg-subtle">{formatTokens(tokens)} · </span>}
     <span className="text-fg-muted">{formatCost(costUsd)}</span>
   </span>;
-}
-
-function trendBuckets(calls: readonly RequestLogCall[], range: TimeRangeHistogramRange) {
-  const bucketCount = 56;
-  const span = Math.max(1, range.end - range.start);
-  const interval = span / bucketCount;
-  const labelFormat = span <= 2 * day ? shortHour : shortDate;
-  const buckets = Array.from({ length: bucketCount }, (_, index) => {
-    const start = range.start + index * interval;
-    return {
-      start,
-      end: range.start + (index + 1) * interval,
-      label: labelFormat.format(start),
-      normal: 0,
-      degraded: 0,
-      failed: 0,
-      model: 0,
-      mcp: 0,
-    };
-  });
-  for (const { timestamp, kind, status } of calls) {
-    if (timestamp < range.start || timestamp > range.end) continue;
-    const index = Math.min(bucketCount - 1, Math.floor((timestamp - range.start) / interval));
-    const bucket = buckets[index];
-    bucket[kind]++;
-    if (status === "failed") bucket.failed++;
-    else if (status === "degraded") bucket.degraded++;
-    else bucket.normal++;
-  }
-  return { buckets, interval };
 }
 
 function buildInspectorJson(run: RunRow, call?: RequestLogCall) {
@@ -387,8 +289,15 @@ function buildInspectorJson(run: RunRow, call?: RequestLogCall) {
   }, null, 2);
 }
 
-export function ConnectRequestLog({ title, onTraceOpen }: { title: string; onTraceOpen?: OpenTrace }) {
+export function ConnectRequestLog({ title, onTraceOpen, canViewTenantRequests, workspaces, onOpenReport }: {
+  title: string;
+  onTraceOpen?: OpenTrace;
+  canViewTenantRequests: boolean;
+  workspaces: readonly ConnectWorkspaceOption[];
+  onOpenReport?: (report: { id: string; name: string; initialFilter?: Partial<EvalReportQueryParams> }) => void;
+}) {
   const scope = useMockScope();
+  const createReport = useCreateEvalReport();
   const {
     search: Search,
     x: Close,
@@ -397,7 +306,9 @@ export function ConnectRequestLog({ title, onTraceOpen }: { title: string; onTra
     "chevron-down": ChevronDown,
     clock: Clock,
   } = useIcons();
-  const requests = useMockCollection<ConnectRequestLogEntry>(connectRequestsPath);
+  const [requestScope, setRequestScope] = useState("tenant");
+  const tenantRequests = canViewTenantRequests && requestScope === "tenant";
+  const requests = useMockCollection<ConnectRequestLogEntry>(tenantRequests ? connectRequestsPath : connectMyRequestsPath);
 
   const [view, setView] = useState<"calls" | "runs">("calls");
   const [range, setRange] = useState("week");
@@ -405,6 +316,7 @@ export function ConnectRequestLog({ title, onTraceOpen }: { title: string; onTra
   const [trendMode, setTrendMode] = useState<"status" | "kind">("status");
   const [showTrend, setShowTrend] = useState(true);
   const [source, setSource] = useState("all");
+  const [workspace, setWorkspace] = useState("all");
   const [kind, setKind] = useState("all");
   const [status, setStatus] = useState("all");
   const [billing, setBilling] = useState("all");
@@ -456,14 +368,17 @@ export function ConnectRequestLog({ title, onTraceOpen }: { title: string; onTra
   const term = query.trim().toLowerCase();
   const sourceValue = [...sources.options, ...sources.groups.flatMap(({ options }) => options)]
     .some(({ value }) => value === source) ? source : "all";
+  const workspaceValue = workspaces.some(({ id }) => id === workspace) ? workspace : "all";
 
   const matchesRequest = (request: RunRow) =>
     (sourceValue === "all" || requestSource(request) === sourceValue || agentSourceValue(request) === sourceValue)
+    && (workspaceValue === "all" || request.workspaceId === workspaceValue)
     && (billing === "all" || (request.billingAttribution || unrecorded) === billing);
 
   const matchesQuery = (request: RunRow, call?: RequestLogCall) => !term ||
     [
       request.id, request.traceId, request.title, request.path, sourceLabel(request), request.agentName,
+      request.callerName, request.credentialName,
       call?.id, call?.target, call?.requestedModel, call?.summary, call?.service, call?.errorCode, call?.errorMessage,
       call?.httpStatus !== undefined ? String(call.httpStatus) : "",
     ].join(" ").toLowerCase().includes(term);
@@ -474,14 +389,14 @@ export function ConnectRequestLog({ title, onTraceOpen }: { title: string; onTra
     && matchesRequest(call.request)
     && matchesQuery(call.request, call)),
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  [calls, kind, status, sourceValue, billing, term]);
+  [calls, kind, status, sourceValue, workspaceValue, billing, term]);
 
   const matchedRuns = useMemo(() => runs.filter((run) =>
     (status === "all" || status === run.outcome)
     && matchesRequest(run)
     && (matchesQuery(run) || run.calls.some((call) => matchesQuery(run, call)))),
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  [runs, status, sourceValue, billing, term]);
+  [runs, status, sourceValue, workspaceValue, billing, term]);
 
   const visibleCalls = useMemo(() => matchedCalls.filter(({ timestamp }) => matchesTime(timestamp)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -502,10 +417,12 @@ export function ConnectRequestLog({ title, onTraceOpen }: { title: string; onTra
     view === "calls" ? visibleCalls.map(({ durationMs }) => durationMs) : visibleRuns.map(({ durationMs }) => durationMs),
   ), [view, visibleCalls, visibleRuns]);
 
-  const hasActiveFilters = sourceValue !== "all" || (view === "calls" && kind !== "all") || status !== "all" || billing !== "all" || term.length > 0 || range === "custom";
+  const hasActiveFilters = sourceValue !== "all" || workspaceValue !== "all" || (view === "calls" && kind !== "all")
+    || status !== "all" || billing !== "all" || term.length > 0 || range === "custom";
 
   function resetFilters() {
     setSource("all");
+    setWorkspace("all");
     setKind("all");
     setStatus("all");
     setBilling("all");
@@ -562,7 +479,7 @@ export function ConnectRequestLog({ title, onTraceOpen }: { title: string; onTra
       meta: { label: "请求模型" },
       size: 136,
       header: "请求模型",
-      cell: ({ row }) => <span className="block max-w-36 truncate font-mono text-fg-muted">{row.original.requestedModel ?? "—"}</span>,
+      cell: ({ row }) => <span className="block max-w-36 truncate font-mono text-fg-muted">{displayValue(row.original.requestedModel)}</span>,
     },
     {
       id: "billingAttribution",
@@ -743,6 +660,9 @@ export function ConnectRequestLog({ title, onTraceOpen }: { title: string; onTra
   const inspectorJson = useMemo(() => (selectedRun ? buildInspectorJson(selectedRun, selectedCall) : ""), [selectedCall, selectedRun]);
 
   const titleActions = <div className="flex flex-wrap items-center gap-2">
+    {canViewTenantRequests && <CompactSelect label="请求范围" value={requestScope} options={[
+      { value: "tenant", label: "租户请求" }, { value: "personal", label: "本人请求" },
+    ]} onChange={(value) => { setRequestScope(value); setSelection(null); }} />}
     <TabsList aria-label="请求日志视图">
       <TabItem value="calls" label="按调用" />
       <TabItem value="runs" label="按回答" />
@@ -757,6 +677,27 @@ export function ConnectRequestLog({ title, onTraceOpen }: { title: string; onTra
     <Button size="sm" variant="tertiary" onClick={() => setShowTrend((open) => !open)}>
       {showTrend ? "隐藏趋势" : "显示趋势"}
     </Button>
+    {onOpenReport && (
+      <Button
+        size="sm"
+        variant="tertiary"
+        disabled={createReport.isPending}
+        onClick={async () => {
+          const initialFilter: Partial<EvalReportQueryParams> = {
+            timeRange: range === "day" ? "24h" : range === "week" ? "7d" : "all",
+            search: query,
+          };
+          try {
+            const created = await createReport.mutateAsync({ queryParams: initialFilter });
+            onOpenReport({ id: created.id, name: created.title, initialFilter });
+          } catch (error) {
+            toast.error(error instanceof Error ? error.message : "创建分析报表失败。");
+          }
+        }}
+      >
+        转入报表分析
+      </Button>
+    )}
     <Button size="sm" variant="tertiary" iconOnly aria-label="刷新请求日志" onClick={() => void requests.refetch()}>
       <Refresh aria-hidden size={15} />
     </Button>
@@ -798,6 +739,9 @@ export function ConnectRequestLog({ title, onTraceOpen }: { title: string; onTra
                 </InputGroupAddon>}
               </InputGroup>
               <CompactSelect label="来源" value={sourceValue} onChange={setSource} options={sources.options} groups={sources.groups} />
+              {workspaces.length > 1 && <CompactSelect label="工作空间" value={workspaceValue} onChange={setWorkspace} options={[
+                { value: "all", label: "全部空间" }, ...workspaces.map(({ id, label }) => ({ value: id, label })),
+              ]} />}
               {view === "calls" && <CompactSelect label="调用类型" value={kind} onChange={setKind} options={[
                 { value: "all", label: "全部类型" }, { value: "model", label: "MODEL" }, { value: "mcp", label: "MCP" },
               ]} />}
@@ -959,7 +903,7 @@ export function ConnectRequestLog({ title, onTraceOpen }: { title: string; onTra
                     : <Badge size="sm" status="neutral" className="font-mono">RUN</Badge>}
                   <StatusBadge status={inspectorStatus} httpStatus={inspectorHttpStatus} />
                   <span className="truncate font-mono text-body font-medium text-fg-default">
-                    {selectedCall ? selectedCall.target : selectedRun.title}
+                    {selectedCall ? displayValue(selectedCall.target) : selectedRun.title}
                   </span>
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
@@ -1000,7 +944,7 @@ export function ConnectRequestLog({ title, onTraceOpen }: { title: string; onTra
                 {inspectorStatus === "degraded" && (selectedCall?.requestedModel || selectedRun.degradedFrom) && <Alert status="warning">
                   <AlertTitle>触发路由降级</AlertTitle>
                   <AlertDescription className="font-mono">
-                    {selectedCall?.requestedModel ?? selectedRun.degradedFrom} → {selectedCall?.target ?? selectedRun.model}
+                    {selectedCall?.requestedModel ?? selectedRun.degradedFrom} → {displayValue(selectedCall?.target ?? selectedRun.model)}
                   </AlertDescription>
                 </Alert>}
 
@@ -1015,7 +959,7 @@ export function ConnectRequestLog({ title, onTraceOpen }: { title: string; onTra
                   <div className="px-2.5 py-2">
                     <div className="text-label text-fg-subtle">Token</div>
                     <div className="mt-0.5 font-mono text-body font-medium tabular-nums text-fg-default">
-                      {inspectorTokens !== undefined ? number.format(inspectorTokens) : "—"}
+                      {inspectorTokens !== undefined ? number.format(inspectorTokens) : EMPTY_VALUE}
                     </div>
                   </div>
                   <div className="px-2.5 py-2">
@@ -1037,14 +981,17 @@ export function ConnectRequestLog({ title, onTraceOpen }: { title: string; onTra
                       {([
                         ["时间", <span key="t" className="font-mono tabular-nums">{fullDateTime.format(selectedCall?.timestamp ?? selectedRun.startedAt)}</span>],
                         ["来源", sourceLabel(selectedRun)],
-                        ["智能体", selectedRun.agentName ?? "—"],
-                        ["提供方", selectedCall?.service ?? selectedRun.provider ?? "—"],
+                        ["发起人", selectedRun.callerName],
+                        ["工作空间", workspaces.find(({ id }) => id === selectedRun.workspaceId)?.label ?? selectedRun.workspaceId],
+                        ...(selectedRun.credentialName ? [["凭据", selectedRun.credentialName] satisfies [string, ReactNode]] : []),
+                        ["智能体", selectedRun.agentName],
+                        ["提供方", selectedCall?.service ?? selectedRun.provider],
                         ["接口路径", <span key="p" className="font-mono">{selectedRun.method} {selectedRun.path}</span>],
                         ["计费归属", selectedRun.billingAttribution || unrecorded],
                         ["摘要", selectedCall?.summary ?? selectedRun.title],
                       ] satisfies [string, ReactNode][]).map(([label, value]) => <DetailListItem key={label}>
                         <DetailListLabel>{label}</DetailListLabel>
-                        <DetailListValue>{value}</DetailListValue>
+                        <DetailListValue>{displayValue(value)}</DetailListValue>
                       </DetailListItem>)}
                     </DetailList>
 
@@ -1060,7 +1007,7 @@ export function ConnectRequestLog({ title, onTraceOpen }: { title: string; onTra
                           >
                             <span className="flex min-w-0 items-center gap-1.5">
                               <KindBadge kind={call.kind} />
-                              <span className="truncate font-mono text-fg-default">{call.target}</span>
+                              <span className="truncate font-mono text-fg-default">{displayValue(call.target)}</span>
                             </span>
                             <span className="shrink-0 font-mono tabular-nums text-fg-muted">
                               {formatDuration(call.durationMs)}

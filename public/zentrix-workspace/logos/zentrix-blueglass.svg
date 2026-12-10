@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="500" viewBox="0 0 792 500">
+<title>Zentrix · Workspace product icons</title>
+<rect width="792" height="500" fill="#F7F8FA"/>
+<g id="works"><g transform="translate(43 24) scale(1.78)"><defs>
+<clipPath id="works-default-bounds"><path d="M28 .45H72C89.9 .45 99.55 10.1 99.55 28V72C99.55 89.9 89.9 99.55 72 99.55H28C10.1 99.55 .45 89.9 .45 72V28C.45 10.1 10.1 .45 28 .45Z" fill="#fff" /></clipPath>
+<linearGradient id="works-default-field" x1="0.14" y1="0" x2="0.83" y2="1"><stop offset="0" stop-color="#04C5F4" stop-opacity="1"/><stop offset="0.5" stop-color="#088FEA" stop-opacity="1"/><stop offset="1" stop-color="#748AF7" stop-opacity="1"/></linearGradient>
+<linearGradient id="works-default-trailOne" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#CEF7FF" stop-opacity="0.34"/><stop offset="1" stop-color="#DFFFFF" stop-opacity="0.04"/></linearGradient>
+<linearGradient id="works-default-trailTwo" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F4FCFF" stop-opacity="0.43"/><stop offset="1" stop-color="#DFFAFF" stop-opacity="0.01"/></linearGradient>
+<linearGradient id="works-default-back" x1="0.85" y1="0.15" x2="0.22" y2="0.94"><stop offset="0" stop-color="#4C80D9" stop-opacity="1"/><stop offset="0.5" stop-color="#5E88EF" stop-opacity="1"/><stop offset="1" stop-color="#A5C5FF" stop-opacity="1"/></linearGradient>
+<linearGradient id="works-default-tail" x1="0.1" y1="0" x2="0.9" y2="0.8"><stop offset="0" stop-color="#B1D3FF" stop-opacity="1"/><stop offset="0.5" stop-color="#6890E9" stop-opacity="1"/><stop offset="1" stop-color="#5171DC" stop-opacity="1"/></linearGradient>
+<linearGradient id="works-default-pearl" x1="0" y1="0.25" x2="0.86" y2="0.92"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="0.5" stop-color="#F9FAFC" stop-opacity="1"/><stop offset="1" stop-color="#DAE3F1" stop-opacity="1"/></linearGradient>
+<linearGradient id="works-default-lower" x1="0.04" y1="0.05" x2="0.82" y2="0.85"><stop offset="0" stop-color="#80ADEB" stop-opacity="1"/><stop offset="0.5" stop-color="#B5D4F9" stop-opacity="1"/><stop offset="1" stop-color="#E6F2FF" stop-opacity="1"/></linearGradient>
+<filter id="works-default-planeShadow" x="-35%" y="-40%" width="180%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.1" result="blur"/><feOffset in="blur" dx="1.1" dy="2.7" result="offset"/><feFlood flood-color="#091D50" flood-opacity="0.19" result="tint"/><feComposite in="tint" in2="offset" operator="in" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g clip-path="url(#works-default-bounds)">
+<path d="M28 .45H72C89.9 .45 99.55 10.1 99.55 28V72C99.55 89.9 89.9 99.55 72 99.55H28C10.1 99.55 .45 89.9 .45 72V28C.45 10.1 10.1 .45 28 .45Z" fill="url(#works-default-field)" />
+<g id="works-default-trails" >
+<path d="M-2 76 43 51 28 85 10 102H0Z" fill="url(#works-default-trailOne)" />
+<path d="M-4 100 45 55 28 85 15 101Z" fill="url(#works-default-trailTwo)" />
+</g>
+<g id="works-default-folded-wing" filter="url(#works-default-planeShadow)">
+<path d="M40.4 49.8 90 15.1 28 85.1Z" fill="url(#works-default-back)" />
+<path d="M42.9 51.9 28 85.1l28.6-22.4Z" fill="url(#works-default-tail)" />
+<path d="M10 42.8 89.9 15.1 43 52Z" fill="url(#works-default-pearl)" />
+<path d="M43 52 89.9 15.1 63.1 76.2Z" fill="url(#works-default-lower)" />
+<path d="M10.2 42.8 89.8 15.2 63.1 76.1" fill="none" stroke="#EAF7FF" stroke-width="0.46" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>
+<path d="M28.1 85 42.9 52 89.5 15.5" fill="none" stroke="#FFFFFF" stroke-width="0.44" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+</g>
+<path d="M28 .45H72C89.9 .45 99.55 10.1 99.55 28V72C99.55 89.9 89.9 99.55 72 99.55H28C10.1 99.55 .45 89.9 .45 72V28C.45 10.1 10.1 .45 28 .45Z" fill="none" stroke="#E7F5FF" stroke-width="0.83" stroke-linejoin="round" stroke-linecap="round" opacity=".37"/>
+</g></g><text x="132" y="232" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="600" fill="#263349" text-anchor="middle">Works</text></g>
+<g id="connect"><g transform="translate(307 24) scale(1.78)"><defs>
+<clipPath id="connect-default-bounds"><path d="M28 .45H72C89.9 .45 99.55 10.1 99.55 28V72C99.55 89.9 89.9 99.55 72 99.55H28C10.1 99.55 .45 89.9 .45 72V28C.45 10.1 10.1 .45 28 .45Z" fill="#fff" /></clipPath>
+<linearGradient id="connect-default-field" x1="0.14" y1="0" x2="0.83" y2="1"><stop offset="0" stop-color="#1DE4E9" stop-opacity="1"/><stop offset="0.5" stop-color="#00B6D6" stop-opacity="1"/><stop offset="1" stop-color="#12ABDB" stop-opacity="1"/></linearGradient>
+<linearGradient id="connect-default-return" x1="0.04" y1="0.8" x2="0.97" y2="0.2"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="0.3333333333333333" stop-color="#DAF3FC" stop-opacity="1"/><stop offset="0.6666666666666666" stop-color="#9ADCFC" stop-opacity="1"/><stop offset="1" stop-color="#49B9EA" stop-opacity="1"/></linearGradient>
+<linearGradient id="connect-default-forward" x1="0.08" y1="0.86" x2="0.86" y2="0.1"><stop offset="0" stop-color="#25B5ED" stop-opacity="1"/><stop offset="0.3333333333333333" stop-color="#88D9F8" stop-opacity="1"/><stop offset="0.6666666666666666" stop-color="#D5F4FF" stop-opacity="1"/><stop offset="1" stop-color="#F4FEFF" stop-opacity="1"/></linearGradient>
+<clipPath id="connect-default-crossing"><path d="M0 50h41v45H0Z" fill="#fff" /></clipPath>
+<filter id="connect-default-arcShadow" x="-35%" y="-40%" width="180%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="blur"/><feOffset in="blur" dx="1.1" dy="2.1" result="offset"/><feFlood flood-color="#091D50" flood-opacity="0.14" result="tint"/><feComposite in="tint" in2="offset" operator="in" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g clip-path="url(#connect-default-bounds)">
+<path d="M28 .45H72C89.9 .45 99.55 10.1 99.55 28V72C99.55 89.9 89.9 99.55 72 99.55H28C10.1 99.55 .45 89.9 .45 72V28C.45 10.1 10.1 .45 28 .45Z" fill="url(#connect-default-field)" />
+<g id="connect-default-glass-coupling" filter="url(#connect-default-arcShadow)">
+<path d="M77.9 36.3C83.1 52.4 75.6 69.2 62.4 77.4C50.5 85.1 31.7 87.4 18.3 76.8C11.3 71.5 9.2 65.2 13.2 58.8C16.9 52.2 24 51 30.6 58.2C36.2 64.5 42.1 66.3 48.6 64.8C59.6 62.9 67 51.9 64.8 38.5L64.4 33.5Z" fill="url(#connect-default-return)" />
+<path d="M20.5 57.3C16.4 34.6 31.9 15.4 54.1 14.1C68.1 13.2 79.4 19.6 85.1 29C89.2 35.7 87.7 40.7 82.8 42.6C76.7 45.1 70.5 42.2 64.7 35.3C59.9 29.3 54.8 27.5 48.8 29.1C38 31.6 30.6 45.4 32.9 59.9C29 56 24.9 53.3 20.5 57.3Z" fill="url(#connect-default-forward)" />
+<path d="M77.9 36.3C83.1 52.4 75.6 69.2 62.4 77.4C50.5 85.1 31.7 87.4 18.3 76.8C11.3 71.5 9.2 65.2 13.2 58.8C16.9 52.2 24 51 30.6 58.2C36.2 64.5 42.1 66.3 48.6 64.8C59.6 62.9 67 51.9 64.8 38.5L64.4 33.5Z" fill="url(#connect-default-return)" clip-path="url(#connect-default-crossing)"/>
+<path d="M24.7 33.5C37 10.8 70.4 6.5 85.1 28.8" fill="none" stroke="#E9FCFF" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round" opacity=".74"/>
+<path d="M12.4 60.8c2.7-8.4 11.2-10 18.2-2.5 5.3 5.9 11.2 8 18 6.5" fill="none" stroke="#FFFFFF" stroke-width="0.51" stroke-linejoin="round" stroke-linecap="round" opacity=".88"/>
+</g>
+<path d="M28 .45H72C89.9 .45 99.55 10.1 99.55 28V72C99.55 89.9 89.9 99.55 72 99.55H28C10.1 99.55 .45 89.9 .45 72V28C.45 10.1 10.1 .45 28 .45Z" fill="none" stroke="#E7F5FF" stroke-width="0.83" stroke-linejoin="round" stroke-linecap="round" opacity=".37"/>
+</g></g><text x="396" y="232" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="600" fill="#263349" text-anchor="middle">Connect</text></g>
+<g id="eval"><g transform="translate(571 24) scale(1.78)"><defs>
+<clipPath id="eval-default-bounds"><path d="M28 .45H72C89.9 .45 99.55 10.1 99.55 28V72C99.55 89.9 89.9 99.55 72 99.55H28C10.1 99.55 .45 89.9 .45 72V28C.45 10.1 10.1 .45 28 .45Z" fill="#fff" /></clipPath>
+<linearGradient id="eval-default-field" x1="0.14" y1="0" x2="0.83" y2="1"><stop offset="0" stop-color="#3861D1" stop-opacity="1"/><stop offset="0.5" stop-color="#223781" stop-opacity="1"/><stop offset="1" stop-color="#142255" stop-opacity="1"/></linearGradient>
+<linearGradient id="eval-default-rim" x1="0.16" y1="0" x2="0.82" y2="1"><stop offset="0" stop-color="#F9FAFF" stop-opacity="1"/><stop offset="0.25" stop-color="#BCC8DA" stop-opacity="1"/><stop offset="0.5" stop-color="#818C9D" stop-opacity="1"/><stop offset="0.75" stop-color="#B9C9DC" stop-opacity="1"/><stop offset="1" stop-color="#738097" stop-opacity="1"/></linearGradient>
+<radialGradient id="eval-default-glass" cx="0.38" cy="0.66" r="0.81"><stop offset="0" stop-color="#2F5C94" stop-opacity="1"/><stop offset="0.3333333333333333" stop-color="#1B3D6B" stop-opacity="1"/><stop offset="0.6666666666666666" stop-color="#0E2850" stop-opacity="1"/><stop offset="1" stop-color="#071D40" stop-opacity="1"/></radialGradient>
+<linearGradient id="eval-default-bezel" x1="0.15" y1="0" x2="0.75" y2="1"><stop offset="0" stop-color="#232F49" stop-opacity="1"/><stop offset="0.5" stop-color="#526580" stop-opacity="1"/><stop offset="1" stop-color="#EDF4FD" stop-opacity="1"/></linearGradient>
+<linearGradient id="eval-default-reflection" x1="0.8" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#748BC2" stop-opacity="0.09"/><stop offset="1" stop-color="#6CAFFF" stop-opacity="0.23"/></linearGradient>
+<linearGradient id="eval-default-needle" x1="0.05" y1="0" x2="0.77" y2="1"><stop offset="0" stop-color="#EDFCFF" stop-opacity="1"/><stop offset="0.5" stop-color="#A6EFFF" stop-opacity="1"/><stop offset="1" stop-color="#46B7EB" stop-opacity="1"/></linearGradient>
+<linearGradient id="eval-default-hub" x1="0" y1="0" x2="0.92" y2="0.86"><stop offset="0" stop-color="#F0F7FF" stop-opacity="1"/><stop offset="0.5" stop-color="#A1BAD1" stop-opacity="1"/><stop offset="1" stop-color="#F1F7FF" stop-opacity="1"/></linearGradient>
+<filter id="eval-default-dialShadow" x="-35%" y="-40%" width="180%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.9" result="blur"/><feOffset in="blur" dx="1.1" dy="2.4" result="offset"/><feFlood flood-color="#091D50" flood-opacity="0.31" result="tint"/><feComposite in="tint" in2="offset" operator="in" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g clip-path="url(#eval-default-bounds)">
+<path d="M28 .45H72C89.9 .45 99.55 10.1 99.55 28V72C99.55 89.9 89.9 99.55 72 99.55H28C10.1 99.55 .45 89.9 .45 72V28C.45 10.1 10.1 .45 28 .45Z" fill="url(#eval-default-field)" />
+<g id="eval-default-measurement-dial" filter="url(#eval-default-dialShadow)">
+<circle cx="50" cy="50" r="42.3" fill="url(#eval-default-rim)" stroke="#D9E7F8" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="50" cy="50" r="38.5" fill="url(#eval-default-bezel)" />
+<circle cx="50" cy="50" r="37.25" fill="url(#eval-default-glass)" />
+<path d="M49.9 12.8v37.3L23.5 76.2A37.25 37.25 0 0 1 49.9 12.8Z" fill="url(#eval-default-reflection)" />
+<path d="M15 45.3A35.2 35.2 0 0 1 45 15.3" fill="none" stroke="#879BC2" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
+<path d="M50 18.2v6.8" fill="none" stroke="#DEEBF6" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M18.5 50H25" fill="none" stroke="#DEEBF6" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M75.3 50h6.1" fill="none" stroke="#DEEBF6" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M50 74.5v6.8" fill="none" stroke="#DEEBF6" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M27.9 27.5l4.4 4.4" fill="none" stroke="#FFAC32" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M46.4 47.3 74.3 26.8 53.1 53.7Z" fill="url(#eval-default-needle)" />
+<path d="M48 47.1 74 27" fill="none" stroke="#EFFDFF" stroke-width="0.56" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="50" cy="50.1" r="5.3" fill="url(#eval-default-hub)" stroke="#D5E4EE" stroke-width="0.38" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<path d="M28 .45H72C89.9 .45 99.55 10.1 99.55 28V72C99.55 89.9 89.9 99.55 72 99.55H28C10.1 99.55 .45 89.9 .45 72V28C.45 10.1 10.1 .45 28 .45Z" fill="none" stroke="#E7F5FF" stroke-width="0.83" stroke-linejoin="round" stroke-linecap="round" opacity=".37"/>
+</g></g><text x="660" y="232" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="600" fill="#263349" text-anchor="middle">Eval</text></g>
+<g id="shield"><g transform="translate(43 269) scale(1.78)"><defs>
+<clipPath id="shield-default-bounds"><path d="M28 .45H72C89.9 .45 99.55 10.1 99.55 28V72C99.55 89.9 89.9 99.55 72 99.55H28C10.1 99.55 .45 89.9 .45 72V28C.45 10.1 10.1 .45 28 .45Z" fill="#fff" /></clipPath>
+<linearGradient id="shield-default-field" x1="0.14" y1="0" x2="0.83" y2="1"><stop offset="0" stop-color="#136ACC" stop-opacity="1"/><stop offset="0.5" stop-color="#154AB6" stop-opacity="1"/><stop offset="1" stop-color="#0F2C7A" stop-opacity="1"/></linearGradient>
+<linearGradient id="shield-default-frame" x1="0.15" y1="0.05" x2="0.88" y2="0.94"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="0.25" stop-color="#D8E0E9" stop-opacity="1"/><stop offset="0.5" stop-color="#8292A9" stop-opacity="1"/><stop offset="0.75" stop-color="#C4D2E4" stop-opacity="1"/><stop offset="1" stop-color="#758AA8" stop-opacity="1"/></linearGradient>
+<linearGradient id="shield-default-face" x1="0.1" y1="0.1" x2="0.77" y2="0.89"><stop offset="0" stop-color="#FAFCFF" stop-opacity="1"/><stop offset="0.5" stop-color="#E5EDF9" stop-opacity="1"/><stop offset="1" stop-color="#BDCEE6" stop-opacity="1"/></linearGradient>
+<linearGradient id="shield-default-shade" x1="0.05" y1="0.1" x2="0.89" y2="1"><stop offset="0" stop-color="#C3E1FA" stop-opacity="1"/><stop offset="0.5" stop-color="#97BDF2" stop-opacity="1"/><stop offset="1" stop-color="#A9BDF9" stop-opacity="1"/></linearGradient>
+<linearGradient id="shield-default-lip" x1="0.4" y1="0.05" x2="0.6" y2="0.91"><stop offset="0" stop-color="#758AA8" stop-opacity="1"/><stop offset="0.5" stop-color="#ACC2D8" stop-opacity="1"/><stop offset="1" stop-color="#E6F5FF" stop-opacity="1"/></linearGradient>
+<linearGradient id="shield-default-keyway" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#09264B" stop-opacity="1"/><stop offset="0.5" stop-color="#254B81" stop-opacity="1"/><stop offset="1" stop-color="#0B2E5D" stop-opacity="1"/></linearGradient>
+<filter id="shield-default-crestShadow" x="-35%" y="-40%" width="180%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="blur"/><feOffset in="blur" dx="1.1" dy="2.8" result="offset"/><feFlood flood-color="#091D50" flood-opacity="0.3" result="tint"/><feComposite in="tint" in2="offset" operator="in" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g clip-path="url(#shield-default-bounds)">
+<path d="M28 .45H72C89.9 .45 99.55 10.1 99.55 28V72C99.55 89.9 89.9 99.55 72 99.55H28C10.1 99.55 .45 89.9 .45 72V28C.45 10.1 10.1 .45 28 .45Z" fill="url(#shield-default-field)" />
+<g id="shield-default-security-crest" filter="url(#shield-default-crestShadow)">
+<path d="M48.7 9.2q1.3-.6 2.6 0c11.1 5 22 9.7 32.4 12.4q2.1.6 2.1 3.2l-.5 20.3c-.7 21.6-10.4 36.3-34.7 46q-.7.3-1.4 0C24.6 80.4 15.3 66.3 14 45.1l-.5-20.2q0-2.5 2.2-3.2C27.5 18 39.2 13.5 48.7 9.2Z" fill="url(#shield-default-frame)" stroke="#D6E5F8" stroke-width="0.48" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M50 14.1c12.4 5.4 22.5 9.2 31 12v16c0 21.4-8.9 33.1-31 44-21.6-10.3-31.3-23.4-31.5-44.1V26.2C28 22.8 39 19 50 14.1Z" fill="url(#shield-default-face)" />
+<path d="M50 14.1c12.4 5.4 22.5 9.2 31 12v16c0 21.4-8.9 33.1-31 44Z" fill="url(#shield-default-shade)" />
+<path d="M50 14.1c12.4 5.4 22.5 9.2 31 12v16c0 21.4-8.9 33.1-31 44-21.6-10.3-31.3-23.4-31.5-44.1V26.2C28 22.8 39 19 50 14.1Z" fill="none" stroke="url(#shield-default-lip)" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M19 47c1.6 17.4 12 29.8 31 39 19-9 28.3-21.1 30.8-37.8" fill="none" stroke="#F1FAFF" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M44.2 44.6a5.8 5.8 0 1 1 8.6 5.1l1.5 9.5q.2.9-.9.9h-7q-1 0-.9-.9l1.5-9.5a5.8 5.8 0 0 1-2.8-5.1Z" fill="url(#shield-default-keyway)" stroke="#AFCAEB" stroke-width="0.64" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<path d="M28 .45H72C89.9 .45 99.55 10.1 99.55 28V72C99.55 89.9 89.9 99.55 72 99.55H28C10.1 99.55 .45 89.9 .45 72V28C.45 10.1 10.1 .45 28 .45Z" fill="none" stroke="#E7F5FF" stroke-width="0.83" stroke-linejoin="round" stroke-linecap="round" opacity=".37"/>
+</g></g><text x="132" y="477" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="600" fill="#263349" text-anchor="middle">Shield</text></g>
+<g id="directory"><g transform="translate(307 269) scale(1.78)"><defs>
+<clipPath id="directory-default-bounds"><path d="M28 .45H72C89.9 .45 99.55 10.1 99.55 28V72C99.55 89.9 89.9 99.55 72 99.55H28C10.1 99.55 .45 89.9 .45 72V28C.45 10.1 10.1 .45 28 .45Z" fill="#fff" /></clipPath>
+<linearGradient id="directory-default-field" x1="0.14" y1="0" x2="0.83" y2="1"><stop offset="0" stop-color="#8ADDF9" stop-opacity="1"/><stop offset="0.5" stop-color="#79BDED" stop-opacity="1"/><stop offset="1" stop-color="#58A8E0" stop-opacity="1"/></linearGradient>
+<linearGradient id="directory-default-cardBack" x1="0.15" y1="0" x2="0.78" y2="1"><stop offset="0" stop-color="#FCFDFE" stop-opacity="1"/><stop offset="0.5" stop-color="#DEE8F3" stop-opacity="1"/><stop offset="1" stop-color="#A1B9D2" stop-opacity="1"/></linearGradient>
+<linearGradient id="directory-default-cardFront" x1="0.1" y1="0.08" x2="0.8" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="0.5" stop-color="#EEF1F6" stop-opacity="1"/><stop offset="1" stop-color="#B9CADF" stop-opacity="1"/></linearGradient>
+<linearGradient id="directory-default-housing" x1="0" y1="0" x2="0.78" y2="0.91"><stop offset="0" stop-color="#B0DDFF" stop-opacity="1"/><stop offset="0.5" stop-color="#487DC2" stop-opacity="1"/><stop offset="1" stop-color="#17559F" stop-opacity="1"/></linearGradient>
+<linearGradient id="directory-default-inside" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#184D91" stop-opacity="1"/><stop offset="1" stop-color="#1F67AF" stop-opacity="1"/></linearGradient>
+<linearGradient id="directory-default-front" x1="0.18" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#368CDC" stop-opacity="1"/><stop offset="0.5" stop-color="#2975C9" stop-opacity="1"/><stop offset="1" stop-color="#1C5CAD" stop-opacity="1"/></linearGradient>
+<linearGradient id="directory-default-side" x1="0.08" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#317DC5" stop-opacity="1"/><stop offset="0.5" stop-color="#205BA9" stop-opacity="1"/><stop offset="1" stop-color="#134793" stop-opacity="1"/></linearGradient>
+<linearGradient id="directory-default-indexLabel" x1="0" y1="0" x2="0.97" y2="0.9"><stop offset="0" stop-color="#F5F7FA" stop-opacity="1"/><stop offset="0.5" stop-color="#CBD2DD" stop-opacity="1"/><stop offset="1" stop-color="#AAB2C0" stop-opacity="1"/></linearGradient>
+<filter id="directory-default-trayShadow" x="-35%" y="-40%" width="180%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.05" result="blur"/><feOffset in="blur" dx="1.1" dy="2.3" result="offset"/><feFlood flood-color="#091D50" flood-opacity="0.29" result="tint"/><feComposite in="tint" in2="offset" operator="in" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g clip-path="url(#directory-default-bounds)">
+<path d="M28 .45H72C89.9 .45 99.55 10.1 99.55 28V72C99.55 89.9 89.9 99.55 72 99.55H28C10.1 99.55 .45 89.9 .45 72V28C.45 10.1 10.1 .45 28 .45Z" fill="url(#directory-default-field)" />
+<g id="directory-default-index-tray" filter="url(#directory-default-trayShadow)">
+<path d="M9.8 47.5 27.5 32.6q.9-.8 2.1-.7l57.6.5q2.7.1 2.7 3.3v29q0 2.3-2.6 4.9L70.4 85.8q-2 2.1-4.8 1.4L13 75.6q-3.8-.8-3.8-4.5V51.2q0-2.4.6-3.7Z" fill="url(#directory-default-housing)" />
+<path d="M14 46.9 28.1 34.2l59.1-.7-20.6 26.3Z" fill="url(#directory-default-inside)" />
+<g transform="translate(37.1 12.9)"><path d="M0 7C0 2.1 3.3-.4 7.4.4L44 7.7q5.8 1.2 5.8 8V39L0 30Z" fill="url(#directory-default-cardBack)" stroke="#F4FAFF" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(27.1 21.4)"><path d="M0 7C0 2.1 3.3-.4 7.4.4L44 7.7q5.8 1.2 5.8 8V39L0 30Z" fill="url(#directory-default-cardBack)" stroke="#F4FAFF" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(16.7 30.2)"><path d="M0 7C0 2.1 3.3-.4 7.4.4L44 7.7q5.8 1.2 5.8 8V39L0 30Z" fill="url(#directory-default-cardFront)" stroke="#F4FAFF" stroke-width="0.52" stroke-linejoin="round" stroke-linecap="round"/></g>
+<path d="M9.2 49.2q0-1.4 2.1-1.1l53.8 11q2.4.6 3.2.4v24.3q0 4.1-4.3 3.1L13 75.6q-3.8-.8-3.8-4.5Z" fill="url(#directory-default-front)" />
+<path d="M68.3 59.5q1.3-.5 2.1-1.9l17-22.8q1.5-2 2.5-.7v30.6q0 2.6-2.5 4.7L70.4 85.8q-1.4 1.5-3.2 1.5 1.1-1.1 1.1-3.8Z" fill="url(#directory-default-side)" />
+<path d="M10.1 47.7q-.7 1.2 2.2 1.6l52.8 10.6q3.4.8 5.4-1.8l16-21.8" fill="none" stroke="#B7EAFF" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M25.8 60.7q-2.1-.4-2.1 1.8v6q0 1.8 1.8 2.2L51 76q2 .3 2-1.8v-6q0-1.8-1.9-2.2Z" fill="url(#directory-default-indexLabel)" stroke="#E5EEFA" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<path d="M28 .45H72C89.9 .45 99.55 10.1 99.55 28V72C99.55 89.9 89.9 99.55 72 99.55H28C10.1 99.55 .45 89.9 .45 72V28C.45 10.1 10.1 .45 28 .45Z" fill="none" stroke="#E7F5FF" stroke-width="0.83" stroke-linejoin="round" stroke-linecap="round" opacity=".37"/>
+</g></g><text x="396" y="477" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="600" fill="#263349" text-anchor="middle">Directory</text></g>
+<g id="appstore"><g transform="translate(571 269) scale(1.78)"><defs>
+<clipPath id="appstore-default-bounds"><path d="M28 .45H72C89.9 .45 99.55 10.1 99.55 28V72C99.55 89.9 89.9 99.55 72 99.55H28C10.1 99.55 .45 89.9 .45 72V28C.45 10.1 10.1 .45 28 .45Z" fill="#fff" /></clipPath>
+<linearGradient id="appstore-default-field" x1="0.14" y1="0" x2="0.83" y2="1"><stop offset="0" stop-color="#2C9EDD" stop-opacity="1"/><stop offset="0.5" stop-color="#277FCD" stop-opacity="1"/><stop offset="1" stop-color="#2259B6" stop-opacity="1"/></linearGradient>
+<linearGradient id="appstore-default-boxL" x1="0" y1="0.75" x2="0.94" y2="0.1"><stop offset="0" stop-color="#BEDEFF" stop-opacity="1"/><stop offset="0.5" stop-color="#91C6FE" stop-opacity="1"/><stop offset="1" stop-color="#68A9EF" stop-opacity="1"/></linearGradient>
+<linearGradient id="appstore-default-boxR" x1="0" y1="0" x2="0.93" y2="1"><stop offset="0" stop-color="#3B86E4" stop-opacity="1"/><stop offset="0.5" stop-color="#2C72D5" stop-opacity="1"/><stop offset="1" stop-color="#245DC3" stop-opacity="1"/></linearGradient>
+<linearGradient id="appstore-default-interior" x1="0.05" y1="0.2" x2="0.9" y2="0.8"><stop offset="0" stop-color="#93C8F7" stop-opacity="1"/><stop offset="0.5" stop-color="#267DC9" stop-opacity="1"/><stop offset="1" stop-color="#B5E6FC" stop-opacity="1"/></linearGradient>
+<linearGradient id="appstore-default-flapL" x1="0" y1="0" x2="0.94" y2="0.88"><stop offset="0" stop-color="#F2F9FF" stop-opacity="1"/><stop offset="0.5" stop-color="#D2E4F6" stop-opacity="1"/><stop offset="1" stop-color="#F0F5FE" stop-opacity="1"/></linearGradient>
+<linearGradient id="appstore-default-flapR" x1="0" y1="0.1" x2="0.92" y2="0.9"><stop offset="0" stop-color="#F0F7FF" stop-opacity="1"/><stop offset="0.5" stop-color="#C6DCFA" stop-opacity="1"/><stop offset="1" stop-color="#E2EFFF" stop-opacity="1"/></linearGradient>
+<filter id="appstore-default-packageShadow" x="-35%" y="-40%" width="180%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.1" result="blur"/><feOffset in="blur" dx="1.1" dy="2.6" result="offset"/><feFlood flood-color="#091D50" flood-opacity="0.24" result="tint"/><feComposite in="tint" in2="offset" operator="in" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="appstore-default-cubeTop" x1="0.2" y1="0" x2="0.72" y2="0.62"><stop offset="0" stop-color="#FCFEFF" stop-opacity="1"/><stop offset="0.5" stop-color="#C7E4F6" stop-opacity="1"/><stop offset="1" stop-color="#EAF7FF" stop-opacity="1"/></linearGradient>
+<linearGradient id="appstore-default-cubeL" x1="0" y1="0.13" x2="0.77" y2="1"><stop offset="0" stop-color="#B3D6F2" stop-opacity="1"/><stop offset="0.5" stop-color="#E1F2FD" stop-opacity="1"/><stop offset="1" stop-color="#F0F9FF" stop-opacity="1"/></linearGradient>
+<linearGradient id="appstore-default-cubeR" x1="0.85" y1="0.1" x2="0.1" y2="0.9"><stop offset="0" stop-color="#77B6EE" stop-opacity="1"/><stop offset="0.5" stop-color="#A2CFF8" stop-opacity="1"/><stop offset="1" stop-color="#DBEEFF" stop-opacity="1"/></linearGradient>
+<filter id="appstore-default-cubeShadow" x="-35%" y="-40%" width="180%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="blur"/><feOffset in="blur" dx="1.1" dy="1.8" result="offset"/><feFlood flood-color="#091D50" flood-opacity="0.12" result="tint"/><feComposite in="tint" in2="offset" operator="in" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g clip-path="url(#appstore-default-bounds)">
+<path d="M28 .45H72C89.9 .45 99.55 10.1 99.55 28V72C99.55 89.9 89.9 99.55 72 99.55H28C10.1 99.55 .45 89.9 .45 72V28C.45 10.1 10.1 .45 28 .45Z" fill="url(#appstore-default-field)" />
+<g id="appstore-default-package" filter="url(#appstore-default-packageShadow)">
+<path d="M18.3 42.4 50 29.3 82.1 42.4v30.3q0 1.4-1.1 2L51.3 91q-1.4.8-2.6 0L19.5 75q-1.2-.7-1.2-2.2Z" fill="url(#appstore-default-boxL)" />
+<path d="M50 57.8 82.1 42.4v30.3q0 1.4-1.1 2L51.3 91l-1.3.4Z" fill="url(#appstore-default-boxR)" />
+<path d="m18.3 42.4 31.5-16.8 32.3 16.8-32 16.6Z" fill="url(#appstore-default-interior)" />
+<path d="M18.7 42q.7-.5 1.8.1L50 58.6l-12.6 9q-1.3.9-2.6.2L6.8 52q-1.7-1 .1-2.2Z" fill="url(#appstore-default-flapL)" stroke="#DCEEFF" stroke-width="0.48" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="m50 58.6 30.4-16.5q1.1-.5 1.9.1l11.3 7.9q1.8 1.3.1 2.1L66 67.7q-1.4.8-2.7-.2Z" fill="url(#appstore-default-flapR)" stroke="#D5E7FF" stroke-width="0.48" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="appstore-default-app-module" filter="url(#appstore-default-cubeShadow)">
+<path d="M48 9.4q2.1-1.1 4.1 0l15.7 8.3q1.5.9 1.5 2.7v18.2q0 1.7-1.5 2.5L51.5 50q-1.5.8-3 0l-16.2-8.9q-1.6-.9-1.6-2.5V20.3q0-1.6 1.6-2.5Z" fill="url(#appstore-default-cubeTop)" stroke="#F1FBFF" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M30.8 19.2 49.9 29v21.3q-1-.2-2-1L32.3 41q-1.5-.8-1.5-2.6Z" fill="url(#appstore-default-cubeL)" />
+<path d="M49.9 29 69.2 19v19.5q0 1.8-1.5 2.6L51.4 50l-1.5.4Z" fill="url(#appstore-default-cubeR)" />
+<path d="m31.2 19.3 18.7 9.8 18.9-9.9M49.9 29.1v20.6" fill="none" stroke="#F5FBFF" stroke-width="0.56" stroke-linejoin="round" stroke-linecap="round" opacity=".89"/>
+</g>
+<path d="M28 .45H72C89.9 .45 99.55 10.1 99.55 28V72C99.55 89.9 89.9 99.55 72 99.55H28C10.1 99.55 .45 89.9 .45 72V28C.45 10.1 10.1 .45 28 .45Z" fill="none" stroke="#E7F5FF" stroke-width="0.83" stroke-linejoin="round" stroke-linecap="round" opacity=".37"/>
+</g></g><text x="660" y="477" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="600" fill="#263349" text-anchor="middle">App Center</text></g>
+</svg>

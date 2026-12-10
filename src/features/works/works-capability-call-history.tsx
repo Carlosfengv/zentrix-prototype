@@ -1,5 +1,6 @@
 "use client";
 
+import { EMPTY_VALUE } from "@/lib/display-value";
 import { useMemo } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import { Badge, type BadgeStatus } from "@/components/ui/badge";
@@ -16,14 +17,14 @@ const statuses = {
 const columns: ColumnDef<WorksCapabilityCallRecord>[] = [
   { accessorKey: "calledAt", header: "调用时间", cell: ({ row }) => {
     const time = row.original.calledAt;
-    return time ? <time dateTime={time} className="tabular-nums">{formatAgentTime(time)}</time> : "—";
+    return time ? <time dateTime={time} className="tabular-nums">{formatAgentTime(time)}</time> : EMPTY_VALUE;
   } },
   { accessorKey: "agentName", header: "智能体" },
   { accessorKey: "sessionTitle", header: "会话" },
   { accessorKey: "toolName", header: "工具" },
   { accessorKey: "status", header: "调用状态", cell: ({ row }) => {
     const status = row.original.status && statuses[row.original.status];
-    return status ? <Badge size="sm" variant="dot" status={status.tone}>{status.label}</Badge> : "—";
+    return status ? <Badge size="sm" variant="dot" status={status.tone}>{status.label}</Badge> : EMPTY_VALUE;
   } },
 ];
 

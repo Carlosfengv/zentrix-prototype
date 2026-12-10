@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="474" viewBox="0 0 840 474">
+  <title>Zentrix · Spectrum</title>
+  <rect width="840" height="474" rx="16" fill="#F8F9FC"/>
+  <text x="34" y="45" fill="#222735" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="600">Zentrix / Spectrum</text>
+  <g id="works">
+  <rect x="26" y="69" width="254" height="182" rx="12" fill="#fff" stroke="#DEE2EA"/>
+  <g transform="translate(104 88) scale(3)">
+  <path fill="#4449C5" d="M12.3 12.7C9.7 9.1 9.6 5.3 11.6 2.7 13.2.8 16.1.3 19.5 1 16.6 4.2 15.4 8.1 15.8 12Z" transform="rotate(0 16 16)"/>
+  <path fill="#555CDD" d="M12.3 12.7C9.7 9.1 9.6 5.3 11.6 2.7 13.2.8 16.1.3 19.5 1 16.6 4.2 15.4 8.1 15.8 12Z" transform="rotate(72 16 16)"/>
+  <path fill="#6C7AF0" d="M12.3 12.7C9.7 9.1 9.6 5.3 11.6 2.7 13.2.8 16.1.3 19.5 1 16.6 4.2 15.4 8.1 15.8 12Z" transform="rotate(144 16 16)"/>
+  <path fill="#8299FC" d="M12.3 12.7C9.7 9.1 9.6 5.3 11.6 2.7 13.2.8 16.1.3 19.5 1 16.6 4.2 15.4 8.1 15.8 12Z" transform="rotate(216 16 16)"/>
+  <path fill="#5379E7" d="M12.3 12.7C9.7 9.1 9.6 5.3 11.6 2.7 13.2.8 16.1.3 19.5 1 16.6 4.2 15.4 8.1 15.8 12Z" transform="rotate(288 16 16)"/>
+  </g>
+  <text x="46" y="226" fill="#222735" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="600">Works</text>
+  <g transform="translate(237 205) scale(.75)">
+  <path fill="#4449C5" d="M12.3 12.7C9.7 9.1 9.6 5.3 11.6 2.7 13.2.8 16.1.3 19.5 1 16.6 4.2 15.4 8.1 15.8 12Z" transform="rotate(0 16 16)"/>
+  <path fill="#555CDD" d="M12.3 12.7C9.7 9.1 9.6 5.3 11.6 2.7 13.2.8 16.1.3 19.5 1 16.6 4.2 15.4 8.1 15.8 12Z" transform="rotate(72 16 16)"/>
+  <path fill="#6C7AF0" d="M12.3 12.7C9.7 9.1 9.6 5.3 11.6 2.7 13.2.8 16.1.3 19.5 1 16.6 4.2 15.4 8.1 15.8 12Z" transform="rotate(144 16 16)"/>
+  <path fill="#8299FC" d="M12.3 12.7C9.7 9.1 9.6 5.3 11.6 2.7 13.2.8 16.1.3 19.5 1 16.6 4.2 15.4 8.1 15.8 12Z" transform="rotate(216 16 16)"/>
+  <path fill="#5379E7" d="M12.3 12.7C9.7 9.1 9.6 5.3 11.6 2.7 13.2.8 16.1.3 19.5 1 16.6 4.2 15.4 8.1 15.8 12Z" transform="rotate(288 16 16)"/>
+  </g>
+  </g>
+  <g id="connect">
+  <rect x="291" y="69" width="254" height="182" rx="12" fill="#fff" stroke="#DEE2EA"/>
+  <g transform="translate(369 88) scale(3)">
+  <g transform="translate(.5 -.5) scale(.97)">
+  <path fill="#F39F46" d="M1 3h4.6c7.9 0 9.1 9.3 15.6 9.3H31v4.5H20.5C12 16.8 10.6 7.5 5.3 7.5H1Z"/>
+  <path fill="#EF7942" d="M1 10.8h3.7c7.7 0 9.9 9.2 16.4 9.2H31v4.5H20.6c-8.2 0-10.9-9.2-16-9.2H1Z"/>
+  <path fill="#D85D36" d="M1 18.5h3.2c7.7 0 10.4 9.1 16.7 9.1H31V32H20.3C12.1 32 9.3 23 4.1 23H1Z" transform="translate(0 -0.1)"/>
+  </g>
+  </g>
+  <text x="311" y="226" fill="#222735" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="600">Connect</text>
+  <g transform="translate(502 205) scale(.75)">
+  <g transform="translate(.5 -.5) scale(.97)">
+  <path fill="#F39F46" d="M1 3h4.6c7.9 0 9.1 9.3 15.6 9.3H31v4.5H20.5C12 16.8 10.6 7.5 5.3 7.5H1Z"/>
+  <path fill="#EF7942" d="M1 10.8h3.7c7.7 0 9.9 9.2 16.4 9.2H31v4.5H20.6c-8.2 0-10.9-9.2-16-9.2H1Z"/>
+  <path fill="#D85D36" d="M1 18.5h3.2c7.7 0 10.4 9.1 16.7 9.1H31V32H20.3C12.1 32 9.3 23 4.1 23H1Z" transform="translate(0 -0.1)"/>
+  </g>
+  </g>
+  </g>
+  <g id="eval">
+  <rect x="556" y="69" width="254" height="182" rx="12" fill="#fff" stroke="#DEE2EA"/>
+  <g transform="translate(634 88) scale(3)">
+  <path fill="#137F76" d="M1.5 16.6 6 12.1v10.7l-4.5-2.4z"/>
+  <path fill="#159785" d="m7.7 10.4 4.5-4.5v20.2l-4.5-2.4z"/>
+  <path fill="#1FA68E" d="m13.9 4.2 3-3 1.5 1.7v24.5l-4.5-.4z"/>
+  <path fill="#42B99A" d="m20.1 4.8 4.5 5.1v12.9l-4.5 4.5z"/>
+  <path fill="#71CA9E" d="m26.3 11.8 4.5 5.1v.1l-4.5 4.3z"/>
+  </g>
+  <text x="576" y="226" fill="#222735" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="600">Eval</text>
+  <g transform="translate(767 205) scale(.75)">
+  <path fill="#137F76" d="M1.5 16.6 6 12.1v10.7l-4.5-2.4z"/>
+  <path fill="#159785" d="m7.7 10.4 4.5-4.5v20.2l-4.5-2.4z"/>
+  <path fill="#1FA68E" d="m13.9 4.2 3-3 1.5 1.7v24.5l-4.5-.4z"/>
+  <path fill="#42B99A" d="m20.1 4.8 4.5 5.1v12.9l-4.5 4.5z"/>
+  <path fill="#71CA9E" d="m26.3 11.8 4.5 5.1v.1l-4.5 4.3z"/>
+  </g>
+  </g>
+  <g id="shield">
+  <rect x="26" y="264" width="254" height="182" rx="12" fill="#fff" stroke="#DEE2EA"/>
+  <g transform="translate(104 283) scale(3)">
+  <path fill="#285381" d="M1 28V16a15 15 0 0 1 30 0v12h-4.8V16a10.2 10.2 0 0 0-20.4 0v12Z"/>
+  <path fill="#4388B4" d="M8 28V16a8 8 0 0 1 16 0v12h-4.8V16a3.2 3.2 0 0 0-6.4 0v12Z"/>
+  <path fill="#68BACA" d="M14.7 28V16a1.3 1.3 0 0 1 2.6 0v12Z"/>
+  </g>
+  <text x="46" y="421" fill="#222735" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="600">Shield</text>
+  <g transform="translate(237 400) scale(.75)">
+  <path fill="#285381" d="M1 28V16a15 15 0 0 1 30 0v12h-4.8V16a10.2 10.2 0 0 0-20.4 0v12Z"/>
+  <path fill="#4388B4" d="M8 28V16a8 8 0 0 1 16 0v12h-4.8V16a3.2 3.2 0 0 0-6.4 0v12Z"/>
+  <path fill="#68BACA" d="M14.7 28V16a1.3 1.3 0 0 1 2.6 0v12Z"/>
+  </g>
+  </g>
+  <g id="directory">
+  <rect x="291" y="264" width="254" height="182" rx="12" fill="#fff" stroke="#DEE2EA"/>
+  <g transform="translate(369 283) scale(3)">
+  <path fill="#B53E69" d="M2 3h12.2a7.8 7.8 0 0 1 7.8 7.8v.2h-5.5v-.2a2.2 2.2 0 0 0-2.3-2.3H2Z"/>
+  <path fill="#D85479" d="M2 11h5.5v3.3a2.2 2.2 0 0 0 2.3 2.2h8.7V22H9.8A7.8 7.8 0 0 1 2 14.3Z"/>
+  <path fill="#ED7791" d="M10.5 24.3H16a2.3 2.3 0 0 0 2.3 2.2H30V32H18.3a7.8 7.8 0 0 1-7.8-7.7Z"/>
+  <path fill="#ED7791" d="M20.6 16.5h9.3V22h-9.3Z"/>
+  </g>
+  <text x="311" y="421" fill="#222735" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="600">Directory</text>
+  <g transform="translate(502 400) scale(.75)">
+  <path fill="#B53E69" d="M2 3h12.2a7.8 7.8 0 0 1 7.8 7.8v.2h-5.5v-.2a2.2 2.2 0 0 0-2.3-2.3H2Z"/>
+  <path fill="#D85479" d="M2 11h5.5v3.3a2.2 2.2 0 0 0 2.3 2.2h8.7V22H9.8A7.8 7.8 0 0 1 2 14.3Z"/>
+  <path fill="#ED7791" d="M10.5 24.3H16a2.3 2.3 0 0 0 2.3 2.2H30V32H18.3a7.8 7.8 0 0 1-7.8-7.7Z"/>
+  <path fill="#ED7791" d="M20.6 16.5h9.3V22h-9.3Z"/>
+  </g>
+  </g>
+  <g id="appstore">
+  <rect x="556" y="264" width="254" height="182" rx="12" fill="#fff" stroke="#DEE2EA"/>
+  <g transform="translate(634 283) scale(3)">
+  <path fill="#73579B" d="m2.1 9.9 12.8 7.4v13.5L3.4 24.2a2.6 2.6 0 0 1-1.3-2.3z"/>
+  <path fill="#489B9B" d="m17.1 17.3 12.8-7.4v12a2.6 2.6 0 0 1-1.3 2.3l-11.5 6.6z"/>
+  <path fill="#F2B45F" d="M3.2 8 14.7 1.4a2.6 2.6 0 0 1 2.6 0L28.8 8 16 15.4z"/>
+  </g>
+  <text x="576" y="421" fill="#222735" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="600">App Center</text>
+  <g transform="translate(767 400) scale(.75)">
+  <path fill="#73579B" d="m2.1 9.9 12.8 7.4v13.5L3.4 24.2a2.6 2.6 0 0 1-1.3-2.3z"/>
+  <path fill="#489B9B" d="m17.1 17.3 12.8-7.4v12a2.6 2.6 0 0 1-1.3 2.3l-11.5 6.6z"/>
+  <path fill="#F2B45F" d="M3.2 8 14.7 1.4a2.6 2.6 0 0 1 2.6 0L28.8 8 16 15.4z"/>
+  </g>
+  </g>
+</svg>

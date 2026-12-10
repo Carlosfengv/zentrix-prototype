@@ -68,6 +68,7 @@ export type ChannelCall = Pick<ChannelAgentLink, "workspaceId" | "agentId" | "ag
   traceId?: string;
 };
 export type ConnectChannelCatalog = {
+  canManage: boolean;
   types: (ChannelTypePolicy & {
     bindings: ChannelAgentLink[];
     calls: (ChannelCall & { session?: ChannelMessageReceipt["session"] })[];

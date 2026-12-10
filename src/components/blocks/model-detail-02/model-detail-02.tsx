@@ -1,4 +1,5 @@
 "use client";
+import { EMPTY_VALUE } from "@/lib/display-value";
 import { useEffect, useMemo, useRef, useState, type ComponentPropsWithoutRef, type MouseEvent, } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import AzureColor from "@lobehub/icons/es/Azure/components/Color";
@@ -102,14 +103,14 @@ export interface ModelDetail02Props extends Omit<ComponentPropsWithoutRef<"div">
     onNavigate?: (href: string) => void;
 }
 function money(value: number, maximumFractionDigits = 3) {
-    return Number.isFinite(value) ? `$${value.toLocaleString("en-US", { maximumFractionDigits })}` : "—";
+    return Number.isFinite(value) ? `$${value.toLocaleString("en-US", { maximumFractionDigits })}` : EMPTY_VALUE;
 }
 function percent(value: number) {
     return `${value.toFixed(2).replace(/\.00$/, "")}%`;
 }
 function compactNumber(value: number) {
     if (!Number.isFinite(value))
-        return "—";
+        return EMPTY_VALUE;
     return new Intl.NumberFormat("en-US", {
         maximumFractionDigits: 2,
         notation: "compact",
@@ -387,9 +388,9 @@ function PricingSection({ data }: {
               <LineChart className="h-[320px]" aspectRatio="auto" data={chartData.map((point, index) => ({ ...point, chartPosition: index * 86400000 }))} xDataKey="chartPosition" margin={{ left: 56, right: 12, top: 12, bottom: 36 }} animationDuration={0} yDomainTween={false}>
                 <Grid horizontal/><XAxis formatDate={(date) => chartData[Math.round(date.getTime() / 86400000)]?.date ?? ""}/><YAxis formatValue={(value) => money(value)}/>
                 {data.pricing.providers.filter(provider => visibleProviders[provider.id] !== false).map(provider => <Line key={provider.id} dataKey={provider.id} stroke={providerSeriesColor(provider.id)} strokeWidth={2} curve={curveMonotoneX} fadeEdges={false} animate={false} showMarkers={chartData.length === 1}/>)}
-                <ChartTooltip showDatePill={false} content={({ point }) => <TooltipContent title={String(point.date)} rows={data.pricing.providers.filter(provider => visibleProviders[provider.id] !== false).map(provider => ({ label: provider.name, color: providerSeriesColor(provider.id), value: typeof point[provider.id] === "number" ? money(point[provider.id] as number, 4) : "—" }))}/>}/>
+                <ChartTooltip showDatePill={false} content={({ point }) => <TooltipContent title={String(point.date)} rows={data.pricing.providers.filter(provider => visibleProviders[provider.id] !== false).map(provider => ({ label: provider.name, color: providerSeriesColor(provider.id), value: typeof point[provider.id] === "number" ? money(point[provider.id] as number, 4) : EMPTY_VALUE }))}/>}/>
               </LineChart>
-              <ChartDataTable caption={`${source} ${metric} price history ($ / 1M tokens)`} columns={["Date", ...data.pricing.providers.map(provider => `${provider.name} ($ / 1M tokens)`)]} rows={chartData.map((point, index) => ({ id: String(index), label: point.date, values: data.pricing.providers.map(provider => typeof point[provider.id] === "number" ? money(point[provider.id] as number, 4) : "—") }))}/>
+              <ChartDataTable caption={`${source} ${metric} price history ($ / 1M tokens)`} columns={["Date", ...data.pricing.providers.map(provider => `${provider.name} ($ / 1M tokens)`)]} rows={chartData.map((point, index) => ({ id: String(index), label: point.date, values: data.pricing.providers.map(provider => typeof point[provider.id] === "number" ? money(point[provider.id] as number, 4) : EMPTY_VALUE) }))}/>
             </div>) : (<EmptyState>No pricing history is available.</EmptyState>)}
 
           <ChartLegend aria-label="Price series" className="mt-3 sm:grid-cols-2" items={data.pricing.providers.map((provider) => ({ id: provider.id, label: provider.name, color: providerSeriesColor(provider.id), pressed: visibleProviders[provider.id] !== false }))} onSelect={(id) => setVisibleProviders((current) => ({ ...current, [id]: current[id] === false }))}/>
@@ -485,9 +486,9 @@ function PerformanceCardView({ chart, period, }: {
               <LineChart className="h-[220px]" aspectRatio="auto" data={chartData.map((point, index) => ({ ...point, chartPosition: index * 86400000 }))} xDataKey="chartPosition" margin={{ left: 48, right: 8, top: 12, bottom: 36 }} animationDuration={0} yDomainTween={false}>
                 <Grid horizontal/><XAxis formatDate={(date) => chartData[Math.round(date.getTime() / 86400000)]?.date ?? ""}/><YAxis />
                 {chart.series.map(series => <Line key={series.key} dataKey={series.key} stroke={providerSeriesColor(series.key)} strokeWidth={2} curve={curveMonotoneX} fadeEdges={false} animate={false} showMarkers={chartData.length === 1}/>)}
-                <ChartTooltip showDatePill={false} content={({ point }) => <TooltipContent title={String(point.date)} rows={chart.series.map(series => ({ label: series.label, color: providerSeriesColor(series.key), value: typeof point[series.key] === "number" && Number.isFinite(point[series.key]) ? `${performanceValue(point[series.key])}${unit ? ` ${unit}` : ""}` : "—" }))}/>}/>
+                <ChartTooltip showDatePill={false} content={({ point }) => <TooltipContent title={String(point.date)} rows={chart.series.map(series => ({ label: series.label, color: providerSeriesColor(series.key), value: typeof point[series.key] === "number" && Number.isFinite(point[series.key]) ? `${performanceValue(point[series.key])}${unit ? ` ${unit}` : ""}` : EMPTY_VALUE }))}/>}/>
               </LineChart>
-              <ChartDataTable caption={`${chart.title}${unit ? ` (${unit})` : ""}`} columns={["Date", ...chart.series.map(series => `${series.label}${unit ? ` (${unit})` : ""}`)]} rows={chartData.map((point, index) => ({ id: String(index), label: point.date, values: chart.series.map(series => typeof point[series.key] === "number" && Number.isFinite(point[series.key]) ? `${performanceValue(point[series.key])}${unit ? ` ${unit}` : ""}` : "—") }))}/>
+              <ChartDataTable caption={`${chart.title}${unit ? ` (${unit})` : ""}`} columns={["Date", ...chart.series.map(series => `${series.label}${unit ? ` (${unit})` : ""}`)]} rows={chartData.map((point, index) => ({ id: String(index), label: point.date, values: chart.series.map(series => typeof point[series.key] === "number" && Number.isFinite(point[series.key]) ? `${performanceValue(point[series.key])}${unit ? ` ${unit}` : ""}` : EMPTY_VALUE) }))}/>
             </div>) : (<EmptyState>No performance history is available.</EmptyState>)}
         {chart.kind !== "benchmark" && <ChartLegend className="mt-3" items={chart.series.map((series) => ({ id: series.key, label: series.label, value: series.average, color: providerSeriesColor(series.key) }))}/>}
         </CardContent>
@@ -601,9 +602,9 @@ function AppsSection({ data }: {
               <BarChart className="h-[300px]" aspectRatio="auto" data={data.appActivity.map(point => ({ ...point }))} xDataKey="date" stacked margin={{ left: 40, right: 8, top: 12, bottom: 36 }} animationDuration={0}>
                 <Grid horizontal/><BarXAxis /><YAxis />
                 {Object.entries(appChartConfig).map(([key, series]) => <Bar key={key} dataKey={key} fill={series.color} lineCap="butt" animate={false}/>)}
-                <ChartTooltip showDatePill={false} showDots={false} content={({ point }) => <TooltipContent title={String(point.date)} rows={Object.entries(appChartConfig).map(([key, series]) => ({ label: series.label, color: series.color, value: typeof point[key] === "number" && Number.isFinite(point[key]) ? `${(point[key] as number).toFixed(1)}B` : "—" }))}/>}/>
+                <ChartTooltip showDatePill={false} showDots={false} content={({ point }) => <TooltipContent title={String(point.date)} rows={Object.entries(appChartConfig).map(([key, series]) => ({ label: series.label, color: series.color, value: typeof point[key] === "number" && Number.isFinite(point[key]) ? `${(point[key] as number).toFixed(1)}B` : EMPTY_VALUE }))}/>}/>
               </BarChart>
-              <ChartDataTable caption="App token activity (billions of tokens)" columns={["Date", "Hermes Agent (B Tokens)", "Codex (B Tokens)", "Other apps (B Tokens)"]} rows={data.appActivity.map((point, index) => ({ id: String(index), label: point.date, values: ["hermes", "codex", "other"].map(key => typeof point[key] === "number" && Number.isFinite(point[key]) ? `${createChartNumberFormatter("en-US")(point[key])}B` : "—") }))}/>
+              <ChartDataTable caption="App token activity (billions of tokens)" columns={["Date", "Hermes Agent (B Tokens)", "Codex (B Tokens)", "Other apps (B Tokens)"]} rows={data.appActivity.map((point, index) => ({ id: String(index), label: point.date, values: ["hermes", "codex", "other"].map(key => typeof point[key] === "number" && Number.isFinite(point[key]) ? `${createChartNumberFormatter("en-US")(point[key])}B` : EMPTY_VALUE) }))}/>
             </div>
           </CardContent>
         </Card>
@@ -640,7 +641,7 @@ function ActivitySection({ data }: {
                 <AreaChart className="h-[340px]" aspectRatio="auto" data={data.activity.map((point, index) => ({ ...point, chartPosition: index * 86400000 }))} xDataKey="chartPosition" margin={{ left: 56, right: 8, top: 12, bottom: 36 }} animationDuration={0} yDomainTween={false}>
                   <Grid horizontal/><XAxis formatDate={(date) => data.activity[Math.round(date.getTime() / 86400000)]?.date ?? ""}/><YAxis formatValue={compactNumber}/>
                   {Object.entries(activityChartConfig).map(([key, series]) => <Area key={key} dataKey={key} fill={series.color} stroke={series.color} fillOpacity={0.2} gradientToOpacity={0.2} stackId="tokens" curve={curveLinear} animate={false} showMarkers={data.activity.length === 1}/>)}
-                  <ChartTooltip showDatePill={false} content={({ point }) => <TooltipContent title={String(point.date)} rows={Object.entries(activityChartConfig).map(([key, series]) => ({ label: series.label, color: series.color, value: typeof point[key] === "number" ? compactNumber(point[key] as number) : "—" }))}/>}/>
+                  <ChartTooltip showDatePill={false} content={({ point }) => <TooltipContent title={String(point.date)} rows={Object.entries(activityChartConfig).map(([key, series]) => ({ label: series.label, color: series.color, value: typeof point[key] === "number" ? compactNumber(point[key] as number) : EMPTY_VALUE }))}/>}/>
                 </AreaChart>
                 <ChartDataTable caption="Daily token activity (Tokens)" columns={["Date", "Prompt (Tokens)", "Completion (Tokens)", "Reasoning (Tokens)"]} rows={data.activity.map((point, index) => ({ id: String(index), label: point.date, values: (["prompt", "completion", "reasoning"] as const).map(key => createChartNumberFormatter("en-US")(point[key])) }))}/>
               </div>) : (<EmptyState>No activity data is available.</EmptyState>)}

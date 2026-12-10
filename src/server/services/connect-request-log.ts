@@ -27,8 +27,10 @@ function callForSpan(request: MockRecord, span: AgentMessageTraceSpan, startedAt
   const gatewayStatus = requestStatus(request.status);
   const status = isModel && gatewayStatus !== "success" ? gatewayStatus
     : span.status === "error" ? "failed" : span.status === "cancelled" ? "cancelled" : "success";
-  const requestedModel = isModel && typeof request.requestedModel === "string" ? request.requestedModel : undefined;
-  const target = isModel ? span.model ?? String(request.model ?? "—") : `${app} / ${operation.slice(separator + 1)}`;
+  const target = isModel ? span.model ?? String(request.model ?? "") : `${app} / ${operation.slice(separator + 1)}`;
+  const requested = span.attributes?.["gen_ai.request.model"] ?? (target === request.model ? request.requestedModel : undefined);
+  const requestedModel = isModel && typeof requested === "string" ? requested : undefined;
+  const modelId = span.attributes?.["model.id"] ?? (target === request.model ? request.modelId : undefined);
   const input = number(span.usage?.inputTokens);
   const output = number(span.usage?.outputTokens);
   const durationMs = number(span.durationMs);
@@ -44,6 +46,7 @@ function callForSpan(request: MockRecord, span: AgentMessageTraceSpan, startedAt
     timestamp: startedAt + (number(span.startOffsetMs) ?? 0),
     kind: isModel ? "model" : "mcp",
     target,
+    modelId: isModel && typeof modelId === "string" ? modelId : undefined,
     requestedModel,
     service: isModel ? span.provider ?? String(request.provider ?? "") : app,
     summary: span.name,
@@ -66,17 +69,24 @@ export function withConnectRequestCalls(scope: string, requests: readonly MockRe
     const storedTrace = traces.get(`tr-${request.id}`);
     const trace = storedTrace?.requestId === request.id && (!storedTrace.workspaceId || storedTrace.workspaceId === request.workspaceId) ? storedTrace : undefined;
     const startedAt = timestamp(trace?.data.startedAt) ?? timestamp(request.timestamp) ?? 0;
-    const title = trace?.title || `${String(request.method ?? "POST")} ${String(request.path ?? "")}`;
+    const title = trace?.title || (typeof request.title === "string" ? request.title : `${String(request.method ?? "POST")} ${String(request.path ?? "")}`);
     const calls = (trace?.data.spans ?? []).flatMap((span) => callForSpan(request, span, startedAt, apps));
-    if (!calls.some(({ kind }) => kind === "model")) {
+    const directMcp = request.callKind === "mcp";
+    if (directMcp ? calls.length === 0 : !calls.some(({ kind }) => kind === "model")) {
       const status = requestStatus(request.status);
+      const target = String(request.target ?? request.model ?? "");
+      const requestedModel = !directMcp && typeof request.requestedModel === "string" ? request.requestedModel : undefined;
       calls.push({
-        id: request.id, timestamp: startedAt, kind: "model", target: String(request.model ?? "—"),
-        service: String(request.provider ?? ""), summary: title, status,
+        id: request.id, timestamp: startedAt, kind: directMcp ? "mcp" : "model", target, requestedModel,
+        modelId: !directMcp && typeof request.modelId === "string" ? request.modelId : undefined,
+        service: String(request.provider ?? ""), summary: title,
+        status: status === "success" && requestedModel && requestedModel !== target ? "degraded" : status,
         httpStatus: number(request.status),
         durationMs: number(request.durationMs),
         ttftMs: status === "success" ? number(request.ttftMs) : undefined,
         costUsd: number(request.costUsd),
+        errorCode: typeof request.errorCode === "string" ? request.errorCode : undefined,
+        errorMessage: typeof request.errorMessage === "string" ? request.errorMessage : undefined,
       });
     }
     return { ...request, title, startedAt, calls, traceId: trace?.id };

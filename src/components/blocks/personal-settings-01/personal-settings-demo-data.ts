@@ -7,7 +7,7 @@ export const personalSettingsDemoData: Required<Pick<PersonalSettingsData, "apiK
     modelServices: [
         { id: "default", name: "默认模型服务", endpoint: "https://api.zentrix.dev/v1", provider: "glm", models: ["gpt-4.1", "DeepSeek-v4-pro", "DeepSeek-v4-flash", "GLM-5-Turbo"], status: "正常", usage: "400 M" },
         { id: "glm", name: "GLM 模型组", endpoint: "https://open.bigmodel.cn/api/paas/v4", provider: "glm", models: ["GLM-5-Turbo", "GLM-4.6"], status: "已用尽", usage: "800.2 M" },
-        { id: "deepseek", name: "DeepSeek Production", endpoint: "https://api.deepseek.com", provider: "deepseek", models: ["DeepSeek-v4-pro", "DeepSeek-v4-flash"], status: "需要重新获取", usage: "—" },
+        { id: "deepseek", name: "DeepSeek Production", endpoint: "https://api.deepseek.com", provider: "deepseek", models: ["DeepSeek-v4-pro", "DeepSeek-v4-flash"], status: "需要重新获取", usage: "" },
     ],
     apiKeys: [
         { id: "key-live", name: "Production automation", value: "zx_live_••••••••C4hA", createdAt: "2026-08-10", lastUsed: "2 分钟前", status: "正常" },

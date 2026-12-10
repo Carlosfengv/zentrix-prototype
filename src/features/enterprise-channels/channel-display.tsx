@@ -5,6 +5,7 @@ import { Badge, type BadgeStatus } from "@/components/ui/badge";
 import { InfoItem, InfoItemContent, InfoItemDescription, InfoItemLeading, InfoItemTitle } from "@/components/ui/info-item";
 import { SidebarIdentityAvatar, SidebarIdentityRow } from "@/components/ui/sidebar-identity-row";
 import { enterpriseChannelProviders, type ChannelState, type EnterpriseChannelKind } from "@/lib/api/enterprise-channels";
+import { EMPTY_VALUE } from "@/lib/display-value";
 
 const presentation: Record<ChannelState, { label: string; tone: BadgeStatus; description?: string; tableDescription?: string }> = {
   ready: { label: "已就绪", tone: "success" },
@@ -19,7 +20,7 @@ const presentation: Record<ChannelState, { label: string; tone: BadgeStatus; des
 const time = new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
 
 export function ChannelTime({ value }: { value?: string }) {
-  return value ? <time dateTime={value} className="whitespace-nowrap tabular-nums">{time.format(new Date(value))}</time> : <span className="text-fg-muted">—</span>;
+  return value ? <time dateTime={value} className="whitespace-nowrap tabular-nums">{time.format(new Date(value))}</time> : <span className="text-fg-muted">{EMPTY_VALUE}</span>;
 }
 
 export function ChannelStateBadge({ state }: { state: ChannelState }) {
@@ -33,6 +34,10 @@ export function ChannelStateDescription({ state, tableCell = false }: { state: C
   return description ? <p className="text-label text-fg-muted" title={summary ? description : undefined}>{summary ?? description}</p> : null;
 }
 
+export function ChannelLogo({ kind, size = 24 }: { kind: EnterpriseChannelKind; size?: number }) {
+  return <Image src={`/zentrix-workspace/im-tools/${kind}.svg`} width={size} height={size} alt="" unoptimized className="object-contain" />;
+}
+
 export function ChannelIdentityRow({ kind, description, variant = "sidebar" }: {
   kind: EnterpriseChannelKind;
   description?: string;
@@ -40,7 +45,7 @@ export function ChannelIdentityRow({ kind, description, variant = "sidebar" }: {
 }) {
   const { label, transport } = enterpriseChannelProviders[kind];
   const subtitle = description ?? transport;
-  const logo = <Image src={`/zentrix-workspace/im-tools/${kind}.svg`} width={24} height={24} alt="" unoptimized className="object-contain" />;
+  const logo = <ChannelLogo kind={kind} />;
   if (variant === "table") {
     return <InfoItem className="gap-2.5 p-0">
       <InfoItemLeading aria-hidden className="border-hairline border-border bg-surface-overlay">{logo}</InfoItemLeading>

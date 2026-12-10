@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { capabilityDistributionSchema } from "./capability-distribution";
+import { capabilityDistributionSchema, distributionTargetsSchema, type DistributionTargetSelection } from "./capability-distribution";
 import { mockRequest, type MockScope } from "./client";
 
 export const mcpResourcesPath = "connect/mcp";
@@ -36,6 +36,8 @@ export const mcpWriteSchema = z.looseObject({
   iconName: z.string().optional(),
   securityLevel: z.string().optional(),
   protection: protectionSchema.optional(),
+  distribution: capabilityDistributionSchema.optional(),
+  distributionTargets: distributionTargetsSchema.optional(),
 });
 
 const mcpToolSchema = z.object({
@@ -99,7 +101,9 @@ export type McpTool = z.infer<typeof mcpToolSchema>;
 export type McpCatalogEntry = Pick<McpResource,
   "id" | "name" | "description" | "status" | "published" | "type" | "category" | "categoryId" | "visibility" | "distribution" | "iconName" | "brandIcon"
 >;
-export type McpChange = Partial<Pick<McpResource, "published" | "category" | "categoryId" | "categories" | "categoryMeta">>;
+export type McpChange = Partial<Pick<McpResource, "published" | "category" | "categoryId" | "categories" | "categoryMeta">> & {
+  distributionTargets?: DistributionTargetSelection[];
+};
 
 export async function fetchMcpResources(scope: MockScope, signal?: AbortSignal) {
   return mcpResourcesSchema.parse(await mockRequest(mcpResourcesPath, { scope, signal }));

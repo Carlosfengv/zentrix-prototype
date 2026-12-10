@@ -19,6 +19,7 @@ import { enterpriseChannelProviders, worksChannelConnectionsPath, worksChannelId
 import { useMockCollection, useMockRecord, useMockScope } from "@/lib/api/hooks";
 import { useIcons } from "@/lib/icon-context";
 import { ChannelIdentityRow, ChannelStateBadge, ChannelStateDescription, ChannelTime } from "../enterprise-channels/channel-display";
+import { worksImToolsPage } from "../workspace/workspace-products";
 import { WorkspaceLoadState, WorkspaceSurface } from "../workspace/zentrix-workspace-views";
 import { ChannelConnectionEditor, ChannelConnectionToggle, type ChannelConnectionForm, type WorkspaceConnection } from "./works-channel-configuration";
 
@@ -173,7 +174,7 @@ export function WorksEnterpriseChannels({ workspaceLabel, canWrite, onOpenAgents
   });
   const create = tab === "connections" && canManage && authorizedKinds.length > 0;
 
-  return <WorkspaceSurface title="IM 工具" actions={<>
+  return <WorkspaceSurface title={worksImToolsPage.label} actions={<>
     {onManage && <Button size="sm" variant="tertiary" onClick={onManage}>频道授权</Button>}
     {create && <Button size="sm" leadingIcon={Plus} onClick={() => setEditor({ mode: "create" })}>新建机器人连接</Button>}
   </>}>

@@ -1,5 +1,6 @@
 "use client";
 
+import { displayValue } from "@/lib/display-value";
 import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type DragEvent, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { FileItemVisual, FileManager, type FileManagerColumn, type FileManagerSort, type FileManagerView } from "@/components/blocks/file-manager-01";
@@ -470,7 +471,7 @@ function WorksFileBrowser({ fileSpace, agentId }: { fileSpace: FileSpaceProps; a
         : filtering || view === "starred" || view === "trash" ? file?.path : file?.createdBy ?? source?.agentName;
       return <span className="inline-flex max-w-full items-center gap-2" title={label}>
         {file?.starred && view !== "trash" && <Star size={14} className="shrink-0" aria-label="已加星标" />}
-        <span className="truncate">{label || "—"}</span>
+        <span className="truncate">{displayValue(label)}</span>
       </span>;
     },
   });

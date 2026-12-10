@@ -27,8 +27,11 @@ import {
   canAccessWorkspacePage,
   connectAssetsPage,
   connectMcpPage,
+  connectModelProvidersPage,
   connectModelsPage,
+  connectRoutingPage,
   directoryMembersPage,
+  evalReportsPage,
   evalSessionsPage,
   evalTracePage,
   marketProductsPage,
@@ -84,7 +87,7 @@ import type { useProductRuntime } from "./use-product-runtime";
 import { WorkspaceMockToolbar } from "./workspace-mock-toolbar";
 import { WorksScheduledTaskSimulation } from "../works/works-scheduled-task-simulation";
 
-const catalogRecordKinds = ["model", "mcp", "works-application", "works-skill", "connect-skill", "scheduled-task", "scheduled-task-run"] as const satisfies readonly WorkspaceRecord["kind"][];
+const catalogRecordKinds = ["model", "model-provider", "mcp", "routing-rule", "routing-limit", "works-application", "works-skill", "connect-skill", "scheduled-task", "scheduled-task-run"] as const satisfies readonly WorkspaceRecord["kind"][];
 type CatalogRecord = Extract<WorkspaceRecord, { kind: (typeof catalogRecordKinds)[number] }>;
 
 function isCatalogRecord(record: WorkspaceRecord): record is CatalogRecord {
@@ -134,10 +137,13 @@ const personalSettings: StandaloneTab = { id: "personal-settings", label: "个�
 const personalUsage: StandaloneTab = { id: "personal-usage", label: "个人用量", icon: "tasks", product: null };
 
 const recordRoutes = {
+  "routing-rule": { product: "connect", page: connectRoutingPage, icon: connectRoutingPage.icon },
+  "routing-limit": { product: "connect", page: connectRoutingPage, icon: connectRoutingPage.icon },
   policy: { product: "shield", page: shieldPoliciesPage, icon: "database" },
   audit: { product: "shield", page: shieldAuditPage, icon: "database" },
   member: { product: "directory", page: directoryMembersPage, icon: "database" },
   model: { product: "connect", page: connectModelsPage, icon: "model" },
+  "model-provider": { product: "connect", page: connectModelProvidersPage, icon: connectModelProvidersPage.icon },
   mcp: { product: "connect", page: connectMcpPage, icon: "mcp" },
   agent: { product: "works", page: worksAgentsPage, icon: "capability" },
   "scheduled-task": { product: "works", page: worksScheduledTasksPage, icon: worksScheduledTasksPage.icon },
@@ -146,6 +152,7 @@ const recordRoutes = {
   "works-application": { product: "works", page: worksCapabilitiesPage, icon: worksCapabilitiesPage.icon },
   "works-skill": { product: "works", page: worksCapabilitiesPage, icon: worksCapabilitiesPage.icon },
   "connect-skill": { product: "connect", page: connectAssetsPage, icon: connectAssetsPage.icon },
+  "eval-report": { product: "eval", page: evalReportsPage, icon: evalReportsPage.icon },
 } as const satisfies Record<WorkspaceRecord["kind"], { product: WorkspaceArea; page: WorkspacePage; icon: WorkspacePage["icon"] }>;
 
 function defaultProductPage(product: WorkspaceArea, access: WorkspaceAccess, scope?: WorkspaceScope): WorkspacePage {
@@ -153,7 +160,7 @@ function defaultProductPage(product: WorkspaceArea, access: WorkspaceAccess, sco
   if (product === "ops") {
     return accessibleProductPages(access, "ops", scope)[0] ?? opsTenantsPage;
   }
-  if (product === "connect" && !canAccessWorkspacePage(access, product, workspaceProducts.connect.overview, scope)) return connectModelsPage;
+  if (product === "connect" && canAccessWorkspacePage(access, product, connectModelsPage, scope)) return connectModelsPage;
   return accessibleProductPages(access, product, scope)[0] ?? workspaceProducts[product].overview;
 }
 
@@ -382,7 +389,8 @@ export function ZentrixWorkspace({ deployment, runtime, access, accounts }: {
   const canOpenEval = canReadDiagnostics(effectiveAccess, scope, licensed);
 
   const canOpenPage = useCallback((page: ProductPage, owner: WorkspaceArea, targetScope?: WorkspaceScope) => {
-    if (!areas.includes(owner) || !canAccessWorkspacePage(effectiveAccess, owner, page, targetScope)) return false;
+    const entry = "record" in page ? recordRoutes[page.record.kind].page : page;
+    if (!areas.includes(owner) || !canAccessWorkspacePage(effectiveAccess, owner, entry, targetScope)) return false;
     return !("originScope" in page) || !page.originScope || matchesScope(owner, page.originScope, targetScope);
   }, [effectiveAccess, areas]);
 
@@ -701,8 +709,10 @@ export function ZentrixWorkspace({ deployment, runtime, access, accounts }: {
     if (action === "reload") {
       const view = "page" in tab ? tab.page : tab;
       const record = "record" in view ? view.record : undefined;
-      if (view.id === connectMcpPage.id || record?.kind === "mcp") {
-        const reloadScope = { ...mockScope, ...resolveProductScope(effectiveAccess, "connect", selectedScope), impersonationId: impersonation?.impersonationId, ...scenarios[tab.id] };
+      const connectScope = resolveProductScope(effectiveAccess, "connect", selectedScope);
+      if ((view.id === connectMcpPage.id || record?.kind === "mcp")
+        && hasWorkspacePermission(effectiveAccess, "connect", connectScope, "manage_mcp")) {
+        const reloadScope = { ...mockScope, ...connectScope, impersonationId: impersonation?.impersonationId, ...scenarios[tab.id] };
         const id = record?.kind === "mcp" ? record.target.id : undefined;
         void import("../connect/use-mcp-resource")
           .then(({ refreshMcpTab }) => refreshMcpTab(queryClient, reloadScope, id))
@@ -750,8 +760,10 @@ export function ZentrixWorkspace({ deployment, runtime, access, accounts }: {
 
   const openRecord = useCallback<OpenWorkspaceRecord>((record, target = "new-tab") => {
     const { product: owner, page, icon } = recordRoutes[record.kind];
-    const pageScope = resolveProductScope(effectiveAccess, owner, selectedScope);
+    const skillScope = record.kind === "works-skill" ? record.scope : undefined;
+    const pageScope = skillScope ?? resolveProductScope(effectiveAccess, owner, selectedScope);
     if (!canOpenPage(page, owner, pageScope)) return;
+    if (skillScope && !matchesScope(owner, skillScope, selectedScope)) handleScopeChange(skillScope);
     let originScope = pageScope;
     if (record.kind === "agent" && pageScope) {
       const agentScope = { tenantId: pageScope.tenantId, workspaceId: record.value.workspaceId };
@@ -813,7 +825,9 @@ export function ZentrixWorkspace({ deployment, runtime, access, accounts }: {
       const next = { ...current, tabs: current.tabs.filter((tab) => tab.id !== active?.id) };
       const location = active && "source" in active ? active.source : undefined;
       const sourceTab = next.tabs.find((tab) => tab.id === location?.tabId && tab.product === owner);
-      if (sourceTab && (view.record.kind === "scheduled-task" || (view.record.kind === "scheduled-task-run"
+      const sourceView = location?.page ?? sourceTab;
+      const fromProvider = view.record.kind === "model" && sourceView && "record" in sourceView && sourceView.record?.kind === "model-provider";
+      if (sourceTab && (fromProvider || view.record.kind === "scheduled-task" || (view.record.kind === "scheduled-task-run"
         && isScheduledTaskSource(location, sourceTab, view.record.value.taskId)))) {
         return location?.page && "page" in sourceTab && !sourceTab.pinned
           ? navigatePage(next, sourceTab.id, owner, location.page)

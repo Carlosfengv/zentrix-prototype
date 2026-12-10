@@ -1,4 +1,5 @@
 "use client";
+import { EMPTY_VALUE } from "@/lib/display-value";
 import { useId, useMemo, useState, type ComponentPropsWithoutRef, } from "react";
 import { curveMonotoneX } from "@visx/curve";
 import { Line, LineChart } from "@/components/ui/line-chart";
@@ -120,7 +121,7 @@ const defaultChartData = defaultRoutedAvailabilityValues.map((routed, index) => 
     direct: defaultDirectAvailabilityValues[index] ?? null,
 }));
 function formatPercent(value: number | null) {
-    return value !== null && Number.isFinite(value) ? `${value.toFixed(2)}%` : "—";
+    return value !== null && Number.isFinite(value) ? `${value.toFixed(2)}%` : EMPTY_VALUE;
 }
 function TimelineCard({ availability, markers, rangeLabel, timeline, }: {
     availability: number;
@@ -196,7 +197,7 @@ function TrendCard({ chartData, directAvailability, locale, routedAvailability, 
               {series.filter(item => visibleSeries[item.key]).map(item => <Line key={item.key} dataKey={item.key} stroke={chartConfig[item.key].color} strokeWidth={2} curve={curveMonotoneX} fadeEdges={false} animate={false} showMarkers={chartData.length === 1}/>)}
               <ChartTooltip showDatePill={false} indicatorDasharray="3 3" content={({ point }) => <TooltipContent title={tooltipFormatter.format(Number(point.timestamp))} rows={series.filter(item => visibleSeries[item.key]).map(item => ({ label: item.label, color: chartConfig[item.key].color, value: formatPercent(typeof point[item.key] === "number" ? point[item.key] as number : null) }))}/>}/>
             </LineChart>
-            <ChartDataTable caption={`Availability (%) · ${timeZone}`} columns={["Time", ...series.map(item => item.label)]} rows={chartData.map((point, index) => ({ id: String(index), label: Number.isFinite(point.timestamp) ? tooltipFormatter.format(point.timestamp) : "—", values: [formatPercent(point.routed), formatPercent(point.direct)] }))}/>
+            <ChartDataTable caption={`Availability (%) · ${timeZone}`} columns={["Time", ...series.map(item => item.label)]} rows={chartData.map((point, index) => ({ id: String(index), label: Number.isFinite(point.timestamp) ? tooltipFormatter.format(point.timestamp) : EMPTY_VALUE, values: [formatPercent(point.routed), formatPercent(point.direct)] }))}/>
           </div>
 
           <ChartLegend aria-label="Chart series" className="mt-3" items={series.map((item) => ({ id: item.key, label: item.label, color: chartConfig[item.key].color, value: formatPercent(item.value), pressed: visibleSeries[item.key] }))} onSelect={(id) => {

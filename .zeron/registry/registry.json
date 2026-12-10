@@ -970,7 +970,7 @@
       "name": "utils",
       "type": "registry:lib",
       "title": "Utilities",
-      "description": "Utility function for merging Tailwind CSS classes with clsx and tailwind-merge.",
+      "description": "Shared helpers for merging Tailwind classes and displaying missing values.",
       "dependencies": [
         "clsx@^2.1.1",
         "tailwind-merge@^3.4.0"
@@ -980,6 +980,11 @@
           "path": "packages/ui/src/system/utils.ts",
           "type": "registry:lib",
           "target": "lib/utils.ts"
+        },
+        {
+          "path": "packages/ui/src/system/display-value.ts",
+          "type": "registry:lib",
+          "target": "lib/display-value.ts"
         }
       ],
       "registryDependencies": [

@@ -17,6 +17,7 @@ import { WorkspaceLoadState, WorkspaceSurface } from "../workspace/zentrix-works
 import { evalTracePage } from "../workspace/workspace-products";
 import { useMockCollection, useMockScope } from "@/lib/api/hooks";
 import { mockRequest } from "@/lib/api/client";
+import { useCreateEvalReport, type EvalReportQueryParams } from "@/lib/api/eval-reports";
 import { toast } from "@/components/ui/toast";
 
 export type OpenTrace = (trace: WorkspaceTrace, trigger: HTMLButtonElement) => void;
@@ -38,14 +39,16 @@ const liveTraceLabels = {
   close: "关闭 Span 详情", spanDetails: "Span 详情",
 };
 
-export function GatewayRequestLog({ title, onTraceOpen, workspaces }: {
+export function GatewayRequestLog({ title, onTraceOpen, workspaces, onOpenReport }: {
   title: string;
   onTraceOpen?: OpenTrace;
   workspaces?: readonly { id: string; label: string }[];
+  onOpenReport?: (report: { id: string; name: string; initialFilter?: Partial<EvalReportQueryParams> }) => void;
 }) {
   const icons = useIcons();
   const requests = useMockCollection<GatewayRequest>("eval/requests");
   const scope = useMockScope();
+  const createReport = useCreateEvalReport();
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<"all" | "failed">("all");
   const [workspaceFilter, setWorkspaceFilter] = useState("all");
@@ -107,7 +110,32 @@ export function GatewayRequestLog({ title, onTraceOpen, workspaces }: {
   });
 
   return (
-    <WorkspaceSurface title={title}>
+    <WorkspaceSurface
+      title={title}
+      actions={onOpenReport ? (
+        <Button
+          size="sm"
+          variant="tertiary"
+          type="button"
+          disabled={createReport.isPending}
+          onClick={async () => {
+            const initialFilter: Partial<EvalReportQueryParams> = {
+              workspaceId: workspaceFilter,
+              status: status === "failed" ? "failed" : "all",
+              search: query,
+            };
+            try {
+              const created = await createReport.mutateAsync({ queryParams: initialFilter });
+              onOpenReport({ id: created.id, name: created.title, initialFilter });
+            } catch (error) {
+              toast.error(error instanceof Error ? error.message : "创建分析报表失败。");
+            }
+          }}
+        >
+          转入报表分析
+        </Button>
+      ) : undefined}
+    >
       <PageDescription className="mt-0">{onTraceOpen ? "查看示例网关的单次请求及其执行链路。" : "查看示例网关的单次请求。"}</PageDescription>
       {requests.error ? <WorkspaceLoadState error={requests.error} onRetry={() => void requests.refetch()} /> : <DataTable
         aria-label="网关请求"

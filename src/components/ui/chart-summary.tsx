@@ -1,4 +1,5 @@
 "use client";
+import { EMPTY_VALUE } from "@/lib/display-value";
 import * as React from "react";
 import { ParentSize } from "@visx/responsive";
 import { curveLinear } from "@visx/curve";
@@ -76,9 +77,9 @@ export function DonutSummary({ segments, total, center, innerRadius = "80%", cla
         const layout = visualizationLayout(segments, total);
         const data = layout.denominator > 0 ? segments.flatMap((segment) => segment.value !== null && Number.isFinite(segment.value) && segment.value > 0
             ? [{ label: segment.label, value: segment.value, color: segment.color ?? chartSeriesColor(segment.id) }]
-            : []) : [{ label: "—", value: 1, color: "var(--muted)" }];
+            : []) : [{ label: EMPTY_VALUE, value: 1, color: "var(--muted)" }];
         if (layout.remainder > 0) {
-            data.push({ label: "—", value: layout.remainder, color: "var(--muted)" });
+            data.push({ label: EMPTY_VALUE, value: layout.remainder, color: "var(--muted)" });
         }
         return { layout, data };
     }, [segments, total]);

@@ -1,4 +1,5 @@
 "use client";
+import { EMPTY_VALUE } from "@/lib/display-value";
 import { Alert, AlertTitle, AlertAction } from "@/components/ui/alert";
 import { type ColumnDef, type ColumnFiltersState, functionalUpdate, type PaginationState, } from "@tanstack/react-table";
 import DeepSeekColor from "@lobehub/icons/es/DeepSeek/components/Color";
@@ -35,7 +36,7 @@ const defaultLabels: AiGatewaySessionListLabels = {
     cost: "Cost",
     createdAt: "Created at",
     noModelCall: "no-model-call",
-    unavailable: "—",
+    unavailable: EMPTY_VALUE,
     emptyTitle: "No sessions",
     emptyDescription: "Session activity will appear here when the gateway receives requests.",
     errorTitle: "Sessions could not be loaded.",

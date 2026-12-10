@@ -1,5 +1,6 @@
 "use client";
 
+import { displayValue } from "@/lib/display-value";
 import { memo, useMemo, useState, type ReactNode } from "react";
 import { AiGatewayOverview, createAiGatewayOverviewDemoData, type AiGatewayOverviewRange } from "@/components/blocks/ai-gateway-overview-01";
 import { AiGatewaySessionList, aiGatewaySessionListDemoData, aiGatewaySessionListDemoQuery, createAiGatewaySessionListDemoData, type AiGatewaySessionItem, type AiGatewaySessionListQuery } from "@/components/blocks/ai-gateway-session-list-01";
@@ -58,7 +59,7 @@ export function WorkspaceLoadState({ error, onRetry, loadingLabel = "正在加�
 export function WorkspaceRecordDetail({ title, description, fields, children, breadcrumb }: {
   title: string;
   description: string;
-  fields: readonly (readonly [string, string])[];
+  fields: readonly (readonly [string, string | undefined])[];
   children?: ReactNode;
   breadcrumb: WorkspaceBreadcrumb;
 }) {
@@ -66,7 +67,7 @@ export function WorkspaceRecordDetail({ title, description, fields, children, br
     <WorkspaceSurface title={title} breadcrumb={breadcrumb}>
       <PageDescription className="mt-0">{description}</PageDescription>
       <DetailList aria-label="详情" className="mt-4 max-w-2xl">
-        {fields.map(([label, value]) => <DetailListItem key={label}><DetailListLabel>{label}</DetailListLabel><DetailListValue>{value}</DetailListValue></DetailListItem>)}
+        {fields.map(([label, value]) => <DetailListItem key={label}><DetailListLabel>{label}</DetailListLabel><DetailListValue>{displayValue(value)}</DetailListValue></DetailListItem>)}
       </DetailList>
       {children}
     </WorkspaceSurface>
@@ -389,8 +390,8 @@ export function GatewaySessions({ onSessionOpen }: { onSessionOpen: SessionOpen 
 export function SessionDetail({ session, onBack }: { session: AiGatewaySessionItem; onBack: () => void }) {
   const fields = [
     ["会话 ID", session.id],
-    ["Agent", session.agent?.label ?? "—"],
-    ["模型", session.model?.label ?? "—"],
+    ["Agent", session.agent?.label],
+    ["模型", session.model?.label],
     ["轮次", numberFormat.format(session.turnCount)],
     ["输入 Tokens", numberFormat.format(session.inputTokens)],
     ["输出 Tokens", numberFormat.format(session.outputTokens)],
@@ -404,7 +405,7 @@ export function SessionDetail({ session, onBack }: { session: AiGatewaySessionIt
         {fields.map(([label, value]) => (
           <DetailListItem key={label} className="px-2">
             <DetailListLabel>{label}</DetailListLabel>
-            <DetailListValue>{value}</DetailListValue>
+            <DetailListValue>{displayValue(value)}</DetailListValue>
           </DetailListItem>
         ))}
       </DetailList>

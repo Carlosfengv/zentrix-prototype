@@ -1,4 +1,5 @@
 "use client";
+import { EMPTY_VALUE } from "@/lib/display-value";
 import { useId, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,7 +19,7 @@ function validNumber(value: number | null | undefined): value is number {
     return typeof value === "number" && Number.isFinite(value) && value >= 0;
 }
 function tokenText(value: number | null | undefined) {
-    return validNumber(value) ? tokenFormatter.format(value).replace(/K$/, "k") : "—";
+    return validNumber(value) ? tokenFormatter.format(value).replace(/K$/, "k") : EMPTY_VALUE;
 }
 /** Embedded, controlled context snapshot. All data mutations belong to the host. */
 export function ContextWindow({ data, title, live = false, tab, defaultTab = "docs", onTabChange, onCompact, compacting = false, onSettings, onClose, footerActions, notice, labels: suppliedLabels, locale = "en-US", currency = "USD", loading = false, error, onRetry, className }: ContextWindowProps) {
@@ -37,7 +38,7 @@ export function ContextWindow({ data, title, live = false, tab, defaultTab = "do
     const cache = data.cache;
     const hitRate = cache?.hitRate;
     const validHitRate = validNumber(hitRate) && hitRate <= 1 ? hitRate : null;
-    const hitRateText = validHitRate === null ? "—" : percent.format(validHitRate);
+    const hitRateText = validHitRate === null ? EMPTY_VALUE : percent.format(validHitRate);
     const Settings = useIcon("settings");
     const Close = useIcon("x");
     const Pin = useIcon("pin");
@@ -86,7 +87,7 @@ export function ContextWindow({ data, title, live = false, tab, defaultTab = "do
                 <span>{labels.hit(hitRateText)}</span>
               </div>
               <p className="flex items-baseline gap-2">
-                <span className="text-heading font-medium text-fg-default tabular-nums">{validNumber(cache.saved) ? money.format(cache.saved) : "—"}</span>
+                <span className="text-heading font-medium text-fg-default tabular-nums">{validNumber(cache.saved) ? money.format(cache.saved) : EMPTY_VALUE}</span>
                 <span className="text-label text-fg-subtle">{labels.saved}</span>
               </p>
               <div className="h-1 overflow-hidden rounded-full bg-surface-raised" role={validHitRate === null ? undefined : "meter"} aria-label={labels.cache} aria-valuemin={validHitRate === null ? undefined : 0} aria-valuemax={validHitRate === null ? undefined : 100} aria-valuenow={validHitRate === null ? undefined : validHitRate * 100} aria-valuetext={validHitRate === null ? undefined : hitRateText}>

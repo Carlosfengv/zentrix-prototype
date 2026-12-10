@@ -1,0 +1,401 @@
+{
+  "formatVersion": 1,
+  "scope": {
+    "files": [
+      "src/features/workspace/product-navigation.tsx"
+    ],
+    "hashes": {
+      "src/features/workspace/product-navigation.tsx": "6aa2d1db4d7ddbd563599a1ce0dc253bb36f105fa1a4ba3477d8d845e0c31f1a"
+    }
+  },
+  "inventory": {
+    "status": "unchecked",
+    "parserVersion": "5.9.3",
+    "components": [
+      {
+        "name": "Image",
+        "source": "node_modules/.pnpm/next@15.5.29_@babel+core@7.29.13_@types+node@22.20.5_babel-plugin-macros@3.1.0_react-do_14bbd9abb4293b61fe80cfbee4de5831/node_modules/next/dist/client/image-component.d.ts",
+        "category": "external",
+        "sourceCategory": "external",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 27,
+            "localName": "Image"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 58,
+            "localName": "Image"
+          }
+        ]
+      },
+      {
+        "name": "UserAccount",
+        "source": "src/components/blocks/user-account-01/user-account.tsx",
+        "category": "block",
+        "sourceCategory": "block",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 89,
+            "localName": "UserAccount"
+          }
+        ]
+      },
+      {
+        "name": "AppShellSidebar",
+        "source": "src/components/ui/app-shell.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 47,
+            "localName": "AppShellSidebar"
+          }
+        ]
+      },
+      {
+        "name": "Badge",
+        "source": "src/components/ui/badge.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 133,
+            "localName": "Badge"
+          }
+        ]
+      },
+      {
+        "name": "NavItem",
+        "source": "src/components/ui/nav-item.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 68,
+            "localName": "NavItem"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 139,
+            "localName": "NavItem"
+          }
+        ]
+      },
+      {
+        "name": "NavItemContent",
+        "source": "src/components/ui/nav-item.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 145,
+            "localName": "NavItemContent"
+          }
+        ]
+      },
+      {
+        "name": "NavItemLabel",
+        "source": "src/components/ui/nav-item.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 81,
+            "localName": "NavItemLabel"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 145,
+            "localName": "NavItemLabel"
+          }
+        ]
+      },
+      {
+        "name": "NavItemLeading",
+        "source": "src/components/ui/nav-item.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 144,
+            "localName": "NavItemLeading"
+          }
+        ]
+      },
+      {
+        "name": "NavItemTrigger",
+        "source": "src/components/ui/nav-item.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 72,
+            "localName": "NavItemTrigger"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 140,
+            "localName": "NavItemTrigger"
+          }
+        ]
+      },
+      {
+        "name": "NavMenu",
+        "source": "src/components/ui/nav-menu.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 63,
+            "localName": "NavMenu"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 135,
+            "localName": "NavMenu"
+          }
+        ]
+      },
+      {
+        "name": "SidebarIdentityAvatar",
+        "source": "src/components/ui/sidebar-identity-row.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 27,
+            "localName": "SidebarIdentityAvatar"
+          }
+        ]
+      },
+      {
+        "name": "Sidebar",
+        "source": "src/components/ui/sidebar.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 49,
+            "localName": "Sidebar"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 121,
+            "localName": "Sidebar"
+          }
+        ]
+      },
+      {
+        "name": "SidebarContent",
+        "source": "src/components/ui/sidebar.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 62,
+            "localName": "SidebarContent"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 127,
+            "localName": "SidebarContent"
+          }
+        ]
+      },
+      {
+        "name": "SidebarFooter",
+        "source": "src/components/ui/sidebar.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 88,
+            "localName": "SidebarFooter"
+          }
+        ]
+      },
+      {
+        "name": "SidebarHeader",
+        "source": "src/components/ui/sidebar.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 50,
+            "localName": "SidebarHeader"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 122,
+            "localName": "SidebarHeader"
+          }
+        ]
+      },
+      {
+        "name": "SidebarProvider",
+        "source": "src/components/ui/sidebar.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 48,
+            "localName": "SidebarProvider"
+          }
+        ]
+      },
+      {
+        "name": "SidebarTrigger",
+        "source": "src/components/ui/sidebar.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 125,
+            "localName": "SidebarTrigger"
+          }
+        ]
+      },
+      {
+        "name": "TooltipProvider",
+        "source": "src/components/ui/tooltip.tsx",
+        "category": "ui",
+        "sourceCategory": "ui",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 61,
+            "localName": "TooltipProvider"
+          }
+        ]
+      },
+      {
+        "name": "ProductScopeSwitcher",
+        "source": "src/features/workspace/product-scope-switcher.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 128,
+            "localName": "ProductScopeSwitcher"
+          }
+        ]
+      },
+      {
+        "name": "ZentrixLogo",
+        "source": "src/features/workspace/zentrix-logo.tsx",
+        "category": "project",
+        "sourceCategory": "project",
+        "provenance": "Source classification only; release/hash verification remains manual.",
+        "uses": [
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 80,
+            "localName": "ZentrixLogo"
+          },
+          {
+            "file": "src/features/workspace/product-navigation.tsx",
+            "line": 123,
+            "localName": "ZentrixLogo"
+          }
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "file": "src/features/workspace/product-navigation.tsx",
+        "line": 144,
+        "name": "Icon",
+        "reason": "Unresolved component or value alias; trace its source manually."
+      }
+    ]
+  },
+  "tokenReferences": [],
+  "lint": {
+    "status": "unchecked",
+    "config": null,
+    "version": null,
+    "coverage": [],
+    "findings": [],
+    "error": null
+  },
+  "comparison": {
+    "status": "unchecked",
+    "new": null,
+    "existing": null,
+    "resolved": null,
+    "reason": "No pre-change report supplied."
+  },
+  "manualReview": "unchecked: public APIs, component alternatives, wrappers, token semantics, CSS, allowed customization, layout and browser states require review.",
+  "counts": {
+    "files": 1,
+    "componentKinds": 20,
+    "jsxUses": 29,
+    "unresolvedComponents": 1,
+    "explicitTokenKinds": 0,
+    "lintCheckedFiles": 0,
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "byCategory": {
+      "block": {
+        "kinds": 1,
+        "jsxUses": 1
+      },
+      "ui": {
+        "kinds": 16,
+        "jsxUses": 23
+      },
+      "internal": {
+        "kinds": 0,
+        "jsxUses": 0
+      },
+      "project": {
+        "kinds": 2,
+        "jsxUses": 3
+      },
+      "external": {
+        "kinds": 1,
+        "jsxUses": 2
+      }
+    },
+    "byRule": {}
+  }
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { displayValue } from "@/lib/display-value";
 import { useMemo } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import { ResourceListItemIdentity, type ResourceListItem } from "@/components/blocks/resource-list-table-01";
@@ -29,7 +30,7 @@ export function WorksCapabilityTable({ kind, resources, isLoading, onOpen, onRef
     },
     {
       id: "category", header: "分类", accessorFn: (resource) => resource.categoryId ?? resource.category,
-      cell: ({ row }) => row.original.category ?? row.original.categoryId ?? "—",
+      cell: ({ row }) => displayValue(row.original.category ?? row.original.categoryId),
       filterFn: (row, column, values: string[]) => !values.length || values.includes(row.getValue(column)),
     },
     { accessorKey: "callCount", header: "调用次数", cell: ({ row }) => <span className="tabular-nums">{formatCount.format(row.original.callCount)}</span> },

@@ -1,4 +1,5 @@
 "use client";
+import { EMPTY_VALUE } from "@/lib/display-value";
 import { forwardRef, useId, useMemo, useState, type ComponentPropsWithoutRef, type KeyboardEvent, type PointerEvent, type ReactNode, } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
@@ -245,7 +246,7 @@ const MetricCard = forwardRef<HTMLDivElement, MetricCardProps>(({ label, layout 
             ? "flex-col items-end gap-1 text-right"
             : "flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5")}>
               {loading ? (<Skeleton className="mt-0.5 h-6 w-24 max-w-full"/>) : (<span className={cn("min-w-0 max-w-full truncate", layout === "split" ? "text-body font-medium tabular-nums" : "text-heading font-semibold tabular-nums", valueClass, valueClassName)}>
-                  {unavailable ? "—" : value}
+                  {unavailable ? EMPTY_VALUE : value}
                   {unit && <span className="ml-1 text-body font-medium text-fg-muted">{unit}</span>}
                 </span>)}
               {meta && !(layout === "split" && unavailable) &&

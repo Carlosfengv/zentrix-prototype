@@ -1,4 +1,5 @@
 "use client";
+import { EMPTY_VALUE } from "@/lib/display-value";
 import { InlineNotice, InlineNoticeContent } from "@/components/ui/inline-notice";
 import { Children, Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentPropsWithoutRef, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import ChevronDownIcon from "@hugeicons/core-free-icons/ArrowDown01Icon";
@@ -540,7 +541,7 @@ function rawJson(value: unknown): string {
 }
 function compactNumber(value: number | undefined): string {
     if (value === undefined)
-        return "—";
+        return EMPTY_VALUE;
     const absolute = Math.abs(value);
     if (absolute >= 1000000)
         return `${(value / 1000000).toFixed(2)} M`;
@@ -550,7 +551,7 @@ function compactNumber(value: number | undefined): string {
 }
 function formatDuration(milliseconds: number | undefined): string {
     if (milliseconds === undefined)
-        return "—";
+        return EMPTY_VALUE;
     if (milliseconds < 1000)
         return `${Math.round(milliseconds)} ms`;
     return `${(milliseconds / 1000).toFixed(milliseconds < 10000 ? 2 : 1)} s`;
@@ -779,7 +780,7 @@ function InspectorSummary({ row, formatTime }: {
           <DetailListValue className="max-w-none"><span className="flex min-w-0 items-center gap-1.5"><ModelLogo source={model}/><span className="truncate">{model.model ?? model.provider}</span></span></DetailListValue>
         </DetailListItem>
             : source !== undefined && <DetailListItem><DetailListLabel>来源</DetailListLabel><DetailListValue>{sourceLabel(source)}</DetailListValue></DetailListItem>}
-    <DetailListItem><DetailListLabel>序号</DetailListLabel><DetailListValue>#{row.seq ?? "—"}</DetailListValue></DetailListItem>
+    <DetailListItem><DetailListLabel>序号</DetailListLabel><DetailListValue>#{row.seq ?? EMPTY_VALUE}</DetailListValue></DetailListItem>
     {row.kind === "assistant" && <>
       <DetailListSeparator />
       <DetailListItem><DetailListLabel>输入</DetailListLabel><DetailListValue>{usage.input === undefined ? "未上报" : `${compactNumber(usage.input)} tok`}</DetailListValue></DetailListItem>
@@ -846,7 +847,7 @@ export function AgentTrace({ allowUpload = true, className, data, defaultView = 
     const domainEnd = times.length ? Math.max(...times, domainStart + 1) : 1;
     const domainDuration = Math.max(1, domainEnd - domainStart);
     const query = search.trim().toLocaleLowerCase();
-    const formatTime = (value: number | undefined) => formatTraceTime(value, { locale, precision: "millisecond", timeZone }) || "—";
+    const formatTime = (value: number | undefined) => formatTraceTime(value, { locale, precision: "millisecond", timeZone }) || EMPTY_VALUE;
     const allTurnsCollapsed = turns.length > 0 && turns.every((turn) => collapsedTurns.has(turn.id));
     const replaying = replayIndex !== null;
     useEffect(() => {
@@ -979,7 +980,7 @@ export function AgentTrace({ allowUpload = true, className, data, defaultView = 
         </ScrollArea>
         {selected && <aside className="flex min-h-[18rem] w-full shrink-0 flex-col border-t border-border bg-surface-raised text-body lg:h-full lg:border-l lg:border-t-0" aria-label="Record inspector">
           <Tabs value={inspectorTab} onValueChange={(value) => setInspectorTab(value as InspectorTab)} variant="underline" color="neutral" className="flex min-h-0 flex-1 flex-col">
-            <header className="border-b border-border px-3 py-2"><div className="flex items-center justify-between gap-2"><span className="text-body text-fg-subtle">Record #{selected.seq ?? "—"}</span><Badge size="sm" className="!font-normal" color={selected.status === "error" ? "red" : selected.kind === "tool" ? "amber" : "blue"}>{kindStyle[selected.kind].label}</Badge></div><h3 className="mt-1 text-body font-normal text-fg-default">{selected.label}</h3></header>
+            <header className="border-b border-border px-3 py-2"><div className="flex items-center justify-between gap-2"><span className="text-body text-fg-subtle">Record #{selected.seq ?? EMPTY_VALUE}</span><Badge size="sm" className="!font-normal" color={selected.status === "error" ? "red" : selected.kind === "tool" ? "amber" : "blue"}>{kindStyle[selected.kind].label}</Badge></div><h3 className="mt-1 text-body font-normal text-fg-default">{selected.label}</h3></header>
             <TabsList className="mx-0 px-2" aria-label="Inspector tabs">{inspectorTabs(selected).map((tab) => <TabItem key={tab.id} value={tab.id} label={tab.label}/>)}</TabsList>
             <ScrollArea className="min-h-0 flex-1" viewportClassName="h-full" orientation="vertical">
               <TabPanel value="summary" className="p-3"><InspectorSummary formatTime={formatTime} row={selected}/></TabPanel>

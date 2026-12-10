@@ -7,7 +7,10 @@ import type { WorksMessage } from "@/lib/api/works";
 import { getWorksAgentDefaultModelId, worksAgentModels, type StoredWorksAgent } from "@/lib/api/works-agents";
 import seed from "../mock/seed.json";
 import { accountAccess, demoTenants, memberIdForAccount, mockAccounts } from "../mock/accounts";
+import { seededModelProviders } from "../mock/connect-model-providers";
 import { connectRequestHistorySeed } from "../mock/connect-request-history";
+import { seedRoutingLimits, seedRoutingRules } from "../mock/connect-routing";
+import { designerRequestHistorySeed, polarisRequestHistorySeed, seededEvalReports } from "../mock/eval-report-seeds";
 import { channelExchangeCalls, seededChannelAudit, seededChannelBindings, seededChannelExchanges, seededChannelIdentities, seededEnterpriseConnections, type LegacyEnterpriseConnection } from "../mock/enterprise-channels";
 import { mockDatabasePath } from "../mock/local-config";
 import { demoWorksSkills, seededSkills } from "../mock/skills";
@@ -23,14 +26,19 @@ export const collectionNames = [
   "mcp",
   "skills",
   "modelServices",
+  "modelProviders",
   "apiKeys",
   "credentials",
+  "connectDemoCredentials",
+  "routingRules",
+  "routingLimits",
   "members",
   "departments",
   "policies",
   "audits",
   "requests",
   "traces",
+  "evalReports",
   "sessions",
   "agents",
   "enterpriseChannels",
@@ -53,7 +61,7 @@ export const collectionNames = [
 export type CollectionName = (typeof collectionNames)[number];
 
 const tenantSeedCollections = ["models", "mcp", "modelServices", "apiKeys", "credentials", "policies", "audits", "requests", "traces"] as const;
-const currentSeedVersion = "17";
+const currentSeedVersion = "21";
 const sessionSeedAgents = new Map<string, StoredWorksAgent>();
 for (const { tenantId, ...agent } of seededWorksAgents) {
   const scope = `${tenantId}/${agent.workspaceId}`;
@@ -371,6 +379,49 @@ function initializeConnectChatModels(db: DatabaseSync) {
   }
 }
 
+function initializeConnectModelGroup(db: DatabaseSync) {
+  const group = { id: "sonnet-demo", name: "Sonnet 联调分组", status: "正常", models: ["sonnet-5.5"], workspaceIds: [] };
+  db.prepare("INSERT OR IGNORE INTO records(scope, collection, id, payload) VALUES (?, 'modelServices', ?, ?)")
+    .run(tenantRecordScope("stellar"), group.id, JSON.stringify(group));
+}
+
+function initializeEvalReportsAndExtraHistory(db: DatabaseSync) {
+  const insert = db.prepare("INSERT OR IGNORE INTO records(scope, collection, id, payload) VALUES (?, ?, ?, ?)");
+  const stellarScope = tenantRecordScope("stellar");
+  for (const { request, trace } of designerRequestHistorySeed()) {
+    insert.run(stellarScope, "requests", request.id, JSON.stringify(request));
+    insert.run(stellarScope, "traces", trace.id, JSON.stringify(trace));
+  }
+  const polarisScope = tenantRecordScope("polaris");
+  for (const { request, trace } of polarisRequestHistorySeed()) {
+    insert.run(polarisScope, "requests", request.id, JSON.stringify(request));
+    insert.run(polarisScope, "traces", trace.id, JSON.stringify(trace));
+  }
+  for (const [tenantId, reports] of Object.entries(seededEvalReports)) {
+    const scope = tenantRecordScope(tenantId);
+    for (const report of reports) {
+      insert.run(scope, "evalReports", report.id, JSON.stringify(report));
+    }
+  }
+}
+
+function initializeModelProviders(db: DatabaseSync) {
+  const insert = db.prepare("INSERT OR IGNORE INTO records(scope, collection, id, payload) VALUES (?, 'modelProviders', ?, ?)");
+  for (const tenant of demoTenants) {
+    for (const provider of seededModelProviders(tenant.id)) {
+      insert.run(tenantRecordScope(tenant.id), provider.id, JSON.stringify(provider));
+    }
+  }
+}
+
+function initializeRouting(db: DatabaseSync) {
+  const insert = db.prepare("INSERT OR IGNORE INTO records(scope, collection, id, payload) VALUES (?, ?, ?, ?)");
+  for (const { id } of demoTenants) {
+    for (const rule of seedRoutingRules) insert.run(tenantRecordScope(id), "routingRules", rule.id, JSON.stringify(rule));
+    for (const limit of seedRoutingLimits) insert.run(tenantRecordScope(id), "routingLimits", limit.id, JSON.stringify(limit));
+  }
+}
+
 function seedDatabase(db: DatabaseSync) {
   const insert = db.prepare("INSERT INTO records(scope, collection, id, payload) VALUES (?, ?, ?, ?)");
   for (const [scope, agent] of sessionSeedAgents) {
@@ -379,7 +430,10 @@ function seedDatabase(db: DatabaseSync) {
     }
   }
   seedTenantCollections(db);
+  initializeModelProviders(db);
+  initializeRouting(db);
   initializeConnectChatModels(db);
+  initializeConnectModelGroup(db);
   for (const collection of ["departments", "members"] as const) {
     for (const record of seed[collection]) insert.run(tenantRecordScope("stellar"), collection, record.id, JSON.stringify(record));
   }
@@ -395,6 +449,7 @@ function seedDatabase(db: DatabaseSync) {
   migrateWorkspaceChannels(db);
   initializeDemoRequestAttribution(db);
   initializeConnectRequestHistory(db);
+  initializeEvalReportsAndExtraHistory(db);
   db.prepare("INSERT INTO metadata(key, value) VALUES ('seed-version', ?)").run(currentSeedVersion);
 }
 
@@ -477,6 +532,23 @@ function migrateDatabase(db: DatabaseSync) {
     }
     if (version() === "16") {
       initializeConnectRequestHistory(db, true);
+      db.prepare("UPDATE metadata SET value = '17' WHERE key = 'seed-version'").run();
+    }
+    if (version() === "17") {
+      initializeDirectoryAccounts(db);
+      initializeConnectModelGroup(db);
+      db.prepare("UPDATE metadata SET value = '18' WHERE key = 'seed-version'").run();
+    }
+    if (version() === "18") {
+      initializeEvalReportsAndExtraHistory(db);
+      db.prepare("UPDATE metadata SET value = '19' WHERE key = 'seed-version'").run();
+    }
+    if (version() === "19") {
+      initializeRouting(db);
+      db.prepare("UPDATE metadata SET value = '20' WHERE key = 'seed-version'").run();
+    }
+    if (version() === "20") {
+      initializeModelProviders(db);
       db.prepare("UPDATE metadata SET value = ? WHERE key = 'seed-version'").run(currentSeedVersion);
     }
     db.exec("COMMIT");

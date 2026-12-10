@@ -1,5 +1,6 @@
 "use client";
 
+import { displayValue } from "@/lib/display-value";
 import { useState, type ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,14 +11,17 @@ import { ResourceDetailLayout } from "@/components/ui/resource-detail-layout";
 import { TabItem, TabPanel, Tabs, TabsList } from "@/components/ui/tabs";
 import { toast } from "@/components/ui/toast";
 import { MockApiError } from "@/lib/api/client";
-import { connectModelsEndpoint, type ConnectModelCatalogItem, type ConnectModelChange, type ConnectModelRecord } from "@/lib/api/connect-models";
+import { connectModelsEndpoint, type ConnectModelChange, type ConnectModelRecord, type ConnectModelTarget } from "@/lib/api/connect-models";
+import { connectPersonalResourcePath, type ConnectResourceAccess } from "@/lib/api/connect-resources";
 import { useMockMutation, useMockRecord, useMockScope } from "@/lib/api/hooks";
 import { WorkspaceRecordHeader } from "../workspace/workspace-record-header";
 import { connectModelsPage } from "../workspace/workspace-products";
 import { ConnectModelApi } from "./connect-model-api";
+import { ConnectModelTrialDialog } from "./connect-demo-call";
+import { formatConnectResourceAccess, useConnectGrantedResources } from "./connect-resource-access";
 import { modelProviderIcons } from "./connect-model-icons";
 import { connectModelCapabilities, connectModelDescription, connectModelSummary, formatConnectModelModalities, formatConnectModelPrice } from "./connect-model-labels";
-import { ConnectModelEditAction, ConnectModelManagementPanels, ConnectModelManagementTabItems } from "./connect-model-management";
+import { ConnectModelAvailabilityDetails, ConnectModelEditAction, ConnectModelManagementPanels, ConnectModelManagementTabItems } from "./connect-model-management";
 import { ConnectModelOverview } from "./connect-model-overview";
 
 const availabilityLabels = {
@@ -27,23 +31,25 @@ const availabilityLabels = {
   forbidden: "需调用权限",
 };
 
-export function ConnectModelDetail({ model, records = [model], workspaces, canManage, onBack, onClose, onNavigate, onApiKeyOpen }: {
-  model: ConnectModelCatalogItem;
-  records?: readonly ConnectModelCatalogItem[];
-  workspaces: readonly { id: string; label: string }[];
+export function ConnectModelDetail({ model, records = [model], canManage, onBack, onClose, onNavigate, onApiKeyOpen, onOpenUsage }: {
+  model: ConnectModelTarget;
+  records?: readonly ConnectModelTarget[];
   canManage: boolean;
   onBack: () => void;
   onClose?: () => void;
-  onNavigate: (model: ConnectModelCatalogItem) => void;
+  onNavigate: (model: ConnectModelTarget) => void;
   onApiKeyOpen?: () => void;
+  onOpenUsage?: () => void;
 }) {
   const [tab, setTab] = useState("basic");
   const scope = useMockScope();
-  const detail = useMockRecord<ConnectModelRecord>(`${connectModelsEndpoint}/${encodeURIComponent(model.id)}`);
+  const detail = useMockRecord<ConnectModelRecord>(canManage
+    ? `${connectModelsEndpoint}/${encodeURIComponent(model.id)}` : connectPersonalResourcePath("model", model.id));
+  const grants = useConnectGrantedResources(canManage);
   const update = useMockMutation<ConnectModelRecord>(connectModelsEndpoint);
   const record = detail.data;
   const management = canManage ? record?.management : undefined;
-  const header = <WorkspaceRecordHeader record={record ?? model} records={records}
+  const header = <WorkspaceRecordHeader record={record ?? model} records={detail.isError ? [] : records}
     listLabel={connectModelsPage.label} recordLabel="模型" onBack={onBack} onClose={onClose} onNavigate={onNavigate} />;
 
   async function save(change: ConnectModelChange) {
@@ -59,7 +65,7 @@ export function ConnectModelDetail({ model, records = [model], workspaces, canMa
 
   if (!record || detail.isError) {
     const message = detail.error instanceof MockApiError && detail.error.status === 404
-      ? "当前租户中没有这个模型。"
+      ? canManage ? "当前租户中没有这个模型。" : "该模型当前已不可用，请返回「模型中心」。"
       : detail.error?.message ?? "无法加载模型详情。";
     return <div className="flex h-full min-h-0 flex-col">
       {header}
@@ -80,6 +86,15 @@ export function ConnectModelDetail({ model, records = [model], workspaces, canMa
   const readOnly = scope.scenario === "readonly";
   const activeTab = management || tab === "api" ? tab : "basic";
   const overview = activeTab === "basic";
+  const access = record.availability === "unpublished" || record.availability === "forbidden"
+    ? undefined : record.access ?? grants.data?.models.find(({ id }) => id === record.id)?.access;
+  const callable = access ? { ...record, availability: "available" as const, access } : record;
+  const trialWorkspaces = activeTab !== "api" && record.category === "chat" ? access?.workspaces : undefined;
+  const availabilityManagement = activeTab === "visibility" ? management : undefined;
+  const aside = overview
+    ? <ModelProperties model={record} summary={summary} published={management?.published} access={access} />
+    : availabilityManagement && <ConnectModelAvailabilityDetails management={availabilityManagement}
+      onSave={save} saving={update.isPending} readOnly={readOnly} />;
 
   return <Tabs value={activeTab} onValueChange={setTab} variant="pill" className="h-full min-h-0 min-w-0 flex-1">
     <ResourceDetailLayout
@@ -90,9 +105,8 @@ export function ConnectModelDetail({ model, records = [model], workspaces, canMa
       description={summary && <span title={summary}>{summary}</span>}
       leading={ProviderIcon && <ProviderIcon size={28} aria-hidden />}
       status={<Badge size="sm" variant="strong" status={statusTone}>{status}</Badge>}
-      actions={(management || record.availability === "available") && <>
-        {record.availability === "available" && <Button size="sm" variant="tertiary"
-          onClick={() => toast.info("模型调试功能尚未接入 Web 预览。")}>打开模型调试</Button>}
+      actions={(management || trialWorkspaces) && <>
+        {trialWorkspaces && <ConnectModelTrialDialog model={record} workspaces={trialWorkspaces} onOpenUsage={onOpenUsage} />}
         {management && <ConnectModelEditAction key={scope.tenantId} model={record} saving={update.isPending}
           readOnly={readOnly} onSave={save} />}
       </>}
@@ -101,28 +115,34 @@ export function ConnectModelDetail({ model, records = [model], workspaces, canMa
         {management && <ConnectModelManagementTabItems groupCount={management.groups.length} />}
         <TabItem value="api" label="API 调用" />
       </TabsList>}
-      aside={overview && <ModelProperties model={record} summary={summary} published={management?.published} />}
-      asideLabel="模型属性"
+      aside={aside}
+      asideLabel={overview ? "模型属性" : "模型可用范围"}
       asideSide="left"
       asideWidth="25rem"
-      scrollMode={overview ? "columns" : "body"}
+      scrollMode={aside ? "columns" : "body"}
     >
       <TabPanel value="basic">
         <ConnectModelOverview key={record.id} model={record} description={description} />
       </TabPanel>
       {management && <ConnectModelManagementPanels model={record} management={management}
-        workspaces={workspaces} onSave={save} saving={update.isPending} readOnly={readOnly} />}
-      <TabPanel value="api"><ConnectModelApi model={record} onApiKeyOpen={onApiKeyOpen} /></TabPanel>
+        onSave={save} saving={update.isPending} readOnly={readOnly} />}
+      <TabPanel value="api"><ConnectModelApi model={callable} onApiKeyOpen={onApiKeyOpen} onOpenUsage={onOpenUsage} /></TabPanel>
     </ResourceDetailLayout>
   </Tabs>;
 }
 
-function ModelProperties({ model, summary, published }: { model: ConnectModelRecord; summary: string; published?: boolean }) {
+function ModelProperties({ model, summary, published, access }: {
+  model: ConnectModelRecord;
+  summary: string;
+  published?: boolean;
+  access?: ConnectResourceAccess;
+}) {
   const capabilities = connectModelCapabilities(model);
   const reference = model.openRouter;
   const price = formatConnectModelPrice(reference?.textPricePerMillion);
   const embedding = model.typeLabel === "Embedding";
   const managed = published !== undefined;
+  const grants = access && formatConnectResourceAccess(access);
   return <DetailList aria-label="模型规格与属性">
     <DetailListSection aria-label="基本属性">
       <DetailListSectionLabel>基本属性</DetailListSectionLabel>
@@ -132,15 +152,19 @@ function ModelProperties({ model, summary, published }: { model: ConnectModelRec
       {managed && <ModelProperty label="发布状态">
         <Badge size="sm" status={published ? "success" : "neutral"}>{published ? "已启用" : "已停用"}</Badge>
       </ModelProperty>}
+      {grants && <>
+        <ModelProperty label="可用工作空间" className="items-start">{grants.workspaces}</ModelProperty>
+        <ModelProperty label="授权来源" className="items-start">{grants.sources}</ModelProperty>
+      </>}
     </DetailListSection>
     {managed && <>
       <DetailListSeparator />
       <DetailListSection aria-label="对外展示">
         <DetailListSectionLabel>对外展示</DetailListSectionLabel>
         <ModelProperty label="显示名">{model.name}</ModelProperty>
-        <ModelProperty label="厂商">{(model.vendor ?? model.provider) || "—"}</ModelProperty>
+        <ModelProperty label="厂商">{model.vendor ?? model.provider}</ModelProperty>
         <ModelProperty label="说明" className="items-start">
-          <p className="line-clamp-3 wrap-anywhere">{summary || "—"}</p>
+          <p className="line-clamp-3 wrap-anywhere">{displayValue(summary)}</p>
         </ModelProperty>
       </DetailListSection>
     </>}
@@ -154,8 +178,8 @@ function ModelProperties({ model, summary, published }: { model: ConnectModelRec
     <DetailListSeparator />
     <DetailListSection aria-label="模型规格">
       <DetailListSectionLabel>模型规格</DetailListSectionLabel>
-      <ModelProperty label="上下文窗口">{model.context ?? "—"}</ModelProperty>
-      <ModelProperty label={embedding ? "向量维度" : "最大输出"}>{model.maxOutput ?? "—"}</ModelProperty>
+      <ModelProperty label="上下文窗口">{model.context}</ModelProperty>
+      <ModelProperty label={embedding ? "向量维度" : "最大输出"}>{model.maxOutput}</ModelProperty>
       {reference && <ModelProperty label="输入 / 输出">
         {formatConnectModelModalities(reference.inputModalities)} → {formatConnectModelModalities(reference.outputModalities)}
       </ModelProperty>}
@@ -172,6 +196,6 @@ function ModelProperties({ model, summary, published }: { model: ConnectModelRec
 function ModelProperty({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
   return <DetailListItem className={className}>
     <DetailListLabel>{label}</DetailListLabel>
-    <DetailListValue>{children}</DetailListValue>
+    <DetailListValue>{displayValue(children)}</DetailListValue>
   </DetailListItem>;
 }

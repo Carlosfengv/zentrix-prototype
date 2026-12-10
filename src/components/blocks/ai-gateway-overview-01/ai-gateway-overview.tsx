@@ -1,4 +1,5 @@
 "use client";
+import { EMPTY_VALUE } from "@/lib/display-value";
 import { Alert, AlertTitle, AlertDescription, AlertAction } from "@/components/ui/alert";
 import { useRef, useState, type ReactNode } from "react";
 import { ChartLegend } from "@/components/ui/chart-primitives";
@@ -100,7 +101,7 @@ function MetricPanel({ locale, metric, timeZone, }: {
     timeZone: string;
 }) {
     const value = metric.currentValue === null
-        ? "—"
+        ? EMPTY_VALUE
         : `${formatter(locale, { maximumFractionDigits: 1 }).format(metric.currentValue)}${metric.unit}`;
     return (<Card className="min-w-0 rounded-xl bg-surface-floating pb-3">
       <CardHeader className="px-3 pt-3">

@@ -1,4 +1,5 @@
 "use client";
+import { displayValue } from "@/lib/display-value";
 import { getExpandedRowModel, type ColumnDef } from "@tanstack/react-table";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -80,7 +81,7 @@ function DepartmentDetails({ department, labels, members, }: {
         <div className="mt-3 min-w-0">
           <h2 className="truncate text-body font-medium text-fg-default">{department.name}</h2>
           <p className="truncate text-label text-fg-muted">
-            {labels.departmentOwner}: {department.owner?.name ?? "—"} {department.owner?.email ?? ""}
+            {labels.departmentOwner}: {displayValue(department.owner?.name)} {department.owner?.email ?? ""}
           </p>
         </div>
       </div>
@@ -164,7 +165,7 @@ function DepartmentDirectory({ className, departments, isLoading, labels, member
         {
             id: "owner",
             header: labels.departmentOwner,
-            cell: ({ row }) => <span className="text-fg-muted">{row.original.owner?.email ?? "—"}</span>,
+            cell: ({ row }) => <span className="text-fg-muted">{displayValue(row.original.owner?.email)}</span>,
             meta: { label: labels.departmentOwner },
             minSize: 220,
         },

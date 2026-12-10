@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<defs>
+<clipPath id="appstore-default-bounds"><rect x="0.6" y="0.6" width="126.8" height="126.8" rx="24" fill="#fff" /></clipPath>
+<linearGradient id="appstore-default-nickel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#605B57" stop-opacity="1"/><stop offset="0.2" stop-color="#F8F4EB" stop-opacity="1"/><stop offset="0.4" stop-color="#9A999B" stop-opacity="1"/><stop offset="0.6" stop-color="#706D70" stop-opacity="1"/><stop offset="0.8" stop-color="#DBD8D1" stop-opacity="1"/><stop offset="1" stop-color="#655E58" stop-opacity="1"/></linearGradient>
+<linearGradient id="appstore-default-turned-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF8EE" stop-opacity="1"/><stop offset="0.2" stop-color="#ADA8A0" stop-opacity="1"/><stop offset="0.4" stop-color="#4B4847" stop-opacity="1"/><stop offset="0.6" stop-color="#AEA9A1" stop-opacity="1"/><stop offset="0.8" stop-color="#F1EADA" stop-opacity="1"/><stop offset="1" stop-color="#69615A" stop-opacity="1"/></linearGradient>
+<linearGradient id="appstore-default-creamDock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E9D2" stop-opacity="1"/><stop offset="0.3333333333333333" stop-color="#DFCFB4" stop-opacity="1"/><stop offset="0.6666666666666666" stop-color="#CBB79A" stop-opacity="1"/><stop offset="1" stop-color="#B5A188" stop-opacity="1"/></linearGradient>
+<linearGradient id="appstore-default-case-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF7E8" stop-opacity="1"/><stop offset="0.5" stop-color="#BEAA92" stop-opacity="1"/><stop offset="1" stop-color="#927B62" stop-opacity="1"/></linearGradient>
+<pattern id="appstore-default-brush" width="5" height="1.9" patternUnits="userSpaceOnUse"><path d="M0 .6H3.5M2.8 2H5" fill="none" stroke="#fff" stroke-width="0.24" stroke-linecap="round" stroke-linejoin="round" opacity=".13"/><path d="M.6 1.5h1.3" fill="none" stroke="#372F2A" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" opacity=".09"/></pattern>
+<linearGradient id="appstore-default-well" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#806F5C" stop-opacity="1"/><stop offset="0.3333333333333333" stop-color="#BEAA8F" stop-opacity="1"/><stop offset="0.6666666666666666" stop-color="#897660" stop-opacity="1"/><stop offset="1" stop-color="#4F4234" stop-opacity="1"/></linearGradient>
+<linearGradient id="appstore-default-moduleSide0" x1="0" y1="0" x2="1" y2="0.2"><stop offset="0" stop-color="#7CE4E4" stop-opacity="1"/><stop offset="0.5" stop-color="#36B2C0" stop-opacity="1"/><stop offset="1" stop-color="#1A7C8E" stop-opacity="1"/></linearGradient>
+<linearGradient id="appstore-default-cap0" x1="0" y1="0" x2="0.45" y2="1"><stop offset="0" stop-color="#7CE4E4" stop-opacity="1"/><stop offset="0.5" stop-color="#36B2C0" stop-opacity="1"/><stop offset="1" stop-color="#7CE4E4" stop-opacity="1"/></linearGradient>
+<linearGradient id="appstore-default-ink0" x1="0.2" y1="0" x2="0.75" y2="0.94"><stop offset="0" stop-color="#7CE4E4" stop-opacity="1"/><stop offset="0.5" stop-color="#36B2C0" stop-opacity="1"/><stop offset="1" stop-color="#1A7C8E" stop-opacity="1"/></linearGradient>
+<linearGradient id="appstore-default-sleeve0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BDB9AD" stop-opacity="1"/><stop offset="0.5" stop-color="#B8B3AA" stop-opacity="1"/><stop offset="1" stop-color="#A29E99" stop-opacity="1"/></linearGradient>
+<filter id="appstore-default-moduleShade0" x="-25%" y="-30%" width="160%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="0.8" result="b"/><feOffset in="b" dx=".35" dy="0.9" result="o"/><feFlood flood-color="#0D0C0F" flood-opacity="0.45" result="color"/><feComposite in="color" in2="o" operator="in" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="appstore-default-moduleSide1" x1="0" y1="0" x2="1" y2="0.2"><stop offset="0" stop-color="#FFC87B" stop-opacity="1"/><stop offset="0.5" stop-color="#FF962D" stop-opacity="1"/><stop offset="1" stop-color="#C66B10" stop-opacity="1"/></linearGradient>
+<linearGradient id="appstore-default-cap1" x1="0" y1="0" x2="0.45" y2="1"><stop offset="0" stop-color="#FFC87B" stop-opacity="1"/><stop offset="0.5" stop-color="#FF962D" stop-opacity="1"/><stop offset="1" stop-color="#FFC87B" stop-opacity="1"/></linearGradient>
+<linearGradient id="appstore-default-ink1" x1="0.2" y1="0" x2="0.75" y2="0.94"><stop offset="0" stop-color="#FFC87B" stop-opacity="1"/><stop offset="0.5" stop-color="#FF962D" stop-opacity="1"/><stop offset="1" stop-color="#C66B10" stop-opacity="1"/></linearGradient>
+<linearGradient id="appstore-default-sleeve1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BDB9AD" stop-opacity="1"/><stop offset="0.5" stop-color="#B8B3AA" stop-opacity="1"/><stop offset="1" stop-color="#A29E99" stop-opacity="1"/></linearGradient>
+<filter id="appstore-default-moduleShade1" x="-25%" y="-30%" width="160%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="0.8" result="b"/><feOffset in="b" dx=".35" dy="0.9" result="o"/><feFlood flood-color="#0D0C0F" flood-opacity="0.45" result="color"/><feComposite in="color" in2="o" operator="in" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="appstore-default-moduleSide2" x1="0" y1="0" x2="1" y2="0.2"><stop offset="0" stop-color="#D0C1DB" stop-opacity="1"/><stop offset="0.5" stop-color="#B0A0C2" stop-opacity="1"/><stop offset="1" stop-color="#83748F" stop-opacity="1"/></linearGradient>
+<linearGradient id="appstore-default-cap2" x1="0" y1="0" x2="0.45" y2="1"><stop offset="0" stop-color="#D0C1DB" stop-opacity="1"/><stop offset="0.5" stop-color="#B0A0C2" stop-opacity="1"/><stop offset="1" stop-color="#D0C1DB" stop-opacity="1"/></linearGradient>
+<linearGradient id="appstore-default-ink2" x1="0.2" y1="0" x2="0.75" y2="0.94"><stop offset="0" stop-color="#D0C1DB" stop-opacity="1"/><stop offset="0.5" stop-color="#B0A0C2" stop-opacity="1"/><stop offset="1" stop-color="#83748F" stop-opacity="1"/></linearGradient>
+<linearGradient id="appstore-default-sleeve2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BDB9AD" stop-opacity="1"/><stop offset="0.5" stop-color="#B8B3AA" stop-opacity="1"/><stop offset="1" stop-color="#A29E99" stop-opacity="1"/></linearGradient>
+<filter id="appstore-default-moduleShade2" x="-25%" y="-30%" width="160%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="0.8" result="b"/><feOffset in="b" dx=".35" dy="0.9" result="o"/><feFlood flood-color="#0D0C0F" flood-opacity="0.45" result="color"/><feComposite in="color" in2="o" operator="in" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="appstore-default-lowerCase" x1="0.16" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#FFF0D4" stop-opacity="1"/><stop offset="0.3333333333333333" stop-color="#EBD3AB" stop-opacity="1"/><stop offset="0.6666666666666666" stop-color="#D4B992" stop-opacity="1"/><stop offset="1" stop-color="#B39A80" stop-opacity="1"/></linearGradient>
+<linearGradient id="appstore-default-slot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#282522" stop-opacity="1"/><stop offset="0.5" stop-color="#4D453A" stop-opacity="1"/><stop offset="1" stop-color="#39342D" stop-opacity="1"/></linearGradient>
+</defs>
+<g clip-path="url(#appstore-default-bounds)">
+<rect x="0.7" y="0.7" width="126.6" height="126.6" rx="24" fill="url(#appstore-default-case-edge)" />
+<rect x="2" y="2.1" width="124" height="123.4" rx="23" fill="url(#appstore-default-creamDock)" />
+<rect x="2" y="2.1" width="124" height="123.4" rx="23" fill="url(#appstore-default-brush)" />
+<rect x="2.5" y="2.5" width="123" height="123" rx="22.5" fill="none" stroke="#FFFFFF" stroke-width="0.32" stroke-linejoin="round" opacity=".34"/>
+<path d="M10 22q3.4-15.8 18-15.8h73q13.8 0 17.3 16l3.2 45q1 11-8.6 16H16q-8.6-4.6-8.2-15.6Z" fill="url(#appstore-default-well)" stroke="#E9D7B9" stroke-width="1" stroke-linejoin="round"/>
+<g id="appstore-default-cartridge0" filter="url(#appstore-default-moduleShade0)"><path d="M12.2 28.6l6.4-17.2q.6-2.2 2.8-2.2h16.6q2.4 0 3 2.8l3.2 17v53.4H12.2Z" fill="url(#appstore-default-moduleSide0)" stroke="#1A7C8E" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M13.6 27.8l5.9-16.1q.5-1.4 2.2-1.4h15.1q1.7 0 2 1.8l1.4 15.7Z" fill="url(#appstore-default-cap0)" />
+<rect x="12.7" y="26.8" width="28.5" height="54.4" rx="2.5" fill="url(#appstore-default-ink0)" />
+<path d="M13.2 44l3.8-4.8h20.5l3.4 4.5v36.8H13.2Z" fill="url(#appstore-default-sleeve0)" stroke="#756F68" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M21 13h14.6" fill="none" stroke="#1A7C8E" stroke-width="0.73" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M19.2 49h16.4" fill="none" stroke="#EBE7DA" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M19.2 49.8h16.4" fill="none" stroke="#77736F" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M20.62 15.6h14.6" fill="none" stroke="#1A7C8E" stroke-width="0.73" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M19.2 52h16.4" fill="none" stroke="#EBE7DA" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M19.2 52.8h16.4" fill="none" stroke="#77736F" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M20.24 18.2h14.6" fill="none" stroke="#1A7C8E" stroke-width="0.73" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M19.2 55h16.4" fill="none" stroke="#EBE7DA" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M19.2 55.8h16.4" fill="none" stroke="#77736F" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g id="appstore-default-cartridge1" filter="url(#appstore-default-moduleShade1)"><path d="M48.3 28.6l6.4-17.2q.6-2.2 2.8-2.2h16.6q2.4 0 3 2.8l3.2 17v53.4H48.3Z" fill="url(#appstore-default-moduleSide1)" stroke="#C66B10" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M49.699999999999996 27.8l5.9-16.1q.5-1.4 2.2-1.4h15.1q1.7 0 2 1.8l1.4 15.7Z" fill="url(#appstore-default-cap1)" />
+<rect x="48.8" y="26.8" width="28.5" height="54.4" rx="2.5" fill="url(#appstore-default-ink1)" />
+<path d="M49.3 44l3.8-4.8h20.5l3.4 4.5v36.8H49.3Z" fill="url(#appstore-default-sleeve1)" stroke="#756F68" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M57.099999999999994 13h14.6" fill="none" stroke="#C66B10" stroke-width="0.73" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M55.3 49h16.4" fill="none" stroke="#EBE7DA" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M55.3 49.8h16.4" fill="none" stroke="#77736F" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M56.71999999999999 15.6h14.6" fill="none" stroke="#C66B10" stroke-width="0.73" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M55.3 52h16.4" fill="none" stroke="#EBE7DA" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M55.3 52.8h16.4" fill="none" stroke="#77736F" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M56.339999999999996 18.2h14.6" fill="none" stroke="#C66B10" stroke-width="0.73" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M55.3 55h16.4" fill="none" stroke="#EBE7DA" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M55.3 55.8h16.4" fill="none" stroke="#77736F" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g id="appstore-default-cartridge2" filter="url(#appstore-default-moduleShade2)"><path d="M84.2 28.6l6.4-17.2q.6-2.2 2.8-2.2h16.6q2.4 0 3 2.8l3.2 17v53.4H84.2Z" fill="url(#appstore-default-moduleSide2)" stroke="#83748F" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M85.60000000000001 27.8l5.9-16.1q.5-1.4 2.2-1.4h15.1q1.7 0 2 1.8l1.4 15.7Z" fill="url(#appstore-default-cap2)" />
+<rect x="84.7" y="26.8" width="28.5" height="54.4" rx="2.5" fill="url(#appstore-default-ink2)" />
+<path d="M85.2 44l3.8-4.8h20.5l3.4 4.5v36.8H85.2Z" fill="url(#appstore-default-sleeve2)" stroke="#756F68" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M93 13h14.6" fill="none" stroke="#83748F" stroke-width="0.73" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M91.2 49h16.4" fill="none" stroke="#EBE7DA" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M91.2 49.8h16.4" fill="none" stroke="#77736F" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M92.62 15.6h14.6" fill="none" stroke="#83748F" stroke-width="0.73" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M91.2 52h16.4" fill="none" stroke="#EBE7DA" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M91.2 52.8h16.4" fill="none" stroke="#77736F" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M92.24 18.2h14.6" fill="none" stroke="#83748F" stroke-width="0.73" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M91.2 55h16.4" fill="none" stroke="#EBE7DA" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M91.2 55.8h16.4" fill="none" stroke="#77736F" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" /></g>
+<path d="M2.5 67q1.6-4 5.3-5.1l2.2-.6-.8 9.3q-.7 7.3 8.1 7.3h93.9q7.4 0 6.9-7.7l-.5-9q5.7 1.4 7.9 8 1.5 4.9 1.5 13v18.6q0 25.8-23.5 26.2H23q-22.3-.1-22.3-25.4v-19q0-9.8 1.8-15.6Z" fill="url(#appstore-default-lowerCase)" />
+<path d="M5.8 66.1q-1.3 13.8 11.8 14h92q12.7 0 12.4-12.1" fill="none" stroke="#FDF2D8" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="18.8" y="97.5" width="63.5" height="9.7" rx="2.6" fill="#F1D6AE" />
+<rect x="19.2" y="97" width="62.6" height="8.5" rx="2.25" fill="url(#appstore-default-slot)" />
+<rect x="89" y="92.6" width="23.2" height="17.6" rx="3.4" fill="#89735D" />
+<rect x="89.7" y="92.2" width="22.1" height="16.9" rx="3.1" fill="#443E38" />
+<rect x="91.3" y="93" width="19" height="13.5" rx="2.1" fill="url(#appstore-default-nickel)" stroke="#F1EDE3" stroke-width="0.53" stroke-linejoin="round"/>
+<path d="m100.7 96.7 4 4.2h-8.1Z" fill="#5B5249" />
+<rect x="1.1" y="1.1" width="125.8" height="125.8" rx="23.6" fill="none" stroke="#F5EFE4" stroke-width="0.7" stroke-linejoin="round" opacity="0.38"/>
+</g>
+</svg>

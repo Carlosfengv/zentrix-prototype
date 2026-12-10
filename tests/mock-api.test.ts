@@ -5,7 +5,10 @@ import { join } from "node:path";
 import { GET, POST, PATCH, DELETE } from "../src/app/api/v1/[...path]/route";
 import { buildWorksFileItems } from "../src/features/works/works-file-display";
 import type { ConnectModelCatalogItem } from "../src/lib/api/connect-models";
+import { connectModelProvidersPath, type ProviderDetail, type ProviderListRow } from "../src/lib/api/connect-model-providers";
+import { routingPath, type RoutingCatalog } from "../src/lib/api/routing/catalog";
 import type { ConnectRequestLogEntry } from "../src/lib/api/connect-requests";
+import type { ConnectCredentialResult, ConnectDemoCallInput, ConnectDemoCallResult, ConnectMyResources } from "../src/lib/api/connect-resources";
 import type { ConnectChannelCatalog, EnterpriseChannelKind, WorksChannelCatalog } from "../src/lib/api/enterprise-channels";
 import type { McpCatalogEntry, McpResource } from "../src/lib/api/mcp";
 import type { WorksModelOptions } from "../src/lib/api/works-models";
@@ -44,6 +47,113 @@ async function signIn(accountId: string) {
 
 const localHeaders = { Host: "localhost", Origin: "http://localhost" };
 
+describe("Connect model providers", () => {
+  const providers = connectModelProvidersPath;
+  const openai = providers + "/openai-primary";
+
+  it("uses tenant-owned provider configurations and the same models, health and usage across views", async () => {
+    const rows: ProviderListRow[] = (await (await call(providers)).json()).data;
+    const detail: ProviderDetail = (await (await call(openai, "GET", undefined, "workspaceId=design")).json()).data;
+    const row = rows.find(p => p.id === detail.id)!;
+    expect(detail).toMatchObject(row);
+    expect(row.models.totalCount).toBe(detail.upstreamModels.length);
+    expect(row.tokenUsage).toBe(detail.upstreamModels.reduce((sum, m) => sum + m.usage.tokenUsage, 0));
+    expect(row.monthToDateCostMicro).toBe(detail.upstreamModels.reduce((sum, m) => sum + m.usage.costMicro, 0));
+    expect(row).not.toHaveProperty("accounts");
+    expect(detail).not.toHaveProperty("probeFixture");
+    expect(await (await call("connect/models/deepseek-r1", "PATCH", { displayName: "推理模型 R1" })).json()).toHaveProperty("data");
+    const qwen: ProviderDetail = (await (await call(providers + "/qwen-bailian")).json()).data;
+    expect(qwen.upstreamModels).toContainEqual(expect.objectContaining({
+      modelName: "deepseek-r1", linkedModel: { id: "deepseek-r1", name: "推理模型 R1" },
+    }));
+    expect(rows.find(p => p.id === "gemini-shared")?.blocker).toBe("noUsableAccount");
+    expect(rows.find(p => p.id === "deepseek-direct")?.blocker).toBe("noEnabledModels");
+    expect((await call(providers + "/qwen-bailian", "GET", undefined, "tenantId=polaris&workspaceId=research")).status).toBe(404);
+    const member = await signIn("stellar-user");
+    for (const path of [providers, openai]) expect((await call(path, "GET", undefined, "", member)).status).toBe(403);
+    expect((await call(openai + "/probe", "POST", {}, "", member)).status).toBe(403);
+    expect((await (await call(providers, "GET", undefined, "scenario=empty")).json()).data).toEqual([]);
+    expect((await call(openai, "GET", undefined, "scenario=empty")).status).toBe(404);
+  });
+
+  it("persists enablement, simulated probe results and audit history within one tenant", async () => {
+    const patch = { desiredState: "inactive" };
+    expect((await call(openai, "PATCH", patch, "scenario=readonly")).status).toBe(403);
+    expect((await call(openai, "PATCH", { desiredState: "invalid" })).status).toBe(400);
+    const disabled: ProviderDetail = (await (await call(openai, "PATCH", patch)).json()).data;
+    expect(disabled).toMatchObject({ desiredState: "inactive", blocker: "providerDisabled" });
+    expect((await (await call(openai, "PATCH", patch)).json()).data.audit).toEqual(disabled.audit);
+    expect((await (await call(openai + "/probe", "POST")).json()).data.probes[0]).toMatchObject({ result: "skipped", latencyMs: null });
+    expect((await (await call(openai, "GET", undefined, "tenantId=polaris&workspaceId=research")).json()).data.desiredState).toBe("active");
+    await call(openai, "PATCH", { desiredState: "active" }, "workspaceId=design");
+    const success: ProviderDetail = (await (await call(openai + "/probe", "POST")).json()).data;
+    expect(success.probes[0]).toMatchObject({ result: "success", checkedAt: success.health.lastCheckedAt, latencyMs: success.health.latencyMs });
+    expect(success.audit[0]).toMatchObject({ actor: mockAccountById("carlos")!.displayName, action: "模拟连接测试通过" });
+    const failed: ProviderDetail = (await (await call(providers + "/anthropic-direct/probe", "POST")).json()).data;
+    expect(failed.probes[0]).toMatchObject({ result: "failed", conclusion: failed.health.latestFailure });
+    expect((await (await call(providers + "/anthropic-direct")).json()).data.probes[0]).toEqual(failed.probes[0]);
+  });
+});
+
+describe("Connect routing policies", () => {
+  async function catalog(query = ""): Promise<RoutingCatalog> {
+    const response = await call(routingPath, "GET", undefined, query);
+    expect(response.status).toBe(200);
+    return (await response.json()).data;
+  }
+
+  it("persists flows by tenant and applies bulk status and priority changes atomically", async () => {
+    const { rules, options } = await catalog();
+    expect(rules.map((rule) => rule.priority)).toEqual([10, 20, 30]);
+    const path = routingPath + "/rules";
+    const workflow = { ...rules[0].workflow!, name: "设计空间联调路由", conditions: [
+      { id: "model", kind: "gateway-model", operator: "等于", primary: options.models[0].value },
+      { id: "service", kind: "model-service", operator: "等于", primary: options.modelServices[0].value },
+    ] };
+    expect((await call(path, "POST", { workflow: { ...workflow, conditions: [{ ...workflow.conditions[0], primary: "missing-model" }] } })).status).toBe(400);
+    const created = await call(path, "POST", { workflow });
+    expect(created.status).toBe(200);
+    const { id } = (await created.json()).data;
+    expect((await catalog("workspaceId=design")).rules.find((r) => r.id === id)).toMatchObject({ workflow, priority: 40, enabled: false });
+    expect((await call(path + "/" + id, "GET", undefined, "tenantId=polaris&workspaceId=research")).status).toBe(404);
+    expect((await call(path, "PATCH", { ids: [id, "missing"], enabled: true })).status).toBe(404);
+    expect((await catalog()).rules.at(-1)?.enabled).toBe(false);
+    expect((await call(path, "PATCH", { ids: [id], enabled: true })).status).toBe(200);
+    expect((await call(path, "PATCH", { order: [id, ...rules.map((r) => r.id)] })).status).toBe(200);
+    const updated = await call(path + "/" + id, "PATCH", { workflow: { ...workflow, name: "联调完成" } });
+    expect((await updated.json()).data).toMatchObject({ name: "联调完成", priority: 10, enabled: true });
+    expect((await call(path + "/" + id, "DELETE")).status).toBe(200);
+    expect((await call(path + "/" + id)).status).toBe(404);
+    expect((await call(path, "POST", { workflow: { ...workflow, actions: [] } })).status).toBe(400);
+    expect((await call(path, "POST", { workflow }, "scenario=readonly")).status).toBe(403);
+    const member = await signIn("stellar-user");
+    expect((await call(routingPath, "GET", undefined, "", member)).status).toBe(403);
+    expect((await call(path, "POST", { workflow }, "", member)).status).toBe(403);
+  });
+
+  it("reads current Shield policies and links rules to saved tenant limits", async () => {
+    const { rules, limits, options } = await catalog();
+    expect(options.guardrails).toEqual([]);
+    const rulePath = routingPath + "/rules";
+    const guardFlow = { ...rules[0].workflow!, actions: [
+      { id: "guard", type: "内容检测（护栏）", phase: "before", primary: "prompt-injection", secondary: "拦截" },
+    ] };
+    expect((await call(rulePath, "POST", { workflow: guardFlow })).status).toBe(400);
+    expect((await call(rulePath, "POST", { workflow: guardFlow }, "deployment=private")).status).toBe(200);
+    await call("extensions", "PATCH", { id: "shield-guardrail", enabled: false }, "deployment=private");
+    expect((await catalog("deployment=private")).options.guardrails).toEqual([]);
+    expect((await call(rulePath, "POST", { workflow: guardFlow }, "deployment=private")).status).toBe(400);
+    const limitPath = routingPath + "/limits";
+    const limit = { ...limits[0], id: "demo-limit", name: "联调限额" };
+    expect((await call(limitPath, "POST", { ...limit, windows: [] })).status).toBe(400);
+    expect((await call(limitPath, "POST", { ...limit, temporaryEnabled: true, temporaryStart: "invalid", temporaryEnd: "invalid" })).status).toBe(400);
+    expect((await call(limitPath, "POST", limit)).status).toBe(200);
+    expect((await catalog()).options.limits).toContainEqual({ value: limit.id, label: limit.name });
+    await call(limitPath, "PATCH", { ids: [limit.id], enabled: false });
+    expect((await catalog()).options.limits.some((l) => l.value === limit.id)).toBe(false);
+  });
+});
+
 function prefill(accountId: string, headers: HeadersInit = localHeaders) {
   return call("auth/mock-credentials", "POST", { accountId }, "", "", headers);
 }
@@ -74,7 +184,8 @@ describe("enterprise channels", () => {
 
   it("isolates channel policy, connections and administrator controls by tenant and workspace", async () => {
     const member = await signIn("stellar-user");
-    expect((await call(connect, "GET", undefined, "", member)).status).toBe(403);
+    expect((await call(connect + "/types/dingtalk", "PATCH", { enabled: false }, "", member)).status).toBe(403);
+    expect((await call(connect, "GET", undefined, "tenantId=polaris&workspaceId=research", member)).status).toBe(403);
     expect((await call(connections, "POST", configuration, "", member)).status).toBe(403);
     const polaris = await signIn("polaris-admin");
     expect(await channel("dingtalk", polaris)).toMatchObject({ enabled: true, workspaceIds: ["research"], bindings: [], calls: [] });
@@ -87,6 +198,35 @@ describe("enterprise channels", () => {
     expect(design.connections[0]).not.toHaveProperty("configuration");
     expect((await call(works + "/stellar-ticket-digest/stellar-feishu-design", "POST", workspacePolicy)).status).toBe(404);
     expect((await call(works + "/stellar-ticket-digest/stellar-ding-service", "DELETE", undefined, "", member)).status).toBe(403);
+  });
+
+  it("lists only open channels granted to a member's workspaces, without administrative data", async () => {
+    const member = await signIn("stellar-user");
+    const designer = await signIn("stellar-designer");
+    const memberCatalog = async (cookie: string) => {
+      const response = await call(connect, "GET", undefined, "", cookie);
+      expect(response.status).toBe(200);
+      return (await response.json()).data as ConnectChannelCatalog;
+    };
+
+    const platform = await memberCatalog(member);
+    expect(platform.canManage).toBe(false);
+    expect(platform.types.map(({ kind }) => kind)).toEqual(["dingtalk", "feishu", "wecom"]);
+    expect(platform.types.every(({ bindings, calls }) => bindings.length === 0 && calls.length === 0)).toBe(true);
+
+    const design = await memberCatalog(designer);
+    expect(design).toEqual({
+      canManage: false,
+      workspaces: [{ id: "design", label: "设计协作" }],
+      types: [{ kind: "feishu", enabled: true, workspaceIds: ["design"], bindings: [], calls: [] }],
+    });
+
+    const feishu = connect + "/types/feishu";
+    expect((await call(feishu, "PATCH", { workspaceIds: ["platform"] })).status).toBe(200);
+    expect(await memberCatalog(designer)).toEqual({ canManage: false, workspaces: [], types: [] });
+    expect((await call(feishu, "PATCH", { enabled: false })).status).toBe(200);
+    expect((await memberCatalog(member)).types.map(({ kind }) => kind)).toEqual(["dingtalk", "wecom"]);
+    expect(await channel("feishu")).toMatchObject({ enabled: false, workspaceIds: ["platform"] });
   });
 
   it("grants a channel to workspaces, configures a local robot, and records actual receives, replies and denials", async () => {
@@ -344,6 +484,158 @@ describe("Works scheduled tasks", () => {
 });
 
 describe("prototype mock API", () => {
+  it("records Playground parameters and capped usage in the calling workspace", async () => {
+    const member = await signIn("stellar-user");
+    const parameters = { temperature: 0.3, top_p: 0.6, max_tokens: 8 };
+    const body = {
+      kind: "model", resourceId: "haiku-5.5", workspaceId: "design", prompt: "简述设计协作进度。", parameters,
+    } satisfies ConnectDemoCallInput;
+    const response = await call("connect/demo-calls", "POST", body, "workspaceId=design", member);
+    expect(response.status).toBe(200);
+    const result: ConnectDemoCallResult = (await response.json()).data;
+    expect(result).toMatchObject({ target: "Haiku 5.5", status: "success", parameters, tokens: Math.ceil(body.prompt.length / 3) + 8 });
+    expect(result.text).toHaveLength(24);
+
+    const log = await call(`connect/my-requests/${result.requestId}`, "GET", undefined, "workspaceId=design", member);
+    expect(log.status).toBe(200);
+    const entry: ConnectRequestLogEntry = (await log.json()).data;
+    expect(entry).toMatchObject({
+      workspaceId: "design", inputMessage: body.prompt, outputMessage: result.text,
+      calls: [{ modelId: body.resourceId, tokens: result.tokens }],
+    });
+
+    const trace = await call(`eval/traces/${entry.traceId}`, "GET", undefined, "workspaceId=design");
+    expect(trace.status).toBe(200);
+    expect((await trace.json()).data).toMatchObject({
+      workspaceId: "design",
+      data: { spans: [{
+        attributes: {
+          "gen_ai.request.temperature": 0.3,
+          "gen_ai.request.top_p": 0.6,
+          "gen_ai.request.max_tokens": 8,
+        },
+        usage: { outputTokens: 8 },
+      }] },
+    });
+    expect((await call("connect/demo-calls", "POST", { ...body, parameters: { ...parameters, max_tokens: 0 } }, "workspaceId=design", member)).status).toBe(400);
+  });
+
+  it("shares Connect distribution, demo calls, and revocation across member, Works, and tenant views", async () => {
+    const [manager, member, designer] = await Promise.all([signIn("stellar-admin"), signIn("stellar-user"), signIn("stellar-designer")]);
+    const model = "sonnet-5.5";
+    const mcp = "service-desk";
+    const modelPath = `connect/models/${model}`;
+    const mcpPath = `connect/mcp/${mcp}`;
+    const platform = "workspaceId=platform";
+    const design = "workspaceId=design";
+    const personal = async (cookie: string, query = ""): Promise<ConnectMyResources> =>
+      (await (await call("connect/my-resources", "GET", undefined, query, cookie)).json()).data;
+    const demoCall = async (body: ConnectDemoCallInput): Promise<ConnectDemoCallResult> => {
+      const response = await call("connect/demo-calls", "POST", body, "deployment=private", member);
+      expect(response.status).toBe(200);
+      return (await response.json()).data;
+    };
+    const credentials = async (body: object): Promise<ConnectCredentialResult> => {
+      const response = await call("connect/my-credentials", "POST", body, "", member);
+      expect(response.status).toBe(200);
+      return (await response.json()).data;
+    };
+
+    expect((await call(modelPath, "PATCH", { published: false }, "", manager)).status).toBe(200);
+    expect((await personal(member)).models.find(({ id }) => id === model)).toBeUndefined();
+    expect((await call(`connect/my-resources/model/${model}`, "GET", undefined, "", member)).status).toBe(404);
+    expect((await call(modelPath, "PATCH", {
+      published: true, distributionTargets: [{ targetType: "workspace", targetId: "platform" }],
+    }, "", manager)).status).toBe(200);
+    expect((await call(mcpPath, "PATCH", { distributionTargets: [{ targetType: "user", targetId: "stellar-user" }] }, "", manager)).status).toBe(200);
+    const memberView = await personal(member, design);
+    expect(memberView.models.find(({ id }) => id === model)?.access).toMatchObject({
+      workspaces: [{ id: "platform", label: "平台工程" }],
+      sources: [{ name: "直接分发", target: { targetType: "workspace", targetId: "platform" } }],
+    });
+    expect(memberView.mcp.find(({ id }) => id === mcp)?.access.sources[0].target.targetId).toBe("stellar-user");
+    expect((await personal(designer)).models.find(({ id }) => id === model)).toBeUndefined();
+    expect((await personal(designer)).mcp.find(({ id }) => id === mcp)).toBeUndefined();
+    expect((await call(`works/apps/${mcp}`, "GET", undefined, platform, member)).status).toBe(200);
+    expect((await call("connect/my-resources", "GET", undefined, "tenantId=polaris&workspaceId=research", member)).status).toBe(403);
+
+    const modelCall = { kind: "model", resourceId: model, workspaceId: "platform", prompt: "总结本周任务。" } as const;
+    expect((await demoCall({ ...modelCall, credentialId: "key-weekly" })).errorCode).toBe("MODEL_NOT_ON_KEY");
+    expect((await demoCall({ ...modelCall, credentialId: "key-quota-sample" })).errorCode).toBe("TOKEN_QUOTA_EXHAUSTED");
+    const trial = await demoCall(modelCall);
+    expect(trial).toMatchObject({ status: "success", target: "Sonnet 5.5" });
+    const api = await demoCall({ ...modelCall, credentialId: "key-platform" });
+    expect(api.status).toBe("success");
+
+    const mcpCall = { kind: "mcp", resourceId: mcp, workspaceId: "platform", toolName: "get_ticket" } as const;
+    expect((await demoCall({ ...mcpCall, credentialId: "mcp-expired-sample" })).errorCode).toBe("CREDENTIAL_EXPIRED");
+    expect((await demoCall(mcpCall)).errorCode).toBe("MCP_AUTHORIZATION_REQUIRED");
+    await credentials({ action: "authorize", resourceId: mcp, workspaceId: "platform" });
+    const token = await credentials({ action: "issue", resourceId: mcp, workspaceId: "platform", hours: 8 });
+    expect(token.configuration).toContain("https://gateway.zentrix.example/mcp/service-desk");
+    const tool = await demoCall({ ...mcpCall, credentialId: token.credential.id });
+    expect(tool).toMatchObject({ status: "success", target: "客服服务台 / get_ticket" });
+    const toolLog = await call(`connect/my-requests/${tool.requestId}`, "GET", undefined, "", member);
+    const entry: ConnectRequestLogEntry = (await toolLog.json()).data;
+    expect(entry.calls).toMatchObject([{ kind: "mcp", target: "客服服务台 / get_ticket", status: "success" }]);
+    expect((await call(`connect/my-requests/${tool.requestId}`, "GET", undefined, "", designer)).status).toBe(404);
+    expect((await call(`connect/requests/${tool.requestId}`, "GET", undefined, "", manager)).status).toBe(200);
+    expect((await call(`eval/traces/${entry.traceId}`, "GET", undefined, "deployment=private", member)).status).toBe(403);
+
+    expect((await call(modelPath, "PATCH", { distributionTargets: [] }, "", manager)).status).toBe(200);
+    expect((await call(mcpPath, "PATCH", { published: false }, "", manager)).status).toBe(200);
+    expect((await demoCall({ ...modelCall, credentialId: "key-platform" })).errorCode).toBe("MODEL_OUTSIDE_OWNER_SCOPE");
+    expect((await demoCall({ ...mcpCall, credentialId: token.credential.id })).status).toBe("failed");
+    expect((await call(`works/apps/${mcp}`, "GET", undefined, platform, member)).status).toBe(404);
+    expect((await personal(member)).mcp.find(({ id }) => id === mcp)).toBeUndefined();
+    expect((await call(`connect/my-requests/${trial.requestId}`, "GET", undefined, "", member)).status).toBe(200);
+  });
+
+  it("links a personal demo key application to tenant review and rejects approval after a grant changes", async () => {
+    const [member, manager] = await Promise.all([signIn("stellar-user"), signIn("stellar-admin")]);
+    const apply = async (name: string): Promise<ConnectCredentialResult> => {
+      const response = await call("connect/my-credentials", "POST", {
+        action: "apply", name, purpose: "客服联调", workspaceId: "platform", modelIds: ["sonnet-5.5"],
+      }, "", member);
+      expect(response.status).toBe(200);
+      return (await response.json()).data;
+    };
+    const first = await apply("联调密钥");
+    expect(first.credential).toMatchObject({ status: "pending", resourceNames: ["Sonnet 5.5"] });
+    expect((await apply("联调密钥")).credential.id).toBe(first.credential.id);
+    const path = `connect/credential-review/${first.credential.id}`;
+    expect((await call(path, "PATCH", { action: "approve" }, "", member)).status).toBe(403);
+    expect((await (await call(path, "PATCH", { action: "approve" }, "", manager)).json()).data).toMatchObject({ status: "active" });
+
+    const second = await apply("待复核密钥");
+    expect((await call("connect/models/sonnet-5.5", "PATCH", { distributionTargets: [] }, "", manager)).status).toBe(200);
+    const secondPath = `connect/credential-review/${second.credential.id}`;
+    expect((await call(secondPath, "PATCH", { action: "approve" }, "", manager)).status).toBe(409);
+    expect((await (await call(secondPath, "PATCH", { action: "reject", note: "模型分发已撤回。" }, "", manager)).json()).data)
+      .toMatchObject({ status: "rejected", reviewNote: "模型分发已撤回。" });
+  });
+
+  it("keeps overlapping model grants and excludes scheduled and expired targets", async () => {
+    const [manager, member] = await Promise.all([signIn("stellar-admin"), signIn("stellar-user")]);
+    const detailPath = "connect/my-resources/model/sonnet-5.5";
+    const modelPath = "connect/models/sonnet-5.5";
+    const groupPath = "connect/model-services/sonnet-demo";
+    const groupTarget = { targetType: "workspace", targetId: "platform" };
+    const before = new Date(Date.now() - 86_400_000).toISOString();
+    const after = new Date(Date.now() + 86_400_000).toISOString();
+    const change = (path: string, target: object[]) => call(path, "PATCH", { distributionTargets: target }, "", manager);
+    const detail = () => call(detailPath, "GET", undefined, "", member);
+
+    expect((await change(groupPath, [{ ...groupTarget, effectiveFrom: after }])).status).toBe(200);
+    expect((await (await detail()).json()).data.access.sources.map(({ name }: { name: string }) => name)).toEqual(["直接分发"]);
+    expect((await change(groupPath, [{ ...groupTarget, effectiveFrom: before, effectiveUntil: after }])).status).toBe(200);
+    expect((await (await detail()).json()).data.access.sources.map(({ name }: { name: string }) => name)).toEqual(["直接分发", "Sonnet 联调分组"]);
+    expect((await change(modelPath, [])).status).toBe(200);
+    expect((await detail()).status).toBe(200);
+    expect((await change(groupPath, [{ ...groupTarget, effectiveUntil: before }])).status).toBe(200);
+    expect((await detail()).status).toBe(404);
+  });
+
   it("resolves the published Connect chat models for the current Works workspace", async () => {
     const member = await signIn("stellar-user");
     async function available(workspaceId: string) {
@@ -492,7 +784,7 @@ describe("prototype mock API", () => {
   it("migrates a cached v2 database after a module reload and preserves existing Works data", async () => {
     const previous = database();
     previous.exec(`
-      DELETE FROM records WHERE collection IN ('agents', 'skills') OR (collection = 'mcp' AND scope LIKE 'tenant:%');
+      DELETE FROM records WHERE collection IN ('agents', 'skills', 'routingRules', 'routingLimits', 'modelProviders') OR (collection = 'mcp' AND scope LIKE 'tenant:%');
       DELETE FROM records WHERE collection = 'sessions' AND id LIKE 'demo-%';
       DELETE FROM records WHERE scope = 'tenant:stellar' AND (
         (collection = 'requests' AND id LIKE 'req-demo-history-%') OR (collection = 'traces' AND id LIKE 'tr-req-demo-history-%')
@@ -521,7 +813,10 @@ describe("prototype mock API", () => {
     expect(cached.prepare("SELECT collection FROM records WHERE scope = 'stellar/quality' AND id = 'legacy-without-agent'").get()?.collection).toBe("legacy-sessions");
     expect(database()).toBe(cached);
     expect((await skills.json()).data).toContainEqual(expect.objectContaining({ id: "knowledge-search" }));
-    expect(cached.prepare("SELECT value FROM metadata WHERE key = 'seed-version'").get()?.value).toBe("17");
+    expect(cached.prepare("SELECT value FROM metadata WHERE key = 'seed-version'").get()?.value).toBe("21");
+    expect((await (await call(connectModelProvidersPath)).json()).data).toContainEqual(expect.objectContaining({ id: "openai-primary" }));
+    expect((await (await call(routingPath)).json()).data.rules).toHaveLength(3);
+    expect(await signIn("stellar-designer")).toBeTruthy();
     expect((await (await call("works/sessions/demo-knowledge-history-21")).json()).data)
       .toMatchObject({ agentId: "stellar-knowledge", title: "整理一份故障复盘提纲" });
     const member = await signIn("stellar-user");
@@ -1067,9 +1362,7 @@ describe("prototype mock API", () => {
     expect((await call("works/apps/mcp-contract-fixture", "GET", undefined, "workspaceId=platform", member)).status).toBe(404);
     expect((await call("works/apps/mcp-contract-fixture", "GET", undefined, "workspaceId=design", member)).status).toBe(200);
     expect((await call(path, "PATCH", { published: false })).status).toBe(200);
-    const distributed = await call("works/apps/mcp-contract-fixture", "GET", undefined, "workspaceId=design", member);
-    expect(distributed.status).toBe(200);
-    expect((await distributed.json()).data.published).toBe(false);
+    expect((await call("works/apps/mcp-contract-fixture", "GET", undefined, "workspaceId=design", member)).status).toBe(404);
     expect((await call(path, "PATCH", { distribution: { enabledForDistribution: false, reachesNobody: true, targets: [] } })).status).toBe(200);
     expect((await call("works/apps/mcp-contract-fixture", "GET", undefined, "workspaceId=design", member)).status).toBe(404);
     expect((await call("works/apps/mcp-contract-fixture", "GET", undefined, "workspaceId=design")).status).toBe(404);
@@ -1120,10 +1413,47 @@ describe("prototype mock API", () => {
     expect((await call(path, "PATCH", { distribution: { type: "workspaces", workspaceIds: ["research"] } }, "", tenantAdmin)).status).toBe(400);
     expect((await call(worksPath, "GET", undefined, "workspaceId=platform", member)).status).toBe(404);
     expect((await call(path, "PATCH", { installed: false }, "", tenantAdmin)).status).toBe(200);
+    expect((await call(worksPath, "GET", undefined, "workspaceId=design", member)).status).toBe(404);
+    expect((await call(path, "GET", undefined, "", member)).status).toBe(404);
+    expect((await call(path, "PATCH", { installed: true }, "", tenantAdmin)).status).toBe(200);
     expect((await (await call(worksPath, "GET", undefined, "workspaceId=design", member)).json()).data)
-      .toMatchObject({ installed: false, effectiveEnabled: true });
+      .toMatchObject({ installed: true, effectiveEnabled: true });
     expect((await call(path, "PATCH", { distribution: { type: "workspaces", workspaceIds: [] } }, "", tenantAdmin)).status).toBe(200);
     expect((await call(worksPath, "GET", undefined, "workspaceId=design", member)).status).toBe(404);
+  });
+
+  it("applies skill grants to Connect, Works, and existing agent bindings by the current member", async () => {
+    const [manager, member, designer] = await Promise.all([signIn("stellar-admin"), signIn("stellar-user"), signIn("stellar-designer")]);
+    const skillId = "delivery-checklist";
+    const connect = `connect/skills/${skillId}`;
+    const works = `works/skills/${skillId}`;
+    const design = "workspaceId=design";
+    const target = { targetType: "user", targetId: "stellar-user" };
+    const grant = (distributionTargets: object[]) => call(connect, "PATCH", { installed: true, distributionTargets }, "", manager);
+    const bind = () => call(works, "PATCH", { agentId: "stellar-design-review" }, design, member);
+    const end = new Date(Date.now() - 86_400_000).toISOString();
+
+    expect((await grant([{ ...target, effectiveUntil: end }])).status).toBe(200);
+    expect((await call(connect, "GET", undefined, "", member)).status).toBe(404);
+    expect((await bind()).status).toBe(404);
+    expect((await grant([target])).status).toBe(200);
+    const catalog = (await (await call("connect/skills", "GET", undefined, "", member)).json()).data;
+    expect(catalog).toContainEqual(expect.objectContaining({ id: skillId, access: {
+      workspaces: [{ id: "platform", label: "平台工程" }, { id: "design", label: "设计协作" }],
+      sources: [expect.objectContaining({ name: "直接分发", target: expect.objectContaining(target) })],
+    } }));
+    const detail = (await (await call(connect, "GET", undefined, "", member)).json()).data;
+    expect(detail).toMatchObject({ effectiveEnabled: true, files: [expect.objectContaining({ path: "SKILL.md" })] });
+    expect(detail).not.toHaveProperty("distribution");
+    expect((await call(connect, "GET", undefined, "", designer)).status).toBe(404);
+    expect((await call(works, "GET", undefined, design, designer)).status).toBe(404);
+    expect((await bind()).status).toBe(200);
+
+    expect((await grant([])).status).toBe(200);
+    expect((await call(connect, "GET", undefined, "", member)).status).toBe(404);
+    expect((await bind()).status).toBe(404);
+    const info = (await (await call("works/agents/stellar-design-review/information", "GET", undefined, design, member)).json()).data;
+    expect(info.capabilities.skills).toContainEqual(expect.objectContaining({ name: "交付验收清单", effectiveEnabled: false }));
   });
 
   it("adds an authorized Works skill once to an editable agent in the selected workspace", async () => {

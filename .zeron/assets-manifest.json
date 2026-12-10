@@ -1,0 +1,320 @@
+{
+  "files": [
+    {
+      "path": "public/demos/chat-workspace/appearance.svg",
+      "sha256": "b439ca2efd4e215cdde2c2b5ceab5412f7a560e40e1bc0167e84aac5a977ef6c"
+    },
+    {
+      "path": "public/demos/chat-workspace/preview.html",
+      "sha256": "196c4cc974a6a00135c05f69ad60a05ba785ffc58ad512c75cfa09528dbab714"
+    },
+    {
+      "path": "public/fonts/InterVariable.ttf",
+      "sha256": "746431e950fd28d29b0189d708d4a5852a8458edb3184387eadcee9e5e34676c"
+    },
+    {
+      "path": "public/sample-avatar.png",
+      "sha256": "b5dbebaaaa77a83551492e7c9cf4a09153dac9068b4d49aa26eb629c6d3089b1"
+    },
+    {
+      "path": "public/zentrix-workspace/.DS_Store",
+      "sha256": "1231f1e451b88fd22e06dd491b3ce20fc02359afe8e864d92d8b5a48fbcf3bfc"
+    },
+    {
+      "path": "public/zentrix-workspace/avatar.png",
+      "sha256": "fd1481c1fb2220f354f6362082fc32a297985aa732e0ef446ed1d4a5739dcc98"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/add-tab.svg",
+      "sha256": "7b34c8439c52073b924f3a3e165975e2fa592aa3dc4a3341204100328e1c6813"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/capability.svg",
+      "sha256": "8a7a24151a627ef1be7f42f491f5ef53cd82e85d82097a5b960c8c503391d02d"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/chat.svg",
+      "sha256": "49ffeadb33f6d0f46a73534253aeb469b76605785bffcd72c2fa2a182fc4d1b9"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/connect-header.svg",
+      "sha256": "9b345a1611fb949b5ab99027e9bbc406feb19cc555d1352a313469d4d26469ce"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/connect.svg",
+      "sha256": "2f4c7924ae28445f2025509ca99171855e713218167c79dd4a19465be67fe8f7"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/database.svg",
+      "sha256": "8e7a5fd9bcad7c6929dbabf4633d3353e6fac747fcc078cdae70678b6ff93db4"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/directory.svg",
+      "sha256": "f56c12f6b48fd15399db48214361b7ce624e81e2b432ad9b76e845ed55bd6608"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/element.svg",
+      "sha256": "d6be4e549b168110b51110129abf9dcbad2105221ea417de56060e1c7373ad75"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/eval.svg",
+      "sha256": "9b345a1611fb949b5ab99027e9bbc406feb19cc555d1352a313469d4d26469ce"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/files.svg",
+      "sha256": "2f6aeff609119344aafa29c1ea0d767b47fa1da1c74ffdb56c148bd4a53224a9"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/home.svg",
+      "sha256": "ba3e56db5f81a4295ec46f6033ad0786858c1e423b1170fdc3d6adeb8edd5a01"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/install-tab.svg",
+      "sha256": "0082df4bf1b45578e02e7c87243321f07f9190b733cb366320a97ccf76486155"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/key.svg",
+      "sha256": "564a68628286b8bb7abd33f3da8a93da667bc28bfdac8b7e907d6a4cf60eab61"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/market-action.svg",
+      "sha256": "d3ffdaad8b202d99d2b60dcb3ab993e6f84ad2321fe4f7297ffc14a30e4d7f32"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/market-card.svg",
+      "sha256": "03ed5b7647e65d8e5f0de576820c337ec64207977d8527f0ba9b54864839b02c"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/market-header.svg",
+      "sha256": "91f92a7d3a3f9579fd99466454109680612defb6440db6f032f393bbcdc0d979"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/market.svg",
+      "sha256": "2c7287c7cc04aa49f95fd49a32b41b63d962b292ad467550ee4ebc94f9c8c4f7"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/mcp.svg",
+      "sha256": "091b3e343bf17e4a7021358e1083103edbcdc483ef7e5fbe509ed70d3d0a62d6"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/model.svg",
+      "sha256": "1165c16124da6154345c919b1eddf2862993318ae28f556ceba1662ec3af6c73"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/new-chat.svg",
+      "sha256": "6c23d17208286c412ba1b3baf560d9ad6bfd488e496f6e06c85a1d20c1d6f371"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/overview.svg",
+      "sha256": "d30e807556fd5cb51d238252e797dfbbc7ebfacc3cd47eeee9539afc7a2729a3"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/provider.svg",
+      "sha256": "ebc2c1c9544fec3c89269088bf7d48301c0655bccc39b2d44c57060eb206dd02"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/search.svg",
+      "sha256": "4161fb4415ae0e0479a63eaa23eaa126640d58803dc2da1e980d55075a14875d"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/service.svg",
+      "sha256": "f924d9d49f83bd8c7da311f1c03c38fa51c519b6bcaead3d1c1956d5415af687"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/shield.svg",
+      "sha256": "2859c7c844a008c38088e5af87ec9e8e2ad394cdd9280c792dd9277f7ed72931"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/tasks.svg",
+      "sha256": "03b83ead35b7fc50c69b420253dd03eea763726295b12357a40889cd8311eeb6"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/trace.svg",
+      "sha256": "ee10b4ec9506c69bdb827e8013a0cc4d6e5012935137e3ce61a460b4cd833fde"
+    },
+    {
+      "path": "public/zentrix-workspace/icons/works.svg",
+      "sha256": "b60ba6bd324e5b2d056b21bc90f2dca054b895c056c0bbf3353ca2ea167f27bc"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/appstore-active.svg",
+      "sha256": "a54f4ec5ac617ddecdbee3eb5b389a1ec670f24299ae3f465ed609285b7407d9"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/appstore-default.svg",
+      "sha256": "5d9382d46c2d1cca1115efea0191563aded7723d981b42dddea07bf97560a1b2"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/appstore.svg",
+      "sha256": "c39b92ff0872486b6a9b0a01cf9020ed7724964b7874c712cf8575173716f9be"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/connect-active.svg",
+      "sha256": "f8c58b9ba92f8e0042b7b0c815dd16e4e04e210c37539a88c59528bbc57299b5"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/connect-default.svg",
+      "sha256": "822f59ef6031c46710e17cba690a65721b9e740b0ea94e6c082ac2a7ddb760ff"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/connect.svg",
+      "sha256": "25c9bd251a982fba14126e4db71f8fd73a4fb8acaf9889b17bc4bb37967463e0"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/directory-active.svg",
+      "sha256": "df3422c11e173094dc130abb32295f6d1b74a529b7d8c2c87d7f5277d202260b"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/directory-default.svg",
+      "sha256": "8a8aa231657fda0711257132f72ee55f6e3cd30612d4828e2821ab0043108a3e"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/directory.svg",
+      "sha256": "c4e6ea02e1aff1bbe657251f7406ff243336e24bb795986958bae09fa5b9a958"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/eval-active.svg",
+      "sha256": "fec96ade3d9f190c80eff29e4e6d5054c014924eab93d04d7a5a1e18ec7cd88e"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/eval-default.svg",
+      "sha256": "06cbddf29cc335083ddfd2da1e0d1b1939b0bc6723e506dd184d9433e48dc6b1"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/eval.svg",
+      "sha256": "a9c9d7cf4b650b4e23516a1c79a5173bb7107a4580eb8dc6ea594baf896681ec"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/graphite/appstore.svg",
+      "sha256": "a4cd5b7a852ec13bb5e63818c8832720fd9eb73a72a7a13fba433f4bff8782a0"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/graphite/connect.svg",
+      "sha256": "9091afca84e5a6f7eb5651ad5a622673d433fbd59b837d8801d48ccf870c654c"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/graphite/directory.svg",
+      "sha256": "825ec703c01a5f9afe28784257da92b8378c7386eb5dd35c942ff42a9090f3a5"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/graphite/eval.svg",
+      "sha256": "ded78ab08fa4b01fdd9fdf471e6f16dfcf448d880b36364dd520e124e554edb4"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/graphite/shield.svg",
+      "sha256": "6a71056693f5692d5c88a9bb676cb6afc274f977dd8ba0929aa61b398543a8f7"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/graphite/works.svg",
+      "sha256": "d3deeda0af1216004fece93a1834d83103c19b1663589eb967b03833495c629f"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/pearl/appstore.svg",
+      "sha256": "3d07da8afc96dcc4a9d2b85ca41d5bd45787793d567fdf991421f47381bf1510"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/pearl/connect.svg",
+      "sha256": "a8681fe3303590b51d64fa10b5f65da484eb79d042040aa66af11d22ec8d60bb"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/pearl/directory.svg",
+      "sha256": "fc62648b82edb3b08431c5f6d4e98beac9555b87e2f16a661db9cb3f72d8ba89"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/pearl/eval.svg",
+      "sha256": "eb789cac3db51d363d0b9f2994c5b14eb390c696127fb2e993102fd10c694c8d"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/pearl/shield.svg",
+      "sha256": "94b1200094691fdacf1c9eaf380a78cd83571ee4ad1b2fc090580a0faedcade0"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/pearl/works.svg",
+      "sha256": "bbd202536d3247de5e890779a7bf7ce472dc64de57daf546cdb76f47c89b7dc5"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/shield-active.svg",
+      "sha256": "c4374f06834e455d17cc6aff2603e4f0645e97e85fe3b0ea2bbe8b1f756bb803"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/shield-default.svg",
+      "sha256": "80417ed914b659e0b3fe3c5d1af12b7d1eb532b73d8fa8f4d809db870e81f703"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/shield.svg",
+      "sha256": "c1a3693c0f6ffd0f22da4804770ed3dc8e8ce48f7823fbb8c62bd88102e90469"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/works-active.svg",
+      "sha256": "a1977238765f2e26fa61d0e7a106543a0710f0d266b808319191d401df06a6c1"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/works-default.svg",
+      "sha256": "081ed52d087327acfe5b0383ea6218d2b1eaab06d05185761e9790b0d0320483"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/works.svg",
+      "sha256": "595b0e3b9fe34469f3cfae60fdce09bf144793ad62e68a820337fd1439d28f76"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/zentrix-blueglass.png",
+      "sha256": "cfe8d02e24fd09cd7183b708f23ee8a9d6c9255956474f8569877372d2a11998"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/zentrix-blueglass.svg",
+      "sha256": "e8ee117cc2e15ee69f5c4103fb5bc32809255b37668265348ea5af105926e694"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/zentrix-blueglass.zip",
+      "sha256": "020fd79f45a74ee97f2271fa6433a2378a967acf6628deb0626301d5017846a0"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/zentrix-brand.svg",
+      "sha256": "9e8fbd22a52d5175beb50dd2b0d0d662403edfdbb5c4478b730539f7a8f19189"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/zentrix-enterprise-marks.png",
+      "sha256": "f8198a76235c18cbd68ed9a0921fb25c2892fae020cc767aa0c7b14ab4f41edb"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/zentrix-enterprise-marks.svg",
+      "sha256": "f62577a50629e30e301e194364680e5663858c67eddad2e77d674aa6b082d989"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/zentrix-enterprise-marks.zip",
+      "sha256": "f712f04358af42755e963f065beabf1262755483c57f53a88924ccf72449c8bb"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/zentrix-instruments.png",
+      "sha256": "80356cf0be6f252a9cf5ddb98164a3b1b602624f5ad674213daadb501e8739d5"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/zentrix-instruments.svg",
+      "sha256": "cf5870c7ec2b4c74ce830fccedf2eddf3df79d3a36882f3175fbc8cc26ab0dea"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/zentrix-instruments.zip",
+      "sha256": "ee946645bce69408d583cf84fb230158819f753a0310d0be0d7505bf993f48a1"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/zentrix-product-logos.svg",
+      "sha256": "9e915c8f709f77f0298cce000f50de64d89fd9e85f7e73eeb348c0cbb7ee3bf1"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/zentrix-product-logos.zip",
+      "sha256": "6a3bebc10d786752d99a586f1bcbd598fff0c431f7f8710de3b27974960e1e62"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/zentrix-spectrum.png",
+      "sha256": "9ef717ff6f643a3f938bcd65e3dd384d280b6f63fdac64dae6ea15c4c151602d"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/zentrix-spectrum.svg",
+      "sha256": "5d4cd26e443304de9a5e9ce12a86c5328814867ceaf47d24055bf885ab19c9d2"
+    },
+    {
+      "path": "public/zentrix-workspace/logos/zentrix-spectrum.zip",
+      "sha256": "97b71726ca006ae9797b7a5bb4790a61f6a9f25b3119374156bcd38d7be80dce"
+    }
+  ]
+}

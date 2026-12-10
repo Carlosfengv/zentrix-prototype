@@ -1,3 +1,4 @@
+import { EMPTY_VALUE } from "@/lib/display-value";
 import type { FileManagerItem } from "@/components/blocks/file-manager-01";
 import type { WorksFile, WorksFileSpace } from "@/lib/api/works-files";
 
@@ -19,11 +20,11 @@ export const fileTypeFilters = [
 const dateTime = new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
 export const formatWorksFileTime = (time?: string | Date) => {
   const date = time ? new Date(time) : undefined;
-  return date && Number.isFinite(date.getTime()) ? dateTime.format(date) : "—";
+  return date && Number.isFinite(date.getTime()) ? dateTime.format(date) : EMPTY_VALUE;
 };
 
 export function formatWorksFileSize(bytes?: number) {
-  if (bytes === undefined) return "—";
+  if (bytes === undefined) return EMPTY_VALUE;
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;

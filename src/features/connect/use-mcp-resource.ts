@@ -5,6 +5,7 @@ import { queryOptions, useMutation, useMutationState, useQuery, useQueryClient, 
 import { toast } from "@/components/ui/toast";
 import { MockApiError, type MockScope } from "@/lib/api/client";
 import { mockKey, useMockScope } from "@/lib/api/hooks";
+import { connectMyCredentialsPath, connectMyResourcesPath } from "@/lib/api/connect-resources";
 import { worksApplicationPath, worksApplicationsPath } from "@/lib/api/works-applications";
 import { isWorksAgentInformationPath } from "@/lib/api/works-agent-information";
 import {
@@ -34,9 +35,9 @@ export async function refreshMcpTab(client: QueryClient, scope: MockScope, id?: 
   else await client.fetchQuery({ ...detailOptions(scope, id), staleTime: 0 });
 }
 
-export function useMcpCatalog() {
+export function useMcpCatalog(enabled = true) {
   const scope = useMockScope();
-  return { scope, list: useQuery(listOptions(scope)) };
+  return { scope, list: useQuery({ ...listOptions(scope), enabled }) };
 }
 
 type SaveResource = { scope: MockScope; id: string; change: McpChange };
@@ -47,7 +48,7 @@ export function useMcpResource(target: McpRecordTarget) {
   const options = detailOptions(scope, target.id);
   const detail = useQuery(options);
   const mutationKey = [...options.queryKey, "save"] as const;
-  const { mutate } = useMutation({
+  const { mutateAsync } = useMutation({
     mutationKey,
     scope: { id: JSON.stringify(mutationKey) },
     mutationFn: ({ scope, id, change }: SaveResource) => patchMcpResource(scope, id, change),
@@ -63,7 +64,11 @@ export function useMcpResource(target: McpRecordTarget) {
       // Works reads the same tenant catalog with workspace-specific query keys.
       void client.invalidateQueries({
         queryKey: listKey.slice(0, -3),
-        predicate: ({ queryKey }) => queryKey.at(-1) === worksApplicationsPath || queryKey.at(-1) === worksApplicationPath(id) || isWorksAgentInformationPath(queryKey.at(-1)),
+        predicate: ({ queryKey }) => {
+          const path = queryKey.at(-1);
+          return path === worksApplicationsPath || path === worksApplicationPath(id) || isWorksAgentInformationPath(path)
+            || path === connectMyCredentialsPath || (typeof path === "string" && path.startsWith(connectMyResourcesPath));
+        },
       });
       toast.success("设置已保存");
     },
@@ -100,13 +105,14 @@ export function useMcpResource(target: McpRecordTarget) {
     return [[id, { id, label: category }] as const];
   })).values()], [list.data]);
 
-  return {
-    scope,
-    detail,
-    resource,
-    records,
-    categoryOptions,
-    isSaving,
-    save: (change: McpChange) => mutate({ scope, id: target.id, change }),
-  };
+  async function saveAsync(change: McpChange) {
+    try {
+      await mutateAsync({ scope, id: target.id, change });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  return { scope, detail, resource, records, categoryOptions, isSaving, save: (change: McpChange) => { void saveAsync(change); }, saveAsync };
 }

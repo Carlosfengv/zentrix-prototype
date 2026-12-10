@@ -12,6 +12,7 @@ export type WorkspacePermission =
   | "invoke_models"
   | "manage_models"
   | "manage_keys"
+  | "view_connect_requests"
   | "manage_routing"
   | "manage_policies"
   | "manage_collector"
@@ -144,7 +145,7 @@ export function canReadDiagnostics(
   scope: WorkspaceScope | undefined,
   enabled: readonly WorkspaceProduct[],
 ) {
-  return enabled.includes("eval") && hasWorkspacePermission(access, "eval", scope, "read");
+  return enabled.includes("eval") && hasWorkspacePermission(access, "eval", scope, "view_connect_requests");
 }
 
 export function canManageTenantAgents(access: WorkspaceAccess, tenantId?: string) {

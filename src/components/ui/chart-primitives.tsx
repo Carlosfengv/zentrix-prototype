@@ -1,4 +1,5 @@
 "use client";
+import { EMPTY_VALUE } from "@/lib/display-value";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import type { BadgeColor } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -43,13 +44,13 @@ export function chartSeriesColor(id: string, options?: {
 /** Percent accepts ratios (0.15), never percentage points (15). Null stays unknown. */
 export function createChartNumberFormatter(locale: string, options: Intl.NumberFormatOptions = {}) {
     const formatter = new Intl.NumberFormat(locale, options);
-    return (value: unknown) => typeof value === "number" && Number.isFinite(value) ? formatter.format(value) : "—";
+    return (value: unknown) => typeof value === "number" && Number.isFinite(value) ? formatter.format(value) : EMPTY_VALUE;
 }
 export function createChartTimeFormatter(locale: string, timeZone: string, options: Intl.DateTimeFormatOptions = { hour: "2-digit", minute: "2-digit" }) {
     const formatter = new Intl.DateTimeFormat(locale, { ...options, timeZone });
     return (value: string | number) => {
         const date = new Date(value);
-        return Number.isFinite(date.getTime()) ? formatter.format(date) : "—";
+        return Number.isFinite(date.getTime()) ? formatter.format(date) : EMPTY_VALUE;
     };
 }
 export interface ChartLegendItem {
