@@ -8,7 +8,8 @@ function isHostedPreview() {
 }
 
 export function publicDemoLoginEnabled() {
-  return process.env.MOCK_PUBLIC_DEMO === "1" && !process.env.MOCK_LOGIN_PASSWORD;
+  const enabled = process.env.MOCK_PUBLIC_DEMO ?? (isHostedPreview() ? "1" : "0");
+  return enabled === "1" && !process.env.MOCK_LOGIN_PASSWORD;
 }
 
 export function mockLoginPrefillEnabled(host: string | null) {

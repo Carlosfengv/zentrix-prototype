@@ -1200,7 +1200,7 @@ describe("prototype mock API", () => {
   it("lets visitors select any seeded persona and submit its own credentials on the public demo", async () => {
     vi.stubEnv("VERCEL", "1");
     vi.stubEnv("VERCEL_ENV", "production");
-    vi.stubEnv("MOCK_PUBLIC_DEMO", "1");
+    vi.stubEnv("MOCK_PUBLIC_DEMO", undefined);
     vi.stubEnv("MOCK_LOGIN_PASSWORD", undefined);
     const hosted = { Host: "demo.example", Origin: "http://demo.example" };
     expect((await prefill("carlos", { Host: hosted.Host, Origin: "http://other.example" })).status).toBe(403);
@@ -1219,6 +1219,10 @@ describe("prototype mock API", () => {
     const otherEmail = mockAccountById("carlos")!.email;
     expect((await call("auth/login", "POST", { ...member, email: otherEmail }, "", "", hosted)).status).toBe(401);
     expect((await call("auth/login", "POST", member, "", "")).status).toBe(401);
+    vi.stubEnv("MOCK_PUBLIC_DEMO", "0");
+    expect((await prefill("stellar-user", hosted)).status).toBe(404);
+    expect((await call("auth/login", "POST", member, "", "", hosted)).headers.get("set-cookie")).toBeNull();
+    vi.stubEnv("MOCK_PUBLIC_DEMO", "1");
     vi.stubEnv("MOCK_LOGIN_PASSWORD", "private-test-password");
     expect((await prefill("stellar-user", hosted)).status).toBe(404);
     expect((await call("auth/login", "POST", member, "", "", hosted)).status).toBe(401);

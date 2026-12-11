@@ -40,7 +40,7 @@ pnpm verify:independence
 
 Vercel 部署默认使用 `/tmp/zentrix-prototype.sqlite` 运行演示。相对的 `MOCK_DATABASE_PATH` 从临时目录解析，绝对路径直接使用。每个函数实例独立初始化示例数据，实例回收后演示改动会重置。
 
-本项目在 `vercel.json` 中通过 `MOCK_PUBLIC_DEMO=1` 开启公开演示，持有链接的访客可以体验全部启用的预置角色。托管部署设置 `MOCK_LOGIN_PASSWORD` 后，选择账号仅填入邮箱，登录需要输入配置的密码。各实例可以设置相同的私有 `MOCK_SESSION_SECRET` 以共享会话签名密钥，默认密钥由 SQLite 初始化。设置 `MOCK_AUTH_ENABLED=0` 可关闭 Mock 登录和 API。
+本原型的 Vercel 测试站默认开启公开演示，持有链接的访客可以体验全部启用的预置角色。可用 `MOCK_PUBLIC_DEMO=0` 显式关闭公开登录，或用 `MOCK_PUBLIC_DEMO=1` 在本地复现测试站流程。托管部署设置 `MOCK_LOGIN_PASSWORD` 后，选择账号仅填入邮箱，登录需要输入配置的密码。各实例可以设置相同的私有 `MOCK_SESSION_SECRET` 以共享会话签名密钥，默认密钥由 SQLite 初始化。设置 `MOCK_AUTH_ENABLED=0` 可关闭 Mock 登录和 API。
 
 运行服务后，恢复初始演示数据：
 

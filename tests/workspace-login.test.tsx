@@ -27,11 +27,22 @@ it("enables the login form and explains account selection on the hosted public d
   vi.stubEnv("VERCEL_ENV", "production");
   vi.stubEnv("MOCK_AUTH_ENABLED", "1");
   vi.stubEnv("MOCK_LOGIN_PASSWORD", undefined);
-  vi.stubEnv("MOCK_PUBLIC_DEMO", "1");
+  vi.stubEnv("MOCK_PUBLIC_DEMO", undefined);
   const page = await LoginPage({ searchParams: Promise.resolve({}) });
   expect(page.props.canPrefillPassword).toBe(true);
   expect(page.props.disabledReason).toBeUndefined();
   expect(renderToStaticMarkup(page)).toContain("从「Mock」选择演示账号");
+});
+
+it("honors a hosted deployment's explicit opt-out from public login", async () => {
+  vi.stubEnv("VERCEL", "1");
+  vi.stubEnv("VERCEL_ENV", "preview");
+  vi.stubEnv("MOCK_AUTH_ENABLED", "1");
+  vi.stubEnv("MOCK_LOGIN_PASSWORD", undefined);
+  vi.stubEnv("MOCK_PUBLIC_DEMO", "0");
+  const page = await LoginPage({ searchParams: Promise.resolve({}) });
+  expect(page.props.canPrefillPassword).toBe(false);
+  expect(page.props.disabledReason).toBeTruthy();
 });
 
 it("hides the picker when mock login is explicitly disabled", async () => {
