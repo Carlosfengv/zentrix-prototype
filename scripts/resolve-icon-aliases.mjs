@@ -1,17 +1,17 @@
 import { createRequire } from "node:module";
 
 const requireFromProject = createRequire(new URL("../package.json", import.meta.url));
+const proIcons = "@hugeicons-pro/core-bulk-rounded";
+const freeIcons = "@hugeicons/core-free-icons";
 
+/** @returns {Record<string, string>} */
 export function resolveIconAliases() {
   try {
-    requireFromProject.resolve("@hugeicons-pro/core-bulk-rounded/PinIcon");
+    requireFromProject.resolve(proIcons);
     return {};
   } catch (error) {
     if (error.code !== "MODULE_NOT_FOUND") throw error;
-    return Object.fromEntries([
-      "ArrowReloadHorizontalIcon", "Copy01Icon", "PinIcon", "PinOffIcon", "SwatchBookIcon",
-      "BubbleChatIcon", "DashboardSquare01Icon", "Image01Icon", "Mic01Icon", "Sorting05Icon",
-      "VectorSquareIcon", "Video01Icon", "ViewIcon",
-    ].map(name => [`@hugeicons-pro/core-bulk-rounded/${name}`, `@hugeicons/core-free-icons/${name}`]));
+    // Webpack and Vitest match the package prefix. Turbopack needs an explicit subpath pattern.
+    return { [proIcons]: freeIcons, [`${proIcons}/*`]: `${freeIcons}/*` };
   }
 }
