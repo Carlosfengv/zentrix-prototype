@@ -13,7 +13,7 @@ pnpm dev
 
 使用邮箱和密码登录工作台。预置邮箱为 `carlos@zentrix.dev`、`admin@stellar.example`、`admin@polaris.example` 和 `member@stellar.example`。本地首次打开登录页会生成这些账号共用的演示密码，保存在 `.data/prototype.sqlite.login-password`。自定义数据库时，密码文件位于数据库路径旁，后缀为 `.login-password`。[工作台登录](http://localhost:3050/login)
 
-用 `MOCK_LOGIN_PREFILL=1 pnpm dev` 或 `MOCK_LOGIN_PREFILL=1 pnpm start` 启动本地服务后，可从登录页右下角的「Mock」选择预置账号，填入邮箱和本地演示密码，再点击「登录」。服务绑定 `127.0.0.1`。表单下方的 OAuth、钉钉和 GitHub 为暂未接入的登录选项。
+本地和测试站的登录页右下角都有「Mock」。选择预置账号后会填入邮箱，输入此环境的登录密码，再点击「登录」。以 `MOCK_LOGIN_PREFILL=1 pnpm dev` 或 `MOCK_LOGIN_PREFILL=1 pnpm start` 启动本地服务时，会同时填入本地演示密码，服务绑定 `127.0.0.1`。表单下方的 OAuth、钉钉和 GitHub 为暂未接入的登录选项。
 
 登录后可从左下角账号菜单或右下角「Mock」切换账号。SaaS 演示中，超级管理员可从「Mock」开启全产品试用，然后进入 Directory。原入口 `/zentrix-workspace` 会跳转到 `/workspace`。
 

@@ -1163,7 +1163,8 @@ describe("prototype mock API", () => {
     expect(unknown.headers.get("set-cookie")).toBeNull();
   });
 
-  it("limits credential prefill to opted-in loopback services and same-origin requests", async () => {
+  it("keeps password-protected deployments restricted to manual login except for opted-in local prefill", async () => {
+    vi.stubEnv("MOCK_LOGIN_PASSWORD", "private-test-password");
     vi.stubEnv("MOCK_LOGIN_PREFILL", "1");
     vi.stubEnv("HOSTNAME", "127.0.0.1");
     vi.stubEnv("VERCEL", "0");
@@ -1184,6 +1185,15 @@ describe("prototype mock API", () => {
       expect(disabled.headers.get("set-cookie")).toBeNull();
       vi.stubEnv(name, previous);
     }
+    vi.stubEnv("VERCEL", "1");
+    const hosted = { Host: "preview.example", Origin: "http://preview.example" };
+    const protectedAccount = mockAccountById("stellar-admin")!;
+    expect((await prefill(protectedAccount.id, hosted)).status).toBe(404);
+    const wrong = await call("auth/login", "POST", { email: protectedAccount.email, password: "incorrect" }, "", "", hosted);
+    expect(wrong.status).toBe(401);
+    expect(wrong.headers.get("set-cookie")).toBeNull();
+    const manual = await call("auth/login", "POST", { email: protectedAccount.email, password: "private-test-password" }, "", "", hosted);
+    expect(manual.status).toBe(200);
   });
 
   it("serves seeded records and validates a write before changing data", async () => {

@@ -21,13 +21,14 @@ import { accountRoleLabels, type MockLoginAccount } from "./workspace-scope";
 
 type Credentials = { email: FormDataEntryValue | null; password: FormDataEntryValue | null };
 type LoginSource = "password" | "mock";
-type LoginAction = { source: "password"; credentials: Credentials } | { source: "mock"; accountId: string };
+type LoginAction = { source: "password"; credentials: Credentials } | { source: "mock"; account: MockLoginAccount };
 
 // Credential form adapted from Zeron's login-01 template.
-export function WorkspaceLogin({ deployment, disabledReason, debugAccounts }: {
+export function WorkspaceLogin({ deployment, disabledReason, debugAccounts, canPrefillPassword }: {
   deployment: WorkspaceDeployment;
   disabledReason?: string;
   debugAccounts: readonly MockLoginAccount[];
+  canPrefillPassword: boolean;
 }) {
   const emailInput = useRef<HTMLInputElement>(null);
   const passwordInput = useRef<HTMLInputElement>(null);
@@ -48,14 +49,16 @@ export function WorkspaceLogin({ deployment, disabledReason, debugAccounts }: {
   async function runAction(action: LoginAction) {
     if (requestPending.current) return;
     requestPending.current = true;
-    setPending({ source: action.source, accountId: action.source === "mock" ? action.accountId : undefined });
+    setPending({ source: action.source, accountId: action.source === "mock" ? action.account.id : undefined });
     setError(null);
     const scope = { ...defaultMockScope, deployment };
     try {
       if (action.source === "mock") {
-        const credentials = await mockRequest<{ email: string; password: string }>("auth/mock-credentials", {
-          method: "POST", body: { accountId: action.accountId }, scope,
-        });
+        const credentials = canPrefillPassword
+          ? await mockRequest<{ email: string; password: string }>("auth/mock-credentials", {
+            method: "POST", body: { accountId: action.account.id }, scope,
+          })
+          : { email: action.account.email, password: "" };
         if (emailInput.current && passwordInput.current) {
           emailInput.current.value = credentials.email;
           passwordInput.current.value = credentials.password;
@@ -134,13 +137,14 @@ export function WorkspaceLogin({ deployment, disabledReason, debugAccounts }: {
       </AuthLayoutContent>
       {debugAccounts.length > 0 && (
         <WorkspaceMockPopover open={debugOpen} onOpenChange={setDebugOpen} pending={Boolean(pending)}>
-          <h2 className="mb-2 px-2 text-body font-semibold">填入演示账号</h2>
+          <h2 className="mb-2 px-2 text-body font-semibold">选择演示账号</h2>
+          {!canPrefillPassword && <p className="mb-2 px-2 text-label text-fg-muted">选择账号后，请输入此环境的登录密码。</p>}
           <div className="grid gap-0.5 overflow-y-auto [max-height:min(65dvh,20rem)]">
             {debugAccounts.map(account => (
               <Button key={account.id} type="button" variant="ghost" size="lg" contentSized
                 className="min-h-12 w-full px-2 py-1.5 focus-visible:ring-inset" contentClassName="w-full" labelClassName="w-full"
                 disabled={Boolean(pending) || !account.available} loading={pending?.accountId === account.id}
-                onClick={() => void runAction({ source: "mock", accountId: account.id })}>
+                onClick={() => void runAction({ source: "mock", account })}>
                 <span className="flex items-center gap-2.5 text-left">
                   <SidebarIdentityAvatar tone="brand" aria-hidden>{account.avatarLabel}</SidebarIdentityAvatar>
                   <span className="grid min-w-0">
