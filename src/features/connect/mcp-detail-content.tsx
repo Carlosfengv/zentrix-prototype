@@ -14,6 +14,7 @@ import { PageDescription } from "@/components/ui/page-layout";
 import { ResourceDetailLayout } from "@/components/ui/resource-detail-layout";
 import { Switch } from "@/components/ui/switch";
 import { TabItem, TabPanel, Tabs, TabsList } from "@/components/ui/tabs";
+import { WebPreviewUnavailable } from "../workspace/web-preview-unavailable";
 import type { McpChange, McpResource, McpTool } from "@/lib/api/mcp";
 import { toMcpListItem } from "./mcp-resource-view";
 
@@ -173,7 +174,7 @@ export function McpDetailContent({ resource, header, area = "connect", categoryO
           {managing && <Fact label="使用人数" value={userCount} />}
         </DetailList>)}
       </TabPanel>}
-      {showUsage && <TabPanel value="audit"><PageDescription className="mt-0">暂无操作审计记录。</PageDescription></TabPanel>}
+      {showUsage && <TabPanel value="audit"><WebPreviewUnavailable /></TabPanel>}
     </ResourceDetailLayout>
   </Tabs>;
 }

@@ -6,6 +6,7 @@ import type { AiGatewaySessionItem } from "@/components/blocks/ai-gateway-sessio
 import type { MemberDepartmentMember } from "@/components/blocks/member-department-01";
 import { PageDescription } from "@/components/ui/page-layout";
 import { TabItem, TabPanel, Tabs, TabsList } from "@/components/ui/tabs";
+import { WebPreviewUnavailable } from "./web-preview-unavailable";
 import type { ConnectModelTarget } from "@/lib/api/connect-models";
 import type { ProviderRef } from "@/lib/api/connect-model-providers";
 import type { RoutingTarget } from "@/lib/api/routing/catalog";
@@ -16,7 +17,7 @@ import { DirectoryOrganization, DirectoryMemberDetail } from "../directory/direc
 import { OpsGatewayNodes, OpsOverview, OpsPlatformSecurity, OpsTenants } from "../ops/ops-workspace";
 import { ShieldArsenal, ShieldAuditDetail, ShieldAuditList, ShieldPolicyDetail, ShieldPolicyList } from "../shield/shield-workspace";
 import type { ShieldAuditEvent, ShieldPolicy } from "../shield/shield-data";
-import { GatewayOverview, GatewaySessions, ProductOverview, SessionDetail, WorkspaceSurface } from "./zentrix-workspace-views";
+import { GatewayOverview, GatewaySessions, SessionDetail, WorkspaceSurface } from "./zentrix-workspace-views";
 import { WorkspaceTitleBar } from "./workspace-title-bar";
 import type { WorkspaceIconName } from "./workspace-icons";
 import {
@@ -393,10 +394,6 @@ export const WorkspaceFeaturePage = memo(function WorkspaceFeaturePage({
         onManage={licensed.includes("connect") && hasWorkspacePermission(access, "connect", scope, "manage_agents")
           ? () => onPageOpen(connectChannelsPage, "connect") : undefined}
       />;
-    case "works-overview":
-      return <WorkspaceSurface title={workspaceProducts.works.label}>
-        <PageDescription className="mt-0">此功能尚未接入 Web 预览。</PageDescription>
-      </WorkspaceSurface>;
     case "personal-settings":
       return <PersonalSettings
         accountIdentity={access.account}
@@ -484,10 +481,10 @@ export const WorkspaceFeaturePage = memo(function WorkspaceFeaturePage({
               </TabPanel>
               <TabPanel value="applications" className="mt-4"><ConnectCredentialReview /></TabPanel>
               <TabPanel value="credentials" className="mt-4">
-                <PageDescription className="mt-0">上游模型密钥与下游业务系统凭据托管于网关侧保险箱，客户端配置零密钥暴露（演示占位）。</PageDescription>
+                <WebPreviewUnavailable />
               </TabPanel>
               <TabPanel value="response-states" className="mt-4">
-                <PageDescription className="mt-0">Responses API 对话续接元数据列表、保留天数与配额策略（演示占位）。</PageDescription>
+                <WebPreviewUnavailable />
               </TabPanel>
             </>}
           </Tabs>
@@ -509,10 +506,10 @@ export const WorkspaceFeaturePage = memo(function WorkspaceFeaturePage({
             </TabPanel>
             {canManageMcp && <>
               <TabPanel value="http-api" className="mt-4">
-                <PageDescription className="mt-0">导入存量 HTTP 业务系统 OpenAPI 规范，零侵入转化为标准 MCP 工具并受控分发（演示占位）。</PageDescription>
+                <WebPreviewUnavailable />
               </TabPanel>
               <TabPanel value="registry" className="mt-4">
-                <PageDescription className="mt-0">对接外部 MCP 与技能市场注册源并定期同步（演示占位）。</PageDescription>
+                <WebPreviewUnavailable />
               </TabPanel>
             </>}
           </Tabs>
@@ -569,6 +566,7 @@ export const WorkspaceFeaturePage = memo(function WorkspaceFeaturePage({
     case "market-products":
       return productManagement;
     case "market-plugins":
+      if (!extensionSettings) break;
       return (
         <WorkspaceSurface title={tab.label} actions={extensionSettings}>
           <PageDescription className="mt-0">
@@ -576,15 +574,13 @@ export const WorkspaceFeaturePage = memo(function WorkspaceFeaturePage({
           </PageDescription>
         </WorkspaceSurface>
       );
-    default:
-      if (product && tab.id === workspaceProducts[product].overview.id) {
-        return <ProductOverview access={access} product={product} scope={scope} onPageOpen={(page) => onPageOpen(page, product)} extensions={product === "market" ? extensionSettings : undefined} />;
-      }
   }
 
+  const overviewProduct = product && tab.id === workspaceProducts[product].overview.id ? product : undefined;
   return (
-    <WorkspaceSurface title={tab.label}>
-      <PageDescription className="mt-0">此功能尚未接入 Web 预览。</PageDescription>
+    <WorkspaceSurface title={overviewProduct ? workspaceProducts[overviewProduct].label : tab.label}
+      actions={overviewProduct === "market" ? extensionSettings : undefined}>
+      <WebPreviewUnavailable />
     </WorkspaceSurface>
   );
 });

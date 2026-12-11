@@ -13,6 +13,7 @@ import { TabItem, TabPanel, Tabs, TabsList } from "@/components/ui/tabs";
 import { toast } from "@/components/ui/toast";
 import { SessionMessageTrace } from "../eval/workspace-diagnostics";
 import { WorkspaceTitleBar } from "../workspace/workspace-title-bar";
+import { WebPreviewUnavailable } from "../workspace/web-preview-unavailable";
 import type { WorkspaceSlots } from "../workspace/workspace-slots";
 import { traceForReply, type WorkspaceTrace } from "../eval/workspace-trace-data";
 import { useWorksSession, type StoredSession } from "./use-works-session";
@@ -199,7 +200,7 @@ function WorksSessionPanel({ session, demoArtifacts, tabs, active, onSelect, onE
       )}
       {tabs.some(({ id }) => id === "agent-eval") && (
         <TabPanel value="agent-eval" className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">
-          <p className="text-body text-fg-muted">此会话暂无评测结果。</p>
+          <WebPreviewUnavailable />
           {onEvalOpen && <Button variant="tertiary" size="sm" onClick={onEvalOpen}>打开 Eval</Button>}
         </TabPanel>
       )}

@@ -8,7 +8,6 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from "@/components/ui/input";
 import { NavItem, NavItemContent, NavItemLabel, NavItemTrigger } from "@/components/ui/nav-item";
 import { NavMenu } from "@/components/ui/nav-menu";
-import { PageDescription } from "@/components/ui/page-layout";
 import { toast } from "@/components/ui/toast";
 import { useThemeContext } from "@/providers/theme";
 import { isTheme, themeOptions } from "@/providers/theme-preferences";
@@ -16,6 +15,7 @@ import { mockRequest } from "@/lib/api/client";
 import { mockKey, useMockCollection, useMockMutation, useMockRecord, useMockScope } from "@/lib/api/hooks";
 import type { MockAccount } from "./workspace-scope";
 import { WorkspaceSurface } from "./zentrix-workspace-views";
+import { WebPreviewUnavailable } from "./web-preview-unavailable";
 
 const views = [
   ["models", "模型服务"], ["keys", "API 密钥"], ["credentials", "凭证管理"], ["profile", "个人资料"],
@@ -76,7 +76,7 @@ export function WorkspacePersonalSettings({ accountIdentity, canManageKeys = fal
       <div className="min-h-0 min-w-0 flex-1">
         {worksView ? (
           <WorkspaceSurface title={worksView[1]}>
-            <PageDescription className="mt-0">此功能尚未接入 Web 预览。</PageDescription>
+            <WebPreviewUnavailable />
           </WorkspaceSurface>
         ) : (
           <PersonalSettings {...props} view={view} showNavigation={false} themeOptions={themeOptions}

@@ -7,16 +7,12 @@ import { AiGatewaySessionList, aiGatewaySessionListDemoData, aiGatewaySessionLis
 import { Badge } from "@/components/ui/badge";
 import { DetailList, DetailListItem, DetailListLabel, DetailListValue } from "@/components/ui/detail-list";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { InfoItem, InfoItemContent, InfoItemGroup, InfoItemLeading, InfoItemTitle, InfoItemTrailing } from "@/components/ui/info-item";
 import { Button } from "@/components/ui/button";
 import { PageBody, PageDescription } from "@/components/ui/page-layout";
 import { TabItem, TabPanel, Tabs, TabsList } from "@/components/ui/tabs";
-import { useIcons } from "@/lib/icon-context";
 import { cn } from "@/lib/utils";
-import { workspaceIcons } from "./workspace-icons";
 import { WorkspaceTitleBar, type WorkspaceBreadcrumb } from "./workspace-title-bar";
-import { connectRequestLog, accessibleProductPages, evalSessionsPage, workspaceProducts, type WorkspaceArea, type WorkspaceDeployment, type WorkspacePage, type WorkspaceProduct } from "./workspace-products";
-import type { WorkspaceAccess, WorkspaceScope } from "./workspace-scope";
+import { connectRequestLog, evalSessionsPage, workspaceProducts, type WorkspaceDeployment, type WorkspaceProduct } from "./workspace-products";
 import { ZentrixLogo } from "./zentrix-logo";
 
 const locale = "zh-CN";
@@ -259,36 +255,6 @@ export const WorkspaceHome = memo(function WorkspaceHome({ enabled, availableCou
     </WorkspaceSurface>
   );
 });
-
-export function ProductOverview({ access, product, scope, onPageOpen, extensions }: {
-  access: WorkspaceAccess;
-  product: WorkspaceArea;
-  scope?: WorkspaceScope;
-  onPageOpen: (page: WorkspacePage) => void;
-  extensions?: ReactNode;
-}) {
-  const icons = useIcons();
-  const ChevronIcon = icons["chevron-right"];
-  const { label, description, overview } = workspaceProducts[product];
-
-  return (
-    <WorkspaceSurface title={label} actions={extensions}>
-      <PageDescription className="mt-0">{description}</PageDescription>
-      <InfoItemGroup className="mt-5 max-w-3xl">
-        {accessibleProductPages(access, product, scope).filter((page) => page.id !== overview.id).map((page) => {
-          const Icon = workspaceIcons[page.icon];
-          return (
-            <InfoItem key={page.id} render={<button type="button" onClick={() => onPageOpen(page)} />}>
-              <InfoItemLeading><Icon aria-hidden /></InfoItemLeading>
-              <InfoItemContent><InfoItemTitle>{page.label}</InfoItemTitle></InfoItemContent>
-              <InfoItemTrailing><ChevronIcon aria-hidden size={16} /></InfoItemTrailing>
-            </InfoItem>
-          );
-        })}
-      </InfoItemGroup>
-    </WorkspaceSurface>
-  );
-}
 
 export function GatewayOverview({ onRequestLogOpen }: { onRequestLogOpen?: () => void }) {
   const [range, setRange] = useState<AiGatewayOverviewRange>(initialRange);

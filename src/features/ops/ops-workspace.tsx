@@ -10,6 +10,7 @@ import { Switch } from "@/components/ui/switch";
 import { TabItem, TabPanel, Tabs, TabsList } from "@/components/ui/tabs";
 import { useMockCollection, useMockMutation, useMockRecord } from "@/lib/api/hooks";
 import { WorkspaceLoadState, WorkspaceSurface } from "../workspace/zentrix-workspace-views";
+import { WebPreviewUnavailable } from "../workspace/web-preview-unavailable";
 
 export type OpsTenantItem = {
   id: string;
@@ -191,16 +192,16 @@ export function OpsPlatformSecurity() {
 
   return (
     <WorkspaceSurface title="平台安全与审计">
-      <PageDescription className="mt-0">
-        平台级 SSRF 出网防护与白名单归属平台配置/凭据域管理，不向租户 Shield 暴露。
-      </PageDescription>
-      <Tabs defaultValue="ssrf" className="mt-4" color="default">
+      <Tabs defaultValue="ssrf" color="default">
         <TabsList aria-label="平台安全分组">
           <TabItem value="ssrf" label="平台 SSRF 防护与白名单" />
           <TabItem value="audit" label="平台防篡改审计" />
           <TabItem value="logs" label="平台运维日志" />
         </TabsList>
-        <TabPanel value="ssrf" className="mt-4">
+        <TabPanel value="ssrf" className="mt-4 space-y-4">
+          <PageDescription className="mt-0">
+            平台级 SSRF 出网防护与白名单归属平台配置/凭据域管理，不向租户 Shield 暴露。
+          </PageDescription>
           {ssrf.error || !setting ? (
             <WorkspaceLoadState error={ssrf.error} onRetry={() => void ssrf.refetch()} />
           ) : (
@@ -235,10 +236,10 @@ export function OpsPlatformSecurity() {
           )}
         </TabPanel>
         <TabPanel value="audit" className="mt-4">
-          <p className="text-body text-fg-muted">平台级操作审计与哈希链验真（演示占位，代登事件会同步写入目标租户审计与平台审计）。</p>
+          <WebPreviewUnavailable />
         </TabPanel>
         <TabPanel value="logs" className="mt-4">
-          <p className="text-body text-fg-muted">平台运维日志检索（演示占位）。</p>
+          <WebPreviewUnavailable />
         </TabPanel>
       </Tabs>
     </WorkspaceSurface>
