@@ -98,6 +98,7 @@ export function WorkspaceLogin({ deployment, disabledReason, debugAccounts, canP
           <Card className="w-full border-hairline border-border">
             <CardHeader className="items-center text-center">
               <h1 id="login-title" className="text-title font-semibold text-fg-default">登录工作台</h1>
+              {canPrefillPassword && !disabledReason && <p className="text-label text-fg-muted">从「Mock」选择演示账号，再点击「登录」。</p>}
             </CardHeader>
             <CardContent className="flex flex-col gap-5">
               <form className="flex flex-col gap-5" method="post" onSubmit={login} aria-labelledby="login-title">

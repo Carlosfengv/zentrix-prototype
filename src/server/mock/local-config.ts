@@ -7,7 +7,12 @@ function isHostedPreview() {
   return process.env.VERCEL === "1" && process.env.VERCEL_ENV !== "development";
 }
 
+export function publicDemoLoginEnabled() {
+  return process.env.MOCK_PUBLIC_DEMO === "1" && !process.env.MOCK_LOGIN_PASSWORD;
+}
+
 export function mockLoginPrefillEnabled(host: string | null) {
+  if (publicDemoLoginEnabled()) return true;
   return process.env.MOCK_LOGIN_PREFILL === "1" && process.env.HOSTNAME === "127.0.0.1" &&
     !isHostedPreview() && /^(?:localhost|127\.0\.0\.1)(?::\d{1,5})?$/.test(host ?? "");
 }

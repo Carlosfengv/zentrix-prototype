@@ -2,7 +2,7 @@ import { createHash, createHmac, randomBytes, randomUUID, timingSafeEqual } from
 import { mockSessionCookie } from "@/lib/api/session";
 import type { MockAccount, MockLoginAccount } from "@/features/workspace/workspace-scope";
 import { accountAccess, memberIdForAccount, mockAccountById, mockAccounts } from "../mock/accounts";
-import { hasSameOrigin, localDemoPassword, mockLoginPassword, mockLoginPrefillEnabled } from "../mock/local-config";
+import { hasSameOrigin, localDemoPassword, mockLoginPassword, mockLoginPrefillEnabled, publicDemoLoginEnabled } from "../mock/local-config";
 import { getRecord, getSetting, tenantRecordScope, updateSetting } from "../repositories/database";
 import { ApiError } from "./api-error";
 
@@ -36,7 +36,7 @@ function requireMockAccount(accountId: string) {
 
 export function mockLoginPrefill(accountId: string) {
   const account = requireMockAccount(accountId);
-  const password = localDemoPassword();
+  const password = prefillPassword(account.id);
   if (!password) throw new ApiError(503, "LOGIN_UNAVAILABLE", "当前环境尚未配置演示密码。");
   return { email: account.email, password };
 }
@@ -47,19 +47,24 @@ function signature(payload: string) {
   return createHmac("sha256", secret).update(payload).digest("base64url");
 }
 
+function prefillPassword(accountId: string) {
+  return publicDemoLoginEnabled() ? signature(`mock-login-prefill:${accountId}`) : localDemoPassword();
+}
+
 function sessionCookie(request: Request, value: string, age: number) {
   return `${mockSessionCookie}=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${age}${new URL(request.url).protocol === "https:" ? "; Secure" : ""}`;
 }
 
 export function credentialLoginCookie(request: Request, email: string, password: string) {
   const expected = mockLoginPassword();
-  if (!expected) throw new ApiError(503, "LOGIN_UNAVAILABLE", "当前环境尚未配置登录密码。");
+  const canPrefill = mockLoginPrefillEnabled(request.headers.get("host"));
+  if (!expected && !canPrefill) throw new ApiError(503, "LOGIN_UNAVAILABLE", "当前环境尚未配置登录密码。");
   const account = mockAccounts.find((item) => item.email === email);
   const digest = (value: string) => createHash("sha256").update(value).digest();
   const input = digest(password);
-  let matches = timingSafeEqual(input, digest(expected));
-  if (!matches && process.env.MOCK_LOGIN_PASSWORD && mockLoginPrefillEnabled(request.headers.get("host")) && hasSameOrigin(request)) {
-    const demoPassword = localDemoPassword();
+  let matches = Boolean(expected && timingSafeEqual(input, digest(expected)));
+  if (!matches && account && canPrefill && hasSameOrigin(request)) {
+    const demoPassword = prefillPassword(account.id);
     matches = Boolean(demoPassword && timingSafeEqual(input, digest(demoPassword)));
   }
   if (!account || !matches) throw new ApiError(401, "INVALID_CREDENTIALS", "邮箱或密码不正确。");

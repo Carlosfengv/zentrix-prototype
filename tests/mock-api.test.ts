@@ -16,7 +16,7 @@ import type { WorksFileSpace } from "../src/lib/api/works-files";
 import { nextWorksTaskRuns, type WorksTaskDetail } from "../src/lib/api/works-scheduled-tasks";
 import { database, resetDatabase, saveRecord } from "../src/server/repositories/database";
 import { mockLoginPassword } from "../src/server/mock/local-config";
-import { memberIdForAccount, mockAccountById } from "../src/server/mock/accounts";
+import { memberIdForAccount, mockAccountById, mockAccounts } from "../src/server/mock/accounts";
 import openRouterSnapshot from "../src/server/mock/openrouter-models.json";
 import { DatabaseSync } from "node:sqlite";
 
@@ -1164,6 +1164,7 @@ describe("prototype mock API", () => {
   });
 
   it("keeps password-protected deployments restricted to manual login except for opted-in local prefill", async () => {
+    vi.stubEnv("MOCK_PUBLIC_DEMO", "1");
     vi.stubEnv("MOCK_LOGIN_PASSWORD", "private-test-password");
     vi.stubEnv("MOCK_LOGIN_PREFILL", "1");
     vi.stubEnv("HOSTNAME", "127.0.0.1");
@@ -1194,6 +1195,33 @@ describe("prototype mock API", () => {
     expect(wrong.headers.get("set-cookie")).toBeNull();
     const manual = await call("auth/login", "POST", { email: protectedAccount.email, password: "private-test-password" }, "", "", hosted);
     expect(manual.status).toBe(200);
+  });
+
+  it("lets visitors select any seeded persona and submit its own credentials on the public demo", async () => {
+    vi.stubEnv("VERCEL", "1");
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("MOCK_PUBLIC_DEMO", "1");
+    vi.stubEnv("MOCK_LOGIN_PASSWORD", undefined);
+    const hosted = { Host: "demo.example", Origin: "http://demo.example" };
+    expect((await prefill("carlos", { Host: hosted.Host, Origin: "http://other.example" })).status).toBe(403);
+    for (const { id, role } of mockAccounts) {
+      const filled = await prefill(id, hosted);
+      expect(filled.status).toBe(200);
+      expect(filled.headers.get("set-cookie")).toBeNull();
+      const { data: credentials } = await filled.json();
+      const login = await call("auth/login", "POST", credentials, "", "", hosted);
+      expect(login.status).toBe(200);
+      const cookie = login.headers.get("set-cookie")!.split(";")[0];
+      const bootstrap = await (await call("bootstrap", "GET", undefined, "", cookie)).json();
+      expect(bootstrap.data.access.account).toMatchObject({ id, role });
+    }
+    const { data: member } = await (await prefill("stellar-user", hosted)).json();
+    const otherEmail = mockAccountById("carlos")!.email;
+    expect((await call("auth/login", "POST", { ...member, email: otherEmail }, "", "", hosted)).status).toBe(401);
+    expect((await call("auth/login", "POST", member, "", "")).status).toBe(401);
+    vi.stubEnv("MOCK_LOGIN_PASSWORD", "private-test-password");
+    expect((await prefill("stellar-user", hosted)).status).toBe(404);
+    expect((await call("auth/login", "POST", member, "", "", hosted)).status).toBe(401);
   });
 
   it("serves seeded records and validates a write before changing data", async () => {

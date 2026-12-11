@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "env": {
+    "MOCK_PUBLIC_DEMO": "1"
+  }
+}

@@ -13,7 +13,7 @@ pnpm dev
 
 使用邮箱和密码登录工作台。预置邮箱为 `carlos@zentrix.dev`、`admin@stellar.example`、`admin@polaris.example` 和 `member@stellar.example`。本地首次打开登录页会生成这些账号共用的演示密码，保存在 `.data/prototype.sqlite.login-password`。自定义数据库时，密码文件位于数据库路径旁，后缀为 `.login-password`。[工作台登录](http://localhost:3050/login)
 
-本地和测试站的登录页右下角都有「Mock」。选择预置账号后会填入邮箱，输入此环境的登录密码，再点击「登录」。以 `MOCK_LOGIN_PREFILL=1 pnpm dev` 或 `MOCK_LOGIN_PREFILL=1 pnpm start` 启动本地服务时，会同时填入本地演示密码，服务绑定 `127.0.0.1`。表单下方的 OAuth、钉钉和 GitHub 为暂未接入的登录选项。
+公开测试站的登录页右下角有「Mock」。选择预置角色后，表单会填入该账号的邮箱和演示密码，点击「登录」即可进入工作台。本地可用 `MOCK_LOGIN_PREFILL=1 pnpm dev` 或 `MOCK_LOGIN_PREFILL=1 pnpm start` 体验填表，服务绑定 `127.0.0.1`。表单下方的 OAuth、钉钉和 GitHub 为暂未接入的登录选项。
 
 登录后可从左下角账号菜单或右下角「Mock」切换账号。SaaS 演示中，超级管理员可从「Mock」开启全产品试用，然后进入 Directory。原入口 `/zentrix-workspace` 会跳转到 `/workspace`。
 
@@ -40,7 +40,7 @@ pnpm verify:independence
 
 Vercel 部署默认使用 `/tmp/zentrix-prototype.sqlite` 运行演示。相对的 `MOCK_DATABASE_PATH` 从临时目录解析，绝对路径直接使用。每个函数实例独立初始化示例数据，实例回收后演示改动会重置。
 
-本地会话签名密钥由 SQLite 初始化。Vercel 预览通过 `MOCK_LOGIN_PASSWORD` 配置演示密码，多实例可配置同一份私有的 `MOCK_SESSION_SECRET`。设置 `MOCK_AUTH_ENABLED=0` 可关闭 Mock 登录和 API。
+本项目在 `vercel.json` 中通过 `MOCK_PUBLIC_DEMO=1` 开启公开演示，持有链接的访客可以体验全部启用的预置角色。托管部署设置 `MOCK_LOGIN_PASSWORD` 后，选择账号仅填入邮箱，登录需要输入配置的密码。各实例可以设置相同的私有 `MOCK_SESSION_SECRET` 以共享会话签名密钥，默认密钥由 SQLite 初始化。设置 `MOCK_AUTH_ENABLED=0` 可关闭 Mock 登录和 API。
 
 运行服务后，恢复初始演示数据：
 
@@ -73,7 +73,7 @@ pnpm mock:reset
 | 接口 | 方法 | 用途 |
 | --- | --- | --- |
 | `/api/v1/auth/login`、`/auth/logout` | POST | 从预置账号建立会话，或退出当前会话 |
-| `/api/v1/auth/mock-credentials` | POST | 启用本地 Mock 填表后，为同源请求返回选中账号的演示凭据 |
+| `/api/v1/auth/mock-credentials` | POST | 公开演示或本地预填开启时，为同源请求返回选中账号的演示凭据 |
 | `/api/v1/auth/switch` | POST | 已登录后，通过 Mock 调试功能更换演示账号 |
 | `/api/v1/bootstrap` | GET | 当前账号、授权范围、开通和试用状态 |
 | `/api/v1/products/trials` | PATCH | SaaS 产品试用状态 |

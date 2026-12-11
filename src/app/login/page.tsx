@@ -12,7 +12,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const loginEnabled = mockLoginEnabled();
   const canPrefillPassword = mockLoginPrefillEnabled(requestHeaders.get("host"));
   const disabledReason = !loginEnabled ? "当前环境的登录已关闭。" :
-    !mockLoginPassword() ? "当前环境尚未配置登录密码。" : undefined;
+    !mockLoginPassword() && !canPrefillPassword ? "当前环境尚未配置登录密码。" : undefined;
   return <WorkspaceLogin deployment={mode} disabledReason={disabledReason} debugAccounts={loginEnabled ? loginAccounts() : []}
     canPrefillPassword={canPrefillPassword} />;
 }
