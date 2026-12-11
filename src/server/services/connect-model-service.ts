@@ -3,19 +3,26 @@ import { hasWorkspacePermission, type WorkspaceAccess } from "@/features/workspa
 import { capabilityDistributionSchema } from "@/lib/api/capability-distribution";
 import {
   connectModelChangeSchema,
+  type ConnectGroupModel,
   type ConnectModelAvailability,
   type ConnectModelChange,
   type ConnectModelGroup,
   type OpenRouterModelReference,
 } from "@/lib/api/connect-models";
 import type { WorksPromptModel } from "@/lib/api/works-models";
+import { groupModelReferences } from "../mock/connect-group-models";
 import openRouterSnapshot from "../mock/openrouter-models.json";
 import { getRecord, inTransaction, listRecords, saveRecord, tenantRecordScope, type MockRecord } from "../repositories/database";
 import { ApiError } from "./api-error";
 import { activeTargets, buildConnectDistribution, distributionFromWorkspaces, type ConnectAudience } from "./connect-distribution";
+import { listModelProviderUpstreams } from "./connect-model-providers";
 
 const openRouterModels: Readonly<Partial<Record<string, Omit<OpenRouterModelReference, "capturedOn">>>> = openRouterSnapshot.models;
 const formatTokens = new Intl.NumberFormat("en-US");
+
+function catalogReference(id: string) {
+  return Object.hasOwn(openRouterModels, id) ? openRouterModels[id] : undefined;
+}
 
 export function connectModelCatalogRecord(record: MockRecord): MockRecord {
   const item = { ...record };
@@ -26,7 +33,7 @@ export function connectModelCatalogRecord(record: MockRecord): MockRecord {
   delete item.directWorkspaceIds;
   delete item.distribution;
   delete item.modelAudit;
-  const reference = Object.hasOwn(openRouterModels, record.id) ? openRouterModels[record.id] : undefined;
+  const reference = catalogReference(record.id);
   if (reference) {
     item.openRouter = { ...reference, capturedOn: openRouterSnapshot.capturedOn };
     item.context = formatTokens.format(reference.contextTokens);
@@ -45,6 +52,24 @@ function modelRecord(scope: string, id: string) {
 function modelNames(record: MockRecord) {
   return [record.id, record.modelId, record.name].filter((value): value is string => typeof value === "string")
     .map(value => value.toLowerCase());
+}
+
+export function createGroupModelLookup(scope: string) {
+  const catalog = new Map<string, MockRecord>();
+  for (const model of listRecords(scope, "models")) {
+    for (const name of modelNames(model)) catalog.set(name, model);
+  }
+  return (name: string): ConnectGroupModel => {
+    const model = catalog.get(name.trim().toLowerCase());
+    const modelId = typeof model?.modelId === "string" ? model.modelId : model?.id ?? name;
+    const reference = (model && catalogReference(model.id)) ?? groupModelReferences.get(modelId.trim().toLowerCase());
+    return {
+      name, modelId, provider: typeof model?.provider === "string" ? model.provider : undefined,
+      context: reference?.contextTokens ?? (typeof model?.context === "string" ? model.context : undefined),
+      maxOutputTokens: reference?.maxOutputTokens,
+      inputModalities: reference?.inputModalities, outputModalities: reference?.outputModalities,
+    };
+  };
 }
 
 function modelGroups(services: readonly MockRecord[], names: readonly string[]) {
@@ -95,17 +120,19 @@ export function availableConnectChatModels(audience: ConnectAudience): WorksProm
   });
 }
 
-function describeConnectModel(scope: string, record: MockRecord, canManage: boolean, canInvoke: boolean, audience: ConnectAudience) {
+function describeConnectModel(scope: string, record: MockRecord, access: WorkspaceAccess, audience: ConnectAudience) {
   const published = record.published !== false;
   const distribution = modelDistribution(audience.tenantId, record);
   const directDistribution = distribution.enabledForDistribution && !distribution.reachesNobody;
   const directWorkspaceIds = workspaceIds(record.directWorkspaceIds);
   const names = modelNames(record);
   const groups = modelGroups(listRecords(scope, "modelServices"), names);
-  const availability = modelAvailability(record, groups, canInvoke, audience);
+  const availability = modelAvailability(record, groups, hasWorkspacePermission(access, "connect", audience, "invoke_models"), audience);
   const item = { ...connectModelCatalogRecord(record), availability };
-  if (!canManage) return item;
+  if (!hasWorkspacePermission(access, "connect", audience, "manage_models")) return item;
 
+  const upstreams = hasWorkspacePermission(access, "connect", audience, "manage_keys")
+    ? listModelProviderUpstreams(scope, record.id) : undefined;
   const recentCalls = listRecords(scope, "requests").flatMap(call =>
     (call.modelId === record.id || typeof call.model === "string" && names.includes(call.model.toLowerCase())) && typeof call.timestamp === "string"
       && typeof call.status === "number" && typeof call.durationMs === "number"
@@ -114,16 +141,16 @@ function describeConnectModel(scope: string, record: MockRecord, canManage: bool
   ).sort((a, b) => b.timestamp.localeCompare(a.timestamp)).slice(0, 20);
   return {
     ...item,
-    management: { published, directDistribution, directWorkspaceIds, distribution, groups: groups.map((group): ConnectModelGroup => ({
+    management: { published, directDistribution, directWorkspaceIds, distribution, upstreams, groups: groups.map((group): ConnectModelGroup => ({
       id: group.id, name: String(group.name), status: String(group.status), usage: typeof group.usage === "string" ? group.usage : undefined,
       distribution: modelGroupDistribution(audience.tenantId, group),
     })), recentCalls, audit: Array.isArray(record.modelAudit) ? record.modelAudit : [] },
   };
 }
 
-export function readConnectModel(audience: ConnectAudience, id: string, canManage: boolean, canInvoke: boolean) {
+export function readConnectModel(access: WorkspaceAccess, audience: ConnectAudience, id: string) {
   const scope = tenantRecordScope(audience.tenantId);
-  return describeConnectModel(scope, modelRecord(scope, id), canManage, canInvoke, audience);
+  return describeConnectModel(scope, modelRecord(scope, id), access, audience);
 }
 
 export function updateConnectModel(access: WorkspaceAccess, audience: ConnectAudience, id: string, body: unknown) {
@@ -152,5 +179,5 @@ export function updateConnectModel(access: WorkspaceAccess, audience: ConnectAud
     else if ("directDistribution" in change || "directWorkspaceIds" in change) delete updated.distribution;
     return saveRecord(scope, "models", updated);
   });
-  return describeConnectModel(scope, model, true, hasWorkspacePermission(access, "connect", audience, "invoke_models"), audience);
+  return describeConnectModel(scope, model, access, audience);
 }

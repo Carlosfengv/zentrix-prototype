@@ -13,7 +13,7 @@ import { useIcon } from "@/lib/icon-context";
 import { Elevated } from "@/lib/elevated";
 import { usePortalContainer } from "@/lib/portal-container-context";
 import { toast } from "@/components/ui/toast";
-import { modelProviderIcons, modelTypeIcons } from "./connect-model-icons";
+import { getModelLogo, modelProviderIcons, modelTypeIcons } from "./connect-model-icons";
 import { connectModelDescription, connectModelSummary, connectModelTypeLabels } from "./connect-model-labels";
 import { CopyTabIcon, RefreshTabIcon as ReloadIcon } from "../workspace/workspace-tab-icons";
 import { useMockCollection } from "@/lib/api/hooks";
@@ -31,7 +31,7 @@ type ModelMenuAction = (item: ConnectModelCatalogItem, x: number, y: number, tri
 function ModelCard({ item, index, onOpen, onOpenNewTab, onMenu }: {
   item: ConnectModelCatalogItem; index?: number; onOpen: (item: ConnectModelCatalogItem) => void; onOpenNewTab: (item: ConnectModelCatalogItem) => void; onMenu: ModelMenuAction;
 }) {
-  const ProviderIcon = modelProviderIcons[item.provider as keyof typeof modelProviderIcons];
+  const Logo = getModelLogo(item.modelId ?? item.id, item.provider);
   const description = connectModelSummary(connectModelDescription(item));
   return (
     <Card index={index} role="listitem" aria-label={item.name} label={`查看 ${item.name} 详情`} onClick={() => onOpen(item)}
@@ -50,7 +50,7 @@ function ModelCard({ item, index, onOpen, onOpenNewTab, onMenu }: {
       className="bg-card pb-0 transition duration-fast ease-out hover:border-border hover:bg-hover hover:shadow-control motion-reduce:transition-none">
       <CardContent className="flex items-start gap-2 px-4 pt-4">
         <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-hover">
-          {ProviderIcon && <ProviderIcon size={24} />}
+          {Logo && <Logo size={24} />}
         </span>
         <CardHeader className="flex min-w-0 flex-1 flex-col gap-0 p-0">
           <CardTitle className="truncate" title={item.name}>{item.name}</CardTitle>

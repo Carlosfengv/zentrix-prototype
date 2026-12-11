@@ -22,7 +22,7 @@ export function ProviderLogo({ type, size = 28 }: { type: string; size?: number 
 }
 
 const healthLabels = { healthy: "健康", unhealthy: "探活失败", unknown: "待探查" };
-export function ProviderHealth({ provider }: { provider: ProviderListRow }) {
+export function ProviderHealth({ provider }: { provider: Pick<ProviderListRow, "blocker" | "health"> }) {
   const { blocker, health } = provider;
   const tones: Record<typeof health.status, BadgeStatus> = { healthy: "success", unhealthy: "danger", unknown: "neutral" };
   const tone = blocker === "providerDisabled" ? "neutral" : blocker ? "warning" : tones[health.status];

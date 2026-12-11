@@ -11,6 +11,7 @@ import { ResourceDetailLayout } from "@/components/ui/resource-detail-layout";
 import { TabItem, TabPanel, Tabs, TabsList } from "@/components/ui/tabs";
 import { toast } from "@/components/ui/toast";
 import { MockApiError } from "@/lib/api/client";
+import type { ProviderRef } from "@/lib/api/connect-model-providers";
 import { connectModelsEndpoint, type ConnectModelChange, type ConnectModelRecord, type ConnectModelTarget } from "@/lib/api/connect-models";
 import { connectPersonalResourcePath, type ConnectResourceAccess } from "@/lib/api/connect-resources";
 import { useMockMutation, useMockRecord, useMockScope } from "@/lib/api/hooks";
@@ -19,7 +20,7 @@ import { connectModelsPage } from "../workspace/workspace-products";
 import { ConnectModelApi } from "./connect-model-api";
 import { ConnectModelTrialDialog } from "./connect-demo-call";
 import { formatConnectResourceAccess, useConnectGrantedResources } from "./connect-resource-access";
-import { modelProviderIcons } from "./connect-model-icons";
+import { getModelLogo } from "./connect-model-icons";
 import { connectModelCapabilities, connectModelDescription, connectModelSummary, formatConnectModelModalities, formatConnectModelPrice } from "./connect-model-labels";
 import { ConnectModelAvailabilityDetails, ConnectModelEditAction, ConnectModelManagementPanels, ConnectModelManagementTabItems } from "./connect-model-management";
 import { ConnectModelOverview } from "./connect-model-overview";
@@ -31,7 +32,7 @@ const availabilityLabels = {
   forbidden: "需调用权限",
 };
 
-export function ConnectModelDetail({ model, records = [model], canManage, onBack, onClose, onNavigate, onApiKeyOpen, onOpenUsage }: {
+export function ConnectModelDetail({ model, records = [model], canManage, onBack, onClose, onNavigate, onApiKeyOpen, onOpenUsage, onOpenProvider }: {
   model: ConnectModelTarget;
   records?: readonly ConnectModelTarget[];
   canManage: boolean;
@@ -40,6 +41,7 @@ export function ConnectModelDetail({ model, records = [model], canManage, onBack
   onNavigate: (model: ConnectModelTarget) => void;
   onApiKeyOpen?: () => void;
   onOpenUsage?: () => void;
+  onOpenProvider?: (provider: ProviderRef) => void;
 }) {
   const [tab, setTab] = useState("basic");
   const scope = useMockScope();
@@ -78,7 +80,7 @@ export function ConnectModelDetail({ model, records = [model], canManage, onBack
     </div>;
   }
 
-  const ProviderIcon = modelProviderIcons[record.provider as keyof typeof modelProviderIcons];
+  const Logo = getModelLogo(record.modelId ?? record.id, record.provider);
   const description = connectModelDescription(record);
   const summary = connectModelSummary(description);
   const status = management ? (management.published ? "已启用" : "已停用") : availabilityLabels[record.availability];
@@ -103,7 +105,7 @@ export function ConnectModelDetail({ model, records = [model], canManage, onBack
       contentHeader={header}
       title={record.name}
       description={summary && <span title={summary}>{summary}</span>}
-      leading={ProviderIcon && <ProviderIcon size={28} aria-hidden />}
+      leading={Logo && <Logo size={28} aria-hidden />}
       status={<Badge size="sm" variant="strong" status={statusTone}>{status}</Badge>}
       actions={(management || trialWorkspaces) && <>
         {trialWorkspaces && <ConnectModelTrialDialog model={record} workspaces={trialWorkspaces} onOpenUsage={onOpenUsage} />}
@@ -125,7 +127,7 @@ export function ConnectModelDetail({ model, records = [model], canManage, onBack
         <ConnectModelOverview key={record.id} model={record} description={description} />
       </TabPanel>
       {management && <ConnectModelManagementPanels model={record} management={management}
-        onSave={save} saving={update.isPending} readOnly={readOnly} />}
+        onSave={save} saving={update.isPending} readOnly={readOnly} onOpenProvider={onOpenProvider} />}
       <TabPanel value="api"><ConnectModelApi model={callable} onApiKeyOpen={onApiKeyOpen} onOpenUsage={onOpenUsage} /></TabPanel>
     </ResourceDetailLayout>
   </Tabs>;

@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { GET, POST, PATCH, DELETE } from "../src/app/api/v1/[...path]/route";
 import { buildWorksFileItems } from "../src/features/works/works-file-display";
-import type { ConnectModelCatalogItem } from "../src/lib/api/connect-models";
+import type { ConnectManagedModelGroup, ConnectModelCatalogItem } from "../src/lib/api/connect-models";
 import { connectModelProvidersPath, type ProviderDetail, type ProviderListRow } from "../src/lib/api/connect-model-providers";
 import { routingPath, type RoutingCatalog } from "../src/lib/api/routing/catalog";
 import type { ConnectRequestLogEntry } from "../src/lib/api/connect-requests";
@@ -14,7 +14,8 @@ import type { McpCatalogEntry, McpResource } from "../src/lib/api/mcp";
 import type { WorksModelOptions } from "../src/lib/api/works-models";
 import type { WorksFileSpace } from "../src/lib/api/works-files";
 import { nextWorksTaskRuns, type WorksTaskDetail } from "../src/lib/api/works-scheduled-tasks";
-import { database, resetDatabase, saveRecord } from "../src/server/repositories/database";
+import { database, getRecord, resetDatabase, saveRecord } from "../src/server/repositories/database";
+import type { StoredModelProvider } from "../src/server/mock/connect-model-providers";
 import { mockLoginPassword } from "../src/server/mock/local-config";
 import { memberIdForAccount, mockAccountById, mockAccounts } from "../src/server/mock/accounts";
 import openRouterSnapshot from "../src/server/mock/openrouter-models.json";
@@ -76,6 +77,36 @@ describe("Connect model providers", () => {
     expect((await call(openai, "GET", undefined, "scenario=empty")).status).toBe(404);
   });
 
+  it("shows each explicitly linked upstream with its tenant provider's current status", async () => {
+    const path = "connect/models/deepseek-r1";
+    const qwen = providers + "/qwen-bailian";
+    const { id, name, blocker, health }: ProviderDetail = (await (await call(qwen)).json()).data;
+    const expected = { modelName: "deepseek-r1", enabled: true, provider: { id, name, blocker, health } };
+    const renamed = (await (await call(path, "PATCH", { displayName: "推理模型" })).json()).data;
+    expect(renamed.management.upstreams).toEqual([expected]);
+
+    const direct = getRecord("tenant:stellar", "modelProviders", "deepseek-direct") as StoredModelProvider;
+    const model = direct.upstreamModels[0];
+    saveRecord("tenant:stellar", "modelProviders", { ...direct, upstreamModels: [
+      { ...model, modelName: "deepseek-r1" },
+      { ...model, modelName: "r1-backup", catalogId: "deepseek-r1", enabled: false },
+    ] });
+    const upstreams = (await (await call(path)).json()).data.management.upstreams;
+    expect(upstreams).toHaveLength(2);
+    expect(upstreams).toContainEqual(expected);
+    expect(upstreams).toContainEqual(expect.objectContaining({
+      modelName: "r1-backup", enabled: false, provider: expect.objectContaining({ id: direct.id, blocker: "noEnabledModels" }),
+    }));
+
+    await call(qwen, "PATCH", { desiredState: "inactive" });
+    expect((await (await call(path)).json()).data.management.upstreams).toContainEqual({
+      ...expected, provider: { ...expected.provider, blocker: "providerDisabled" },
+    });
+    const polaris = await signIn("polaris-admin");
+    const polarisModel = (await (await call(path, "GET", undefined, "tenantId=polaris&workspaceId=research", polaris)).json()).data;
+    expect(polarisModel.management.upstreams).toEqual([]);
+  });
+
   it("persists enablement, simulated probe results and audit history within one tenant", async () => {
     const patch = { desiredState: "inactive" };
     expect((await call(openai, "PATCH", patch, "scenario=readonly")).status).toBe(403);
@@ -88,6 +119,8 @@ describe("Connect model providers", () => {
     await call(openai, "PATCH", { desiredState: "active" }, "workspaceId=design");
     const success: ProviderDetail = (await (await call(openai + "/probe", "POST")).json()).data;
     expect(success.probes[0]).toMatchObject({ result: "success", checkedAt: success.health.lastCheckedAt, latencyMs: success.health.latencyMs });
+    const gpt = (await (await call("connect/models/gpt-4-1")).json()).data;
+    expect(gpt.management.upstreams).toMatchObject([{ modelName: "gpt-4.1", provider: { id: success.id, health: success.health } }]);
     expect(success.audit[0]).toMatchObject({ actor: mockAccountById("carlos")!.displayName, action: "模拟连接测试通过" });
     const failed: ProviderDetail = (await (await call(providers + "/anthropic-direct/probe", "POST")).json()).data;
     expect(failed.probes[0]).toMatchObject({ result: "failed", conclusion: failed.health.latestFailure });
@@ -1276,6 +1309,52 @@ describe("prototype mock API", () => {
     expect(embedding).toMatchObject({ context: "8,192", maxOutput: "3,072", openRouter: { outputModalities: ["embeddings"] } });
     expect(embedding.openRouter.textPricePerMillion).toEqual({ input: 0.13 });
     expect(catalog.find((model: { id: string }) => model.id === "wan-2-2")).not.toHaveProperty("openRouter");
+  });
+
+  it("resolves group member specs by exact model within the tenant and preserves legacy member IDs", async () => {
+    const path = "connect/model-services/default";
+    const groups = (await (await call("connect/model-services")).json()).data as ConnectManagedModelGroup[];
+    const group = groups.find(({ id }) => id === "default")!;
+    expect(group.members.map(({ name }) => name)).toEqual(group.models);
+    expect(group.members).toMatchObject([
+      { name: "gpt-4.1", context: 1_047_576, maxOutputTokens: 32_768, inputModalities: ["image", "text", "file"], outputModalities: ["text"] },
+      { name: "DeepSeek-v4-pro", context: 1_048_576, inputModalities: ["text"] },
+      { name: "DeepSeek-v4-flash", context: 1_048_576, inputModalities: ["text"] },
+      { name: "GLM-5-Turbo", context: 202_752, inputModalities: ["text"] },
+    ]);
+
+    saveRecord("tenant:polaris", "models", { id: "north-only", name: "North", context: "512k" });
+    const models = ["gpt-4-1", "GLM-4.6", "qwen-audio", "DeepSeek-unlisted", "north-only"];
+    const changed = (await (await call(path, "PATCH", { models })).json()).data;
+    expect(changed.models).toEqual(models);
+    expect(changed.members).toMatchObject([
+      { modelId: "gpt-4.1", context: 1_047_576 }, { modelId: "glm-4.6", context: 202_752 },
+      { modelId: "qwen-audio", context: "30 min" },
+      { modelId: "DeepSeek-unlisted" }, { modelId: "north-only" },
+    ]);
+    expect(changed.members.slice(-2)).toEqual(models.slice(-2).map(name => ({ name, modelId: name })));
+    expect((await (await call(path)).json()).data.members).toEqual(changed.members);
+  });
+
+  it("restores the Polaris administrator's saved model group and member details after signing in again", async () => {
+    const path = "connect/model-services";
+    const query = "tenantId=polaris&workspaceId=research";
+    const polaris = await signIn("polaris-admin");
+    const changes = { status: "已停用", models: ["gpt-4.1", "GLM-5-Turbo"] };
+    expect((await call(path + "/default", "PATCH", changes, query, polaris)).status).toBe(200);
+
+    database().close(); delete state.zentrixMockDatabase;
+    const nextSession = await signIn("polaris-admin");
+    const groups: ConnectManagedModelGroup[] = (await (await call(path, "GET", undefined, query, nextSession)).json()).data;
+    expect(groups.find(group => group.id === "default")).toMatchObject({
+      ...changes, members: [
+        { name: "gpt-4.1", context: 1_047_576, maxOutputTokens: 32_768, inputModalities: ["image", "text", "file"] },
+        { name: "GLM-5-Turbo", context: 202_752, outputModalities: ["text"] },
+      ],
+    });
+    const stellar = (await (await call(path + "/default")).json()).data;
+    expect(stellar.status).toBe("正常");
+    expect(stellar.models).toHaveLength(4);
   });
 
   it("limits model management to the tenant admin and reflects model availability for members", async () => {

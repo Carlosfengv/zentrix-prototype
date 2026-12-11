@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { ResourceCatalogItem } from "@/components/blocks/resource-catalog-01";
 import { distributionTargetsSchema, type CapabilityDistribution } from "./capability-distribution";
+import type { ModelProviderUpstream } from "./connect-model-providers";
 import type { ConnectResourceAccess } from "./connect-resources";
 
 export const connectModelsEndpoint = "connect/models";
@@ -70,8 +71,20 @@ export type ConnectModelGroup = {
   distribution: CapabilityDistribution;
 };
 
+export type ConnectGroupModel = {
+  name: string;
+  modelId: string;
+  provider?: string;
+  /** Numeric windows are measured in tokens. Other catalog limits retain their original units. */
+  context?: number | string;
+  maxOutputTokens?: number;
+  inputModalities?: readonly string[];
+  outputModalities?: readonly string[];
+};
+
 export type ConnectManagedModelGroup = ConnectModelGroup & {
   models: string[];
+  members: ConnectGroupModel[];
 };
 
 export type ConnectModelManagement = {
@@ -80,6 +93,7 @@ export type ConnectModelManagement = {
   directWorkspaceIds: string[] | null;
   distribution: CapabilityDistribution;
   groups: ConnectModelGroup[];
+  upstreams?: ModelProviderUpstream[];
   recentCalls: { id: string; timestamp: string; status: number; durationMs: number }[];
   audit: { id: string; timestamp: string; actor: string; fields: (keyof ConnectModelChange)[] }[];
 };

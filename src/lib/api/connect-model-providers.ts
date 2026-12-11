@@ -67,6 +67,10 @@ export type ProviderListRow = ProviderRef & {
   monthToDateCostMicro: number;
 };
 
+export type ModelProviderUpstream = Pick<ProviderUpstreamModel, "modelName" | "enabled"> & {
+  provider: Pick<ProviderListRow, "id" | "name" | "blocker" | "health">;
+};
+
 export type ProviderDetail = ProviderListRow & {
   config: { base_url: string };
   wireProtocol: "openAiChat" | "anthropicMessages";

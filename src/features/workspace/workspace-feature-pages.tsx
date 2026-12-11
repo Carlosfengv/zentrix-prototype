@@ -233,6 +233,7 @@ export const WorkspaceFeaturePage = memo(function WorkspaceFeaturePage({
     canManage={canManageModels}
     onBack={() => onPageOpen(connectModelsPage, "connect")} onClose={onDetailClose}
     onNavigate={(value) => onRecordOpen({ ...record, value }, "current-tab")}
+    onOpenProvider={keys ? value => onRecordOpen({ kind: "model-provider", value, records: [value] }, "new-tab") : undefined}
     onOpenUsage={openConnectUsage}
     onApiKeyOpen={() => onPageOpen(connectApiKeysPage, "connect")} />;
   if (record?.kind === "mcp") return <ConnectMcpDetail key={record.target.id} target={record.target}
@@ -439,10 +440,10 @@ export const WorkspaceFeaturePage = memo(function WorkspaceFeaturePage({
       return (
         <WorkspaceSurface title={tab.label}>
           <Tabs defaultValue="catalog" color="default">
-            <TabsList aria-label="模型中心视图">
-              <TabItem value="catalog" label="模型目录" />
-              {keys && <TabItem value="groups" label="模型分组" />}
-              {canInvokeModels && <TabItem value="playground" label="Playground 调试台" />}
+            <TabsList aria-label="模型中心视图" className="max-w-full overflow-x-auto scrollbar-hide">
+              <TabItem value="catalog" label="模型目录" className="shrink-0" />
+              {keys && <TabItem value="groups" label="模型分组" className="shrink-0" />}
+              {canInvokeModels && <TabItem value="playground" label="Playground 调试台" className="shrink-0" />}
             </TabsList>
             <TabPanel value="catalog" className="mt-4">
               <ConnectModelCatalog canManage={canManageModels}

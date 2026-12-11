@@ -45,7 +45,7 @@ import {
 import { accountAccess, demoTenants, mockAccountById } from "../mock/accounts";
 import { hasSameOrigin, mockLoginPrefillEnabled } from "../mock/local-config";
 import { ApiError } from "./api-error";
-import { connectModelCatalogRecord, modelGroupDistribution, readConnectModel, updateConnectModel } from "./connect-model-service";
+import { connectModelCatalogRecord, createGroupModelLookup, modelGroupDistribution, readConnectModel, updateConnectModel } from "./connect-model-service";
 import { handleModelProviders } from "./connect-model-providers";
 import { withConnectRequestCalls } from "./connect-request-log";
 import { handleConnectRouting } from "./connect-routing";
@@ -412,12 +412,11 @@ export async function handleMockRequest(request: Request, segments: string[], re
   }
   if (modelDetail) {
     const modelId = identifier.parse(id);
-    const canInvoke = hasWorkspacePermission(access, "connect", ctx, "invoke_models");
     const audience = { ...ctx, accountId: account.id };
     if (method === "PATCH") {
       return updateConnectModel(access, audience, modelId, await request.json());
     }
-    return readConnectModel(audience, modelId, hasWorkspacePermission(access, "connect", ctx, "manage_models"), canInvoke);
+    return readConnectModel(access, audience, modelId);
   }
   if (route.collection === "skills") {
     if (segments.length > 3) throw new ApiError(404, "ENDPOINT_NOT_FOUND", "接口不存在。");
@@ -440,6 +439,7 @@ export async function handleMockRequest(request: Request, segments: string[], re
   const ownRequests = connectRequests && (routePath === connectMyRequestsPath || !hasWorkspacePermission(access, "connect", ctx, "view_connect_requests"));
   const isVisible = (record: MockRecord) => (!ownRequests || record.ownerId === account.id)
     && (!sessionAgents || isVisibleWorksSession(record, sessionAgents, account.id));
+  const groupModel = route.collection === "modelServices" ? createGroupModelLookup(scope) : undefined;
 
   function getVisibleRecord(recordId: string) {
     const record = requireRecord(scope, route.collection, recordId);
@@ -450,7 +450,10 @@ export async function handleMockRequest(request: Request, segments: string[], re
   function present(record: MockRecord): MockRecord {
     if (route.collection === "models") return connectModelCatalogRecord(record);
     if (route.collection === "mcp") return method === "GET" && !id ? readMcpCatalogEntry(record) : readMcpDetail(record);
-    if (route.collection === "modelServices") return { ...record, distribution: modelGroupDistribution(ctx.tenantId, record) };
+    if (groupModel) {
+      const names = Array.isArray(record.models) ? record.models.filter((name): name is string => typeof name === "string") : [];
+      return { ...record, members: names.map(groupModel), distribution: modelGroupDistribution(ctx.tenantId, record) };
+    }
     if (route.collection === "requests") {
       const summary = { ...record };
       if (connectRequests && !summary.callerName && typeof record.ownerId === "string") {
@@ -533,6 +536,7 @@ export async function handleMockRequest(request: Request, segments: string[], re
       ...(route.collection === "platformSettings" ? { updatedAt: new Date().toISOString(), updatedBy: account.displayName } : {}),
     };
     if (route.collection === "mcp" || route.collection === "modelServices") {
+      if (route.collection === "modelServices") delete record.members;
       if (input.distributionTargets !== undefined) {
         record.distribution = buildConnectDistribution(access, ctx.tenantId, distributionTargetsSchema.parse(input.distributionTargets));
         delete record.distributionTargets;

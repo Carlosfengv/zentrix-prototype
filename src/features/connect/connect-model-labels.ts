@@ -21,8 +21,12 @@ const modalityLabels: Readonly<Record<string, string>> = {
 
 export const connectModelUsd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 6 });
 
+export function formatConnectModelModality(modality: string) {
+  return modalityLabels[modality] ?? modality;
+}
+
 export function formatConnectModelModalities(modalities: readonly string[]) {
-  return modalities.map(modality => modalityLabels[modality] ?? modality).join("、");
+  return modalities.map(formatConnectModelModality).join("、");
 }
 
 export function formatConnectModelPrice(price: OpenRouterModelReference["textPricePerMillion"]) {

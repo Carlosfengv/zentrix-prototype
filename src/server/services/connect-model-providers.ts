@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import {
-  providerBlockerLabels, type ProviderBlocker, type ProviderDetail, type ProviderListRow, type ProviderProbe,
+  providerBlockerLabels, type ModelProviderUpstream, type ProviderBlocker, type ProviderDetail, type ProviderListRow, type ProviderProbe,
 } from "@/lib/api/connect-model-providers";
 import { isAvailableAccount, type StoredModelProvider } from "../mock/connect-model-providers";
 import { getRecord, inTransaction, listRecords, saveRecord } from "../repositories/database";
@@ -43,6 +43,16 @@ function summary(provider: StoredModelProvider): ProviderListRow {
     tokenUsage: upstreamModels.reduce((sum, model) => sum + model.usage.tokenUsage, 0),
     monthToDateCostMicro: upstreamModels.reduce((sum, model) => sum + model.usage.costMicro, 0),
   };
+}
+
+export function listModelProviderUpstreams(scope: string, catalogId: string): ModelProviderUpstream[] {
+  const providers = listRecords(scope, "modelProviders") as StoredModelProvider[];
+  return providers.flatMap(provider => {
+    const linked = provider.upstreamModels.filter(model => model.catalogId === catalogId);
+    if (!linked.length) return [];
+    const { id, name, blocker, health } = summary(provider);
+    return linked.map(({ modelName, enabled }) => ({ modelName, enabled, provider: { id, name, blocker, health } }));
+  }).sort((a, b) => a.provider.name.localeCompare(b.provider.name) || a.modelName.localeCompare(b.modelName));
 }
 
 function readProvider(scope: string, id: string): StoredModelProvider {

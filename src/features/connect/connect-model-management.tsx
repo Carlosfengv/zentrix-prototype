@@ -2,6 +2,7 @@
 
 import { displayValue } from "@/lib/display-value";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { DetailList, DetailListItem, DetailListLabel, DetailListSection, DetailListSectionLabel, DetailListValue } from "@/components/ui/detail-list";
@@ -13,10 +14,12 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { TabItem, TabPanel } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { distributionTargetStatus } from "@/lib/api/capability-distribution";
+import type { ProviderRef } from "@/lib/api/connect-model-providers";
 import type { ConnectModelChange, ConnectModelManagement, ConnectModelRecord } from "@/lib/api/connect-models";
 import { connectModelDescription } from "./connect-model-labels";
 import { ConnectDistributionPanel } from "./connect-distribution-editor";
 import { ConnectModelCallLog } from "./connect-model-call-log";
+import { ProviderHealth } from "./model-providers/provider-display";
 
 const dateTime = new Intl.DateTimeFormat("zh-CN", { dateStyle: "short", timeStyle: "short" });
 
@@ -71,14 +74,24 @@ export function ConnectModelAvailabilityDetails({ management, onSave, saving, re
   </DetailList>;
 }
 
-export function ConnectModelManagementPanels({ model, management, onSave, saving, readOnly }: ModelManagementProps & {
+export function ConnectModelManagementPanels({ model, management, onSave, saving, readOnly, onOpenProvider }: ModelManagementProps & {
   model: ConnectModelRecord;
+  onOpenProvider?: (provider: ProviderRef) => void;
 }) {
   return <>
     <TabPanel value="upstreams">
-      <ModelTable label="模型上游" columns={["上游模型", "供应商", "供应商探活"]} rows={[
-        { id: model.id, cells: [<code key="name" className="text-label">{model.modelId ?? model.id}</code>, model.provider, "未探测"] },
-      ]} />
+      <ModelTable label="模型上游" columns={["模型供应商", "上游模型", "上游模型状态", "供应商状态"]}
+        empty={management.upstreams ? "当前租户暂无供应商关联此模型。" : "当前账号没有查看模型供应商的权限。"}
+        rows={(management.upstreams ?? []).map(({ provider, modelName, enabled }) => ({
+          id: JSON.stringify([provider.id, modelName]), cells: [
+            onOpenProvider
+              ? <Button key="provider" variant="link" size="sm" onClick={() => onOpenProvider({ id: provider.id, name: provider.name })}>{provider.name}</Button>
+              : provider.name,
+            <code key="model" className="break-all text-label">{modelName}</code>,
+            <Badge key="state" size="sm" status={enabled ? "success" : "neutral"}>{enabled ? "已启用" : "未启用"}</Badge>,
+            <ProviderHealth key="health" provider={provider} />,
+          ],
+        }))} />
     </TabPanel>
     <TabPanel value="visibility">
       <ConnectDistributionPanel distribution={management.distribution} saving={saving} readOnly={readOnly}
