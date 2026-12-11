@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import type { NextConfig } from "next";
 import { resolveIconAliases } from "./scripts/resolve-icon-aliases.mjs";
 
@@ -8,8 +9,14 @@ const config: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: process.cwd(),
   turbopack: { root: process.cwd(), resolveAlias: iconAliases },
-  webpack(configuration) {
+  webpack(configuration, { dev, nextRuntime, webpack }) {
     Object.assign(configuration.resolve.alias, iconAliases);
+    if (!dev && nextRuntime === "nodejs" && process.env.VERCEL === "1") {
+      // Hosted instances share the server bundle but have separate SQLite files.
+      configuration.plugins.push(new webpack.DefinePlugin({
+        "process.env.MOCK_BUILD_SESSION_SECRET": JSON.stringify(randomBytes(32).toString("base64url")),
+      }));
+    }
     return configuration;
   },
   images: { localPatterns: [{ pathname: "/**" }] },

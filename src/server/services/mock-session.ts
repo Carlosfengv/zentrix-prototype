@@ -42,7 +42,7 @@ export function mockLoginPrefill(accountId: string) {
 }
 
 function signature(payload: string) {
-  const secret = process.env.MOCK_SESSION_SECRET || getSetting(secretKey, "") ||
+  const secret = process.env.MOCK_SESSION_SECRET || process.env.MOCK_BUILD_SESSION_SECRET || getSetting(secretKey, "") ||
     updateSetting(secretKey, "", (current) => current || randomBytes(32).toString("base64url"));
   return createHmac("sha256", secret).update(payload).digest("base64url");
 }

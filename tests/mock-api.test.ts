@@ -1197,6 +1197,21 @@ describe("prototype mock API", () => {
     expect(manual.status).toBe(200);
   });
 
+  it("validates sessions with the build key and gives the configured secret precedence across builds", async () => {
+    vi.stubEnv("MOCK_SESSION_SECRET", undefined);
+    vi.stubEnv("MOCK_BUILD_SESSION_SECRET", "test-build-a");
+    const cookie = await signIn("stellar-user");
+    const bootstrap = (session: string) => call("bootstrap", "GET", undefined, "", session);
+    expect((await bootstrap(cookie)).status).toBe(200);
+    vi.stubEnv("MOCK_BUILD_SESSION_SECRET", "test-build-b");
+    expect((await bootstrap(cookie)).status).toBe(401);
+
+    vi.stubEnv("MOCK_SESSION_SECRET", "test-stable-signing-key");
+    const stableCookie = await signIn("stellar-user");
+    vi.stubEnv("MOCK_BUILD_SESSION_SECRET", "test-build-c");
+    expect((await bootstrap(stableCookie)).status).toBe(200);
+  });
+
   it("lets visitors select any seeded persona and submit its own credentials on the public demo", async () => {
     vi.stubEnv("VERCEL", "1");
     vi.stubEnv("VERCEL_ENV", "production");
